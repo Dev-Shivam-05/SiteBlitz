@@ -19,6 +19,12 @@ Status: `todo` · `doing` · `done` · `blocked`
 
 ## Now
 
+**Selling-funnel plan researched and reviewed, waiting for the founder's review (SF0, 2026-11-28, D20 proposed).** Nothing
+built or sent. Plan: `docs/debate/2026-11-28-autonomous-selling-funnel/RESULT.md`; explainer for the founder:
+`siteblitz-selling-funnel.html` in the same folder. The founder said the plan is good but needs more work; the next
+session reviews it with him and collects feedback before anything else (see "Selling funnel" below and `docs/HANDOFF.md`).
+
+Site state underneath is unchanged since 2026-11-12:
 **Harsh-audit fixes are done locally (Q0-Q7, 2026-11-11, D18).** Next 15.5.29, self-hosted narrowed fonts (2 preloads,
 116 KB), the preloader sheet replaced by a non-blocking entrance line, content-visibility on below-fold sections, phone menu
 modal + skip link, contextual links, favicon set, production origin guard. Interleaved before/after: Lighthouse mobile
@@ -113,7 +119,24 @@ sends from the laptop; this site answers while the laptop is off. Nothing is sen
 | O1 | `/u/{token}` RFC 8058 unsubscribe, `outreach_suppressions` + Bearer suppression API, `outreach_snapshots` + snapshot API, `/s/{slug}` pages (410 when expired/removed, no scripts), +103 tests | **done** `60275b2`, `35fdc03`, `681e711`, `84a9944`; screenshots `docs/screenshots/2026-11-12-outreach-pages/` — not pushed, not deployed; `OUTREACH_*` env vars in `docs/DEPLOY.md` |
 | O2 | Production: set the three `OUTREACH_*` vars (Production only), exclude `/u/` and `/s/` from any bot challenge, deploy, run the checks in `docs/DEPLOY.md` | **done** 2026-11-12: two secrets set (base URL falls back to `NEXT_PUBLIC_SITE_URL`), production `siteblitz-2wcunlc0q` from `aa116dc`, 9/9 route checks pass (`docs/DEPLOY.md`, "Redeploy 2026-11-12"); same values in the lead generator's `.env` |
 
+## Selling funnel (2026-11-28, founder: "plan achha hai, bas ispe thoda kaam karna padega")
+
+Review and decisions: `docs/debate/2026-11-28-autonomous-selling-funnel/RESULT.md` (D20, proposed). One phase per session.
+
+| # | Phase | Status |
+|---|---|---|
+| SF0 | Research (dataset counts, SS Car Rentals as template base, WhatsApp / SMS / hosting / pricing rules), 2 ChatGPT rounds, decision table, Roman-Hindi explainer page | **done** `cbd4381` |
+| SF1 | Walk the founder through the plan, collect his feedback as numbered answers, rework the plan, spec-lock table, wait for `go` | **next** |
+| SF2 | 7-day test preparation: phone check of `/demo/salon` + `/s/`, ad screen capture, ad text, WhatsApp reply scripts, chat log sheet; founder runs the ad (cap Rs 2,000) and answers chats | todo — needs SF1 `go` |
+| SF3 | After a first paid order: deliver by hand and measure hours; preview engine (template + dataset row), first template family (references first, founder 8/10), Rs 999 booking test | todo — gated on a paid order |
+| SF4 | WhatsApp Cloud API bot + Razorpay link; DLT registration and the no-link SMS test on 1,000 businesses | todo |
+| SF5 | Coaching institutes at Rs 29,999 by written quote; more cities; abroad by lawful cold email last | todo |
+
 ## Next 3
+
+A. **SF1 — plan review with the founder** (first thing next session; no building). See `docs/HANDOFF.md`.
+B. **SF2 — 7-day test preparation**, only after the founder's `go` on the reworked plan.
+C. The older items below stay open and were not touched on 2026-11-28.
 
 0. **Owner: review the pushed branch** on the Vercel Preview from a phone (push it yourself with
    `git -C E:\Temp\SiteBlitz push origin v2-redesign` if the session's push was blocked), and **set `NEXT_PUBLIC_SITE_URL` in

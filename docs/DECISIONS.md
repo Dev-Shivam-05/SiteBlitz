@@ -269,3 +269,32 @@ Choices made while building:
 **Why:** RFC 8058 and the Gmail/Yahoo sender rules require a one-click unsubscribe that works at all times; the spec
 (rows 12, 13, 18) puts it, the suppression list and the snapshot pages on the always-on stack, and each choice above
 either follows the contract or closes a failure mode it leaves open.
+
+## D20 — Selling funnel: owner-initiated WhatsApp, test before build (2026-11-28, PROPOSED, awaiting the founder's go)
+
+Review: `docs/debate/2026-11-28-autonomous-selling-funnel/RESULT.md` (2 ChatGPT rounds, prompt
+`autonomous-website-factory-sales-partner`). The founder called the plan good but in need of more work; none of the rows
+below is approved until he says `go`.
+
+- No cold WhatsApp (app or API) and no promotional SMS that carries a link. The founder raised the SMS-link fraud fear
+  himself; no India click-rate study exists.
+- First touch: a click-to-WhatsApp ad. The owner writes first and sends the shop name and city; the business is found in
+  the Overture extract; the preview goes back in that chat, image first, link second. Ambiguous matches are shown as a
+  short list, never guessed.
+- Step 1 is a 7-day manual test (one ad, cap Rs 2,000, salons, Gujarat, existing `/demo/salon` and `/s/` pages, founder
+  answers on the WhatsApp Business app). Pass = one verified paid deposit. No engine, bot or new template before that.
+- The test uses `offer.ts` unchanged (Launch Rs 7,999, Rs 4,000 + Rs 3,999). A Rs 999 booking -> preview with the owner's
+  real content -> Rs 7,000 before go-live is a separate test after the first paid order (it changes `offer.ts`).
+- Second channel after the ad test passes: DLT promotional SMS with fixed text and no link ("WhatsApp par SITE bhejein"),
+  sent to filtered dataset rows; dropped under 5 qualified chats per 1,000 delivered.
+- Bigger orders: coaching institutes, Rs 29,999 admissions website by written quote (ChatGPT's estimate), after the first
+  paid order. Abroad by lawful cold email is last.
+- Capacity: two people, about 264 delivery hours a month; safe start 10-15 standard sites a month.
+- Previews stay noindex with a 30-day life; the top bar reads "Preview for {Business} · designed by SiteBlitz", not
+  "unofficial" (founder's wording request). Hosting provider is the founder's choice.
+- The 2026-11-12 "agencies first" route is no longer treated as the practical primary: no agency contact is recorded in
+  either repo. Its 2 Dec gate stays the founders' call.
+
+**Why:** the studio has never had a paid order and has never sent a message; trust and closing, not leads, were the
+recorded bottleneck. An owner-started chat removes the fraud signal and stays inside WhatsApp's rules, and a 7-day test
+costs Rs 2,000 while an engine costs weeks.

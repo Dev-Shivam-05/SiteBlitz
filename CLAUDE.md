@@ -33,6 +33,9 @@ ode_modules` and stop those PIDs.
   [--eval js] [--cookie ..]` shoots one Chrome session at many scroll positions (pinned/sticky scenes; real-mouse hover).
 - Admin with data: start the scratch mongod + `next start -p 3100` (see E2E line below), then `node scripts/e2e-seed.mjs`
   runs VERIFY section E 1-6, seeds 12 QA leads and 8 visits through the real API and prints the admin cookie.
+- `shoot.mjs` also shoots a local HTML file: `--base "file:///E:/Temp/SiteBlitz/docs/debate/<folder>" --pages /<file>.html`.
+  With `MSYS_NO_PATHCONV=1`, `--out` must be a Windows path (`E:/tmp/...`): `/e/tmp/...` silently created `E:\e\tmp\...`
+  (2026-11-28), and the safety check then blocks removing it.
 - Reference sites: `docs/debate/2026-11-10-motion-reference/tools/ref-scroll.mjs --url <site> --name x [--w 390]`
   scrolls a live site with real wheel events and probes GSAP/Lenis/WebGL/fonts/bytes; tile frames with ffmpeg.
 - GSAP rounds px values (`autoRound`): sub-pixel props such as `strokeDashoffset` need `autoRound: false`.
@@ -133,6 +136,16 @@ ode_modules` and stop those PIDs.
   a new file needs a new import line or it silently won't ship.
 - Never invent a price, timeline, testimonial, client name or result. If it is not already in
   `site.ts` or the JSON, ask. `/proof` claims every number on this site is verifiable.
+
+## Selling funnel (2026-11-28, plan in `docs/debate/2026-11-28-autonomous-selling-funnel/RESULT.md`, D20 proposed)
+- Rule-compliant methods only: no cold WhatsApp (app or API), no SMS carrying a link, no multi-account tricks. Say a risk
+  once, then design inside the rules; the founder asked not to hear the same warning again. Hosting provider is his choice.
+- Never label a preview "unofficial": use "Preview for {Business} · designed by SiteBlitz". Real facts (name, address, map,
+  phone) come from the dataset; services, prices and photos are marked "sample".
+- Plans for the founder: simple Roman Hindi, one running real-world example, a visual page he can open. He said the
+  table-only plan was not understandable. A fictional example business name must match no real listing in that city
+  (check the Overture extract; "Riya Beauty Salon" matched two in Vadodara).
+- No engine, bot or new template before the first paid order unless the founder decides otherwise after the plan review.
 
 ## Done means
 1. `npm test` and `npm run build` both exit 0.

@@ -1,64 +1,68 @@
-# HANDOFF — SiteBlitz — Phase Q (harsh-audit fixes, Q0–Q7) — 2026-11-11
+# HANDOFF — SiteBlitz — Phase SF0 (selling-funnel research and plan) — 2026-11-28
 
-Previous handoff (multi-page + search, SEO-0..8) is in git history: `git show 2997d46:docs/HANDOFF.md`.
+Previous handoff (Phase Q harsh-audit fixes, Q8 still open) is in git history: `git show cbd4381:docs/HANDOFF.md`.
 
 ## Done
-- **Audit:** 4 ChatGPT rounds, `docs/debate/2026-11-11-perf-seo-harsh-audit/RESULT.md`. Harsh ledger (untested = 0, deploy/field
-  points unearned) moved 20.5 / 30.5 / 24.3 -> **27.1 / 35.0 / 38.5** (performance / SEO / mobile).
-- **Loads faster** (interleaved against a worktree of the pre-fix commit): Lighthouse mobile perf +4..+9 on every page
-  compared, LCP -0.5..-0.6 s; profile A visible-ready 4.40 -> 3.35 s on home; fonts 214 -> 116 KB, 5 -> 2 preloads.
-- **Accessibility, best practices and SEO score 100 on all 38 URLs** in Lighthouse (were 27/38, 0/38, 37/38).
-- **No more blocking preloader:** a 3 px volt line sweeps the top edge once; the hero entrance starts immediately.
-- **Phone menu is a real modal** (focus moves in, Tab stays inside, page behind inert, Escape returns focus); a skip link is
-  the first Tab stop; focused controls never sit under the header or WhatsApp pill.
-- **Scrolling is smoother:** home p95 frame 50 -> 33 ms at 4x CPU; background prefetch per scroll 379 -> 115 KB.
-- **Search hygiene:** favicon set declared, in-content links into /services, /about, /book, /tools/grader, /research,
-  /website-in-48-hours, /refunds; "here" anchor gone; full legal descriptions; manifest copy from offer.ts.
-- **Release guard:** a production build stops unless `NEXT_PUBLIC_SITE_URL` is a bare https origin (verified exit 1).
-- `npm test` 265 passed; `npm run build` exit 0; `scripts/seo-audit.mjs` 38 URLs, 0 problems; 0 px overflow 320-1440.
+- Research and plan only. **Nothing was built, sent to a business, bought or deployed.** No source file changed.
+- The founder's "website factory" idea was researched (six research passes, dataset counts, `E:\Temp\SSCarRentals` read in
+  full) and reviewed with ChatGPT in 2 rounds. Result: `docs/debate/2026-11-28-autonomous-selling-funnel/RESULT.md`
+  (18 decisions, each with evidence and status).
+- A one-page visual explainer of the funnel in simple Roman Hindi exists and was screenshot-checked at 390 and 1280 px:
+  `docs/debate/2026-11-28-autonomous-selling-funnel/siteblitz-selling-funnel.html`.
+- The founder's reaction (2026-11-28): **"plan achha hai, bas ispe thoda kaam karna padega"**. The plan is liked, **not
+  approved**. He did not reply `go` to any numbered decision.
 
 ## Files changed
-- `package.json`, `package-lock.json` — Next 15.5.20 -> 15.5.29 (2026-11-03 security release).
-- `src/app/layout.tsx`, `src/fonts/*.woff2`, `scripts/fonts/build_fonts.py` — self-hosted Mona Sans 600-800/100-125 % and
-  DM Sans 400-600 (one variable file each, rupee included); Instrument Serif no longer preloaded.
-- `src/components/site/Preloader.tsx`, `src/app/globals.css` — entrance line instead of the sheet; content-visibility on
-  below-fold sections and footer; skip link; scroll padding; page-hero first-visit delays removed.
-- `src/components/site/Motion.tsx` — words-scrub readable (0.5 start, no aria-label on `<p>`); ScrollTrigger refresh once after
-  the queue and on real height changes; reveals in skipped sections built when the section renders.
-- `src/components/site/Navbar.tsx`, `Shell.tsx`, `Breadcrumbs.tsx` — modal menu, skip link + `main#main`, 24 px crumbs.
-- `src/components/site/Footer.tsx` — `prefetch={false}`, column titles h2 (heading order).
-- `src/components/site/sections/Home.tsx` — hero capture low priority + 192px; statement and close-line links.
-- `src/app/{pricing,process,research/.../surat,privacy,terms,refunds,services/[slug],website-in-48-hours}/page.tsx` — links,
-  anchor, descriptions, numeral contrast, underline.
-- `src/app/blog/**`, `proof`, `components/demo/DemoSite.tsx`, `ConceptFrame.tsx`, `GraderTool.tsx`, `PricingPlans.tsx` — guide
-  body 16 px, nothing public under 12 px.
-- `src/app/{favicon.ico,icon.svg,apple-icon.png,manifest.ts}` — declared icons, truthful manifest.
-- `src/lib/release.ts`, `next.config.ts`, `tests/release.test.ts` — production origin guard (+4 tests).
-- `docs/DECISIONS.md` (D18), `docs/DEPLOY.md`, `docs/PHASES.md`, `CLAUDE.md`, `docs/debate/2026-11-11-perf-seo-harsh-audit/`.
+- `docs/debate/2026-11-28-autonomous-selling-funnel/*` — agenda, topic, Claude's position with all counts, both rounds,
+  RESULT.md, the explainer HTML (commit `cbd4381`, pushed).
+- `docs/HANDOFF.md`, `docs/DECISIONS.md` (D20), `docs/PHASES.md` (Now, Next 3, new SF table), `CLAUDE.md` (two traps).
+- Outside the repo: new ChatGPT prompt `~/.claude-os/prompts/debate/autonomous-website-factory-sales-partner.md`;
+  scratch scripts in `E:\tmp\_sb_research\` (category, India, Gujarat and overseas counts; safe to delete).
 
 ## Decisions made
-- D18: owner approved all fixes ("Go for all"); the D15 preloader is replaced by a non-blocking line; fonts self-hosted.
-- `<Suspense>` around the page body rejected: Next streamed the body into a hidden div, invisible without JS.
-- content-visibility kept: LCP and scrolling gain; post-FCP TBT rises because first paint is earlier (whole-window long-task
-  time roughly equal). ChatGPT records that TBT rise as a regression on the metric; experience called mixed.
+- D20 (proposed, awaiting the founder's go): first touch is a click-to-WhatsApp ad, never a cold WhatsApp and never an SMS
+  with a link; step 1 is a 7-day manual test before anything is built. Full list in D20 and RESULT.md.
+- The founder's standing instructions from this session: nothing illegal or against a platform's rules; stop repeating
+  warnings once given; hosting provider is his choice; do not call the preview "unofficial"; cover more than Surat; decide
+  like a business owner, not like an AI; explain plans in simple Roman Hindi with a real-world example.
 
 ## Known broken / deliberately skipped
-- Taps during load are still 500-900 ms at 4x CPU (hydration is one 0.6-0.8 s task; motion setup 100-300 ms tasks) — Q8.
-- Ledger rows still untested: forms (M8), real phones (M10), research reproduction (S12), B-profile interactions, bfcache
-  restore, heap/cleanup, landscape/zoom — not in the approved fix list.
-- `NEXT_PUBLIC_SITE_URL` is set in Vercel Production (`https://siteblitz.vercel.app`, 2026-11-12); switch it to the real domain when attached.
-- Admin quick-add input set in Mona Sans now renders at weight 600 (the font file starts at 600).
-- `/refunds` wording (plural "revision rounds", 30-day defect fixes) not checked against offer.ts — owner review.
-- Temporary worktree `E:\tmp\_sb_before` (pre-fix build, ~600 MB with node_modules) left in place: the guard blocked
-  `git worktree remove --force`. Scratch fonts in `E:\tmp\_sb_fonts`.
-- Push: see the last line of this file.
+- **No paid order has ever been received and no outreach has ever been sent**; every conversion number in the plan is an
+  estimate until the 7-day test runs.
+- Two ChatGPT claims were not opened by Claude: "median Rs 84 per WhatsApp chat (six accounts, 27 Nov 2026)" and "TRAI
+  November 2026 rules do not allow a variable business name in a promotional SMS". The SMS text is fixed for that reason.
+- `offer.ts` is untouched. The Rs 999 booking idea (RESULT row 6) would change it and needs the founder's approval.
+- `/refunds` wording has not been checked against a Rs 999 booking.
+- The dataset's "no website" flag is a missing field, not a verified fact.
+- A stray empty-ish folder `E:\e\tmp\_sb_research\shots` (2 PNG copies) was created by a screenshot command; a safety
+  check blocked its removal. The founder can delete `E:\e`.
+- Phase Q8 (taps during load) and the older "Next 3" items are still open and were not touched.
+- The 2026-11-12 agency route (lead-generator repo) has no recorded activity; its 2 Dec gate is the founders' call.
 
 ## Next session starts here
-- Phase Q8: make taps during load fast (motion-off variant, input/processing/presentation split, smaller scene tasks).
-- First command: `git -C E:\Temp\SiteBlitz worktree remove --force E:\tmp\_sb_before` (owner, in your own terminal), then
-  `node docs/debate/2026-11-11-perf-seo-harsh-audit/tools/mobile-scan.mjs --pages / --widths 390 --cpu 4 --early-ms 2800`
-  against a Linux-equivalent build on :3100 (build command in CLAUDE.md "Performance work").
-- Watch out for: absolute lab numbers on this laptop drift up to ~70 % (battery, AnyDesk, other sessions' mongod) — only
-  trust before/after pairs measured interleaved.
-
-- Push and release (2026-11-12): `v2-redesign` pushed (`7c94ca1..aa116dc`) and promoted to production — https://siteblitz.vercel.app now serves v4 (`docs/DEPLOY.md` "Release 2026-11-12").
+- Phase SF1: **review the plan with the founder before anything else.** Do not build. In this order:
+  1. Open the explainer for him and walk through it in simple Roman Hindi, one step at a time, with the salon example:
+     ad -> owner writes on WhatsApp -> business found in the dataset -> preview in the chat -> questions -> payment -> live.
+  2. Ask for feedback with a short numbered list, not open questions. The points most likely to need his answer:
+     (a) is a paid Meta ad (cap Rs 2,000) acceptable as the first touch; (b) will he answer chats by hand for 7 days;
+     (c) salons first, or another category; (d) test price Rs 7,999 with Rs 4,000 advance, as in `offer.ts`;
+     (e) the "no new template before the first paid order" point, which goes against his wish for extraordinary templates
+     first; (f) anything in the page he did not understand.
+  3. Rework the plan from his answers, update RESULT.md / the explainer, then put the next steps into a spec-lock table
+     and wait for `go`.
+- What Claude intends after his go (nothing here is approved yet):
+  1. **7-day test preparation** (one session): check `/demo/salon` and the `/s/` preview flow on a real phone; record a
+     10-15 s screen capture of the salon demo for the ad; write the ad text and the WhatsApp reply scripts (price,
+     changes, "sochta hoon", "nahi chahiye", STOP); a sheet to log every chat, objection and payment. The founder creates
+     the ad and answers chats. Pass = one verified paid deposit. Cap Rs 2,000.
+  2. **After a first paid order:** deliver that site by hand and measure the hours; then the engine (one dynamic preview
+     route = template + a dataset row), templates one family at a time (references first, founder rates 8/10 before
+     use), the Rs 999 booking test.
+  3. **Then:** WhatsApp Cloud API bot for routine steps + Razorpay link; DLT registration and the no-link SMS test on
+     1,000 businesses (drop under 5 chats per 1,000).
+  4. **Then:** coaching institutes at Rs 29,999 by written quote; more cities; abroad by lawful cold email last.
+- First command: `start "" "E:\Temp\SiteBlitz\docs\debate\2026-11-28-autonomous-selling-funnel\siteblitz-selling-funnel.html"`
+  (opens the explainer in the browser), then read `docs/debate/2026-11-28-autonomous-selling-funnel/RESULT.md`.
+- Watch out for: **building before a paid order.** Both repos show months of tooling and zero sales; the reviewed plan
+  says no engine, bot or template until one owner has paid. If the founder asks to build first, say so once in one line
+  and follow his decision.
