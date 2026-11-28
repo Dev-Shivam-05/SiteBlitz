@@ -1,0 +1,9 @@
+# Agenda - autonomous website-selling funnel - 2026-11-28
+
+1. First touch in India: is a DLT promotional SMS carrying a link dead on arrival because owners fear fraud links? Which one compliant first touch would you bet on to make a micro-business owner look at a preview: click-to-WhatsApp ad, SMS with no link (missed call or "WhatsApp SITE to this number"), postcard with QR, a local commission partner, or something else?
+2. Inbound flip: a Meta click-to-WhatsApp ad -> the owner sends the business name -> the bot finds the business in the 86.7M-row dataset and returns a personalised preview site in seconds. Is that the best use of the dataset, and what cost per paid order is realistic at Rs 7,999?
+3. More orders or bigger orders: 200-250 orders at about Rs 8,000 or about 10 at Rs 40,000 - which can two developers with no sales skill reach first, in which verticals, and does selling abroad by lawful cold email (US / Canada / Australia, USD prices) beat India?
+4. Price and payment at the small ticket: Rs 7,999 one-time with a Rs 999 booking, Rs 7,000 after go-live and Rs 1,999 a year from year 2 - or a yearly plan, or free-until-live? What do the real mass sellers show?
+5. Autonomy: can a WhatsApp bot close a Rs 8,000 sale with a stranger with no human call? Where exactly must a human step in, and what is the delivery-capacity ceiling for two people?
+6. The 2026-11-12 decision made white-label work for agencies the primary route, with a 2 Dec first-deposit gate and the rule "never more outreach software". Does this factory plan replace that, or repeat the old mistake of building tools instead of selling? What is the cheapest test, 7 days or less, that produces a real paid order before any engine is built?
+7. If the test passes: the order in which channels and regions are added, the monthly numbers that must hold, and the stop rules.

@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SiteBlitz selling funnel - poora plan ek page par (28 Nov 2026)</title>
+<style>
+  :root {
+    --bg: #f5f4ef; --card: #ffffff; --ink: #15171b; --muted: #5d636e; --line: #dcd9cf;
+    --owner: #2456d6; --owner-bg: #e8eefc;
+    --sys: #17804a; --sys-bg: #e4f4ea;
+    --you: #b56a00; --you-bg: #fdf0da;
+    --stop: #c0362c; --stop-bg: #fbe9e7;
+    --wa: #dcf8c6; --wa-in: #ffffff; --wa-bg: #e9e2d8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, Arial, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 80px; }
+  h1 { font-size: clamp(26px, 4.4vw, 42px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(21px, 3vw, 28px); line-height: 1.2; margin: 64px 0 6px; letter-spacing: -0.01em; }
+  h3 { font-size: 18px; margin: 0 0 6px; }
+  p { margin: 0 0 10px; }
+  .sub { color: var(--muted); margin-bottom: 22px; }
+  .lead { color: var(--muted); max-width: 760px; margin-bottom: 20px; }
+  b, strong { font-weight: 650; }
+  .small { font-size: 13.5px; color: var(--muted); }
+
+  /* who-does-it tags */
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+  .t-owner { background: var(--owner-bg); color: var(--owner); }
+  .t-sys { background: var(--sys-bg); color: var(--sys); }
+  .t-you { background: var(--you-bg); color: var(--you); }
+  .t-stop { background: var(--stop-bg); color: var(--stop); }
+  .t-est { background: #ecebe5; color: #4a4f58; }
+
+  /* summary */
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 14px; }
+  .three > div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .three .n { font-size: 30px; font-weight: 800; color: var(--sys); line-height: 1; margin-bottom: 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 6px; }
+  .legend span.lab { font-size: 14px; color: var(--muted); }
+  .example { background: #fffbe9; border: 1px dashed #c9b25a; border-radius: 14px; padding: 14px 18px; margin: 22px 0 0; }
+
+  /* strip */
+  .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin: 18px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .strip a { display: block; padding: 14px 12px 12px; text-decoration: none; color: inherit; border-right: 1px solid var(--line); position: relative; }
+  .strip a:last-child { border-right: 0; }
+  .strip .k { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .strip .v { font-weight: 700; font-size: 15px; line-height: 1.25; margin: 2px 0 6px; }
+  .strip a:hover { background: #faf9f5; }
+
+  /* stages */
+  .stage { display: grid; grid-template-columns: 56px 300px 1fr; gap: 0 22px; padding: 30px 0; border-top: 1px solid var(--line); }
+  .stage:first-of-type { border-top: 0; }
+  .num { width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 19px; display: grid; place-items: center; }
+  .rail { display: flex; flex-direction: column; align-items: center; }
+  .rail::after { content: ""; flex: 1; width: 2px; background: var(--line); margin-top: 8px; }
+  .body h3 { font-size: 21px; margin-bottom: 4px; }
+  .notes { display: grid; gap: 10px; margin-top: 14px; }
+  .note { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--ink); border-radius: 10px; padding: 10px 14px; position: relative; }
+  .note::before { content: ""; position: absolute; left: -26px; top: 20px; width: 22px; border-top: 2px dashed #a9a69b; }
+  .note .h { font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
+  .note.why { border-left-color: var(--owner); }
+  .note.who { border-left-color: var(--sys); }
+  .note.cost { border-left-color: var(--you); }
+  .note.care { border-left-color: var(--stop); }
+
+  /* phone */
+  .phone { width: 300px; background: #101114; border-radius: 30px; padding: 10px; box-shadow: 0 12px 30px rgba(0,0,0,.14); align-self: start; }
+  .screen { background: var(--wa-bg); border-radius: 22px; overflow: hidden; min-height: 300px; }
+  .bar { background: #0b6b57; color: #fff; padding: 10px 14px; font-weight: 650; font-size: 14.5px; display: flex; align-items: center; gap: 9px; }
+  .bar i { width: 28px; height: 28px; border-radius: 50%; background: #cfe9df; display: inline-block; flex: none; }
+  .bar small { display: block; font-weight: 400; opacity: .8; font-size: 11.5px; }
+  .chat { padding: 12px 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .m { max-width: 86%; padding: 7px 10px; border-radius: 10px; font-size: 13.5px; line-height: 1.4; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+  .m.in { background: var(--wa-in); align-self: flex-start; border-top-left-radius: 2px; }
+  .m.out { background: var(--wa); align-self: flex-end; border-top-right-radius: 2px; }
+  .m .who { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 2px; }
+  .m.in .who { color: var(--sys); } .m.out .who { color: var(--owner); }
+  .btns { display: flex; gap: 6px; margin-top: 6px; }
+  .btns span { flex: 1; text-align: center; background: #f1f6ff; color: var(--owner); border-radius: 7px; padding: 5px 4px; font-size: 12.5px; font-weight: 650; }
+  .pay { background: #fff; border: 1px solid #cdd7ea; border-radius: 8px; padding: 8px 10px; margin-top: 6px; font-size: 12.5px; }
+  .pay b { font-size: 17px; display: block; }
+  .link { color: #1a57c9; text-decoration: underline; word-break: break-all; }
+
+  /* ad mock */
+  .ad { background: #fff; }
+  .ad .top { display: flex; align-items: center; gap: 8px; padding: 10px 12px; font-size: 13px; font-weight: 650; }
+  .ad .top i { width: 30px; height: 30px; border-radius: 50%; background: #111; display: inline-block; }
+  .ad .top small { display: block; color: var(--muted); font-weight: 400; font-size: 11px; }
+  .ad .txt { padding: 10px 12px 4px; font-size: 13.5px; line-height: 1.4; }
+  .ad .cta { margin: 8px 12px 14px; background: #25a05f; color: #fff; text-align: center; border-radius: 8px; padding: 9px; font-weight: 700; font-size: 14px; }
+
+  /* mini website */
+  .site { background: #17131a; color: #fff; border-radius: 8px; overflow: hidden; }
+  .site .tb { background: #2a232e; font-size: 9.5px; padding: 4px 8px; color: #e9d9b8; }
+  .site .hero { padding: 16px 12px 14px; background: linear-gradient(135deg, #3b2140, #17131a 70%); }
+  .site .hero small { font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: #e7b7c7; }
+  .site .hero b { display: block; font-size: 19px; line-height: 1.1; margin: 4px 0 8px; }
+  .site .hero span { display: inline-block; background: #25a05f; border-radius: 99px; padding: 4px 10px; font-size: 10.5px; font-weight: 700; }
+  .site .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 8px; }
+  .site .rows div { background: #241d28; border-radius: 5px; padding: 6px 7px; font-size: 10px; }
+  .site .rows em { display: block; font-style: normal; color: #b9aebd; font-size: 9px; }
+  .ad .site { border-radius: 0; }
+
+  /* data card */
+  .data { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 12px; font-size: 14px; }
+  .data table { width: 100%; border-collapse: collapse; }
+  .data td { padding: 4px 6px 4px 0; vertical-align: top; border-bottom: 1px solid #efede6; }
+  .data tr:last-child td { border-bottom: 0; }
+  .data td:first-child { color: var(--muted); width: 38%; }
+
+  /* branches */
+  .branches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+  .br { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; border-top: 4px solid var(--sys); }
+  .br.mid { border-top-color: var(--you); } .br.no { border-top-color: var(--stop); } .br.none { border-top-color: #8b9099; }
+  .br q { display: block; font-weight: 700; font-size: 15.5px; quotes: "\201C" "\201D"; margin-bottom: 4px; }
+  .br ol { margin: 4px 0 0 18px; padding: 0; font-size: 14px; }
+  .br li { margin: 2px 0; }
+
+  /* generic tables */
+  table.t { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14.5px; margin: 12px 0; }
+  table.t th, table.t td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  table.t th { background: #eceae2; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; color: #474c55; }
+  table.t tr:last-child td { border-bottom: 0; }
+  table.t td.r, table.t th.r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; }
+
+  /* road */
+  .road { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: relative; }
+  .step.now { border: 2px solid var(--sys); box-shadow: 0 8px 22px rgba(23,128,74,.12); }
+  .step .s { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .step h3 { margin: 4px 0 8px; font-size: 18px; line-height: 1.25; }
+  .step ul { margin: 0 0 10px 18px; padding: 0; font-size: 14px; }
+  .step li { margin: 3px 0; }
+  .gate { font-size: 13.5px; border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 8px; }
+  .gate b.ok { color: var(--sys); } .gate b.bad { color: var(--stop); }
+
+  /* compare two phones */
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+  .cmp > div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .sms { background: #eef0f3; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; margin: 10px 0; }
+  .sms .from { font-size: 11px; color: var(--muted); font-weight: 700; display: block; margin-bottom: 3px; }
+  .verdict { font-weight: 750; }
+  .verdict.bad { color: var(--stop); } .verdict.ok { color: var(--sys); }
+
+  /* bars */
+  .bars { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-top: 12px; }
+  .barrow { display: grid; grid-template-columns: 150px 1fr 90px; gap: 10px; align-items: center; font-size: 14.5px; margin: 7px 0; }
+  .barrow .track { background: #ecebe5; border-radius: 99px; height: 14px; overflow: hidden; }
+  .barrow .fill { background: var(--sys); height: 100%; border-radius: 99px; min-width: 3px; }
+  .barrow .fill.b { background: var(--owner); }
+  .barrow .val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; }
+
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-top: 12px; }
+  .box.you { border-left: 5px solid var(--you); }
+  .box.sys { border-left: 5px solid var(--sys); }
+  .box.stop { border-left: 5px solid var(--stop); }
+  .box ul, .box ol { margin: 6px 0 0 20px; padding: 0; }
+  .box li { margin: 4px 0; }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  footer { margin-top: 60px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; }
+
+  @media (max-width: 900px) {
+    .three, .cols3 { grid-template-columns: 1fr; }
+    .strip { grid-template-columns: repeat(2, 1fr); }
+    .strip a { border-bottom: 1px solid var(--line); }
+    .stage { grid-template-columns: 40px 1fr; gap: 0 12px; }
+    .num { width: 36px; height: 36px; font-size: 16px; }
+    .stage .phone { grid-column: 2; margin: 0 0 16px; width: 100%; max-width: 320px; }
+    .stage .body { grid-column: 2; }
+    .rail { grid-row: 1 / span 2; }
+    .note::before { display: none; }
+    .branches, .road, .cmp { grid-template-columns: 1fr; }
+    .barrow { grid-template-columns: 104px 1fr 74px; font-size: 13.5px; }
+  }
+  @media print { body { background: #fff; } .stage, .step, .box, .br { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>SiteBlitz selling funnel: poora plan ek page par</h1>
+<p class="sub">28 November 2026 &middot; Claude Code + ChatGPT ke 2 round ke baad &middot; abhi tak kuch bana, bheja ya kharida nahi gaya</p>
+
+<div class="three">
+  <div><div class="n">1</div><b>Hum pehle message nahi bhejte.</b><br>Owner ek ad dekhta hai aur khud WhatsApp par likhta hai. Isliye fraud wala darr nahi, aur WhatsApp ka rule bhi nahi tootta.</div>
+  <div><div class="n">2</div><b>Jawab mein uski apni website dikhti hai.</b><br>Uske shop ka naam, address, map aur phone hamare data mein pehle se hai. Preview usi se banta hai.</div>
+  <div><div class="n">3</div><b>Pasand aaye to payment, phir site live.</b><br>Owner apni asli photos aur services bhejta hai, site uske domain par chalu hoti hai.</div>
+</div>
+
+<div class="legend">
+  <span class="lab">Kaun kya karta hai:</span>
+  <span class="tag t-owner">Owner</span><span class="lab">dukaan ka maalik</span>
+  <span class="tag t-sys">System</span><span class="lab">bot / software</span>
+  <span class="tag t-you">Aap</span><span class="lab">founder</span>
+  <span class="tag t-est">Andaza</span><span class="lab">abhi naapa nahi gaya</span>
+</div>
+
+<div class="example">
+  <b>Poore page par ek hi example chalega:</b> Vadodara mein <b>"Saanjh Beauty Salon"</b>, owner Riyaben. Instagram par page hai, website nahi.
+  <span class="small">Yeh naam kalpanik hai, sirf samjhane ke liye. Chat ke shabd bhi example hain.</span>
+</div>
+
+<h2>Ek nazar mein: 6 kadam</h2>
+<div class="strip">
+  <a href="#s1"><span class="k">1</span><div class="v">Ad dikhta hai</div><span class="tag t-you">Aap</span></a>
+  <a href="#s2"><span class="k">2</span><div class="v">Owner WhatsApp karta hai</div><span class="tag t-owner">Owner</span></a>
+  <a href="#s3"><span class="k">3</span><div class="v">Preview pahunchta hai</div><span class="tag t-sys">System</span></a>
+  <a href="#s4"><span class="k">4</span><div class="v">Sawaal aur jawab</div><span class="tag t-sys">System</span></a>
+  <a href="#s5"><span class="k">5</span><div class="v">Payment</div><span class="tag t-owner">Owner</span></a>
+  <a href="#s6"><span class="k">6</span><div class="v">Site live</div><span class="tag t-you">Aap</span></a>
+</div>
+
+<h2>Kadam-dar-kadam, Riyaben ke saath</h2>
+<p class="lead">Baayi taraf phone par jo dikhega. Daayi taraf har kadam ki wajah, kaun karta hai, kharcha aur dhyan rakhne wali baat.</p>
+
+<!-- 1 -->
+<section class="stage" id="s1">
+  <div class="rail"><div class="num">1</div></div>
+  <div class="phone"><div class="screen ad">
+    <div class="top"><i></i><div>SiteBlitz<small>Sponsored &middot; Vadodara</small></div></div>
+    <div class="site">
+      <div class="hero"><small>Sample salon</small><b>Aapke salon<br>ki website</b><span>WhatsApp par book karein</span></div>
+      <div class="rows"><div><em>Services</em>Haircut, facial, bridal</div><div><em>Map</em>Dukaan ka pata</div></div>
+    </div>
+    <div class="txt">Apne salon ki professional website dekhiye, <b>aapke naam ke saath</b>. WhatsApp par shop ka naam aur city bhejiye. Pasand aaye tabhi banwaiye. Starting &#8377;7,999. SiteBlitz, Gujarat.</div>
+    <div class="cta">WhatsApp par message bhejein</div>
+  </div></div>
+  <div class="body">
+    <h3>Riyaben ko Instagram par ad dikhta hai</h3>
+    <p>Ad mein hamare bane hue salon demo ki 10-15 second ki screen recording chalti hai. Neeche ek hi button: WhatsApp.</p>
+    <div class="notes">
+      <div class="note why"><span class="h">Kyun aisa</span>Button Riyaben khud dabati hai. Anjaan number se aaya link nahi hai, isliye darr nahi lagta. Aur chat owner ne shuru ki, to WhatsApp ke rule ke andar hai.</div>
+      <div class="note who"><span class="h">Kaun karta hai</span><span class="tag t-you">Aap</span> ek baar ad banate ho (shehar + "salon"). Uske baad ad apne aap chalta hai.</div>
+      <div class="note cost"><span class="h">Kharcha</span>Sirf ad ka. Ek chat ka kharcha &#8377;40 se &#8377;120 ke beech maana hai. <span class="tag t-est">Andaza</span> Asli number test se milega.</div>
+      <div class="note care"><span class="h">Dhyan</span>Ad mein "aapki website ban chuki hai" nahi likhna. Sach yeh hai: "naam bhejiye, hum dikhate hain".</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="stage" id="s2">
+  <div class="rail"><div class="num">2</div></div>
+  <div class="phone"><div class="screen">
+    <div class="bar"><i></i><div>SiteBlitz<small>Business account</small></div></div>
+    <div class="chat">
+      <div class="m out"><span class="who">Riyaben</span>Saanjh Beauty Salon, Vadodara</div>
+      <div class="m in"><span class="who">SiteBlitz</span>Namaste! Kya yeh aapka salon hai?<br><b>Saanjh Beauty Salon</b>, Alkapuri, Vadodara
+        <div class="btns"><span>Haan, yahi</span><span>Nahi, doosra</span></div></div>
+      <div class="m out"><span class="who">Riyaben</span>Haan, yahi</div>
+    </div>
+  </div></div>
+  <div class="body">
+    <h3>Riyaben shop ka naam bhejti hai, system use data mein dhoondhta hai</h3>
+    <p>Yahin hamara data kaam aata hai. 8.67 crore business ki list mein naam + shehar se dhoondh kar system ko yeh sab pehle se pata hota hai:</p>
+    <div class="data"><table>
+      <tr><td>Naam</td><td>Saanjh Beauty Salon</td></tr>
+      <tr><td>Category</td><td>beauty_salon</td></tr>
+      <tr><td>Pata + PIN</td><td>Alkapuri, Vadodara</td></tr>
+      <tr><td>Map ka point</td><td>latitude, longitude</td></tr>
+      <tr><td>Phone</td><td>dukaan ka number</td></tr>
+      <tr><td>Instagram / Facebook</td><td>page ka link</td></tr>
+    </table></div>
+    <div class="notes">
+      <div class="note why"><span class="h">Kyun aisa</span>Riyaben ko kuch bharna nahi padta. Do shabd bheje aur system ne dukaan pehchan li. Yahi "wow" hai jo doosre website-wale nahi de sakte.</div>
+      <div class="note care"><span class="h">Dhyan</span>Milte-julte 2-3 naam hon to system list dikha kar poochta hai. Andaza nahi lagata. Data mein na mile to pata aur phone pooch leta hai.</div>
+      <div class="note who"><span class="h">Kaun karta hai</span>Test ke 7 din: <span class="tag t-you">Aap</span> haath se dhoondhte ho. Baad mein: <span class="tag t-sys">System</span> bot.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="stage" id="s3">
+  <div class="rail"><div class="num">3</div></div>
+  <div class="phone"><div class="screen">
+    <div class="bar"><i></i><div>SiteBlitz<small>Business account</small></div></div>
+    <div class="chat">
+      <div class="m in"><span class="who">SiteBlitz</span>
+        <div class="site">
+          <div class="tb">Preview for Saanjh Beauty Salon &middot; designed by SiteBlitz</div>
+          <div class="hero"><small>Alkapuri, Vadodara</small><b>Saanjh Beauty<br>Salon</b><span>WhatsApp par book karein</span></div>
+          <div class="rows"><div><em>Services (sample)</em>Haircut, facial, bridal</div><div><em>Map</em>Alkapuri, Vadodara</div></div>
+        </div>
+      </div>
+      <div class="m in"><span class="who">SiteBlitz</span>Yeh aapke salon ke liye design hai. Photos aur services abhi sample hain, aapki lagengi.<br><span class="link">aapka-domain/p/saanjh-beauty-salon</span></div>
+    </div>
+  </div></div>
+  <div class="body">
+    <h3>Usi chat mein uske naam wali website aati hai</h3>
+    <p>Pehle photo, phir link. Photo dekhte hi Riyaben ko apna naam aur apna area dikhta hai.</p>
+    <div class="notes">
+      <div class="note why"><span class="h">Kyun aisa</span>Photo ke liye kuch dabana nahi padta. Link usi chat mein hai jo usne khud shuru ki, isliye bharosa hota hai.</div>
+      <div class="note care"><span class="h">Kya asli, kya sample</span><b>Asli:</b> naam, pata, map, phone. <b>Sample likha hua:</b> services, rate, photos. Kisi asli dukaan ke naam par jhoothe rate ya review nahi.</div>
+      <div class="note who"><span class="h">Kaun karta hai</span>Test mein hamare bane hue <b>salon demo</b> aur <b>/s/ preview page</b> se. Baad mein <span class="tag t-sys">System</span> har business ka preview usi pal bana deta hai (template + data ki ek row).</div>
+      <div class="note cost"><span class="h">Kharcha</span>Preview banane ka kharcha lagbhag zero. Preview Google mein nahi dikhta aur 30 din baad band ho jata hai.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="stage" id="s4">
+  <div class="rail"><div class="num">4</div></div>
+  <div class="phone"><div class="screen">
+    <div class="bar"><i></i><div>SiteBlitz<small>Business account</small></div></div>
+    <div class="chat">
+      <div class="m out"><span class="who">Riyaben</span>Achha hai. Kitne ka hai?</div>
+      <div class="m in"><span class="who">SiteBlitz</span>&#8377;7,999, ek baar. Isme ek page ki mobile website, services, WhatsApp aur call button, basic SEO aur ek baar badlav shamil hai.</div>
+      <div class="m out"><span class="who">Riyaben</span>Meri photos lag jayengi?</div>
+      <div class="m in"><span class="who">SiteBlitz</span>Haan. Aap yahin photos aur services bhej dijiye. Kisi insaan se baat karni ho to "CALL" likhiye.</div>
+    </div>
+  </div></div>
+  <div class="body">
+    <h3>Sawaal-jawab: har jawab ka ek tay raasta</h3>
+    <p>Bot sirf wahi bolta hai jo hamari offer file mein likha hai. Naya rate ya vaada khud nahi banata.</p>
+    <div class="branches">
+      <div class="br"><q>Kitne ka hai? / Chahiye</q><ol><li>Price aur kya milega</li><li>Photos, services, timing maangna</li><li>Payment link</li></ol></div>
+      <div class="br"><q>Yeh badal do</q><ol><li>Badlav note karna</li><li>Preview dobara banana</li><li>Phir price</li></ol></div>
+      <div class="br mid"><q>Sochti hoon</q><ol><li>"Kya is number par update bhejein? Haan / Na"</li><li>Haan: baad mein ek yaad</li><li>Na: kuch nahi bhejna</li></ol></div>
+      <div class="br no"><q>Nahi chahiye</q><ol><li>Ek sawaal: kyun? (pehle se site / mehenga / zaroorat nahi)</li><li>Wajah store</li><li>Ijazat ke bina dobara message nahi</li></ol></div>
+      <div class="br none"><q>(koi jawab nahi)</q><ol><li>24 ghante ke andar ek yaad</li><li>Uske baad hum WhatsApp par nahi likh sakte</li><li>Ad dobara dikh sakta hai</li></ol></div>
+      <div class="br no"><q>STOP</q><ol><li>Number hamesha ke liye band</li><li>Har channel par</li><li>Pehle se bani suppression list mein</li></ol></div>
+    </div>
+    <div class="notes">
+      <div class="note who"><span class="h">Kaun karta hai</span>Test mein <span class="tag t-you">Aap</span>. Baad mein <span class="tag t-sys">System</span>; pehli 20 chats mein bot likhta hai aur aap bhejne se pehle dekhte ho.</div>
+      <div class="note care"><span class="h">Insaan kab aata hai</span>"CALL" likhne par, custom kaam par, shikayat par, ya jab bot do baar na samjhe. Bot batata hai ki woh automated assistant hai.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="stage" id="s5">
+  <div class="rail"><div class="num">5</div></div>
+  <div class="phone"><div class="screen">
+    <div class="bar"><i></i><div>SiteBlitz<small>Business account</small></div></div>
+    <div class="chat">
+      <div class="m in"><span class="who">SiteBlitz</span>Saanjh Beauty Salon ki website shuru karne ke liye:
+        <div class="pay">Advance<b>&#8377;4,000</b>Baaki &#8377;3,999 site ready hone par</div></div>
+      <div class="m out"><span class="who">Riyaben</span>Kar diya.</div>
+      <div class="m in"><span class="who">SiteBlitz</span>Payment mil gaya. Ab photos aur services bhej dijiye.</div>
+    </div>
+  </div></div>
+  <div class="body">
+    <h3>Payment</h3>
+    <table class="t">
+      <tr><th>Kab</th><th>Kaise</th><th>Kyun</th></tr>
+      <tr><td><b>Test ke 7 din</b></td><td>&#8377;4,000 advance + &#8377;3,999 baad mein. Yahi abhi hamari likhi hui offer hai.</td><td>Test ke beech price ya shart nahi badalni, warna nateeja saaf nahi milega.</td></tr>
+      <tr><td><b>Pehle order ke baad (alag test)</b></td><td>&#8377;999 booking &rarr; asli photos se preview &rarr; owner haan kahe &rarr; &#8377;7,000 &rarr; tab site live.</td><td>Anjaan logon ke liye &#8377;999 dena aasaan hai. Poora paisa live hone se pehle aa jata hai, to hamara kuch phansta nahi.</td></tr>
+    </table>
+    <div class="notes">
+      <div class="note who"><span class="h">Kaun karta hai</span>Test mein UPI se, <span class="tag t-you">Aap</span> check karte ho. Baad mein Razorpay ka link, jo payment aate hi order ko "paid" kar deta hai.</div>
+      <div class="note cost"><span class="h">Kharcha</span>Razorpay ki fee 2% + GST. Bina GST wale individual ka account chalta hai.</div>
+      <div class="note care"><span class="h">Dhyan</span>&#8377;999 booking ki shartein likhi hui hongi: preview pasand na aaye to kya hoga. Yeh abhi tay karna baaki hai.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="stage" id="s6">
+  <div class="rail"><div class="num">6</div></div>
+  <div class="phone"><div class="screen">
+    <div class="bar"><i></i><div>SiteBlitz<small>Business account</small></div></div>
+    <div class="chat">
+      <div class="m out"><span class="who">Riyaben</span>(6 photos, rate list, timing bheji)</div>
+      <div class="m in"><span class="who">SiteBlitz</span>Aapki photos ke saath site ready hai. Ek baar dekh lijiye.</div>
+      <div class="m out"><span class="who">Riyaben</span>Bahut achhi hai, chalu kar do.</div>
+      <div class="m in"><span class="who">SiteBlitz</span>Aapki site live hai: <span class="link">saanjhbeautysalon.in</span></div>
+    </div>
+  </div></div>
+  <div class="body">
+    <h3>Asli content lagta hai, site live hoti hai</h3>
+    <p>Sample photos ki jagah Riyaben ki photos, sample rate ki jagah asli rate. Phir uske apne domain par site chalu.</p>
+    <div class="notes">
+      <div class="note who"><span class="h">Kaun karta hai</span><span class="tag t-owner">Owner</span> content bhejta aur approve karta hai. <span class="tag t-you">Aap</span> domain lete ho aur aakhri check karte ho. Offer mein likha time: ready-to-build ke baad 2 working din.</div>
+      <div class="note care"><span class="h">Sabse badi seema</span>Do log, mahine mein lagbhag 264 kaam ke ghante. Shuru mein 10-15 site har mahine hi safe hai. Order isse zyada aaye to delivery tootegi.</div>
+      <div class="note why"><span class="h">Iske baad</span>Agle saal renewal, bada package (3 page, &#8377;17,999), aur Riyaben ke pehchan walon se naye order.</div>
+    </div>
+  </div>
+</section>
+
+<h2 id="sms">SMS wale link par aapka doubt: aap sahi the</h2>
+<p class="lead">Anjaan number se "link dabaiye" wala SMS wahi cheez hai jisse bank aur police roz mana karte hain. Isliye yeh pehla touch nahi rahega.</p>
+<div class="cmp">
+  <div>
+    <span class="tag t-stop">Nahi karenge</span>
+    <div class="sms"><span class="from">XX-SITEBZ-P</span>Saanjh Beauty Salon ke liye website ready hai. Dekhiye: aapka-domain/p/abc123</div>
+    <p class="verdict bad">Link + anjaan sender = fraud jaisa lagta hai.</p>
+    <p class="small">India mein aise SMS link par kitne log dabate hain, iska koi bharosemand data nahi mila.</p>
+  </div>
+  <div>
+    <span class="tag t-sys">Baad mein, doosre channel ke roop mein</span>
+    <div class="sms"><span class="from">XX-SITEBZ-P</span>Apne business ki professional website ka free demo dekhna hai? WhatsApp par SITE bhejein: [SiteBlitz number]. Website &#8377;7,999 se. SiteBlitz, Gujarat.</div>
+    <p class="verdict ok">Koi link nahi. Owner khud WhatsApp karta hai, phir wahi kadam 2 se 6.</p>
+    <p class="small">1,000 business = lagbhag &#8377;250. Agar 1,000 mein 5 se kam log likhen to yeh channel band.</p>
+  </div>
+</div>
+
+<div class="box sys">
+  <h3>DLT kya hota hai (seedhi bhasha mein)</h3>
+  <p>Bank ka SMS kisi naam se aata hai, mobile number se nahi. Woh naam ek sarkari-niyam wale register par darj hota hai. Us register ko <b>DLT</b> kehte hain.</p>
+  <ul>
+    <li><b>Kya karna hota hai:</b> apna business, apna SMS naam (header) aur message ka format pehle se approve karwana.</li>
+    <li><b>Fayda:</b> jin logon ne promotional SMS band nahi kiye (lagbhag 83% number), unhe kanoonan SMS ja sakta hai. DND walon ko system khud rok deta hai.</li>
+    <li><b>Kharcha:</b> ek baar lagbhag &#8377;5,900, header &#8377;590 saal, aur har SMS lagbhag 25 paise.</li>
+    <li><b>Aapko kya dena hoga:</b> PAN aur Udyam ya shop licence. GST zaroori nahi (yeh portal par confirm hoga).</li>
+    <li><b>Kab:</b> abhi nahi. Step 3 mein, jab ad wala test pass ho jaye. Poora process main step-by-step karwaunga.</li>
+  </ul>
+</div>
+
+<h2 id="road">Pehle test, phir machine</h2>
+<p class="lead">Aaj tak ek bhi order nahi aaya hai. Isliye pehle 7 din mein yeh dekhna hai ki koi paisa deta hai ya nahi. Machine uske baad banegi.</p>
+<div class="road">
+  <div class="step now">
+    <span class="s">Step 1 &middot; abhi</span>
+    <h3>7 din ka test, sab haath se</h3>
+    <ul>
+      <li>Ek ad, sirf salons, Gujarat ke shehar</li>
+      <li>Ad ka kharcha zyada se zyada &#8377;2,000</li>
+      <li>Bana hua salon demo + /s/ preview page</li>
+      <li>Aap WhatsApp Business app par jawab dete ho</li>
+      <li>Har chat ek sheet mein: kya poocha, kyun mana kiya</li>
+    </ul>
+    <div class="gate"><b class="ok">Pass:</b> 1 asli advance aaya.<br><b class="bad">Ruk kar sochna:</b> 30 chat mein kisi ne price na poocha.</div>
+  </div>
+  <div class="step">
+    <span class="s">Step 2</span>
+    <h3>Machine banana</h3>
+    <ul>
+      <li>Preview apne aap: template + data ki row</li>
+      <li>"Extraordinary" templates, ek-ek category: pehle references, aapki 8/10 rating par hi chalu</li>
+      <li>WhatsApp bot (Cloud API) + payment link</li>
+      <li>&#8377;999 booking ka test</li>
+    </ul>
+    <div class="gate"><b class="ok">Aage:</b> ad ka kharcha per order &#8377;1,500 se kam.<br><b class="bad">Jaanch:</b> &#8377;2,000 se upar.</div>
+  </div>
+  <div class="step">
+    <span class="s">Step 3</span>
+    <h3>Data se pahunch badhana</h3>
+    <ul>
+      <li>DLT registration</li>
+      <li>Bina link wala SMS, data ki list par</li>
+      <li>Pehle 1,000 business par test</li>
+      <li>Phir shehar-dar-shehar, phir poora India</li>
+    </ul>
+    <div class="gate"><b class="ok">Aage:</b> 1,000 SMS par 5 ya zyada chat.<br><b class="bad">Band:</b> 5 se kam.</div>
+  </div>
+  <div class="step">
+    <span class="s">Step 4</span>
+    <h3>Bade order</h3>
+    <ul>
+      <li>Coaching institutes: &#8377;29,999 ki "admission website"</li>
+      <li>Doosri categories: restaurant, clinic</li>
+      <li>Videsh (US, UK, Australia, Canada) email se, sabse aakhir mein</li>
+    </ul>
+    <div class="gate"><b class="bad">Band:</b> 50 coaching owners se baat aur ek bhi advance nahi.</div>
+  </div>
+</div>
+
+<h2 id="money">Paisa: zyada order ya bade order?</h2>
+<p class="lead">Aapka sawaal sahi tha. Dono ka hisaab saath rakh kar dekhiye.</p>
+<div class="scroll"><table class="t">
+  <tr><th>Raasta</th><th class="r">Order / mahina</th><th class="r">Per order</th><th class="r">Mahine ki bikri</th><th>Sach</th></tr>
+  <tr><td>Aapka example: bahut saare chhote</td><td class="r">250</td><td class="r">&#8377;8,000</td><td class="r">&#8377;20,00,000</td><td>Roz 8 nayi site. Do log nahi bana sakte.</td></tr>
+  <tr><td>Aapka example: thode bade</td><td class="r">10</td><td class="r">&#8377;40,000</td><td class="r">&#8377;4,00,000</td><td>Anjaan studio ko itna koi pehle din nahi deta.</td></tr>
+  <tr><td><b>Shuruaat: chhoti site</b></td><td class="r">10-15</td><td class="r">&#8377;7,999</td><td class="r">&#8377;80,000 - &#8377;1,20,000</td><td>Do logon ki safe capacity. Yahin se proof banta hai.</td></tr>
+  <tr><td><b>Uske upar: coaching</b></td><td class="r">har order</td><td class="r">&#8377;29,999</td><td class="r">+&#8377;29,999</td><td>Ek coaching order lagbhag 4 chhoti site ke barabar. <span class="tag t-est">Andaza</span></td></tr>
+</table></div>
+
+<div class="box">
+  <h3>&#8377;29,999 mein coaching ko kya milta hai jo &#8377;7,999 mein nahi</h3>
+  <ul>
+    <li>5 page tak: courses, batches, faculty</li>
+    <li>Har course ka alag enquiry button aur admission form</li>
+    <li>Har enquiry seedhe ek Google Sheet mein, staff ko email alert</li>
+    <li>Staff ko ek baar sikhana</li>
+  </ul>
+  <p class="small">Coaching wala website nahi, admission ki enquiries sambhalne ka tareeka kharidta hai. Yeh likhe hue quotation se bikega; price abhi andaza hai.</p>
+</div>
+
+<h3 style="margin-top:26px">Ad se ek order kitne ka padega <span class="tag t-est">Andaza</span></h3>
+<div class="scroll"><table class="t">
+  <tr><th>Halat</th><th class="r">Ek chat ka kharcha</th><th class="r">100 chat mein order</th><th class="r">Ad kharcha per order</th><th class="r">Order ki keemat</th></tr>
+  <tr><td>Achhi</td><td class="r">&#8377;40</td><td class="r">8</td><td class="r">&#8377;500</td><td class="r">&#8377;7,999</td></tr>
+  <tr><td>Beech ki</td><td class="r">&#8377;80</td><td class="r">4</td><td class="r">&#8377;2,000</td><td class="r">&#8377;7,999</td></tr>
+  <tr><td>Kamzor</td><td class="r">&#8377;120</td><td class="r">2</td><td class="r">&#8377;6,000</td><td class="r">&#8377;7,999</td></tr>
+</table></div>
+<p class="small">Yeh teeno number kisi ne naape nahi hain. 7 din ka test inhe asli number se badal dega.</p>
+
+<h2 id="cover">Sirf Surat nahi: data kahan tak le ja sakta hai</h2>
+<p class="lead">Ad kisi bhi shehar mein chal sakta hai. SMS data ki list se jata hai. Yeh ginti un business ki hai jinke paas website nahi dikhi, mobile number hai, aur jo chain nahi hain.</p>
+<div class="bars">
+  <div class="barrow"><span>Navsari</span><div class="track"><div class="fill" style="width:1.2%"></div></div><span class="val">337</span></div>
+  <div class="barrow"><span>Rajkot</span><div class="track"><div class="fill" style="width:6.6%"></div></div><span class="val">1,799</span></div>
+  <div class="barrow"><span>Vadodara</span><div class="track"><div class="fill" style="width:9.1%"></div></div><span class="val">2,476</span></div>
+  <div class="barrow"><span>Surat</span><div class="track"><div class="fill" style="width:15.5%"></div></div><span class="val">4,229</span></div>
+  <div class="barrow"><span>Ahmedabad</span><div class="track"><div class="fill" style="width:24.4%"></div></div><span class="val">6,671</span></div>
+  <div class="barrow"><span><b>Poora Gujarat</b></span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">27,309</span></div>
+</div>
+<div class="bars">
+  <div class="barrow"><span>Gujarat</span><div class="track"><div class="fill b" style="width:9%"></div></div><span class="val">27,309</span></div>
+  <div class="barrow"><span><b>Poora India</b></span><div class="track"><div class="fill b" style="width:100%"></div></div><span class="val">~3,05,000</span></div>
+</div>
+<div class="cols3">
+  <div class="box"><h3>India mein sabse badi categories</h3><p class="small">Restaurant/cafe 45,801 &middot; Clinic/doctor 41,835 &middot; School/coaching 39,184 &middot; Kapde/jewellery 23,980 &middot; Hotel 20,557 &middot; Salon/spa 14,726 &middot; Gym 14,211</p></div>
+  <div class="box"><h3>Videsh (email ke saath)</h3><p class="small">US 1,82,543 &middot; UK 30,012 &middot; Australia 19,347 &middot; Canada 15,198. Yeh local-service business hain jinke paas website nahi dikhi. Yeh sabse aakhri step hai.</p></div>
+  <div class="box stop"><h3>Ek sach</h3><p class="small">"Website nahi hai" data ka khali khana hai, pakka saboot nahi. Kisi ko yeh bolne se pehle system ek baar search karke check karega.</p></div>
+</div>
+
+<h2 id="who">Kaun kya karega</h2>
+<div class="scroll"><table class="t">
+  <tr><th>Kaam</th><th>7 din ke test mein</th><th>Machine banne ke baad</th></tr>
+  <tr><td>Ad chalana</td><td><span class="tag t-you">Aap</span> ek baar banate ho</td><td>Wahi ad, budget se shehar badhte hain</td></tr>
+  <tr><td>Business dhoondhna</td><td><span class="tag t-you">Aap</span></td><td><span class="tag t-sys">System</span></td></tr>
+  <tr><td>Preview banana</td><td><span class="tag t-you">Aap</span>, bane hue demo se</td><td><span class="tag t-sys">System</span>, usi pal</td></tr>
+  <tr><td>Sawaalon ke jawab</td><td><span class="tag t-you">Aap</span></td><td><span class="tag t-sys">System</span>; mushkil sawaal par <span class="tag t-you">Aap</span></td></tr>
+  <tr><td>Payment lena</td><td>UPI, <span class="tag t-you">Aap</span> check karte ho</td><td><span class="tag t-sys">System</span> payment link</td></tr>
+  <tr><td>Asli photos lagana, live karna</td><td><span class="tag t-you">Aap</span></td><td><span class="tag t-sys">System</span> lagata hai, <span class="tag t-you">Aap</span> aakhri check + domain</td></tr>
+  <tr><td>Mana karne walon ka record</td><td>Sheet</td><td><span class="tag t-sys">System</span></td></tr>
+</table></div>
+
+<div class="cols3">
+  <div class="box you">
+    <h3>Step 1 ke liye aapse</h3>
+    <ol>
+      <li>&#8377;2,000 tak ka ad budget</li>
+      <li>WhatsApp Business app wala ek number</li>
+      <li>Meta (Facebook) ka ad account</li>
+      <li>7 din tak roz chats ke jawab</li>
+    </ol>
+  </div>
+  <div class="box sys">
+    <h3>Step 1 ke liye meri taraf se</h3>
+    <ol>
+      <li>Salon demo aur /s/ preview ko asli phone par check</li>
+      <li>Ad ke liye demo ki screen recording</li>
+      <li>Ad ke shabd aur WhatsApp ke jawab ki script</li>
+      <li>Chats note karne ki sheet</li>
+    </ol>
+  </div>
+  <div class="box stop">
+    <h3>Jo abhi kisi ko nahi pata</h3>
+    <ol>
+      <li>Kya salon owner preview dekh kar advance dega</li>
+      <li>Ek site par asal mein kitne ghante lagte hain</li>
+      <li>Kya owner ko paise se pehle awaaz mein baat chahiye</li>
+      <li>Kya SMS ka format DLT par approve hoga</li>
+    </ol>
+  </div>
+</div>
+
+<footer>
+  Is page ke number: business ki ginti hamare Overture data se (28 Nov 2026 ko gini); rules aur rate TRAI, Meta aur Razorpay ke pages se; "Andaza" likhe number naape nahi gaye.
+  Poora faisla-table: <b>RESULT.md</b> (isi folder mein). Example ka naam, pata aur domain kalpanik hain.
+</footer>
+
+</div>
+</body>
+</html>
