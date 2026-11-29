@@ -1,0 +1,27 @@
+[
+  {
+    "check": "effect-kind",
+    "target": "(the page)",
+    "reason": "The owner explicitly asked (2026-11-10) for heavy scroll-driven motion modelled on an award site; spec docs/spec/redesign-v3-motion.md, reference Horeca Social, approved with 'go'."
+  },
+  {
+    "check": "phone-number",
+    "target": "footer.bg-ink.text-void > div.mx-auto.px-4 > div.grid.gap-12 > div:nth-of-type(1)",
+    "reason": "This is SiteBlitz's own published WhatsApp business number (SITE.phone), the site's only sales channel, not a mock client's contact."
+  },
+  {
+    "check": "tilt",
+    "target": "h2#promise-title",
+    "reason": "Letters rotate only while the agreed scatter-and-assemble moment scrubs; they rest at 0 degrees once the section is in place (spec scene 08)."
+  },
+  {
+    "check": "nav",
+    "target": "header.fixed.inset-x-0 > div.mx-auto.flex",
+    "reason": "Separate floating pills (logo, links, WhatsApp) are the approved reference's header design; one bar would sit as a solid band over the full-bleed hero photograph."
+  },
+  {
+    "check": "credit-wall",
+    "target": "footer.bg-ink.text-void > div.mx-auto.px-4 > div.mt-8.flex > p:nth-of-type(2)",
+    "reason": "CC BY 2.0 and CC BY-SA licences require author, licence and source for each photograph; five photographs give one short line."
+  }
+]

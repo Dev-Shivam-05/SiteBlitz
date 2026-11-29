@@ -1,0 +1,775 @@
+[
+  {
+    "path": "/",
+    "w": 390,
+    "cpu": 4,
+    "preloaderCoverMs": 2844,
+    "overflow": 0,
+    "targets": 61,
+    "small24": 1,
+    "small24ex": [
+      "All concept studies → 169x21"
+    ],
+    "small48": 39,
+    "small48ex": [
+      "SiteBlitz home 131x44",
+      "Chat on WhatsAppWhatsApp 132x44",
+      "Open menu 44x44",
+      "WhatsApp +91 92744 90242 243x44",
+      "Work 38x44",
+      "Services 63x44"
+    ],
+    "textLt12pct": 0,
+    "textLt14pct": 5,
+    "textLt16pct": 24.9,
+    "lt12ex": [],
+    "fixedPct": 109,
+    "fixed": [
+      "site-header fixed inset-x-0 to 9%",
+      "hero-stage 100%"
+    ],
+    "taps": [
+      "button[aria-expanded]",
+      "button[aria-expanded]",
+      "details summary",
+      "details:not([open]) summary"
+    ],
+    "maxInteractionMs": 344,
+    "events": [
+      {
+        "n": "pointerdown",
+        "d": 72,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 120,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 120,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerdown",
+        "d": 88,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 80,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 144,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerdown",
+        "d": 184,
+        "t": "HTML"
+      },
+      {
+        "n": "pointerup",
+        "d": 344,
+        "t": "HTML"
+      },
+      {
+        "n": "pointerdown",
+        "d": 24,
+        "t": "SUMMARY"
+      },
+      {
+        "n": "pointerup",
+        "d": 64,
+        "t": "SUMMARY"
+      },
+      {
+        "n": "click",
+        "d": 64,
+        "t": "SUMMARY"
+      }
+    ]
+  },
+  {
+    "path": "/work",
+    "w": 390,
+    "cpu": 4,
+    "preloaderCoverMs": 2428,
+    "overflow": 0,
+    "targets": 48,
+    "small24": 5,
+    "small24ex": [
+      "Home 38x20",
+      "restaurants 85x21",
+      "clinics 47x21",
+      "law firms 66x21",
+      "boutiques 75x21"
+    ],
+    "small48": 41,
+    "small48ex": [
+      "SiteBlitz home 131x44",
+      "Chat on WhatsAppWhatsApp 132x44",
+      "Open menu 44x44",
+      "its own speed data is public 233x24",
+      "package prices 349x45",
+      "WhatsApp +91 92744 90242 243x44"
+    ],
+    "textLt12pct": 1.8,
+    "textLt14pct": 14.8,
+    "textLt16pct": 30.8,
+    "lt12ex": [
+      "Concept study@11",
+      "Concept study@11",
+      "Concept study@11",
+      "Concept study@11"
+    ],
+    "fixedPct": 9,
+    "fixed": [
+      "site-header fixed inset-x-0 to 9%"
+    ],
+    "taps": [
+      "button[aria-expanded]",
+      "button[aria-expanded]",
+      "details summary: not found",
+      "details:not([open]) summary: not found"
+    ],
+    "maxInteractionMs": 112,
+    "events": [
+      {
+        "n": "pointerdown",
+        "d": 24,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 112,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 112,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerdown",
+        "d": 24,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 96,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 96,
+        "t": "SPAN"
+      }
+    ]
+  },
+  {
+    "path": "/pricing",
+    "w": 390,
+    "cpu": 4,
+    "preloaderCoverMs": 2934,
+    "overflow": 0,
+    "targets": 46,
+    "small24": 2,
+    "small24ex": [
+      "Home 38x20",
+      "See full terms → 110x18"
+    ],
+    "small48": 39,
+    "small48ex": [
+      "SiteBlitz home 131x44",
+      "Chat on WhatsAppWhatsApp 132x44",
+      "Open menu 44x44",
+      "WhatsApp +91 92744 90242 243x44",
+      "Work 38x44",
+      "Services 63x44"
+    ],
+    "textLt12pct": 0.2,
+    "textLt14pct": 6.7,
+    "textLt16pct": 39.3,
+    "lt12ex": [
+      "Most complete@11"
+    ],
+    "fixedPct": 9,
+    "fixed": [
+      "site-header fixed inset-x-0 to 9%"
+    ],
+    "taps": [
+      "button[aria-expanded]",
+      "button[aria-expanded]",
+      "details summary: not found",
+      "details:not([open]) summary: not found"
+    ],
+    "maxInteractionMs": 88,
+    "events": [
+      {
+        "n": "pointerdown",
+        "d": 32,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 56,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 56,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerdown",
+        "d": 24,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 88,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 88,
+        "t": "SPAN"
+      }
+    ]
+  },
+  {
+    "path": "/services/business-websites",
+    "w": 390,
+    "cpu": 4,
+    "preloaderCoverMs": 2519,
+    "overflow": 0,
+    "targets": 57,
+    "small24": 4,
+    "small24ex": [
+      "Home 38x20",
+      "Services 55x20",
+      "the FAQ page 99x21",
+      "prices & terms 110x21"
+    ],
+    "small48": 42,
+    "small48ex": [
+      "SiteBlitz home 131x44",
+      "Chat on WhatsAppWhatsApp 132x44",
+      "Open menu 44x44",
+      "E-commerce & Booking quote 250x44",
+      "Landing Pages from ₹7,999 227x44",
+      "Project Rescue quote 191x44"
+    ],
+    "textLt12pct": 0.6,
+    "textLt14pct": 5.3,
+    "textLt16pct": 17.3,
+    "lt12ex": [
+      "Concept study@11",
+      "Concept study@11"
+    ],
+    "fixedPct": 9,
+    "fixed": [
+      "site-header fixed inset-x-0 to 9%"
+    ],
+    "taps": [
+      "button[aria-expanded]",
+      "button[aria-expanded]",
+      "details summary",
+      "details:not([open]) summary"
+    ],
+    "maxInteractionMs": 72,
+    "events": [
+      {
+        "n": "pointerdown",
+        "d": 24,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 40,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 40,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerdown",
+        "d": 32,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 72,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 72,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerdown",
+        "d": 72,
+        "t": "HTML"
+      },
+      {
+        "n": "pointerup",
+        "d": 64,
+        "t": "HTML"
+      },
+      {
+        "n": "pointerdown",
+        "d": 32,
+        "t": "H3"
+      },
+      {
+        "n": "pointerup",
+        "d": 56,
+        "t": "H3"
+      },
+      {
+        "n": "click",
+        "d": 56,
+        "t": "H3"
+      }
+    ]
+  },
+  {
+    "path": "/contact",
+    "w": 390,
+    "cpu": 4,
+    "preloaderCoverMs": 1862,
+    "overflow": 0,
+    "targets": 52,
+    "small24": 2,
+    "small24ex": [
+      "Home 38x20",
+      "the common questions 172x21"
+    ],
+    "small48": 47,
+    "small48ex": [
+      "SiteBlitz home 131x44",
+      "Chat on WhatsAppWhatsApp 132x44",
+      "Open menu 44x44",
+      "the prices 310x45",
+      "Restaurant / Café 155x46",
+      "Clinic / Healthcare 161x46"
+    ],
+    "textLt12pct": 0,
+    "textLt14pct": 2.5,
+    "textLt16pct": 27.1,
+    "lt12ex": [],
+    "fixedPct": 9,
+    "fixed": [
+      "site-header fixed inset-x-0 to 9%"
+    ],
+    "taps": [
+      "button[aria-expanded]",
+      "button[aria-expanded]",
+      "details summary: not found",
+      "details:not([open]) summary: not found"
+    ],
+    "maxInteractionMs": 96,
+    "events": [
+      {
+        "n": "pointerdown",
+        "d": 24,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 64,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 64,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerdown",
+        "d": 24,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 96,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 96,
+        "t": "SPAN"
+      }
+    ]
+  },
+  {
+    "path": "/tools/grader",
+    "w": 390,
+    "cpu": 4,
+    "preloaderCoverMs": 1975,
+    "overflow": 0,
+    "targets": 42,
+    "small24": 1,
+    "small24ex": [
+      "Home 38x20"
+    ],
+    "small48": 39,
+    "small48ex": [
+      "SiteBlitz home 131x44",
+      "Chat on WhatsAppWhatsApp 132x44",
+      "Open menu 44x44",
+      "WhatsApp +91 92744 90242 243x44",
+      "Work 38x44",
+      "Services 63x44"
+    ],
+    "textLt12pct": 0,
+    "textLt14pct": 36.9,
+    "textLt16pct": 43,
+    "lt12ex": [],
+    "fixedPct": 9,
+    "fixed": [
+      "site-header fixed inset-x-0 to 9%"
+    ],
+    "taps": [
+      "button[aria-expanded]",
+      "button[aria-expanded]",
+      "details summary: not found",
+      "details:not([open]) summary: not found"
+    ],
+    "maxInteractionMs": 96,
+    "events": [
+      {
+        "n": "pointerdown",
+        "d": 24,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 96,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 96,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerdown",
+        "d": 32,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 88,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 88,
+        "t": "SPAN"
+      }
+    ]
+  },
+  {
+    "path": "/faq",
+    "w": 390,
+    "cpu": 4,
+    "preloaderCoverMs": 2413,
+    "overflow": 0,
+    "targets": 66,
+    "small24": 3,
+    "small24ex": [
+      "Home 38x20",
+      "Pricing 50x21",
+      "Process 59x21"
+    ],
+    "small48": 40,
+    "small48ex": [
+      "SiteBlitz home 131x44",
+      "Chat on WhatsAppWhatsApp 132x44",
+      "Open menu 44x44",
+      "04About SiteBlitz→ 175x44",
+      "WhatsApp +91 92744 90242 243x44",
+      "Work 38x44"
+    ],
+    "textLt12pct": 0,
+    "textLt14pct": 2.2,
+    "textLt16pct": 5,
+    "lt12ex": [],
+    "fixedPct": 9,
+    "fixed": [
+      "site-header fixed inset-x-0 to 9%"
+    ],
+    "taps": [
+      "button[aria-expanded]",
+      "button[aria-expanded]",
+      "details summary",
+      "details:not([open]) summary"
+    ],
+    "maxInteractionMs": 184,
+    "events": [
+      {
+        "n": "pointerdown",
+        "d": 24,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 96,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 96,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerdown",
+        "d": 24,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 184,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 184,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerdown",
+        "d": 40,
+        "t": "H3"
+      },
+      {
+        "n": "pointerup",
+        "d": 88,
+        "t": "H3"
+      },
+      {
+        "n": "click",
+        "d": 88,
+        "t": "H3"
+      },
+      {
+        "n": "pointerdown",
+        "d": 32,
+        "t": "H3"
+      },
+      {
+        "n": "pointerup",
+        "d": 64,
+        "t": "H3"
+      },
+      {
+        "n": "click",
+        "d": 64,
+        "t": "H3"
+      }
+    ]
+  },
+  {
+    "path": "/research/gujarat-business-websites-2026",
+    "w": 390,
+    "cpu": 4,
+    "preloaderCoverMs": 2860,
+    "overflow": 0,
+    "targets": 79,
+    "small24": 19,
+    "small24ex": [
+      "Home 38x20",
+      "Research 59x20",
+      "Ahmedabad 83x18",
+      "Surat 36x18",
+      "Vadodara 65x18",
+      "Rajkot 41x18"
+    ],
+    "small48": 39,
+    "small48ex": [
+      "SiteBlitz home 131x44",
+      "Chat on WhatsAppWhatsApp 132x44",
+      "Open menu 44x44",
+      "WhatsApp +91 92744 90242 243x44",
+      "Work 38x44",
+      "Services 63x44"
+    ],
+    "textLt12pct": 0,
+    "textLt14pct": 0.5,
+    "textLt16pct": 66.5,
+    "lt12ex": [],
+    "fixedPct": 9,
+    "fixed": [
+      "site-header fixed inset-x-0 to 9%"
+    ],
+    "taps": [
+      "button[aria-expanded]",
+      "button[aria-expanded]",
+      "details summary",
+      "details:not([open]) summary"
+    ],
+    "maxInteractionMs": 168,
+    "events": [
+      {
+        "n": "pointerdown",
+        "d": 32,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 32,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 136,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerdown",
+        "d": 32,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 96,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 96,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerdown",
+        "d": 168,
+        "t": "HTML"
+      },
+      {
+        "n": "pointerup",
+        "d": 128,
+        "t": "HTML"
+      },
+      {
+        "n": "pointerdown",
+        "d": 32,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 88,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 88,
+        "t": "SPAN"
+      }
+    ]
+  },
+  {
+    "path": "/blog/what-a-small-business-website-must-have-2026",
+    "w": 390,
+    "cpu": 4,
+    "preloaderCoverMs": 2198,
+    "overflow": 0,
+    "targets": 46,
+    "small24": 3,
+    "small24ex": [
+      "Home 38x20",
+      "Guides 46x20",
+      "← All guides 81x20"
+    ],
+    "small48": 43,
+    "small48ex": [
+      "SiteBlitz home 131x44",
+      "Chat on WhatsAppWhatsApp 132x44",
+      "Open menu 44x44",
+      "from ₹7,999 → 139x40",
+      "How much does a small business 350x40",
+      "I already get enquiries from G 350x40"
+    ],
+    "textLt12pct": 0.2,
+    "textLt14pct": 2,
+    "textLt16pct": 94.3,
+    "lt12ex": [
+      "From the studio@10"
+    ],
+    "fixedPct": 9,
+    "fixed": [
+      "site-header fixed inset-x-0 to 9%"
+    ],
+    "taps": [
+      "button[aria-expanded]",
+      "button[aria-expanded]",
+      "details summary",
+      "details:not([open]) summary"
+    ],
+    "maxInteractionMs": 168,
+    "events": [
+      {
+        "n": "pointerdown",
+        "d": 24,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 64,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 64,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerdown",
+        "d": 24,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerup",
+        "d": 128,
+        "t": "SPAN"
+      },
+      {
+        "n": "click",
+        "d": 128,
+        "t": "SPAN"
+      },
+      {
+        "n": "pointerdown",
+        "d": 40,
+        "t": "HTML"
+      },
+      {
+        "n": "pointerup",
+        "d": 56,
+        "t": "HTML"
+      },
+      {
+        "n": "pointerdown",
+        "d": 48,
+        "t": "SUMMARY"
+      },
+      {
+        "n": "pointerup",
+        "d": 168,
+        "t": "SUMMARY"
+      },
+      {
+        "n": "click",
+        "d": 168,
+        "t": "SUMMARY"
+      }
+    ]
+  }
+]

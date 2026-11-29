@@ -1,0 +1,25 @@
+{
+  "palettes": [
+    "three-stones"
+  ],
+  "types": [
+    "hanken"
+  ],
+  "dealt": [
+    "hanken",
+    "literata",
+    "source-serif"
+  ],
+  "moments": [
+    {
+      "id": "pinned-chapters",
+      "at": "2026-11-10T06:40:09.046Z",
+      "seed": "44c56dc7"
+    },
+    {
+      "id": "word-highlight",
+      "at": "2026-11-10T06:40:09.046Z",
+      "seed": "44c56dc7"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+/* ==== v4 home scenes (sections/Home.tsx). Motion.tsx builds the motion; every rule here reads fine static. ==== */
+
+/* signature strokes: Motion.tsx draws them by scroll ([data-draw]); without it they are simply drawn */
+.stroke-draw { pointer-events: none; overflow: visible; }
+.stroke-draw path { stroke-width: 3px; }
+@media (max-width: 767px) { .stroke-draw path { stroke-width: 2.5px; } }
+
+/* 04 drift collage: absolute frames in a tall section; the heading sticks in the middle, always on top */
+.drift { position: relative; height: 170svh; overflow: hidden; background: var(--color-void); }
+@media (min-width: 768px) { .drift { height: 210svh; } }
+.drift-frame {
+  position: absolute;
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(245, 245, 240, 0.08);
+  will-change: transform;
+}
+.drift-frame.z-\[1\] { opacity: 0.5; }
+.drift-stage {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 2px 40px rgba(10, 10, 12, 0.85);
+}
+
+/* 05 concept wall: the screens; hovering pans the whole-page capture top to bottom (container units) */
+.hall-stage { padding: 14vh 0; }
+.hall-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px rgba(245, 245, 240, 0.1);
+  transition: box-shadow 0.5s ease;
+}
+.hall-card:hover .hall-screen { box-shadow: 0 0 0 1px rgba(204, 255, 0, 0.55), 0 30px 80px -30px rgba(204, 255, 0, 0.3); }
+.hall-card:focus-visible { outline: 2px solid var(--color-volt); outline-offset: 6px; border-radius: 20px; }
+@media (min-width: 768px) {
+  .hall-screen { aspect-ratio: 16 / 11; container-type: size; }
+  .hall-scroll { transition: transform 1s cubic-bezier(0.45, 0, 0.55, 1); will-change: transform; }
+  .hall-card:hover .hall-scroll,
+  .hall-card:focus-visible .hall-scroll { transform: translateY(calc(-100% + 100cqh)); transition-duration: 6s; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 700px) {
+  .hall { height: 190svh; }
+  .hall-stage { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; padding: 0; }
+}
+
+/* 06 packages: stacked panels by default; Motion.tsx adds .is-track (and the section height) once it has
+   measured that every panel fits a screen, and the rail then slides sideways while the stage holds */
+.pk-stage { padding: 14vh 0; }
+.pk-rail { display: flex; flex-direction: column; gap: 20px; max-width: 1440px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 768px) { .pk-rail { gap: 24px; padding: 0 32px; } }
+.pk-panel { display: flex; flex-direction: column; border-radius: 24px; padding: 24px; }
+@media (min-width: 768px) { .pk-panel { border-radius: 32px; padding: 44px; } }
+.pk-terms { background: transparent; }
+.pk.is-track .pk-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; padding: 0; }
+.pk.is-track .pk-rail {
+  flex-direction: row;
+  align-items: stretch;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  will-change: transform;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.pk.is-track .pk-rail.is-dragging { cursor: grabbing; user-select: none; }
+.pk.is-track .pk-intro { width: 86vw; flex-shrink: 0; align-self: center; }
+.pk.is-track .pk-panel { width: 86vw; flex-shrink: 0; height: min(84svh, 720px); }
+.pk.is-track .pk-hint { display: flex; }
+@media (min-width: 768px) {
+  .pk.is-track .pk-intro { width: 34vw; }
+  .pk.is-track .pk-panel { width: 42vw; height: min(80svh, 700px); }
+  .pk.is-track .pk-terms { width: 30vw; }
+}
+
+/* 07 process: outlined numbers that fill volt as each step arrives */
+.step-n {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(245, 245, 240, 0.42);
+  transition: color 0.45s cubic-bezier(0.33, 1, 0.68, 1), -webkit-text-stroke-color 0.45s ease;
+}
+.step.is-active .step-n { color: var(--color-volt); -webkit-text-stroke-color: transparent; }
+
+/* 08 promise: a volt haze behind the assembling letters */
+.promise::before {
+  content: "";
+  position: absolute;
+  inset: 15% 5%;
+  pointer-events: none;
+  background: radial-gradient(45% 50% at 50% 45%, rgba(204, 255, 0, 0.1), transparent 70%);
+}
+
+/* 10 close: void until it arrives, then the whole ground turns volt and runs into the footer */
+.close-scene { background: var(--color-void); color: var(--color-ink); transition: background 0.5s ease, color 0.5s ease; }
+.close-scene .close-kicker,
+.close-scene .serif { color: var(--color-volt); transition: color 0.5s ease; }
+.close-scene .close-sub { color: var(--color-muted); transition: color 0.5s ease; }
+.close-scene .close-cta {
+  background: var(--color-volt);
+  color: var(--color-void);
+  transition: background 0.5s ease, color 0.5s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.close-scene .close-ghost { border-color: rgba(245, 245, 240, 0.4); transition: border-color 0.5s ease, transform 0.25s ease; }
+.close-scene .close-cta:hover,
+.close-scene .close-ghost:hover { transform: translateY(-1px); }
+.close-scene .close-ghost:hover { border-color: currentColor; }
+.close-scene .close-cta:active,
+.close-scene .close-ghost:active { transform: translateY(1px) scale(0.98); }
+.close-cta:focus-visible,
+.close-ghost:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.close-scene.is-lit { background: var(--color-volt); color: var(--color-void); }
+.close-scene.is-lit .close-kicker,
+.close-scene.is-lit .serif { color: var(--color-void); }
+.close-scene.is-lit .close-sub { color: rgba(10, 10, 12, 0.78); }
+.close-scene.is-lit .close-cta { background: var(--color-void); color: var(--color-ink); }
+.close-scene.is-lit .close-ghost { border-color: rgba(10, 10, 12, 0.5); }
+

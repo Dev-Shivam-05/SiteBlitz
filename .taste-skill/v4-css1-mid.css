@@ -1,0 +1,265 @@
+/* ---- typography helpers ---- */
+.font-display { font-family: var(--font-display); }
+.font-accent { font-family: var(--font-accent); }
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 245, 240, 0.32);
+}
+
+.text-balance { text-wrap: balance; }
+
+/* ---- blueprint grid behind concept-study frames (ConceptFrame) ---- */
+.blueprint-grid {
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+}
+
+/* ---- reveal-on-scroll (pure CSS fallback; JS enhances) ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- marquee ---- */
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* ---- buttons: step up and glow on hover, press on click ---- */
+.btn-volt {
+  position: relative;
+  background: var(--color-volt);
+  color: var(--color-void);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background 0.25s ease;
+}
+.btn-volt:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 6px rgba(204, 255, 0, 0.12), 0 14px 40px -12px rgba(204, 255, 0, 0.55);
+}
+.btn-volt:active,
+.btn-ghost:active,
+.btn-line:active,
+.btn-dark:active,
+.btn-ivory:active {
+  transform: translateY(1px) scale(0.98);
+  transition-duration: 0.08s;
+}
+.btn-volt:focus-visible,
+.btn-ghost:focus-visible,
+.btn-line:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.btn-ghost {
+  border: 1px solid rgba(245, 245, 240, 0.16);
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-ghost:hover {
+  border-color: rgba(245, 245, 240, 0.42);
+  background: rgba(245, 245, 240, 0.05);
+  transform: translateY(-1px);
+}
+
+/* outline button on dark grounds */
+.btn-line {
+  border: 1.5px solid rgba(245, 245, 240, 0.4);
+  color: var(--color-ink);
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-line:hover {
+  border-color: var(--color-volt);
+  color: var(--color-volt);
+  transform: translateY(-1px);
+}
+
+/* dark button for volt grounds (btn-ivory is its v3 name, kept as an alias) */
+.btn-dark,
+.btn-ivory {
+  background: var(--color-void);
+  color: var(--color-ink);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+}
+.btn-dark:hover,
+.btn-ivory:hover { transform: translateY(-1px); background: var(--color-raised); }
+.btn-dark:focus-visible,
+.btn-ivory:focus-visible { outline: 2px solid var(--color-void); outline-offset: 3px; }
+
+/* ---- card hover: lift and a volt edge ---- */
+.card-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(204, 255, 0, 0.35);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+}
+.card-recommended { box-shadow: 0 24px 60px -36px rgba(204, 255, 0, 0.45); }
+
+/* ---- admin ---- */
+.admin-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+
+/* ---- v4 type ----
+   In @layer components so Tailwind utilities (leading-*, text-*, bg-*) can still override these on an element. */
+@layer components {
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+/* the accent word inside a display heading: Instrument Serif italic, lower case, optically matched */
+.serif {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-size: 1.08em;
+  line-height: 0.8;
+}
+.kicker {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* glass pill for the floating header */
+.pill {
+  background: rgba(18, 18, 22, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(245, 245, 240, 0.1);
+  color: var(--color-ink);
+  border-radius: 999px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease;
+}
+.pill:hover { border-color: rgba(245, 245, 240, 0.22); }
+.pill:focus-visible { outline: 2px solid var(--color-volt); outline-offset: 3px; }
+}
+
+/* ---- header: hides while scrolling down, returns on the way up ---- */
+.site-header { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.site-header.is-hidden { transform: translateY(-110%); }
+
+/* ---- phone menu: a full-screen sheet that wipes down, links rise in turn ---- */
+.menu-sheet {
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.6s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s linear 0.6s;
+}
+.menu-sheet.is-open {
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.6s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s;
+}
+.menu-sheet .menu-item {
+  transform: translateY(40px);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+.menu-sheet.is-open .menu-item {
+  transform: none;
+  opacity: 1;
+  transition-delay: calc(0.18s + var(--i, 0) * 0.05s);
+}
+
+/* ---- preloader (first page of a session only; Preloader.tsx). Pure CSS: it lifts itself even if JS fails. ---- */
+@property --pl-n {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: var(--color-void);
+  color: var(--color-ink);
+  animation: pl-lift 0.3s cubic-bezier(0.76, 0, 0.24, 1) 0.9s forwards;
+}
+.preloader-count {
+  counter-reset: pl var(--pl-n);
+  animation: pl-count 0.85s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+.preloader-count::after { content: counter(pl); }
+.preloader-bar {
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: pl-bar 0.85s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+@keyframes pl-count { to { --pl-n: 100; } }
+@keyframes pl-bar { to { transform: scaleX(1); } }
+@keyframes pl-lift { to { transform: translateY(-100%); visibility: hidden; } }
+html[data-seen] .preloader { display: none; }
+
+/* ---- custom cursor (Cursor.tsx): desktop fine pointers only ---- */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 150;
+  pointer-events: none;
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.cursor-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--color-volt); }
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1.5px solid rgba(245, 245, 240, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-void);
+  font: 800 12px/1 var(--font-display);
+  letter-spacing: 0.14em;
+  transition: opacity 0.2s ease, width 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease;
+}
+html.cursor-on .cursor-dot,
+html.cursor-on .cursor-ring { opacity: 1; }
+.cursor-ring.is-link { width: 56px; height: 56px; margin: -28px 0 0 -28px; border-color: var(--color-volt); background: rgba(204, 255, 0, 0.1); }
+.cursor-ring.is-label { width: 96px; height: 96px; margin: -48px 0 0 -48px; border-color: transparent; background: var(--color-volt); }
+html.cursor-on .cursor-ring.is-text,
+html.cursor-on .cursor-ring.is-text + .cursor-dot,
+html.cursor-on .cursor-ring.is-label + .cursor-dot { opacity: 0; }
+@media (pointer: fine) {
+  html.cursor-active,
+  html.cursor-active * { cursor: none; }
+  html.cursor-active input,
+  html.cursor-active textarea,
+  html.cursor-active select,
+  html.cursor-active [contenteditable] { cursor: auto; }
+}
+
+/* ---- page change: volt curtain (Motion.tsx) ---- */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 135;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-volt);
+  color: var(--color-void);
+}
+

@@ -1,0 +1,3339 @@
+{
+ "start": "2026-11-10T06:40:08.759Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-11-10T06:42:03.342Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "block",
+   "reason": "a build is active in E:\\Temp\\SiteBlitz, but no page was found in E:\\Temp\\SiteBlitz, so nothing was checked. If you are stopping to ask the user something, just ",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-10T06:42:06.399Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no page was found in E:\\Temp\\SiteBlitz; told once, stop allowed",
+   "stopHookActive": true
+  },
+  {
+   "at": "2026-11-10T06:45:59.124Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no page was found in E:\\Temp\\SiteBlitz; told once, stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-10T07:21:51.339Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no page was found in E:\\Temp\\SiteBlitz; told once, stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-10T07:34:52.009Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no page was found in E:\\Temp\\SiteBlitz; told once, stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-10T09:03:14.177Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 91,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-10T09:03:38.890Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 91,
+   "round": 1,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-10T09:13:48.883Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 84,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-10T09:23:07.670Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 83,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-10T09:31:10.495Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-10T09:42:44.545Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-10T09:59:42.136Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-10T10:07:35.891Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-10T14:25:18.952Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-10T14:36:30.975Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "dir": "E:\\Temp\\SiteBlitz",
+  "kind": "service",
+  "start": "2026-11-10T06:40:08.759Z",
+  "by": "start.mjs",
+  "url": "http://localhost:3000/",
+  "category": "business websites for local businesses",
+  "primary": "Chat on WhatsApp"
+ },
+ "setupTold": true,
+ "session": "305d7bb1-6a88-4c37-97a5-ae8b3def14da",
+ "at": "2026-11-10T09:23:07.671Z",
+ "manual": true,
+ "roundKey": "2f74c0239ac8bd78:f38cb0d1",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "2f74c0239ac8bd78",
+ "page": "http://localhost:3000/",
+ "found": {
+  "fails": [
+   {
+    "check": "flush",
+    "where": "main > section.wipe-scene.relative > div.wipe-stage.sticky \"VISIBLE.\"",
+    "msg": "its last line sits 0px above the lower edge of section.wipe-scene.relative, where the ground changes to section#pricing",
+    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "flush"
+    ],
+    "wheres": [
+     "main > section.wipe-scene.relative > div.wipe-stage.sticky \"VISIBLE.\""
+    ]
+   },
+   {
+    "check": "credit-wall",
+    "where": "footer.bg-ink.text-void > div.mx-auto.px-4 > div.mt-8.flex > p:nth-of-type(2) \"Photographs (Wikimedia Commons): Ninara,\"",
+    "msg": "the photo credits fill 2 lines in 1 block (5 credits, 121 characters): a wall of credits",
+    "fix": "one short credit line in the footer (or the credits on an imprint page): never a block of names",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "credit-wall"
+    ],
+    "wheres": [
+     "footer.bg-ink.text-void > div.mx-auto.px-4 > div.mt-8.flex > p:nth-of-type(2) \"Photographs (Wikimedia Commons): Ninara,\""
+    ]
+   },
+   {
+    "check": "nav-covers",
+    "where": "a.wa-pill.btn-volt \"Chat on WhatsApp\"",
+    "msg": "sits on top of the text \"Prices cover the website build. Domain, \" while the page scrolls: part of the line shows beside it",
+    "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav-covers"
+    ],
+    "wheres": [
+     "a.wa-pill.btn-volt \"Chat on WhatsApp\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#pricing \"PACKAGES THREE WAYS TO START. Fixed pric\"",
+    "msg": "starts \"background-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on a.rail-row.flex",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section#pricing \"PACKAGES THREE WAYS TO START. Fixed pric\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#how \"HOW IT WORKS FOUR STEPS. YOU APPROVE BEF\"",
+    "msg": "starts \"color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on p.step-n.display",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "section#how \"HOW IT WORKS FOUR STEPS. YOU APPROVE BEF\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "main > section.close-scene \"START HERE LET'S BUILD YOUR WEBSITE. Tel\"",
+    "msg": "starts \"background-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "main > section.close-scene \"START HERE LET'S BUILD YOUR WEBSITE. Tel\""
+    ]
+   },
+   {
+    "check": "pinned",
+    "where": "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(1) \"CONCEPT 01 · ROSE & COMB SALON & BEAUTY \"",
+    "msg": "held on screen for 1.8 screens of scroll (position: sticky) while the page moves on",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "pinned"
+    ],
+    "wheres": [
+     "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(1) \"CONCEPT 01 · ROSE & COMB SALON & BEAUTY \""
+    ]
+   },
+   {
+    "check": "pinned",
+    "where": "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) \"CONCEPT 02 · BRIGHTPATH CLASSES COACHING\"",
+    "msg": "held on screen for 0.9 screens of scroll (position: sticky) while the page moves on",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "pinned"
+    ],
+    "wheres": [
+     "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) \"CONCEPT 02 · BRIGHTPATH CLASSES COACHING\""
+    ]
+   },
+   {
+    "check": "pinned",
+    "where": "main > section.wipe-scene.relative > div.wipe-stage.sticky \"VISIBLE.\"",
+    "msg": "held on screen for 0.6 screens of scroll (position: sticky) while the page moves on",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "pinned"
+    ],
+    "wheres": [
+     "main > section.wipe-scene.relative > div.wipe-stage.sticky \"VISIBLE.\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "main > section.bg-void:nth-of-type(3) \"YOUR WEBSITE SHOULD MAKE ENQUIRIES EASY.\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main > section.bg-void:nth-of-type(3) \"YOUR WEBSITE SHOULD MAKE ENQUIRIES EASY.\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "main > section.wipe-scene.relative \"Make your business visible online\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main > section.wipe-scene.relative \"Make your business visible online\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#how \"FOUR STEPS. YOU APPROVE BEFORE YOU PAY.\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#how \"FOUR STEPS. YOU APPROVE BEFORE YOU PAY.\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "main > section.overflow-hidden.bg-void:nth-of-type(8) \"SEE IT BEFORE YOU PAY\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "main > section.overflow-hidden.bg-void:nth-of-type(8) \"SEE IT BEFORE YOU PAY\""
+    ]
+   },
+   {
+    "check": "text-only",
+    "where": "main > section.overflow-hidden.bg-void:nth-of-type(2) \"Launch package price: ₹7,999\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it (4 sections like it at this width)",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "main > section.overflow-hidden.bg-void:nth-of-type(2) \"Launch package price: ₹7,999\""
+    ]
+   },
+   {
+    "check": "text-only",
+    "where": "section#pricing \"THREE WAYS TO START.\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it (4 sections like it at this width)",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "section#pricing \"THREE WAYS TO START.\""
+    ]
+   },
+   {
+    "check": "text-only",
+    "where": "section#faq \"STRAIGHT ANSWERS BEFORE YOU DECIDE.\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it (4 sections like it at this width)",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "section#faq \"STRAIGHT ANSWERS BEFORE YOU DECIDE.\""
+    ]
+   },
+   {
+    "check": "text-only",
+    "where": "main > section.close-scene \"LET'S BUILD YOUR WEBSITE.\"",
+    "msg": "the closing section is only text: no picture, icon, mock or effect in it (4 sections like it at this width)",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "main > section.close-scene \"LET'S BUILD YOUR WEBSITE.\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#demos-title \"CONCEPT SITES FOR THREE TRADES.\"",
+    "msg": "\"CONCEPT SITES FOR THREE TRADES.\" names no product, part, place or section (7 headings like it; at most one brand line per page) (and 6 more like it: \"SALON & BEAUTY\", \"COACHING & TUITION\", \"RETAIL & SHOWROOM\", \"THREE WAYS TO START.\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "h2#demos-title \"CONCEPT SITES FOR THREE TRADES.\""
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "h2#promise-title \"SEE IT BEFORE YOU PAY\"",
+    "msg": "h2 headings in 2 sizes, 92.2px (\"YOUR WEBSITE SHOULD MAKE\") to 120px (x1.30)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "h2#promise-title \"SEE IT BEFORE YOU PAY\""
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "h3#demo-salon-title \"SALON & BEAUTY\"",
+    "msg": "h3 headings in 2 sizes, 20px (\"Tell us what you need\") to 77.8px (x3.89)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "h3#demo-salon-title \"SALON & BEAUTY\""
+    ]
+   },
+   {
+    "check": "tilt",
+    "where": "h2#promise-title > div:nth-of-type(1) > div:nth-of-type(1) \"S\"",
+    "msg": "rotated -2.8° (and 7 more like it: \"E\", \"B\", \"E\", \"R\", ...)",
+    "fix": "set it straight",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "tilt"
+    ],
+    "wheres": [
+     "h2#promise-title > div:nth-of-type(1) > div:nth-of-type(1) \"S\""
+    ]
+   },
+   {
+    "check": "tilt",
+    "where": "h2#promise-title > div:nth-of-type(2) > div:nth-of-type(1) \"I\"",
+    "msg": "rotated 1.6° (and 6 more like it: \"T\", \"F\", \"O\", \"O\", ...)",
+    "fix": "set it straight",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "tilt"
+    ],
+    "wheres": [
+     "h2#promise-title > div:nth-of-type(2) > div:nth-of-type(1) \"I\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "section.bg-void:nth-of-type(3) > div.mx-auto.px-4 > div.mt-8.grid > p.text-base.leading-relaxed \"Customers should understand what you off\"",
+    "msg": "body text in #535b5b on #f8f5ee reads 6.4:1 (needs 7:1); 5 like it, like \"Each one is a working \", \"Fixed prices with no G\", \"Prices cover the websi\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "section.bg-void:nth-of-type(3) > div.mx-auto.px-4 > div.mt-8.grid > p.text-base.leading-relaxed \"Customers should understand what you off\""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) > div.order-2.flex > p.mt-3.text-base \"Courses, batches and fees in one place, \"",
+    "msg": "body text in #f9ece8 on #c43d15 reads 4.52:1 (needs 7:1)",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) > div.order-2.flex > p.mt-3.text-base \"Courses, batches and fees in one place, \""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(3) > div.order-2.flex > p.mt-3.text-base \"A catalogue people can browse at home, w\"",
+    "msg": "body text in #535b5b on #eee8dd reads 5.71:1 (needs 7:1); 5 like it, like \"Your business, what cu\", \"Explore a working demo\", \"Pages, features, conte\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(3) > div.order-2.flex > p.mt-3.text-base \"A catalogue people can browse at home, w\""
+    ]
+   },
+   {
+    "check": "effect-kind",
+    "where": "main > section.relative:nth-of-type(1)",
+    "msg": "a service page (--type) has effect parts: 2 scenes: effects fit tech, gaming and software pages and a product with a technical subject, never a place, shop or service page (house rule)",
+    "fix": "take the effect off: a place, shop or service page leads with its photographs, flat colour and type, no effect and no pattern or glow ground (effects fit tech, gaming and software pages, and a product with a technical subject)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "effect-kind"
+    ],
+    "wheres": [
+     "main > section.relative:nth-of-type(1)"
+    ]
+   },
+   {
+    "check": "effect-kind",
+    "where": "(the page)",
+    "msg": "a service page (--type) moves with the scroll: scroll libraries or timelines (ScrollTrigger, Lenis, ScrollSmoother): effects fit tech, gaming and software pages and a product with a technical subject, never a place, shop or service page (house rule)",
+    "fix": "take the scroll-driven motion off: on a place, shop or service page the page scrolls plainly and the parts sit still",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "effect-kind"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "footer.bg-ink.text-void > div.mx-auto.px-4 > div.grid.gap-12 > div:nth-of-type(1) \"+91 92744 90242\"",
+    "msg": "a phone number in international format: \"+91 92744 90242\"; a visitor can dial it and reach a stranger (and 11 more like it: header.fixed.inset-x-0 > div.mx-auto.flex > div.flex.items-center > a.btn-volt.flex, section.relative:nth-of-type(1) > div.absolute.inset-x-3 > div.mt-6.flex > a.btn-volt.flex, article#pkg-launch > a.mt-8.inline-flex, ...)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "footer.bg-ink.text-void > div.mx-auto.px-4 > div.grid.gap-12 > div:nth-of-type(1) \"+91 92744 90242\""
+    ]
+   },
+   {
+    "check": "section-tile",
+    "where": "section#faq \"STRAIGHT ANSWERS BEFORE YOU DECIDE.\"",
+    "msg": "the section is 1023px tall (1.14 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 11061px) shows 51px of it and 614px of the next section, its heading \"LET'S BUILD YOUR WEBSITE.\" on screen",
+    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-tile"
+    ],
+    "wheres": [
+     "section#faq \"STRAIGHT ANSWERS BEFORE YOU DECIDE.\""
+    ]
+   },
+   {
+    "check": "empty-area",
+    "where": "section#demos \"CONCEPT SITES FOR THREE TRADES.\"",
+    "msg": "61% of the section is empty: 1568px of empty rows between its content, in its 2573px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-area"
+    ],
+    "wheres": [
+     "section#demos \"CONCEPT SITES FOR THREE TRADES.\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex:nth-of-type(1) > div.mt-5 > a.btn-volt.inline-flex \"View live concept\"",
+    "msg": "Tab stop 9, a \"View live concept\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex:nth-of-type(1) > div.mt-5 > a.btn-volt.inline-flex \"View live concept\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "article.demo-card-v3.sticky:nth-of-type(2) > div.order-2.flex:nth-of-type(1) > div.mt-5 > a.btn-ivory.inline-flex \"View live concept\"",
+    "msg": "Tab stop 10, a \"View live concept\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "article.demo-card-v3.sticky:nth-of-type(2) > div.order-2.flex:nth-of-type(1) > div.mt-5 > a.btn-ivory.inline-flex \"View live concept\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "article.demo-card-v3.sticky:nth-of-type(3) > div.order-2.flex:nth-of-type(1) > div.mt-5 > a.btn-volt.inline-flex \"View live concept\"",
+    "msg": "Tab stop 11, a \"View live concept\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "article.demo-card-v3.sticky:nth-of-type(3) > div.order-2.flex:nth-of-type(1) > div.mt-5 > a.btn-volt.inline-flex \"View live concept\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "nav.hidden > ol.flex.flex-col > li:nth-of-type(1) > a.rail-row.flex \"Launch 1 page ₹7,999\"",
+    "msg": "Tab stop 12, a \"Launch 1 page ₹7,999\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "nav.hidden > ol.flex.flex-col > li:nth-of-type(1) > a.rail-row.flex \"Launch 1 page ₹7,999\""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#demos \"Concept demos · fictional businessesConc\"",
+    "msg": "the section is 2735px tall (3 screens), 935px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#demos \"Concept demos · fictional businessesConc\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#pricing \"PackagesThree ways to start.Fixed prices\"",
+    "msg": "the section is 2426px tall (2.7 screens), 626px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#pricing \"PackagesThree ways to start.Fixed prices\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main > section.bg-void:nth-of-type(3) \"Your website should make enquiries easy.\"",
+    "msg": "the section is 419px tall (0.5 screens), 481px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 7 more like it: \"Make your business visib\", \"See it before you payQua\", \"Start hereLet's build yo\") (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main > section.bg-void:nth-of-type(3) \"Your website should make enquiries easy.\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main > section.close-scene \"Start hereLet's build your website.Tell \"",
+    "msg": "the section starts at 11184px, 384px below the screen grid (12 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main > section.close-scene \"Start hereLet's build your website.Tell \""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#how \"How it worksFour steps. You approve befo\"",
+    "msg": "the section starts at 8636px, 364px above the screen grid (10 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#how \"How it worksFour steps. You approve befo\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main > section.overflow-hidden.bg-void:nth-of-type(8) \"See it before you payQualified businesse\"",
+    "msg": "the section starts at 9559px, 341px above the screen grid (11 x 900px): sections start on whole screens (and 6 more like it: \"Make your business visib\", \"Concept demos · fictiona\", \"Questions people askStra\") (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main > section.overflow-hidden.bg-void:nth-of-type(8) \"See it before you payQualified businesse\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main > section.overflow-hidden.bg-void:nth-of-type(2) \"The Launch packageLaunch package price: \"",
+    "msg": "the section's content does not fit it: its lowest content ends 756px below its top, past 690px (the section less 72px of bottom padding) (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main > section.overflow-hidden.bg-void:nth-of-type(2) \"The Launch packageLaunch package price: \""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "footer.bg-ink.text-void \"Business websites with upfront prices fr\"",
+    "msg": "the section's content does not fit it: its lowest content ends 793px below its top, past 761px (the section less 72px of bottom padding) (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "footer.bg-ink.text-void \"Business websites with upfront prices fr\""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "main > section.wipe-scene.relative / section#pricing",
+    "msg": "849px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "main > section.wipe-scene.relative / section#pricing"
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "main > section.wipe-scene.relative \"Make your business visible onlineVisible\"",
+    "msg": "the content fills 29.3% of the section's height (410 of 1395px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "main > section.wipe-scene.relative \"Make your business visible onlineVisible\""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "main > section.overflow-hidden.bg-void:nth-of-type(2) > div.mx-auto.px-4 > div.mt-6.flex \"1 page website · 2 working days after re\"",
+    "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+    "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "main > section.overflow-hidden.bg-void:nth-of-type(2) > div.mx-auto.px-4 > div.mt-6.flex \"1 page website · 2 working days after re\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#how \"How it worksFour steps. You approve befo\"",
+    "msg": "the screen at scroll 8100px (stride 9) shows 364px of section 7 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#how \"How it worksFour steps. You approve befo\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section.bg-void:nth-of-type(3) > div.mx-auto.px-4 > div.mt-8.grid > h2.display \"Your website should make enquiries easy.\"",
+    "msg": "the screen at scroll 1662px (the top of section 3) shows 346px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section.bg-void:nth-of-type(3) > div.mx-auto.px-4 > div.mt-8.grid > h2.display \"Your website should make enquiries easy.\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "h2#promise-title \"See it before you pay\"",
+    "msg": "the screen at scroll 9000px (stride 10) shows 341px of section 8 and the heading of section 8 whole and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (and 9 more like it: scroll 10800px, scroll 9559px, scroll 11184px) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "h2#promise-title \"See it before you pay\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main > section.overflow-hidden.bg-void:nth-of-type(8) \"See it before you payQualified businesse\"",
+    "msg": "the content of section 8 runs 375px from the left and 375px from the right (read from its outermost blocks: no .wrap): the page's container starts at 32px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main > section.overflow-hidden.bg-void:nth-of-type(8) \"See it before you payQualified businesse\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main > section.wipe-scene.relative \"Make your business visible onlineVisible\"",
+    "msg": "the content of section 5 runs 307px from the left and 307px from the right (read from its outermost blocks: no .wrap): the page's container starts at 32px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 9 more like it: \"SiteBlitzLive demosHow i\", \"The Launch packageLaunch\", \"Your website should make\") (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main > section.wipe-scene.relative \"Make your business visible onlineVisible\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "header.fixed.inset-x-0 \"SiteBlitzLive demosHow it worksPricingFA\"",
+    "msg": "a <header> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "header.fixed.inset-x-0 \"SiteBlitzLive demosHow it worksPricingFA\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "footer.bg-ink.text-void \"Business websites with upfront prices fr\"",
+    "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 14 more like it: \"Gujarat-based · serving \", main > section.relative:nth-of-type(1) > div.hero-frame.absolute, \"Gujarat-based · serving \") (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "footer.bg-ink.text-void \"Business websites with upfront prices fr\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "h2#promise-title > div:nth-of-type(1) > div:nth-of-type(1) \"S\"",
+    "msg": "\"S\" runs 250-315px, outside the container lines of section 8 at 375-1065px: full width is for background layers and grounds only (and 5 more like it: \"y\", \"e\", \"a\") (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "h2#promise-title > div:nth-of-type(1) > div:nth-of-type(1) \"S\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "article#pkg-launch > p.mt-6.rounded-xl \"Pay ₹4,000 after you approve the design \"",
+    "msg": "2 text blocks start on a left line at x 650, 618px from the container's left: text starts on the container's left, or on one split line (x 615, 732, 849) (also \"Pay ₹9,000 after you approve the\") (and 5 more like it: x 634, x 585, x -60) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "article#pkg-launch > p.mt-6.rounded-xl \"Pay ₹4,000 after you approve the design \""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "h2#promise-title \"See it before you pay\"",
+    "msg": "\"See it before you pay\" is set centred across 1376px, over half the 689px container: text that wide is set left (and 1 more like it: \"Qualified businesses can\") (SR-6)",
+    "fix": "set the text left (text-align: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "h2#promise-title \"See it before you pay\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "article#pkg-launch \"Launch1 pageOne focused page for a profe\"",
+    "msg": "a box over half the container wide runs 585-1408px, not on the container's lines at 32-1408px (and 4 more like it: \"Business3 pagesMost comp\", \"CustomQuotedE-commerce, \", main > section.relative:nth-of-type(1) > div.hero-frame.absolute) (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "article#pkg-launch \"Launch1 pageOne focused page for a profe\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "article#pkg-launch > ul.mt-6.grid \"✓One responsive page✓Services and busine\"",
+    "msg": "a row of 2 items: its first item starts at 634px, the container's left line at 32px; its last item ends at 1359px, the container's right line at 1408px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "article#pkg-launch > ul.mt-6.grid \"✓One responsive page✓Services and busine\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "article#pkg-business > ul.mt-6.grid \"✓Three agreed pages✓Mobile-first design✓\"",
+    "msg": "a row of 2 items: its first item starts at 634px, the container's left line at 32px; its last item ends at 1359px, the container's right line at 1408px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "article#pkg-business > ul.mt-6.grid \"✓Three agreed pages✓Mobile-first design✓\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "article#pkg-custom > ul.mt-6.grid \"✓Scope agreed in writing first✓Milestone\"",
+    "msg": "a row of 2 items: its first item starts at 634px, the container's left line at 32px; its last item ends at 1359px, the container's right line at 1408px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "article#pkg-custom > ul.mt-6.grid \"✓Scope agreed in writing first✓Milestone\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "h2#promise-title > div:nth-of-type(5) > div:nth-of-type(3) \"y\"",
+    "msg": "\"y\" ends at 1179px, past the container's right line at 1065px (SR-7)",
+    "fix": "end it at the container's right line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "h2#promise-title > div:nth-of-type(5) > div:nth-of-type(3) \"y\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "h2#promise-title > div:nth-of-type(5) > div:nth-of-type(2) \"a\"",
+    "msg": "\"a\" ends at 1113px, past the container's right line at 1065px (SR-7)",
+    "fix": "end it at the container's right line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "h2#promise-title > div:nth-of-type(5) > div:nth-of-type(2) \"a\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "main > section.bg-void:nth-of-type(3) > div.mx-auto.px-4 > div.mt-8.grid \"Your website should make enquiries easy.\"",
+    "msg": "the two columns of the split start 84px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+    "fix": "top-align both columns of the split (align-items: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "main > section.bg-void:nth-of-type(3) > div.mx-auto.px-4 > div.mt-8.grid \"Your website should make enquiries easy.\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#demos > div.mx-auto.px-4 > div.mt-4.grid \"Concept sites for three trades.Each one \"",
+    "msg": "the two columns of the split start 84px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+    "fix": "top-align both columns of the split (align-items: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#demos > div.mx-auto.px-4 > div.mt-4.grid \"Concept sites for three trades.Each one \""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#pricing > div.mx-auto.px-4 > div.mt-4.grid \"Three ways to start.Fixed prices with no\"",
+    "msg": "the two columns of the split start 28px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (and 3 more like it: \"Concept 01 · Rose & Comb\", \"Concept 02 · BrightPath \", \"Concept 03 · Oakline Fur\") (SR-8)",
+    "fix": "top-align both columns of the split (align-items: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#pricing > div.mx-auto.px-4 > div.mt-4.grid \"Three ways to start.Fixed prices with no\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#faq > div.mx-auto.grid \"Questions people askStraight answers bef\"",
+    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 643, the first split's at 845; its right column starts at x 643, on none of the split lines 615 (k=5), 732 (k=6), 849 (k=7) (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#faq > div.mx-auto.grid \"Questions people askStraight answers bef\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "header.fixed.inset-x-0 \"SITE BLITZ WhatsApp\"",
+    "msg": "at the top of the page the fixed bar covers the picture \"img: Shelves of folded printed c\": nothing scrolls it out from under the bar",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "header.fixed.inset-x-0 \"SITE BLITZ WhatsApp\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.mx-auto.px-4 > div.mt-8.grid > div.flex.flex-col > a.close-ghost.inline-flex \"Pricing & terms\"",
+    "msg": "starts \"border-bottom-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.mx-auto.px-4 > div.mt-8.grid > div.flex.flex-col > a.close-ghost.inline-flex \"Pricing & terms\""
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.mx-auto.px-4 > ol.mt-12.grid > li.step:nth-of-type(1) > p.step-n.display \"01\"",
+    "msg": "the figure \"01\" is set at 52px, larger than the section headings (h2 44px); 3 more like it",
+    "fix": "set figures at the h2 size or under: a stat reads as data, not as the heading",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "div.mx-auto.px-4 > ol.mt-12.grid > li.step:nth-of-type(1) > p.step-n.display \"01\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "main > section.relative:nth-of-type(1) > div.absolute.inset-x-3 > p.kicker \"GUJARAT-BASED · SERVING BUSINESSES ACROS\"",
+    "msg": "left edge at 36px, 20px off the page margin at 16px (75 elements); 3 more in this section off the grid too (h1.display.mt-4 at 36px, p.mt-5.text-base at 36px, p.mt-2.text-sm at 36px)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "main > section.relative:nth-of-type(1) > div.absolute.inset-x-3 > p.kicker \"GUJARAT-BASED · SERVING BUSINESSES ACROS\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "div.mt-8.flex > p:nth-of-type(2) > span:nth-of-type(2) > a.inline-flex.min-h-11 \"Daderot\"",
+    "msg": "left edge at 22.5px, 6.5px off the page margin at 16px (75 elements, like p:nth-of-type(2))",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div.mt-8.flex > p:nth-of-type(2) > span:nth-of-type(2) > a.inline-flex.min-h-11 \"Daderot\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#demos / main > section.wipe-scene.relative",
+    "msg": "458px between these sections, +122% against the median 207px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#demos / main > section.wipe-scene.relative"
+    ]
+   },
+   {
+    "check": "empty-area",
+    "where": "main > section.wipe-scene.relative \"Make your business visible online\"",
+    "msg": "70% of the section is empty: 576px above its first content, 256px under its last (p.display.whitespace-nowrap), in its 1182px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-area"
+    ],
+    "wheres": [
+     "main > section.wipe-scene.relative \"Make your business visible online\""
+    ]
+   },
+   {
+    "check": "nav",
+    "where": "header.fixed.inset-x-0 > div.mx-auto.flex > a.pill.display \"SITE BLITZ\"",
+    "msg": "\"SITE BLITZ\" sits outside the nav bar header.fixed.inset-x-0 > div.mx-auto.flex > nav.pill.hidden (also at 1152, 1024, 896, 768)",
+    "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+    "widths": [
+     1280
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav"
+    ],
+    "wheres": [
+     "header.fixed.inset-x-0 > div.mx-auto.flex > a.pill.display \"SITE BLITZ\""
+    ]
+   },
+   {
+    "check": "nav",
+    "where": "header.fixed.inset-x-0 > div.mx-auto.flex > div.flex.items-center > a.btn-volt.flex \"Chat on WhatsApp\"",
+    "msg": "\"Chat on WhatsApp\" sits outside the nav bar header.fixed.inset-x-0 > div.mx-auto.flex > nav.pill.hidden (also at 1152, 1024, 896, 768)",
+    "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+    "widths": [
+     1280
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav"
+    ],
+    "wheres": [
+     "header.fixed.inset-x-0 > div.mx-auto.flex > div.flex.items-center > a.btn-volt.flex \"Chat on WhatsApp\""
+    ]
+   },
+   {
+    "check": "nav",
+    "where": "header.fixed.inset-x-0 > div.mx-auto.flex > nav.pill.hidden > a.rounded-full.px-4:nth-of-type(1) \"Live demos\"",
+    "msg": "\"Live demos\" sits outside the nav bar header.fixed.inset-x-0 > div.mx-auto.flex > nav.pill.hidden (also at 768)",
+    "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+    "widths": [
+     768
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav"
+    ],
+    "wheres": [
+     "header.fixed.inset-x-0 > div.mx-auto.flex > nav.pill.hidden > a.rounded-full.px-4:nth-of-type(1) \"Live demos\""
+    ]
+   },
+   {
+    "check": "nav",
+    "where": "header.fixed.inset-x-0 > div.mx-auto.flex > nav.pill.hidden > a.rounded-full.px-4:nth-of-type(2) \"How it works\"",
+    "msg": "\"How it works\" sits outside the nav bar header.fixed.inset-x-0 > div.mx-auto.flex > nav.pill.hidden (also at 768)",
+    "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+    "widths": [
+     768
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav"
+    ],
+    "wheres": [
+     "header.fixed.inset-x-0 > div.mx-auto.flex > nav.pill.hidden > a.rounded-full.px-4:nth-of-type(2) \"How it works\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex > p.kicker \"CONCEPT 01 · ROSE & COMB\"",
+    "msg": "the words \"CONCEPT 01 · ROSE & COMB\" lie over \"CONCEPT 02 · BRIGHTPATH CLASSES\": two lines in one place",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex > p.kicker \"CONCEPT 01 · ROSE & COMB\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "h3#demo-salon-title \"SALON & BEAUTY\"",
+    "msg": "the words \"SALON & BEAUTY\" lie over \"COACHING & TUITION\": two lines in one place",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "h3#demo-salon-title \"SALON & BEAUTY\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex > p.mt-3.text-base \"Services with prices, an appointment req\"",
+    "msg": "the words \"Services with prices, an appoint\" lie over \"COACHING & TUITION\": two lines in one place",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex > p.mt-3.text-base \"Services with prices, an appointment req\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) \"CONCEPT 02 · BRIGHTPATH CLASSES COACHING\"",
+    "msg": "the card div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) lies over the button \"View live concept\" (177x48px of it)",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) \"CONCEPT 02 · BRIGHTPATH CLASSES COACHING\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(3) \"CONCEPT 03 · OAKLINE FURNISHINGS RETAIL \"",
+    "msg": "the card div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(3) lies over the button \"View live concept\" (192x35px of it)",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(3) \"CONCEPT 03 · OAKLINE FURNISHINGS RETAIL \""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex > div.mt-5 > a.btn-volt.inline-flex \"View live concept\"",
+    "msg": "the words \"View live concept\" lie over \"View live concept\": two lines in one place",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex > div.mt-5 > a.btn-volt.inline-flex \"View live concept\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "h3#demo-coaching-title \"COACHING & TUITION\"",
+    "msg": "the words \"COACHING & TUITION\" lie over \"CONCEPT 03 · OAKLINE FURNISHINGS\": two lines in one place",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "h3#demo-coaching-title \"COACHING & TUITION\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) > div.order-2.flex > p.mt-3.text-base \"Courses, batches and fees in one place, \"",
+    "msg": "the words \"Courses, batches and fees in one\" lie over \"RETAIL & SHOWROOM\": two lines in one place",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) > div.order-2.flex > p.mt-3.text-base \"Courses, batches and fees in one place, \""
+    ]
+   },
+   {
+    "check": "container",
+    "where": "page",
+    "msg": "no .wrap",
+    "fix": "put the content in one .wrap",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "container"
+    ],
+    "wheres": [
+     "page"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "pinned",
+    "where": "section#pricing > div.mx-auto.px-4 > div.mt-12 > nav.hidden \"LAUNCH 1 page ₹7,999 BUSINESS 3 pages ₹1\"",
+    "msg": "held on screen for 1.8 screens of scroll (position: sticky) while the page moves on (a narrow sticky column)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#demos \"CONCEPT SITES FOR THREE TRADES.\"",
+    "msg": "pictures, effects and mocks cover 19% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "(the page)",
+    "msg": "4 button styles on the page: pill, fill #c43d15 x8 (\"Chat on WhatsApp\"); pill, outline #f8f5ee x2 (\"View live concepts\"); pill, fill #f8f5ee x1 (\"View live concept\"); pill, outline #d3c9bc x2 (\"Ask about Launch\") (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "main > section.wipe-scene.relative \"Make your business visible online\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "div.mx-auto.px-4 > div.mt-8.grid > div.flex.flex-col > a.close-ghost.inline-flex \"Pricing & terms\"",
+    "msg": "\"Pricing & terms\" does not start with a verb (book, buy, try, start, get, see...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "article#pkg-custom > p.display.mt-6 \"BY QUOTE\"",
+    "msg": "1 line of plain text set larger than the section headings (96px against h2 92.2px)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "col-edge",
+    "where": "section#pricing > div.mx-auto.px-4 > div.mt-12 > div.flex.flex-col \"LAUNCH 1 page One focused page for a pro\"",
+    "msg": "the second column starts at 3 places: 585px (section#pricing), 643px (section#faq), 845px (section.bg-void:nth-of-type(3), section#demos)",
+    "fix": "start the second column of every split on the same one or two grid columns",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main > section.bg-void:nth-of-type(3) / section#demos",
+    "msg": "147px between these sections, -34% against the median 223px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#demos / main > section.wipe-scene.relative",
+    "msg": "353px between these sections, +58% against the median 223px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main > section.wipe-scene.relative / section#pricing",
+    "msg": "109px between these sections, -51% against the median 223px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main > section.overflow-hidden.bg-void:nth-of-type(8) / section#faq",
+    "msg": "296px between these sections, +33% against the median 223px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "article.demo-card-v3.sticky:nth-of-type(2) > div.order-1.flex > div.demo-shot.hidden > img.block.h-auto \"image\"",
+    "msg": "5 photographs in more than one look: lightness from 0.38 to 0.83; the odd one out is image",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-credit",
+    "where": "(the page text)",
+    "msg": "1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people",
+    "fix": "confirm the library photograph shows the client's own product, place or people; otherwise replace it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "link-styles",
+    "where": "div.mt-12 > div.flex.flex-col > p.text-sm.text-muted > a.font-semibold.text-volt \"See the full terms\"",
+    "msg": "text links in 3 looks: no line, bold (2, like \"See the full terms\"); no line, regular (12, like \"Live demos\"); underline, regular (4, like \"Ninara\")",
+    "fix": "give text links one look wherever they sit: one underline, one weight",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-align",
+    "where": "h2#promise-title \"SEE IT BEFORE YOU PAY\"",
+    "msg": "5 section headings sit on the left, 1 centred: \"SEE IT BEFORE YOU PAY\"",
+    "fix": "set every section heading in one place: all on the left grid, or all centred",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex > div.mt-5 > a.btn-volt.inline-flex \"View live concept\"",
+    "msg": "stands 353px down from the nearest text of its block (\"Services with prices, an appoi\") (inside a held section or scroll scene, whose motion --quick does not check) (and 2 more like it: \"View live concept\", \"View live concept\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "div.mx-auto.px-4 > div.mt-8.grid > div.flex.flex-col > a.close-ghost.inline-flex \"Pricing & terms\"",
+    "msg": "stands 536px across from the nearest text of its block (\"Tell us what your business doe\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-repeat",
+    "where": "article.demo-card-v3.sticky:nth-of-type(1) > div.order-1.flex > div.demo-shot.hidden > img.block.h-auto \"image\"",
+    "msg": "the photograph image is shown 4 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "grounds",
+    "where": "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) \"CONCEPT 02 · BRIGHTPATH CLASSES COACHING\"",
+    "msg": "4 flat grounds across the page (#f8f5ee section x10, #121a1d band x2, #c43d15 band, #eee8dd band x2): three at most (the base, a surface, an inverse)",
+    "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "split-align",
+    "where": "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(1) \"SALON & BEAUTY\"",
+    "msg": "the picture beside \"SALON & BEAUTY\" sits centred on a text column 139px taller: its top and bottom line up with nothing (2 more like it)",
+    "fix": "set the picture's top on the heading's top (align-items: start), or let it run the column's full height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "one-screen",
+    "where": "main > section.bg-void:nth-of-type(3) \"YOUR WEBSITE SHOULD MAKE ENQUIRIES EASY.\"",
+    "msg": "3 sections are shorter than the screen, so the next one's heading or picture shows with them: \"YOUR WEBSITE SHOULD MAKE ENQUIRIES EASY.\" is 419px of the 828px under the nav, and \"CONCEPT SITES FOR THREE TRADES\" shows below it (\"SEE IT BEFORE YOU PA\", \"LET'S BUILD YOUR WEB\")",
+    "fix": "give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "visual-empty",
+    "where": "main > section.wipe-scene.relative \"effect (wipe)\"",
+    "msg": "data-scene section.wipe-scene.relative holds no canvas, svg or picture at 1440px: its scene never drew (its script or stylesheet did not load, or it threw), so the card shows only its ground",
+    "fix": "make the visual draw at this width: a picture that loads, an effect that renders, or its still fallback; never an empty ground or frame",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "header.fixed.inset-x-0 > div.mx-auto.flex > a.pill.display \"SiteBlitz home\"",
+    "msg": "the first Tab stop is \"SiteBlitz home\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks an icon: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "main > section.bg-void:nth-of-type(3) \"Your website should make enquiries easy.\"",
+    "msg": "the content fills 48.6% of the section's height (204 of 419px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "main > section.close-scene \"Start hereLet's build your website.Tell \"",
+    "msg": "the content fills 52.7% of the section's height (324 of 614px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "overlap-text",
+    "where": "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(3) \"CONCEPT 03 · OAKLINE FURNISHINGS RETAIL \"",
+    "msg": "lies over the text \"View live concept\" (div.mt-5 > a.btn-ivory.inline-flex) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "main > section.wipe-scene.relative > div.wipe-stage.sticky > p.display.whitespace-nowrap \"VISIBLE.\"",
+    "msg": "cut 59px by the right edge of the screen (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#how \"FOUR STEPS. YOU APPROVE BEFORE YOU PAY.\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "h2#promise-title \"SEE IT BEFORE YOU PAY\"",
+    "msg": "h2 headings in 2 sizes, 44px (\"YOUR WEBSITE SHOULD MAKE\") to 50.7px (x1.15)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "h3#demo-salon-title \"SALON & BEAUTY\"",
+    "msg": "the h3s (36px) are only 1.22x smaller than the h2s (44px): one level a clear step (1.3x or more) below the other",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "orphan",
+    "where": "section#how > div.mx-auto.px-4 > ol.mt-12.grid > li.step:nth-of-type(2) \"02 See the design direction BEFORE ANY P\"",
+    "msg": "its last line holds only \"buy.\" (and 1 more like it: \"Explore a working demo f\")",
+    "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-repeat",
+    "where": "article.demo-card-v3.sticky:nth-of-type(1) > div.order-1.flex > div.demo-shot.w-full:nth-of-type(1) > img.block.h-auto \"image\"",
+    "msg": "the photograph image is shown 4 times on the page: a picture the visitor has already seen",
+    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "grounds",
+    "where": "section#how \"HOW IT WORKS FOUR STEPS. YOU APPROVE BEF\"",
+    "msg": "4 flat grounds across the page (#f8f5ee section x10, #121a1d band x2, #ffffff band x3, #eee8dd section): three at most (the base, a surface, an inverse)",
+    "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-two-fragment",
+    "msg": "two-fragment headings \"X. Y.\": 2, budget 1",
+    "fix": "spend it once where it lands hardest; give the other headings a plain label, a claim or the thing they name (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x2: \"Websites. From ₹7,999 .\", \"Four steps. You appro...\"",
+    "exact": false
+   },
+   {
+    "check": "copy-contrast",
+    "msg": "contrast frames (\"X, not Y\", isn't, rather than, instead of, without the): 3, budget 2",
+    "fix": "state the positive fact on its own; count all the forms together (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x3: \", not a\", \", not c\"",
+    "exact": false
+   },
+   {
+    "check": "copy-eyebrows",
+    "msg": "17 eyebrow or kicker labels",
+    "fix": "one or two a page; a heading that names the thing needs no label over it (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "(the copy)",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 214,
+   "layout": 19
+  }
+ },
+ "open": [
+  {
+   "check": "flush",
+   "where": "main > section.wipe-scene.relative > div.wipe-stage.sticky \"VISIBLE.\"",
+   "msg": "its last line sits 0px above the lower edge of section.wipe-scene.relative, where the ground changes to section#pricing",
+   "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "flush"
+   ],
+   "wheres": [
+    "main > section.wipe-scene.relative > div.wipe-stage.sticky \"VISIBLE.\""
+   ]
+  },
+  {
+   "check": "nav-covers",
+   "where": "a.wa-pill.btn-volt \"Chat on WhatsApp\"",
+   "msg": "sits on top of the text \"Prices cover the website build. Domain, \" while the page scrolls: part of the line shows beside it",
+   "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav-covers"
+   ],
+   "wheres": [
+    "a.wa-pill.btn-volt \"Chat on WhatsApp\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "section#pricing \"PACKAGES THREE WAYS TO START. Fixed pric\"",
+   "msg": "starts \"background-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on a.rail-row.flex",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section#pricing \"PACKAGES THREE WAYS TO START. Fixed pric\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "section#how \"HOW IT WORKS FOUR STEPS. YOU APPROVE BEF\"",
+   "msg": "starts \"color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on p.step-n.display",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "section#how \"HOW IT WORKS FOUR STEPS. YOU APPROVE BEF\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "main > section.close-scene \"START HERE LET'S BUILD YOUR WEBSITE. Tel\"",
+   "msg": "starts \"background-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "main > section.close-scene \"START HERE LET'S BUILD YOUR WEBSITE. Tel\""
+   ]
+  },
+  {
+   "check": "pinned",
+   "where": "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(1) \"CONCEPT 01 · ROSE & COMB SALON & BEAUTY \"",
+   "msg": "held on screen for 1.8 screens of scroll (position: sticky) while the page moves on",
+   "fix": "let the section scroll with the page",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "pinned"
+   ],
+   "wheres": [
+    "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(1) \"CONCEPT 01 · ROSE & COMB SALON & BEAUTY \""
+   ]
+  },
+  {
+   "check": "pinned",
+   "where": "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) \"CONCEPT 02 · BRIGHTPATH CLASSES COACHING\"",
+   "msg": "held on screen for 0.9 screens of scroll (position: sticky) while the page moves on",
+   "fix": "let the section scroll with the page",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "pinned"
+   ],
+   "wheres": [
+    "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) \"CONCEPT 02 · BRIGHTPATH CLASSES COACHING\""
+   ]
+  },
+  {
+   "check": "pinned",
+   "where": "main > section.wipe-scene.relative > div.wipe-stage.sticky \"VISIBLE.\"",
+   "msg": "held on screen for 0.6 screens of scroll (position: sticky) while the page moves on",
+   "fix": "let the section scroll with the page",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "pinned"
+   ],
+   "wheres": [
+    "main > section.wipe-scene.relative > div.wipe-stage.sticky \"VISIBLE.\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "main > section.bg-void:nth-of-type(3) \"YOUR WEBSITE SHOULD MAKE ENQUIRIES EASY.\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main > section.bg-void:nth-of-type(3) \"YOUR WEBSITE SHOULD MAKE ENQUIRIES EASY.\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "main > section.wipe-scene.relative \"Make your business visible online\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main > section.wipe-scene.relative \"Make your business visible online\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#how \"FOUR STEPS. YOU APPROVE BEFORE YOU PAY.\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#how \"FOUR STEPS. YOU APPROVE BEFORE YOU PAY.\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "main > section.overflow-hidden.bg-void:nth-of-type(8) \"SEE IT BEFORE YOU PAY\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "main > section.overflow-hidden.bg-void:nth-of-type(8) \"SEE IT BEFORE YOU PAY\""
+   ]
+  },
+  {
+   "check": "text-only",
+   "where": "main > section.overflow-hidden.bg-void:nth-of-type(2) \"Launch package price: ₹7,999\"",
+   "msg": "the section is only text: no picture, icon, mock or effect in it (4 sections like it at this width)",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "main > section.overflow-hidden.bg-void:nth-of-type(2) \"Launch package price: ₹7,999\""
+   ]
+  },
+  {
+   "check": "text-only",
+   "where": "section#pricing \"THREE WAYS TO START.\"",
+   "msg": "the section is only text: no picture, icon, mock or effect in it (4 sections like it at this width)",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "section#pricing \"THREE WAYS TO START.\""
+   ]
+  },
+  {
+   "check": "text-only",
+   "where": "section#faq \"STRAIGHT ANSWERS BEFORE YOU DECIDE.\"",
+   "msg": "the section is only text: no picture, icon, mock or effect in it (4 sections like it at this width)",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "section#faq \"STRAIGHT ANSWERS BEFORE YOU DECIDE.\""
+   ]
+  },
+  {
+   "check": "text-only",
+   "where": "main > section.close-scene \"LET'S BUILD YOUR WEBSITE.\"",
+   "msg": "the closing section is only text: no picture, icon, mock or effect in it (4 sections like it at this width)",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "main > section.close-scene \"LET'S BUILD YOUR WEBSITE.\""
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "h2#demos-title \"CONCEPT SITES FOR THREE TRADES.\"",
+   "msg": "\"CONCEPT SITES FOR THREE TRADES.\" names no product, part, place or section (7 headings like it; at most one brand line per page) (and 6 more like it: \"SALON & BEAUTY\", \"COACHING & TUITION\", \"RETAIL & SHOWROOM\", \"THREE WAYS TO START.\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "h2#demos-title \"CONCEPT SITES FOR THREE TRADES.\""
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "h2#promise-title \"SEE IT BEFORE YOU PAY\"",
+   "msg": "h2 headings in 2 sizes, 92.2px (\"YOUR WEBSITE SHOULD MAKE\") to 120px (x1.30)",
+   "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "h2#promise-title \"SEE IT BEFORE YOU PAY\""
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "h3#demo-salon-title \"SALON & BEAUTY\"",
+   "msg": "h3 headings in 2 sizes, 20px (\"Tell us what you need\") to 77.8px (x3.89)",
+   "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "h3#demo-salon-title \"SALON & BEAUTY\""
+   ]
+  },
+  {
+   "check": "tilt",
+   "where": "h2#promise-title > div:nth-of-type(1) > div:nth-of-type(1) \"S\"",
+   "msg": "rotated -2.8° (and 7 more like it: \"E\", \"B\", \"E\", \"R\", ...)",
+   "fix": "set it straight",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "tilt"
+   ],
+   "wheres": [
+    "h2#promise-title > div:nth-of-type(1) > div:nth-of-type(1) \"S\""
+   ]
+  },
+  {
+   "check": "tilt",
+   "where": "h2#promise-title > div:nth-of-type(2) > div:nth-of-type(1) \"I\"",
+   "msg": "rotated 1.6° (and 6 more like it: \"T\", \"F\", \"O\", \"O\", ...)",
+   "fix": "set it straight",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "tilt"
+   ],
+   "wheres": [
+    "h2#promise-title > div:nth-of-type(2) > div:nth-of-type(1) \"I\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "section.bg-void:nth-of-type(3) > div.mx-auto.px-4 > div.mt-8.grid > p.text-base.leading-relaxed \"Customers should understand what you off\"",
+   "msg": "body text in #535b5b on #f8f5ee reads 6.4:1 (needs 7:1); 5 like it, like \"Each one is a working \", \"Fixed prices with no G\", \"Prices cover the websi\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "section.bg-void:nth-of-type(3) > div.mx-auto.px-4 > div.mt-8.grid > p.text-base.leading-relaxed \"Customers should understand what you off\""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) > div.order-2.flex > p.mt-3.text-base \"Courses, batches and fees in one place, \"",
+   "msg": "body text in #f9ece8 on #c43d15 reads 4.52:1 (needs 7:1)",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) > div.order-2.flex > p.mt-3.text-base \"Courses, batches and fees in one place, \""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(3) > div.order-2.flex > p.mt-3.text-base \"A catalogue people can browse at home, w\"",
+   "msg": "body text in #535b5b on #eee8dd reads 5.71:1 (needs 7:1); 5 like it, like \"Your business, what cu\", \"Explore a working demo\", \"Pages, features, conte\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(3) > div.order-2.flex > p.mt-3.text-base \"A catalogue people can browse at home, w\""
+   ]
+  },
+  {
+   "check": "effect-kind",
+   "where": "main > section.relative:nth-of-type(1)",
+   "msg": "a service page (--type) has effect parts: 2 scenes: effects fit tech, gaming and software pages and a product with a technical subject, never a place, shop or service page (house rule)",
+   "fix": "take the effect off: a place, shop or service page leads with its photographs, flat colour and type, no effect and no pattern or glow ground (effects fit tech, gaming and software pages, and a product with a technical subject)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "effect-kind"
+   ],
+   "wheres": [
+    "main > section.relative:nth-of-type(1)"
+   ]
+  },
+  {
+   "check": "section-tile",
+   "where": "section#faq \"STRAIGHT ANSWERS BEFORE YOU DECIDE.\"",
+   "msg": "the section is 1023px tall (1.14 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 11061px) shows 51px of it and 614px of the next section, its heading \"LET'S BUILD YOUR WEBSITE.\" on screen",
+   "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-tile"
+   ],
+   "wheres": [
+    "section#faq \"STRAIGHT ANSWERS BEFORE YOU DECIDE.\""
+   ]
+  },
+  {
+   "check": "empty-area",
+   "where": "section#demos \"CONCEPT SITES FOR THREE TRADES.\"",
+   "msg": "61% of the section is empty: 1568px of empty rows between its content, in its 2573px of rows (WARN over 35%, FAIL over 50%)",
+   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-area"
+   ],
+   "wheres": [
+    "section#demos \"CONCEPT SITES FOR THREE TRADES.\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex:nth-of-type(1) > div.mt-5 > a.btn-volt.inline-flex \"View live concept\"",
+   "msg": "Tab stop 9, a \"View live concept\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex:nth-of-type(1) > div.mt-5 > a.btn-volt.inline-flex \"View live concept\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "article.demo-card-v3.sticky:nth-of-type(2) > div.order-2.flex:nth-of-type(1) > div.mt-5 > a.btn-ivory.inline-flex \"View live concept\"",
+   "msg": "Tab stop 10, a \"View live concept\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "article.demo-card-v3.sticky:nth-of-type(2) > div.order-2.flex:nth-of-type(1) > div.mt-5 > a.btn-ivory.inline-flex \"View live concept\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "article.demo-card-v3.sticky:nth-of-type(3) > div.order-2.flex:nth-of-type(1) > div.mt-5 > a.btn-volt.inline-flex \"View live concept\"",
+   "msg": "Tab stop 11, a \"View live concept\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "article.demo-card-v3.sticky:nth-of-type(3) > div.order-2.flex:nth-of-type(1) > div.mt-5 > a.btn-volt.inline-flex \"View live concept\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "nav.hidden > ol.flex.flex-col > li:nth-of-type(1) > a.rail-row.flex \"Launch 1 page ₹7,999\"",
+   "msg": "Tab stop 12, a \"Launch 1 page ₹7,999\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "nav.hidden > ol.flex.flex-col > li:nth-of-type(1) > a.rail-row.flex \"Launch 1 page ₹7,999\""
+   ]
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a service page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page service --photo) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#demos \"Concept demos · fictional businessesConc\"",
+   "msg": "the section is 2735px tall (3 screens), 935px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#demos \"Concept demos · fictional businessesConc\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#pricing \"PackagesThree ways to start.Fixed prices\"",
+   "msg": "the section is 2426px tall (2.7 screens), 626px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#pricing \"PackagesThree ways to start.Fixed prices\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "main > section.bg-void:nth-of-type(3) \"Your website should make enquiries easy.\"",
+   "msg": "the section is 419px tall (0.5 screens), 481px short of one screen (900px): every section after the hero is one screen or two, 2px either way (and 7 more like it: \"Make your business visib\", \"See it before you payQua\", \"Start hereLet's build yo\") (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main > section.bg-void:nth-of-type(3) \"Your website should make enquiries easy.\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "main > section.close-scene \"Start hereLet's build your website.Tell \"",
+   "msg": "the section starts at 11184px, 384px below the screen grid (12 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main > section.close-scene \"Start hereLet's build your website.Tell \""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#how \"How it worksFour steps. You approve befo\"",
+   "msg": "the section starts at 8636px, 364px above the screen grid (10 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#how \"How it worksFour steps. You approve befo\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "main > section.overflow-hidden.bg-void:nth-of-type(8) \"See it before you payQualified businesse\"",
+   "msg": "the section starts at 9559px, 341px above the screen grid (11 x 900px): sections start on whole screens (and 6 more like it: \"Make your business visib\", \"Concept demos · fictiona\", \"Questions people askStra\") (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main > section.overflow-hidden.bg-void:nth-of-type(8) \"See it before you payQualified businesse\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "main > section.overflow-hidden.bg-void:nth-of-type(2) \"The Launch packageLaunch package price: \"",
+   "msg": "the section's content does not fit it: its lowest content ends 756px below its top, past 690px (the section less 72px of bottom padding) (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main > section.overflow-hidden.bg-void:nth-of-type(2) \"The Launch packageLaunch package price: \""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "footer.bg-ink.text-void \"Business websites with upfront prices fr\"",
+   "msg": "the section's content does not fit it: its lowest content ends 793px below its top, past 761px (the section less 72px of bottom padding) (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "footer.bg-ink.text-void \"Business websites with upfront prices fr\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "main > section.wipe-scene.relative / section#pricing",
+   "msg": "849px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+   "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "main > section.wipe-scene.relative / section#pricing"
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "main > section.wipe-scene.relative \"Make your business visible onlineVisible\"",
+   "msg": "the content fills 29.3% of the section's height (410 of 1395px): 55% or more (40% WARN) (SR-3)",
+   "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "main > section.wipe-scene.relative \"Make your business visible onlineVisible\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "main > section.overflow-hidden.bg-void:nth-of-type(2) > div.mx-auto.px-4 > div.mt-6.flex \"1 page website · 2 working days after re\"",
+   "msg": "a top border across 100% of the container, between the section's content: sections and their parts are told apart by air and ground, not lines (SR-3)",
+   "fix": "take the rule out: sections and their parts are parted by their ground and the air between them",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "main > section.overflow-hidden.bg-void:nth-of-type(2) > div.mx-auto.px-4 > div.mt-6.flex \"1 page website · 2 working days after re\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#how \"How it worksFour steps. You approve befo\"",
+   "msg": "the screen at scroll 8100px (stride 9) shows 364px of section 7 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#how \"How it worksFour steps. You approve befo\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section.bg-void:nth-of-type(3) > div.mx-auto.px-4 > div.mt-8.grid > h2.display \"Your website should make enquiries easy.\"",
+   "msg": "the screen at scroll 1662px (the top of section 3) shows 346px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section.bg-void:nth-of-type(3) > div.mx-auto.px-4 > div.mt-8.grid > h2.display \"Your website should make enquiries easy.\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "h2#promise-title \"See it before you pay\"",
+   "msg": "the screen at scroll 9000px (stride 10) shows 341px of section 8 and the heading of section 8 whole and the content of 2 sections, over 24px each beside section 7: a screen shows one section (another may peek 8px, 24px WARN) (and 9 more like it: scroll 10800px, scroll 9559px, scroll 11184px) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "h2#promise-title \"See it before you pay\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main > section.overflow-hidden.bg-void:nth-of-type(8) \"See it before you payQualified businesse\"",
+   "msg": "the content of section 8 runs 375px from the left and 375px from the right (read from its outermost blocks: no .wrap): the page's container starts at 32px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main > section.overflow-hidden.bg-void:nth-of-type(8) \"See it before you payQualified businesse\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main > section.wipe-scene.relative \"Make your business visible onlineVisible\"",
+   "msg": "the content of section 5 runs 307px from the left and 307px from the right (read from its outermost blocks: no .wrap): the page's container starts at 32px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 9 more like it: \"SiteBlitzLive demosHow i\", \"The Launch packageLaunch\", \"Your website should make\") (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main > section.wipe-scene.relative \"Make your business visible onlineVisible\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "header.fixed.inset-x-0 \"SiteBlitzLive demosHow it worksPricingFA\"",
+   "msg": "a <header> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "header.fixed.inset-x-0 \"SiteBlitzLive demosHow it worksPricingFA\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "footer.bg-ink.text-void \"Business websites with upfront prices fr\"",
+   "msg": "a <footer> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (and 14 more like it: \"Gujarat-based · serving \", main > section.relative:nth-of-type(1) > div.hero-frame.absolute, \"Gujarat-based · serving \") (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "footer.bg-ink.text-void \"Business websites with upfront prices fr\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "h2#promise-title > div:nth-of-type(1) > div:nth-of-type(1) \"S\"",
+   "msg": "\"S\" runs 250-315px, outside the container lines of section 8 at 375-1065px: full width is for background layers and grounds only (and 5 more like it: \"y\", \"e\", \"a\") (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "h2#promise-title > div:nth-of-type(1) > div:nth-of-type(1) \"S\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "article#pkg-launch > p.mt-6.rounded-xl \"Pay ₹4,000 after you approve the design \"",
+   "msg": "2 text blocks start on a left line at x 650, 618px from the container's left: text starts on the container's left, or on one split line (x 615, 732, 849) (also \"Pay ₹9,000 after you approve the\") (and 5 more like it: x 634, x 585, x -60) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "article#pkg-launch > p.mt-6.rounded-xl \"Pay ₹4,000 after you approve the design \""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "h2#promise-title \"See it before you pay\"",
+   "msg": "\"See it before you pay\" is set centred across 1376px, over half the 689px container: text that wide is set left (and 1 more like it: \"Qualified businesses can\") (SR-6)",
+   "fix": "set the text left (text-align: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "h2#promise-title \"See it before you pay\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "article#pkg-launch \"Launch1 pageOne focused page for a profe\"",
+   "msg": "a box over half the container wide runs 585-1408px, not on the container's lines at 32-1408px (and 4 more like it: \"Business3 pagesMost comp\", \"CustomQuotedE-commerce, \", main > section.relative:nth-of-type(1) > div.hero-frame.absolute) (SR-6)",
+   "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "article#pkg-launch \"Launch1 pageOne focused page for a profe\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "article#pkg-launch > ul.mt-6.grid \"✓One responsive page✓Services and busine\"",
+   "msg": "a row of 2 items: its first item starts at 634px, the container's left line at 32px; its last item ends at 1359px, the container's right line at 1408px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "article#pkg-launch > ul.mt-6.grid \"✓One responsive page✓Services and busine\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "article#pkg-business > ul.mt-6.grid \"✓Three agreed pages✓Mobile-first design✓\"",
+   "msg": "a row of 2 items: its first item starts at 634px, the container's left line at 32px; its last item ends at 1359px, the container's right line at 1408px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "article#pkg-business > ul.mt-6.grid \"✓Three agreed pages✓Mobile-first design✓\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "article#pkg-custom > ul.mt-6.grid \"✓Scope agreed in writing first✓Milestone\"",
+   "msg": "a row of 2 items: its first item starts at 634px, the container's left line at 32px; its last item ends at 1359px, the container's right line at 1408px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "article#pkg-custom > ul.mt-6.grid \"✓Scope agreed in writing first✓Milestone\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "h2#promise-title > div:nth-of-type(5) > div:nth-of-type(3) \"y\"",
+   "msg": "\"y\" ends at 1179px, past the container's right line at 1065px (SR-7)",
+   "fix": "end it at the container's right line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "h2#promise-title > div:nth-of-type(5) > div:nth-of-type(3) \"y\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "h2#promise-title > div:nth-of-type(5) > div:nth-of-type(2) \"a\"",
+   "msg": "\"a\" ends at 1113px, past the container's right line at 1065px (SR-7)",
+   "fix": "end it at the container's right line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "h2#promise-title > div:nth-of-type(5) > div:nth-of-type(2) \"a\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "main > section.bg-void:nth-of-type(3) > div.mx-auto.px-4 > div.mt-8.grid \"Your website should make enquiries easy.\"",
+   "msg": "the two columns of the split start 84px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+   "fix": "top-align both columns of the split (align-items: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "main > section.bg-void:nth-of-type(3) > div.mx-auto.px-4 > div.mt-8.grid \"Your website should make enquiries easy.\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#demos > div.mx-auto.px-4 > div.mt-4.grid \"Concept sites for three trades.Each one \"",
+   "msg": "the two columns of the split start 84px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+   "fix": "top-align both columns of the split (align-items: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#demos > div.mx-auto.px-4 > div.mt-4.grid \"Concept sites for three trades.Each one \""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#pricing > div.mx-auto.px-4 > div.mt-4.grid \"Three ways to start.Fixed prices with no\"",
+   "msg": "the two columns of the split start 28px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (and 3 more like it: \"Concept 01 · Rose & Comb\", \"Concept 02 · BrightPath \", \"Concept 03 · Oakline Fur\") (SR-8)",
+   "fix": "top-align both columns of the split (align-items: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#pricing > div.mx-auto.px-4 > div.mt-4.grid \"Three ways to start.Fixed prices with no\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#faq > div.mx-auto.grid \"Questions people askStraight answers bef\"",
+   "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 643, the first split's at 845; its right column starts at x 643, on none of the split lines 615 (k=5), 732 (k=6), 849 (k=7) (SR-8)",
+   "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#faq > div.mx-auto.grid \"Questions people askStraight answers bef\""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "header.fixed.inset-x-0 \"SITE BLITZ WhatsApp\"",
+   "msg": "at the top of the page the fixed bar covers the picture \"img: Shelves of folded printed c\": nothing scrolls it out from under the bar",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    390,
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "header.fixed.inset-x-0 \"SITE BLITZ WhatsApp\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.mx-auto.px-4 > div.mt-8.grid > div.flex.flex-col > a.close-ghost.inline-flex \"Pricing & terms\"",
+   "msg": "starts \"border-bottom-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.mx-auto.px-4 > div.mt-8.grid > div.flex.flex-col > a.close-ghost.inline-flex \"Pricing & terms\""
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "div.mx-auto.px-4 > ol.mt-12.grid > li.step:nth-of-type(1) > p.step-n.display \"01\"",
+   "msg": "the figure \"01\" is set at 52px, larger than the section headings (h2 44px); 3 more like it",
+   "fix": "set figures at the h2 size or under: a stat reads as data, not as the heading",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "div.mx-auto.px-4 > ol.mt-12.grid > li.step:nth-of-type(1) > p.step-n.display \"01\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "main > section.relative:nth-of-type(1) > div.absolute.inset-x-3 > p.kicker \"GUJARAT-BASED · SERVING BUSINESSES ACROS\"",
+   "msg": "left edge at 36px, 20px off the page margin at 16px (75 elements); 3 more in this section off the grid too (h1.display.mt-4 at 36px, p.mt-5.text-base at 36px, p.mt-2.text-sm at 36px)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "main > section.relative:nth-of-type(1) > div.absolute.inset-x-3 > p.kicker \"GUJARAT-BASED · SERVING BUSINESSES ACROS\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "div.mt-8.flex > p:nth-of-type(2) > span:nth-of-type(2) > a.inline-flex.min-h-11 \"Daderot\"",
+   "msg": "left edge at 22.5px, 6.5px off the page margin at 16px (75 elements, like p:nth-of-type(2))",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.mt-8.flex > p:nth-of-type(2) > span:nth-of-type(2) > a.inline-flex.min-h-11 \"Daderot\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#demos / main > section.wipe-scene.relative",
+   "msg": "458px between these sections, +122% against the median 207px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#demos / main > section.wipe-scene.relative"
+   ]
+  },
+  {
+   "check": "empty-area",
+   "where": "main > section.wipe-scene.relative \"Make your business visible online\"",
+   "msg": "70% of the section is empty: 576px above its first content, 256px under its last (p.display.whitespace-nowrap), in its 1182px of rows (WARN over 35%, FAIL over 50%)",
+   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-area"
+   ],
+   "wheres": [
+    "main > section.wipe-scene.relative \"Make your business visible online\""
+   ]
+  },
+  {
+   "check": "nav",
+   "where": "header.fixed.inset-x-0 > div.mx-auto.flex > a.pill.display \"SITE BLITZ\"",
+   "msg": "\"SITE BLITZ\" sits outside the nav bar header.fixed.inset-x-0 > div.mx-auto.flex > nav.pill.hidden (also at 1152, 1024, 896, 768)",
+   "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+   "widths": [
+    1280
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav"
+   ],
+   "wheres": [
+    "header.fixed.inset-x-0 > div.mx-auto.flex > a.pill.display \"SITE BLITZ\""
+   ]
+  },
+  {
+   "check": "nav",
+   "where": "header.fixed.inset-x-0 > div.mx-auto.flex > div.flex.items-center > a.btn-volt.flex \"Chat on WhatsApp\"",
+   "msg": "\"Chat on WhatsApp\" sits outside the nav bar header.fixed.inset-x-0 > div.mx-auto.flex > nav.pill.hidden (also at 1152, 1024, 896, 768)",
+   "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+   "widths": [
+    1280
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav"
+   ],
+   "wheres": [
+    "header.fixed.inset-x-0 > div.mx-auto.flex > div.flex.items-center > a.btn-volt.flex \"Chat on WhatsApp\""
+   ]
+  },
+  {
+   "check": "nav",
+   "where": "header.fixed.inset-x-0 > div.mx-auto.flex > nav.pill.hidden > a.rounded-full.px-4:nth-of-type(1) \"Live demos\"",
+   "msg": "\"Live demos\" sits outside the nav bar header.fixed.inset-x-0 > div.mx-auto.flex > nav.pill.hidden (also at 768)",
+   "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+   "widths": [
+    768
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav"
+   ],
+   "wheres": [
+    "header.fixed.inset-x-0 > div.mx-auto.flex > nav.pill.hidden > a.rounded-full.px-4:nth-of-type(1) \"Live demos\""
+   ]
+  },
+  {
+   "check": "nav",
+   "where": "header.fixed.inset-x-0 > div.mx-auto.flex > nav.pill.hidden > a.rounded-full.px-4:nth-of-type(2) \"How it works\"",
+   "msg": "\"How it works\" sits outside the nav bar header.fixed.inset-x-0 > div.mx-auto.flex > nav.pill.hidden (also at 768)",
+   "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+   "widths": [
+    768
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav"
+   ],
+   "wheres": [
+    "header.fixed.inset-x-0 > div.mx-auto.flex > nav.pill.hidden > a.rounded-full.px-4:nth-of-type(2) \"How it works\""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex > p.kicker \"CONCEPT 01 · ROSE & COMB\"",
+   "msg": "the words \"CONCEPT 01 · ROSE & COMB\" lie over \"CONCEPT 02 · BRIGHTPATH CLASSES\": two lines in one place",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex > p.kicker \"CONCEPT 01 · ROSE & COMB\""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "h3#demo-salon-title \"SALON & BEAUTY\"",
+   "msg": "the words \"SALON & BEAUTY\" lie over \"COACHING & TUITION\": two lines in one place",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "h3#demo-salon-title \"SALON & BEAUTY\""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex > p.mt-3.text-base \"Services with prices, an appointment req\"",
+   "msg": "the words \"Services with prices, an appoint\" lie over \"COACHING & TUITION\": two lines in one place",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex > p.mt-3.text-base \"Services with prices, an appointment req\""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) \"CONCEPT 02 · BRIGHTPATH CLASSES COACHING\"",
+   "msg": "the card div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) lies over the button \"View live concept\" (177x48px of it)",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) \"CONCEPT 02 · BRIGHTPATH CLASSES COACHING\""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(3) \"CONCEPT 03 · OAKLINE FURNISHINGS RETAIL \"",
+   "msg": "the card div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(3) lies over the button \"View live concept\" (192x35px of it)",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "section#demos > div.mx-auto.px-4 > div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(3) \"CONCEPT 03 · OAKLINE FURNISHINGS RETAIL \""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex > div.mt-5 > a.btn-volt.inline-flex \"View live concept\"",
+   "msg": "the words \"View live concept\" lie over \"View live concept\": two lines in one place",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "article.demo-card-v3.sticky:nth-of-type(1) > div.order-2.flex > div.mt-5 > a.btn-volt.inline-flex \"View live concept\""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "h3#demo-coaching-title \"COACHING & TUITION\"",
+   "msg": "the words \"COACHING & TUITION\" lie over \"CONCEPT 03 · OAKLINE FURNISHINGS\": two lines in one place",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "h3#demo-coaching-title \"COACHING & TUITION\""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) > div.order-2.flex > p.mt-3.text-base \"Courses, batches and fees in one place, \"",
+   "msg": "the words \"Courses, batches and fees in one\" lie over \"RETAIL & SHOWROOM\": two lines in one place",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "div.mt-12.flex > article.demo-card-v3.sticky:nth-of-type(2) > div.order-2.flex > p.mt-3.text-base \"Courses, batches and fees in one place, \""
+   ]
+  },
+  {
+   "check": "container",
+   "where": "page",
+   "msg": "no .wrap",
+   "fix": "put the content in one .wrap",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "container"
+   ],
+   "wheres": [
+    "page"
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "credit-wall",
+   "where": "footer.bg-ink.text-void > div.mx-auto.px-4 > div.mt-8.flex > p:nth-of-type(2) \"Photographs (Wikimedia Commons): Ninara,\"",
+   "msg": "the photo credits fill 2 lines in 1 block (5 credits, 121 characters): a wall of credits",
+   "fix": "one short credit line in the footer (or the credits on an imprint page): never a block of names",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "credit-wall"
+   ],
+   "wheres": [
+    "footer.bg-ink.text-void > div.mx-auto.px-4 > div.mt-8.flex > p:nth-of-type(2) \"Photographs (Wikimedia Commons): Ninara,\""
+   ],
+   "reason": "CC BY 2.0 and CC BY-SA licences require author, licence and source for each photograph; five photographs give one short line."
+  },
+  {
+   "check": "effect-kind",
+   "where": "(the page)",
+   "msg": "a service page (--type) moves with the scroll: scroll libraries or timelines (ScrollTrigger, Lenis, ScrollSmoother): effects fit tech, gaming and software pages and a product with a technical subject, never a place, shop or service page (house rule)",
+   "fix": "take the scroll-driven motion off: on a place, shop or service page the page scrolls plainly and the parts sit still",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "effect-kind"
+   ],
+   "wheres": [
+    "(the page)"
+   ],
+   "reason": "The owner explicitly asked (2026-11-10) for heavy scroll-driven motion modelled on an award site; spec docs/spec/redesign-v3-motion.md, reference Horeca Social, approved with 'go'."
+  },
+  {
+   "check": "phone-number",
+   "where": "footer.bg-ink.text-void > div.mx-auto.px-4 > div.grid.gap-12 > div:nth-of-type(1) \"+91 92744 90242\"",
+   "msg": "a phone number in international format: \"+91 92744 90242\"; a visitor can dial it and reach a stranger (and 11 more like it: header.fixed.inset-x-0 > div.mx-auto.flex > div.flex.items-center > a.btn-volt.flex, section.relative:nth-of-type(1) > div.absolute.inset-x-3 > div.mt-6.flex > a.btn-volt.flex, article#pkg-launch > a.mt-8.inline-flex, ...)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "footer.bg-ink.text-void > div.mx-auto.px-4 > div.grid.gap-12 > div:nth-of-type(1) \"+91 92744 90242\""
+   ],
+   "reason": "This is SiteBlitz's own published WhatsApp business number (SITE.phone), the site's only sales channel, not a mock client's contact."
+  }
+ ],
+ "warnCount": 37,
+ "openTold": true
+}

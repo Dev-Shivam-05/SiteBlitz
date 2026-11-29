@@ -1,0 +1,1269 @@
+[
+  {
+    "path": "/",
+    "profile": "B",
+    "n": 7,
+    "fcp": [
+      2940,
+      3400
+    ],
+    "lcp": [
+      3528,
+      3688
+    ],
+    "ready": [
+      4007.7999999523163,
+      4507.5
+    ],
+    "plEnd": 4007.7999999523163,
+    "cls": [
+      0.0004212233479817708,
+      0.04156343526204427
+    ],
+    "tbt": [
+      3350,
+      3463
+    ],
+    "maxTask": 1400,
+    "lcpEl": "h1.display",
+    "kb10s": {
+      "js": 184,
+      "font": 214,
+      "img": 89,
+      "css": 19,
+      "doc": 31,
+      "fetch": 10,
+      "total": 560
+    },
+    "runs": [
+      {
+        "fcp": 2804,
+        "lcp": 3452,
+        "lcpEl": "h1.display",
+        "cls": 0.0004212233479817708,
+        "tbt": 2999,
+        "maxTask": 938,
+        "plEnd": 3867.8000000715256,
+        "ready": 3867.8000000715256,
+        "kb": {
+          "Document": 31,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 184,
+          "Image": 89,
+          "Other": 12,
+          "Fetch": 10,
+          "total": 560
+        }
+      },
+      {
+        "fcp": 2732,
+        "lcp": 3528,
+        "lcpEl": "h1.display",
+        "cls": 0.0004212233479817708,
+        "tbt": 2448,
+        "maxTask": 975,
+        "plEnd": 4507.5,
+        "ready": 4507.5,
+        "kb": {
+          "Document": 31,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 184,
+          "Image": 89,
+          "Other": 12,
+          "Fetch": 10,
+          "total": 560
+        }
+      },
+      {
+        "fcp": 2604,
+        "lcp": 3420,
+        "lcpEl": "h1.display",
+        "cls": 0.0004212233479817708,
+        "tbt": 3463,
+        "maxTask": 1400,
+        "plEnd": 3772.1999999284744,
+        "ready": 3772.1999999284744,
+        "kb": {
+          "Document": 31,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 184,
+          "Image": 89,
+          "Other": 12,
+          "Fetch": 10,
+          "total": 560
+        }
+      },
+      {
+        "fcp": 3400,
+        "lcp": 3400,
+        "lcpEl": "h1.display",
+        "cls": 0.0004212233479817708,
+        "tbt": 2891,
+        "maxTask": 1094,
+        "plEnd": 4007.7999999523163,
+        "ready": 4007.7999999523163,
+        "kb": {
+          "Document": 31,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 184,
+          "Image": 89,
+          "Other": 12,
+          "Fetch": 10,
+          "total": 560
+        }
+      },
+      {
+        "fcp": 2940,
+        "lcp": 3688,
+        "lcpEl": "h1.display",
+        "cls": 0.0004212233479817708,
+        "tbt": 3350,
+        "maxTask": 1353,
+        "plEnd": 3760.5,
+        "ready": 3760.5,
+        "kb": {
+          "Document": 31,
+          "Font": 196,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 184,
+          "Image": 89,
+          "Other": 12,
+          "Fetch": 10,
+          "total": 542
+        }
+      },
+      {
+        "fcp": 2736,
+        "lcp": 3316,
+        "lcpEl": "h1.display",
+        "cls": 0.04156343526204427,
+        "tbt": 3343,
+        "maxTask": 1254,
+        "plEnd": 3950.6999999284744,
+        "ready": 3950.6999999284744,
+        "kb": {
+          "Document": 31,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 184,
+          "Image": 89,
+          "Other": 12,
+          "Fetch": 10,
+          "total": 560
+        }
+      },
+      {
+        "fcp": 2800,
+        "lcp": 3436,
+        "lcpEl": "h1.display",
+        "cls": 0.0004212233479817708,
+        "tbt": 2993,
+        "maxTask": 873,
+        "plEnd": 3545.6999999284744,
+        "ready": 3545.6999999284744,
+        "kb": {
+          "Document": 31,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 184,
+          "Image": 89,
+          "Other": 12,
+          "Fetch": 10,
+          "total": 560
+        }
+      }
+    ]
+  },
+  {
+    "path": "/work",
+    "profile": "B",
+    "n": 7,
+    "fcp": [
+      3288,
+      3336
+    ],
+    "lcp": [
+      3884,
+      4692
+    ],
+    "ready": [
+      4692,
+      4778.5
+    ],
+    "plEnd": 4517.899999976158,
+    "cls": [
+      0,
+      0
+    ],
+    "tbt": [
+      2266,
+      3112
+    ],
+    "maxTask": 1668,
+    "lcpEl": "p.",
+    "kb10s": {
+      "js": 183,
+      "font": 214,
+      "img": 207,
+      "css": 19,
+      "doc": 22,
+      "fetch": 26,
+      "total": 684
+    },
+    "runs": [
+      {
+        "fcp": 3336,
+        "lcp": 3336,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 2266,
+        "maxTask": 1158,
+        "plEnd": 4351.100000023842,
+        "ready": 4351.100000023842,
+        "kb": {
+          "Document": 22,
+          "Font": 196,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 183,
+          "Image": 207,
+          "Other": 12,
+          "Fetch": 26,
+          "total": 666
+        }
+      },
+      {
+        "fcp": 2884,
+        "lcp": 3884,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 3112,
+        "maxTask": 1005,
+        "plEnd": 4778.5,
+        "ready": 4778.5,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 183,
+          "Image": 207,
+          "Other": 12,
+          "Fetch": 26,
+          "total": 684
+        }
+      },
+      {
+        "fcp": 3144,
+        "lcp": 3144,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 1059,
+        "maxTask": 891,
+        "plEnd": 4335.200000047684,
+        "ready": 4335.200000047684,
+        "kb": {
+          "Document": 22,
+          "Font": 196,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 183,
+          "Image": 207,
+          "Fetch": 26,
+          "Other": 12,
+          "total": 666
+        }
+      },
+      {
+        "fcp": 2676,
+        "lcp": 3376,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 1098,
+        "maxTask": 1117,
+        "plEnd": 4373.099999904633,
+        "ready": 4373.099999904633,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 125,
+          "Image": 207,
+          "Other": 12,
+          "Fetch": 9,
+          "total": 609
+        }
+      },
+      {
+        "fcp": 2708,
+        "lcp": 4692,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 1967,
+        "maxTask": 1668,
+        "plEnd": 4517.899999976158,
+        "ready": 4692,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 183,
+          "Image": 207,
+          "Fetch": 26,
+          "Other": 12,
+          "total": 684
+        }
+      },
+      {
+        "fcp": 2992,
+        "lcp": 3828,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 1026,
+        "maxTask": 807,
+        "plEnd": 3791.5,
+        "ready": 3828,
+        "kb": {
+          "Document": 22,
+          "Font": 196,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 183,
+          "Fetch": 26,
+          "Image": 207,
+          "Other": 12,
+          "total": 666
+        }
+      },
+      {
+        "fcp": 3288,
+        "lcp": 3288,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 1647,
+        "maxTask": 1112,
+        "plEnd": 4251.700000047684,
+        "ready": 4251.700000047684,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 183,
+          "Image": 207,
+          "Fetch": 26,
+          "Other": 12,
+          "total": 684
+        }
+      }
+    ]
+  },
+  {
+    "path": "/pricing",
+    "profile": "B",
+    "n": 7,
+    "fcp": [
+      3892,
+      4852
+    ],
+    "lcp": [
+      3892,
+      4852
+    ],
+    "ready": [
+      4159.100000023842,
+      4852
+    ],
+    "plEnd": 4159.100000023842,
+    "cls": [
+      0.00018900661892361115,
+      0.0002541813151041667
+    ],
+    "tbt": [
+      1808,
+      2159
+    ],
+    "maxTask": 2640,
+    "lcpEl": "p.",
+    "kb10s": {
+      "js": 182,
+      "font": 214,
+      "img": 0,
+      "css": 19,
+      "doc": 25,
+      "fetch": 18,
+      "total": 471
+    },
+    "runs": [
+      {
+        "fcp": 2548,
+        "lcp": 3248,
+        "lcpEl": "p.",
+        "cls": 0.00007169216579861112,
+        "tbt": 1808,
+        "maxTask": 1107,
+        "plEnd": 3855.3000000715256,
+        "ready": 3855.3000000715256,
+        "kb": {
+          "Document": 25,
+          "Font": 196,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 182,
+          "Other": 12,
+          "Fetch": 18,
+          "total": 453
+        }
+      },
+      {
+        "fcp": 3804,
+        "lcp": 3804,
+        "lcpEl": "p.",
+        "cls": 0.00007169216579861112,
+        "tbt": 1620,
+        "maxTask": 1602,
+        "plEnd": 4072.8000000715256,
+        "ready": 4072.8000000715256,
+        "kb": {
+          "Document": 25,
+          "Font": 214,
+          "Manifest": 1,
+          "Stylesheet": 19,
+          "Script": 182,
+          "Other": 12,
+          "Fetch": 18,
+          "total": 471
+        }
+      },
+      {
+        "fcp": 2504,
+        "lcp": 3788,
+        "lcpEl": "p.",
+        "cls": 0.00018900661892361115,
+        "tbt": 2159,
+        "maxTask": 1235,
+        "plEnd": 3717.399999976158,
+        "ready": 3788,
+        "kb": {
+          "Document": 25,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 182,
+          "Other": 12,
+          "Fetch": 18,
+          "total": 471
+        }
+      },
+      {
+        "fcp": 2904,
+        "lcp": 2904,
+        "lcpEl": "p.",
+        "cls": 0.0002541813151041667,
+        "tbt": 1568,
+        "maxTask": 1004,
+        "plEnd": 4159.100000023842,
+        "ready": 4159.100000023842,
+        "kb": {
+          "Document": 25,
+          "Font": 196,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 182,
+          "Other": 12,
+          "Fetch": 18,
+          "total": 453
+        }
+      },
+      {
+        "fcp": 4852,
+        "lcp": 4852,
+        "lcpEl": "p.",
+        "cls": 0.00007169216579861112,
+        "tbt": 274,
+        "maxTask": 2640,
+        "plEnd": 4815,
+        "ready": 4852,
+        "kb": {
+          "Document": 25,
+          "Font": 214,
+          "Manifest": 1,
+          "Stylesheet": 19,
+          "Script": 182,
+          "Other": 12,
+          "Fetch": 18,
+          "total": 471
+        }
+      },
+      {
+        "fcp": 3892,
+        "lcp": 3892,
+        "lcpEl": "p.",
+        "cls": 0.00007169216579861112,
+        "tbt": 1329,
+        "maxTask": 1793,
+        "plEnd": 3996.2000000476837,
+        "ready": 3996.2000000476837,
+        "kb": {
+          "Document": 25,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 182,
+          "Other": 12,
+          "Fetch": 18,
+          "total": 471
+        }
+      },
+      {
+        "fcp": 3584,
+        "lcp": 3584,
+        "lcpEl": "p.",
+        "cls": 0.00014338433159722224,
+        "tbt": 1533,
+        "maxTask": 1402,
+        "plEnd": 4081.2000000476837,
+        "ready": 4081.2000000476837,
+        "kb": {
+          "Document": 25,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 182,
+          "Other": 12,
+          "Fetch": 18,
+          "total": 471
+        }
+      }
+    ]
+  },
+  {
+    "path": "/services/business-websites",
+    "profile": "B",
+    "n": 7,
+    "fcp": [
+      3080,
+      4236
+    ],
+    "lcp": [
+      4148,
+      4236
+    ],
+    "ready": [
+      4148,
+      4354.800000071526
+    ],
+    "plEnd": 4016.600000023842,
+    "cls": [
+      0.0006101508246527778,
+      0.0006101508246527778
+    ],
+    "tbt": [
+      1885,
+      1913
+    ],
+    "maxTask": 2055,
+    "lcpEl": "p.",
+    "kb10s": {
+      "js": 188,
+      "font": 214,
+      "img": 0,
+      "css": 19,
+      "doc": 22,
+      "fetch": 45,
+      "total": 501
+    },
+    "runs": [
+      {
+        "fcp": 3080,
+        "lcp": 3080,
+        "lcpEl": "p.",
+        "cls": 0.0006101508246527778,
+        "tbt": 1800,
+        "maxTask": 1120,
+        "plEnd": 3759.6999999284744,
+        "ready": 3759.6999999284744,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 188,
+          "Other": 12,
+          "Fetch": 45,
+          "total": 501
+        }
+      },
+      {
+        "fcp": 2844,
+        "lcp": 2844,
+        "lcpEl": "p.",
+        "cls": 0.0006101508246527778,
+        "tbt": 1602,
+        "maxTask": 913,
+        "plEnd": 3561,
+        "ready": 3561,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 188,
+          "Other": 12,
+          "Fetch": 45,
+          "total": 501
+        }
+      },
+      {
+        "fcp": 2364,
+        "lcp": 4016,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 1913,
+        "maxTask": 1470,
+        "plEnd": 3930.4000000953674,
+        "ready": 4016,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 188,
+          "Other": 12,
+          "Fetch": 45,
+          "total": 501
+        }
+      },
+      {
+        "fcp": 2924,
+        "lcp": 2924,
+        "lcpEl": "p.",
+        "cls": 0.0006101508246527778,
+        "tbt": 1709,
+        "maxTask": 1113,
+        "plEnd": 3771.100000023842,
+        "ready": 3771.100000023842,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 188,
+          "Other": 12,
+          "Fetch": 45,
+          "total": 501
+        }
+      },
+      {
+        "fcp": 4236,
+        "lcp": 4236,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 1767,
+        "maxTask": 2055,
+        "plEnd": 4354.800000071526,
+        "ready": 4354.800000071526,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 188,
+          "Other": 12,
+          "Fetch": 45,
+          "total": 501
+        }
+      },
+      {
+        "fcp": 3016,
+        "lcp": 4148,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 1754,
+        "maxTask": 1063,
+        "plEnd": 4016.600000023842,
+        "ready": 4148,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 188,
+          "Other": 12,
+          "Fetch": 45,
+          "total": 501
+        }
+      },
+      {
+        "fcp": 2316,
+        "lcp": 3216,
+        "lcpEl": "p.",
+        "cls": 0.0005350553385416666,
+        "tbt": 1885,
+        "maxTask": 968,
+        "plEnd": 3598.2000000476837,
+        "ready": 3598.2000000476837,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 188,
+          "Other": 12,
+          "Fetch": 45,
+          "total": 501
+        }
+      }
+    ]
+  },
+  {
+    "path": "/blog/what-a-small-business-website-must-have-2026",
+    "profile": "B",
+    "n": 7,
+    "fcp": [
+      3548,
+      3632
+    ],
+    "lcp": [
+      3840,
+      4028
+    ],
+    "ready": [
+      4380.899999976158,
+      4435.700000047684
+    ],
+    "plEnd": 4380.899999976158,
+    "cls": [
+      0,
+      0
+    ],
+    "tbt": [
+      1533,
+      1616
+    ],
+    "maxTask": 1407,
+    "lcpEl": "p.my-4",
+    "kb10s": {
+      "js": 185,
+      "font": 214,
+      "img": 0,
+      "css": 19,
+      "doc": 22,
+      "fetch": 27,
+      "total": 480
+    },
+    "runs": [
+      {
+        "fcp": 2644,
+        "lcp": 4028,
+        "lcpEl": "p.my-4",
+        "cls": 0,
+        "tbt": 1533,
+        "maxTask": 1343,
+        "plEnd": 3865,
+        "ready": 4028,
+        "kb": {
+          "Document": 22,
+          "Font": 196,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 185,
+          "Other": 12,
+          "Fetch": 27,
+          "total": 462
+        }
+      },
+      {
+        "fcp": 3632,
+        "lcp": 3632,
+        "lcpEl": "p.my-4",
+        "cls": 0,
+        "tbt": 1349,
+        "maxTask": 1407,
+        "plEnd": 3909.7999999523163,
+        "ready": 3909.7999999523163,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 185,
+          "Other": 12,
+          "Fetch": 27,
+          "total": 480
+        }
+      },
+      {
+        "fcp": 3548,
+        "lcp": 3548,
+        "lcpEl": "p.my-4",
+        "cls": 0,
+        "tbt": 1381,
+        "maxTask": 1334,
+        "plEnd": 4380.899999976158,
+        "ready": 4380.899999976158,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 185,
+          "Other": 12,
+          "Fetch": 27,
+          "total": 480
+        }
+      },
+      {
+        "fcp": 2500,
+        "lcp": 3452,
+        "lcpEl": "p.my-4",
+        "cls": 0,
+        "tbt": 1616,
+        "maxTask": 999,
+        "plEnd": 3992.9000000953674,
+        "ready": 3992.9000000953674,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 185,
+          "Other": 12,
+          "Fetch": 27,
+          "total": 480
+        }
+      },
+      {
+        "fcp": 3184,
+        "lcp": 3184,
+        "lcpEl": "p.my-4",
+        "cls": 0,
+        "tbt": 1258,
+        "maxTask": 963,
+        "plEnd": 4435.700000047684,
+        "ready": 4435.700000047684,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 185,
+          "Other": 12,
+          "Fetch": 27,
+          "total": 480
+        }
+      },
+      {
+        "fcp": 2492,
+        "lcp": 3840,
+        "lcpEl": "p.my-4",
+        "cls": 0,
+        "tbt": 1520,
+        "maxTask": 1320,
+        "plEnd": 3781.4000000953674,
+        "ready": 3840,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 185,
+          "Other": 12,
+          "Fetch": 27,
+          "total": 480
+        }
+      },
+      {
+        "fcp": 2408,
+        "lcp": 3740,
+        "lcpEl": "p.my-4",
+        "cls": 0,
+        "tbt": 1403,
+        "maxTask": 1313,
+        "plEnd": 3658.5,
+        "ready": 3740,
+        "kb": {
+          "Document": 22,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 185,
+          "Other": 12,
+          "Fetch": 27,
+          "total": 480
+        }
+      }
+    ]
+  },
+  {
+    "path": "/research/gujarat-business-websites-2026",
+    "profile": "B",
+    "n": 7,
+    "fcp": [
+      4164,
+      4668
+    ],
+    "lcp": [
+      4476,
+      4668
+    ],
+    "ready": [
+      5089.5,
+      5150.100000023842
+    ],
+    "plEnd": 5089.5,
+    "cls": [
+      0,
+      0
+    ],
+    "tbt": [
+      2797,
+      2909
+    ],
+    "maxTask": 1546,
+    "lcpEl": "p.",
+    "kb10s": {
+      "js": 182,
+      "font": 214,
+      "img": 0,
+      "css": 19,
+      "doc": 51,
+      "fetch": 26,
+      "total": 487
+    },
+    "runs": [
+      {
+        "fcp": 3628,
+        "lcp": 4476,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 2471,
+        "maxTask": 1154,
+        "plEnd": 4590.700000047684,
+        "ready": 4590.700000047684,
+        "kb": {
+          "Document": 51,
+          "Font": 196,
+          "Manifest": 1,
+          "Script": 150,
+          "Stylesheet": 19,
+          "Other": 12,
+          "Fetch": 26,
+          "total": 455
+        }
+      },
+      {
+        "fcp": 3104,
+        "lcp": 3104,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 1933,
+        "maxTask": 1097,
+        "plEnd": 3346.2000000476837,
+        "ready": 3346.2000000476837,
+        "kb": {
+          "Document": 51,
+          "Font": 196,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 182,
+          "Other": 12,
+          "Fetch": 26,
+          "total": 487
+        }
+      },
+      {
+        "fcp": 4164,
+        "lcp": 4164,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 2378,
+        "maxTask": 1188,
+        "plEnd": 5089.5,
+        "ready": 5089.5,
+        "kb": {
+          "Document": 51,
+          "Font": 214,
+          "Manifest": 1,
+          "Script": 130,
+          "Stylesheet": 19,
+          "Other": 12,
+          "Fetch": 26,
+          "total": 453
+        }
+      },
+      {
+        "fcp": 3896,
+        "lcp": 3896,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 2588,
+        "maxTask": 1079,
+        "plEnd": 4398.900000095367,
+        "ready": 4398.900000095367,
+        "kb": {
+          "Document": 51,
+          "Font": 214,
+          "Manifest": 1,
+          "Script": 182,
+          "Stylesheet": 19,
+          "Other": 12,
+          "Fetch": 26,
+          "total": 505
+        }
+      },
+      {
+        "fcp": 3268,
+        "lcp": 3268,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 2909,
+        "maxTask": 1213,
+        "plEnd": 3498.2000000476837,
+        "ready": 3498.2000000476837,
+        "kb": {
+          "Document": 51,
+          "Font": 196,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 182,
+          "Other": 12,
+          "Fetch": 26,
+          "total": 487
+        }
+      },
+      {
+        "fcp": 2776,
+        "lcp": 2776,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 2797,
+        "maxTask": 1178,
+        "plEnd": 3314.3000000715256,
+        "ready": 3314.3000000715256,
+        "kb": {
+          "Document": 51,
+          "Font": 196,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 182,
+          "Other": 12,
+          "Fetch": 26,
+          "total": 487
+        }
+      },
+      {
+        "fcp": 4668,
+        "lcp": 4668,
+        "lcpEl": "p.",
+        "cls": 0,
+        "tbt": 2428,
+        "maxTask": 1546,
+        "plEnd": 5150.100000023842,
+        "ready": 5150.100000023842,
+        "kb": {
+          "Document": 51,
+          "Font": 214,
+          "Manifest": 1,
+          "Script": 130,
+          "Stylesheet": 19,
+          "Other": 12,
+          "Fetch": 9,
+          "total": 436
+        }
+      }
+    ]
+  },
+  {
+    "path": "/contact",
+    "profile": "B",
+    "n": 7,
+    "fcp": [
+      3236,
+      3568
+    ],
+    "lcp": [
+      3568,
+      4152
+    ],
+    "ready": [
+      3666.8000000715256,
+      4152
+    ],
+    "plEnd": 3666.8000000715256,
+    "cls": [
+      0.0005711794704861111,
+      0.0005711794704861111
+    ],
+    "tbt": [
+      1933,
+      1993
+    ],
+    "maxTask": 1419,
+    "lcpEl": "p.",
+    "kb10s": {
+      "js": 185,
+      "font": 214,
+      "img": 0,
+      "css": 19,
+      "doc": 14,
+      "fetch": 18,
+      "total": 463
+    },
+    "runs": [
+      {
+        "fcp": 2448,
+        "lcp": 3200,
+        "lcpEl": "p.",
+        "cls": 0.0005711794704861111,
+        "tbt": 1364,
+        "maxTask": 937,
+        "plEnd": 3305.8000000715256,
+        "ready": 3305.8000000715256,
+        "kb": {
+          "Document": 14,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 185,
+          "Other": 12,
+          "Fetch": 18,
+          "total": 463
+        }
+      },
+      {
+        "fcp": 2640,
+        "lcp": 2640,
+        "lcpEl": "p.",
+        "cls": 0.0005711794704861111,
+        "tbt": 1750,
+        "maxTask": 1151,
+        "plEnd": 3206,
+        "ready": 3206,
+        "kb": {
+          "Document": 14,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 185,
+          "Other": 12,
+          "Fetch": 18,
+          "total": 463
+        }
+      },
+      {
+        "fcp": 3064,
+        "lcp": 3064,
+        "lcpEl": "p.",
+        "cls": 0.0005711794704861111,
+        "tbt": 1793,
+        "maxTask": 1162,
+        "plEnd": 3304.2999999523163,
+        "ready": 3304.2999999523163,
+        "kb": {
+          "Document": 14,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 185,
+          "Other": 12,
+          "Fetch": 18,
+          "total": 463
+        }
+      },
+      {
+        "fcp": 3236,
+        "lcp": 3236,
+        "lcpEl": "p.",
+        "cls": 0.0005711794704861111,
+        "tbt": 1720,
+        "maxTask": 1045,
+        "plEnd": 3666.8000000715256,
+        "ready": 3666.8000000715256,
+        "kb": {
+          "Document": 14,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 185,
+          "Other": 12,
+          "Fetch": 18,
+          "total": 463
+        }
+      },
+      {
+        "fcp": 2720,
+        "lcp": 3300,
+        "lcpEl": "p.",
+        "cls": 0.0005711794704861111,
+        "tbt": 1933,
+        "maxTask": 1318,
+        "plEnd": 3623.600000023842,
+        "ready": 3623.600000023842,
+        "kb": {
+          "Document": 14,
+          "Font": 196,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 185,
+          "Other": 12,
+          "Fetch": 18,
+          "total": 445
+        }
+      },
+      {
+        "fcp": 2736,
+        "lcp": 4152,
+        "lcpEl": "p.",
+        "cls": 0.0005711794704861111,
+        "tbt": 1993,
+        "maxTask": 1286,
+        "plEnd": 4033.100000023842,
+        "ready": 4152,
+        "kb": {
+          "Document": 14,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 185,
+          "Other": 12,
+          "Fetch": 18,
+          "total": 463
+        }
+      },
+      {
+        "fcp": 3568,
+        "lcp": 3568,
+        "lcpEl": "p.",
+        "cls": 0.0005711794704861111,
+        "tbt": 1787,
+        "maxTask": 1419,
+        "plEnd": 3510.7999999523163,
+        "ready": 3568,
+        "kb": {
+          "Document": 14,
+          "Font": 214,
+          "Stylesheet": 19,
+          "Manifest": 1,
+          "Script": 185,
+          "Other": 12,
+          "Fetch": 18,
+          "total": 463
+        }
+      }
+    ]
+  }
+]
