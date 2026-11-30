@@ -1,0 +1,13 @@
+Thinking-on timings, qwen3.8:27b, 2026-11-30 (full run stopped after 12 cases; ar-ae, trust, vision-card re-run separately -> results-think.json)
+gu-script     10501 ms  ok
+gu-roman      16056 ms  ok
+hi-script     48913 ms  ok
+hinglish      24950 ms  ok
+en-in         12895 ms  ok
+mr            16686 ms  ok
+ta            14048 ms  ok
+bn            12747 ms  ok
+ar-ae          8066 ms  ok
+es-mx         11519 ms  ok
+pt-br         20237 ms  ok
+id            10023 ms  ok

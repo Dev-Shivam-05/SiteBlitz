@@ -18,6 +18,9 @@ person and guide them. Evidence for every number below: `model-lab/` (results, r
 - Speed: median 3.6 s per reply, card photo 5.2 s (first call after idle: 18.8 s).
 - A first run without the "working days" / "use what they told you" rules said "2 din" twice and ignored the name in the
   memory case; one prompt change fixed both, which shows the facts must not depend on the prompt alone.
+- Thinking on (same prompt): the three problem cases re-run (Arabic, trust, card) were all correct - no re-ask, refund
+  condition kept, card details used. Cost: 15 timed replies with thinking took 8.1-48.9 s, median 12.9 s
+  (`model-lab/results-think.json` holds the 3 re-runs; the 12 others are in the stopped run's log only).
 
 ## Decision table
 
@@ -30,7 +33,7 @@ person and guide them. Evidence for every number below: `model-lab/` (results, r
 | 5 | The moment no one else gives | The person sends business name + city, or a photo of the shop board / visiting card / Instagram page. Sitara reads it, the code builds a preview of their own homepage and sends its screenshot in the same chat. Target 10 minutes; the founders approve the first 20 previews before they go out. | Lab: card read correctly (name, services, area, hours) |
 | 6 | Memory card per person | Fields: name, business name, business type, area, city, country, language + script, services, wants, worry, stage, next step, consent, source. Every reply uses at least one fact the person gave; Sitara never asks for a field already filled (code check on a new `asks_for` output). | Lab problems 2 and 4 were re-asks |
 | 7 | Facts as tokens | The model writes `{LAUNCH_PRICE}`, `{LAUNCH_SPLIT}`, `{LAUNCH_DELIVERY}`, `{BUSINESS_PRICE}`, `{BUSINESS_SPLIT}`, `{BUSINESS_DELIVERY}`, `{REFUND_RULE}`, `{DEMO_LINK}`, `{REFUNDS_LINK}`; code fills each from `offer.ts` with a reviewed translation. A raw number in a reply that is not in a token fails the check. | Lab problem 3 (refund condition dropped); first-run "2 din" |
-| 8 | Brain in the middle | `qwen3.8:27b` on the temporary server, thinking off, JSON-schema output, temperature 0.4. Behind one adapter so the model is one setting (Claude or another provider when the server goes away). | Median 3.6 s; free while it lasts |
+| 8 | Brain in the middle | `qwen3.8:27b` on the temporary server, **thinking on** with a 25 s cap (past the cap: the same request with thinking off, about 4 s), JSON-schema output, temperature 0.4, WhatsApp "typing" shown while it works. Behind one adapter so the model is one setting (Claude or another provider when the server goes away). | Thinking fixed all 3 re-run problems; median 12.9 s vs 3.6 s; free while it lasts |
 | 9 | When the brain is down | No answer in 20 s or a failed check twice: send the reviewed fixed reply for that intent in the person's language, alert the founders on Telegram. | Server is a single workstation |
 | 10 | Local truth from SiteBlitz data (phase 2) | Count line for the person's city + category from `E:\SiteBlitz-World-Business-Data`, counts only, worded as "URL retained after filtering" allows ("in our data, X of Y salons in Vadodara list a website link"). Never a business name. | Project research rule; works for any country in the dataset |
 | 11 | Voice notes | Until a speech model runs on the server: "Voice note mila; ek line likh denge?" in their language. After: transcribe, understand, reply in text. | The server has no speech model (`/api/tags`: one model) |
@@ -47,7 +50,7 @@ Telegram side, the data count line.
 - [ ] All 18 lab messages: correct script, 0 numbers outside tokens, 0 rupee prices outside India, STOP detected, trick price refused.
 - [ ] 0 replies ask for a field already in the memory card (18-message set + 5 new multi-turn cases).
 - [ ] The memory card shows every field the person gave, after each message.
-- [ ] Median reply time at most 6 s; the fallback reply appears at most 25 s after a message when the server is stopped.
+- [ ] Median reply time at most 15 s, slowest at most 35 s; the fallback reply appears at most 25 s after a message when the server is stopped.
 - [ ] Opens on a phone on the same Wi-Fi; screenshots at 390 and 1280 px of: first message, photo message, memory card, fallback.
 
 ## Risks (said once)

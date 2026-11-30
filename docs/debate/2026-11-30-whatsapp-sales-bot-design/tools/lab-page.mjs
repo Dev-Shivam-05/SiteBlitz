@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 const lab = join(dirname(fileURLToPath(import.meta.url)), "..", "model-lab");
 const src = process.argv[2] || "results.json";
 const data = JSON.parse(readFileSync(join(lab, src), "utf8"));
+const thinkFile = join(lab, "results-think.json");
+const thought = existsSync(thinkFile) ? Object.fromEntries(JSON.parse(readFileSync(thinkFile, "utf8")).results.map((t) => [t.id, t])) : {};
 const review = existsSync(join(lab, "review.json")) ? JSON.parse(readFileSync(join(lab, "review.json"), "utf8")) : {};
 
 const LABEL = {
@@ -52,9 +54,9 @@ const cards = R.map((r) => {
   return `<article class="card">
   <div class="top"><b>${esc(LABEL[r.id] || r.id)}</b><span class="place">${PLACE[r.flag] || r.flag}</span><span class="time">⏱ ${(r.ms / 1000).toFixed(1)} s</span></div>
   <div class="chat">${hist}${r.image ? `<div class="m in"><img src="${esc(r.image)}" alt="visiting card photo"></div>` : ""}<div class="m in" dir="auto">${esc(r.text)}</div>
-    <div class="m out" dir="auto">${links(o.reply || "—")}</div></div>
+    <div class="m out" dir="auto">${links(o.reply || "—")}</div>${thought[r.id] ? `<div class="alt">Soch kar (thinking on) · ⏱ ${(thought[r.id].ms / 1000).toFixed(1)} s</div><div class="m out" dir="auto">${links(thought[r.id].out?.reply || "—")}</div>` : ""}</div>
   <div class="und"><span class="lab">Samjha</span>${chips}${intents}${o.needs_human ? '<span class="int team">team ko bhejo</span>' : ""}</div>
-  <div class="chk ${problems.length ? "bad" : "ok"}">${problems.length ? "⚠ " + problems.map(esc).join(" · ") : "✓ check pass"}</div>
+  <div class="chk ${problems.length ? "bad" : "ok"}">${problems.length ? "⚠ " + problems.map(esc).join(" · ") : "✓ check pass"}</div>${thought[r.id] && !thought[r.id].issues.length ? '<div class="chk ok">✓ soch kar: theek</div>' : ""}
 </article>`;
 }).join("\n");
 
@@ -79,6 +81,7 @@ const html = `<!doctype html>
 .chip{font-size:12.5px;background:#f2f0ea;border-radius:7px;padding:2px 7px}.int{font-size:11.5px;font-weight:750;background:var(--bluebg);color:var(--blue);border-radius:99px;padding:2px 8px}
 .int.stop{background:var(--badbg);color:var(--bad)}.int.team{background:#fdf0da;color:#8a5200}
 .chk{font-size:13px;font-weight:700;border-radius:8px;padding:5px 9px}.chk.ok{background:var(--okbg);color:var(--ok)}.chk.bad{background:var(--badbg);color:var(--bad)}
+.alt{align-self:flex-end;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#17804a;margin-top:4px}
 .foot{margin-top:26px;color:var(--muted);font-size:13px}
 </style></head><body><div class="wrap">
 <h1>AI beech mein: kya samjha, kya bola</h1>
