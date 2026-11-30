@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SiteBlitz WhatsApp bot - poora flow ek nazar mein</title>
+<style>
+  :root {
+    --bg: #f5f4ef; --card: #fff; --ink: #15171b; --muted: #5d636e; --line: #dcd9cf;
+    --owner: #2456d6; --owner-bg: #e8eefc;
+    --bot: #17804a; --bot-bg: #e4f4ea;
+    --you: #b56a00; --you-bg: #fdf0da;
+    --stop: #c0362c; --stop-bg: #fbe9e7;
+    --pay: #6b3fc7; --pay-bg: #efe8fc;
+    --wa-out: #dcf8c6; --wa-bg: #e9e2d8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, Arial, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 26px 18px 70px; }
+  h1 { font-size: clamp(26px, 4.6vw, 42px); line-height: 1.08; margin: 0 0 6px; letter-spacing: -.02em; }
+  h2 { font-size: clamp(21px, 3vw, 28px); line-height: 1.15; margin: 58px 0 14px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .small { font-size: 13px; color: var(--muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+  .t-owner { background: var(--owner-bg); color: var(--owner); }
+  .t-bot { background: var(--bot-bg); color: var(--bot); }
+  .t-you { background: var(--you-bg); color: var(--you); }
+  .t-stop { background: var(--stop-bg); color: var(--stop); }
+  .t-pay { background: var(--pay-bg); color: var(--pay); }
+
+  /* ---------- main spine ---------- */
+  .spine { list-style: none; margin: 0; padding: 0; position: relative; }
+  .spine::before { content: ""; position: absolute; left: 21px; top: 10px; bottom: 10px; width: 4px; background: var(--bot); border-radius: 4px; opacity: .25; }
+  .step { display: grid; grid-template-columns: 46px minmax(0, 1fr) minmax(0, 340px); gap: 14px 18px; padding: 0 0 22px; position: relative; }
+  .dot { width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 18px; display: grid; place-items: center; position: relative; z-index: 1; }
+  .dot.pay { background: var(--pay); }
+  .dot.end { background: var(--bot); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px 14px; }
+  .head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .ic { font-size: 26px; line-height: 1; }
+  .head b { font-size: 19px; }
+  .who { margin-left: auto; }
+
+  .chat { background: var(--wa-bg); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 7px; }
+  .m { max-width: 88%; padding: 7px 10px; border-radius: 10px; font-size: 14px; line-height: 1.38; box-shadow: 0 1px 1px rgba(0,0,0,.07); }
+  .m.o { background: var(--wa-out); align-self: flex-end; border-top-right-radius: 2px; }
+  .m.b { background: #fff; align-self: flex-start; border-top-left-radius: 2px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .btns span { flex: 1 1 auto; text-align: center; background: #f1f6ff; color: var(--owner); border-radius: 7px; padding: 5px 7px; font-size: 12.5px; font-weight: 650; white-space: nowrap; }
+  .shot { display: block; background: linear-gradient(135deg, #3b2140, #17131a 70%); color: #fff; border-radius: 8px; padding: 10px; margin-bottom: 6px; font-size: 12px; }
+  .shot small { display: block; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: #e7b7c7; }
+  .shot strong { display: block; font-size: 16px; margin: 2px 0 6px; }
+  .shot i { font-style: normal; display: inline-block; background: #25a05f; border-radius: 99px; padding: 2px 8px; font-size: 10px; font-weight: 700; }
+  .payc { background: #fff; border: 1px solid #d9cdf3; border-radius: 8px; padding: 7px 9px; margin-top: 6px; font-size: 12.5px; }
+  .payc strong { display: block; font-size: 18px; color: var(--pay); }
+  .link { color: #1a57c9; text-decoration: underline; }
+
+  .exits { display: flex; flex-direction: column; gap: 8px; align-self: start; padding-top: 6px; }
+  .x { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; background: var(--card); border: 1px dashed #b9b5a8; border-radius: 12px; padding: 8px 10px; font-size: 13.5px; line-height: 1.35; position: relative; }
+  .x::before { content: ""; position: absolute; left: -19px; top: 18px; width: 18px; border-top: 2px dashed #b9b5a8; }
+  .x .xi { font-size: 18px; line-height: 1.2; }
+  .x b { display: block; font-size: 13.5px; }
+  .x.stop { border-color: #e3a49c; background: #fff8f7; }
+  .x.you { border-color: #e2bf86; background: #fffaf0; }
+  .x.pay { border-color: #c9b6ee; background: #faf7ff; }
+
+  /* ---------- generic blocks ---------- */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  .box h3 { margin: 0 0 8px; font-size: 18px; display: flex; gap: 8px; align-items: center; }
+
+  /* handoff chain */
+  .chain { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; align-items: stretch; }
+  .ch { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: center; position: relative; margin-right: 22px; }
+  .ch:last-child { margin-right: 0; }
+  .ch::after { content: "\2192"; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--muted); }
+  .ch:last-child::after { content: none; }
+  .ch .big { font-size: 30px; line-height: 1; display: block; margin-bottom: 6px; }
+  .ch b { display: block; font-size: 14.5px; line-height: 1.25; }
+  .ch span.small { display: block; margin-top: 4px; }
+  .trig { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 4px; }
+  .trig span { font-size: 12px; background: var(--you-bg); color: var(--you); border-radius: 99px; padding: 2px 8px; font-weight: 650; }
+
+  /* intent table */
+  .intent { display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1.3fr); gap: 8px 6px; align-items: center; }
+  .says { display: flex; flex-wrap: wrap; gap: 5px; }
+  .says span { background: var(--wa-out); border-radius: 8px; padding: 4px 9px; font-size: 13.5px; }
+  .arrow { text-align: center; color: var(--muted); font-size: 18px; }
+  .does { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--bot); border-radius: 10px; padding: 7px 10px; font-size: 14px; }
+  .does.you { border-left-color: var(--you); }
+  .does.stop { border-left-color: var(--stop); }
+  .does.pay { border-left-color: var(--pay); }
+  .row-sep { grid-column: 1 / -1; border-top: 1px solid #ebe8df; }
+
+  /* never list */
+  .never { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .nv { background: #fff8f7; border: 1px solid #efc9c3; border-radius: 12px; padding: 10px 12px; font-size: 14px; display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: start; }
+  .nv .xi { font-size: 20px; line-height: 1.1; }
+
+  /* pipeline */
+  .pipe { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pp { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 14px; font-weight: 650; }
+  .pp small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .pp.ai { border-color: #c9b6ee; background: #faf7ff; }
+  .pp.rule { border-color: #a9d8bb; background: #f4fbf6; }
+  .pa { color: var(--muted); font-size: 18px; }
+
+  /* labels board */
+  .labels { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lb { display: inline-flex; align-items: center; gap: 7px; background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 5px 12px 5px 8px; font-size: 14px; font-weight: 650; }
+  .lb i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+  .cols-days .box ul { margin: 6px 0 0 18px; padding: 0; }
+  .cols-days .box li { margin: 4px 0; font-size: 14.5px; }
+  code { background: #ecebe5; border-radius: 5px; padding: 1px 5px; font-size: 13px; }
+
+  /* bar tiles */
+  .bar4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+  .bt { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .bt b { display: block; font-size: 26px; line-height: 1.1; color: var(--bot); }
+  .bt span { font-size: 13.5px; color: var(--muted); }
+
+  /* personal vs template */
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .vs .side { background: var(--wa-bg); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 7px; }
+  .vs .lbl { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 4px; }
+  .vs .meh .lbl { color: #7a7f88; }
+  .vs .wow .lbl { color: var(--bot); }
+  .vs .meh .m.b { opacity: .8; }
+  .vs .wow { outline: 2px solid #a9d8bb; }
+  .vs-q { font-weight: 700; margin: 18px 0 8px; font-size: 15px; }
+
+  /* telegram mock */
+  .tg { background: #0e1621; border-radius: 22px; padding: 10px; max-width: 360px; }
+  .tg .tbar { color: #fff; font-weight: 650; font-size: 14px; padding: 6px 8px 10px; }
+  .tg .tbar small { display: block; font-weight: 400; color: #8ea2b6; font-size: 11.5px; }
+  .tg .tm { max-width: 88%; padding: 7px 10px; border-radius: 10px; font-size: 13.5px; line-height: 1.4; margin-bottom: 7px; }
+  .tg .tm.me { background: #2b5278; color: #fff; margin-left: auto; }
+  .tg .tm.bot { background: #182533; color: #e6edf3; }
+  .tg .tbtn { display: inline-block; background: #2b5278; color: #fff; border-radius: 7px; padding: 3px 9px; font-size: 12px; margin-top: 6px; }
+  .ops { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .lc { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
+  .lc .top { display: flex; justify-content: space-between; gap: 8px; font-weight: 750; }
+  .lc .rows2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 8px; }
+  .lc .rows2 div { background: #f6f5f0; border-radius: 8px; padding: 6px 8px; }
+  .lc em { display: block; font-style: normal; font-size: 11.5px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chips span { font-size: 12.5px; border-radius: 99px; padding: 3px 10px; font-weight: 650; }
+  .chips .auto { background: var(--bot-bg); color: var(--bot); }
+  .chips .tap { background: var(--stop-bg); color: var(--stop); }
+
+  /* roadmap */
+  .road6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .ph { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .ph.now { border: 2px solid var(--bot); box-shadow: 0 8px 22px rgba(23,128,74,.12); }
+  .ph .k { font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .ph h3 { margin: 4px 0 6px; font-size: 17px; line-height: 1.25; }
+  .ph p { font-size: 14px; margin: 0 0 8px; }
+  .ph .gate { font-size: 13px; border-top: 1px dashed var(--line); padding-top: 7px; color: var(--ink); }
+  .ph .gate b { color: var(--bot); }
+
+  footer { margin-top: 56px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 12px; }
+
+  @media (max-width: 900px) {
+    .step { grid-template-columns: 40px minmax(0, 1fr); }
+    .spine::before { left: 18px; }
+    .dot { width: 40px; height: 40px; font-size: 16px; }
+    .exits { grid-column: 2; padding-top: 0; }
+    .x::before { display: none; }
+    .grid2, .grid3, .never { grid-template-columns: 1fr; }
+    .chain { grid-template-columns: 1fr; gap: 26px; }
+    .ch { margin-right: 0; }
+    .ch::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: -25px; transform: translateX(-50%); }
+    .bar4 { grid-template-columns: 1fr 1fr; }
+    .vs, .ops, .road6 { grid-template-columns: 1fr; }
+    .intent { grid-template-columns: 1fr; gap: 4px; }
+    .intent .arrow { text-align: left; padding-left: 8px; }
+    .row-sep { margin: 6px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>SiteBlitz assistant: "Hi" se site live tak</h1>
+<p class="sub">Example: Vadodara ki <b>Saanjh Beauty Salon</b>, owner Riyaben (naam kalpanik). Har dabba = assistant ka ek kadam.</p>
+<div class="bar4">
+  <div class="bt"><b>0</b><span>galti paise, STOP ya payment mein</span></div>
+  <div class="bt"><b>85/100</b><span>jawab ki quality (aap dono blind check karoge)</span></div>
+  <div class="bt"><b>70%</b><span>baar hamara jawab aam AI se behtar chuna jaye</span></div>
+  <div class="bt"><b>3 min</b><span>aapka time har lead par</span></div>
+</div>
+<p class="small" style="margin-top:8px">Yeh hamare target hain, abhi naape nahi gaye.</p>
+<div class="legend">
+  <span class="tag t-owner">Owner likhta hai</span>
+  <span class="tag t-bot">Bot apne aap</span>
+  <span class="tag t-you">Aap (founder)</span>
+  <span class="tag t-pay">Paisa</span>
+  <span class="tag t-stop">Band / ruko</span>
+</div>
+
+<!-- ================= MAIN FLOW ================= -->
+<h2>Seedha raasta</h2>
+<ol class="spine">
+
+  <li class="step">
+    <div class="dot">1</div>
+    <div class="card">
+      <div class="head"><span class="ic">&#128075;</span><b>Kuch bhi likha</b><span class="tag t-bot who">Bot</span></div>
+      <div class="chat">
+        <div class="m o">hi</div>
+        <div class="m b">Namaste! Main SiteBlitz ka <b>automated assistant</b> hoon. Hum business websites banate hain. Aap kya dekhna chahenge?
+          <div class="btns"><span>Website preview</span><span>Price batao</span><span>Insaan se baat</span></div></div>
+      </div>
+    </div>
+    <div class="exits">
+      <div class="x"><span class="xi">&#9889;</span><div><b>Seedha sawaal ("kitna?") ya dukaan ka naam</b>Usi ka jawab, welcome skip</div></div>
+      <div class="x you"><span class="xi">&#127908;</span><div><b>Voice note</b>"Likh dijiye" + aapko alert</div></div>
+      <div class="x"><span class="xi">&#128444;</span><div><b>Photo / link</b>"Website par lagani hai?" / free check</div></div>
+      <div class="x"><span class="xi">&#127760;</span><div><b>Gujarati / Hindi / English</b>Bot usi bhasha mein</div></div>
+    </div>
+  </li>
+
+  <li class="step">
+    <div class="dot">2</div>
+    <div class="card">
+      <div class="head"><span class="ic">&#128269;</span><b>Dukaan pehchaan</b><span class="tag t-bot who">Bot</span></div>
+      <div class="chat">
+        <div class="m o">Saanjh Beauty Salon, Vadodara</div>
+        <div class="m b">Kya yeh aapka salon hai?<br><b>Saanjh Beauty Salon</b> &middot; Alkapuri, Vadodara
+          <div class="btns"><span>Haan, yahi</span><span>Nahi</span></div></div>
+        <div class="m o">Haan, yahi</div>
+      </div>
+    </div>
+    <div class="exits">
+      <div class="x"><span class="xi">&#128203;</span><div><b>2-10 milte-julte naam</b>List: naam + area, owner chune</div></div>
+      <div class="x"><span class="xi">&#10067;</span><div><b>Nahi mila</b>Naam + area + shehar se hi preview</div></div>
+      <div class="x"><span class="xi">&#127968;</span><div><b>Pehle se website hai</b>Free check + naya design preview</div></div>
+    </div>
+  </li>
+
+  <li class="step">
+    <div class="dot">3</div>
+    <div class="card">
+      <div class="head"><span class="ic">&#128241;</span><b>Preview: pehle photo, phir link</b><span class="tag t-bot who">Bot</span></div>
+      <div class="chat">
+        <div class="m b"><span class="shot"><small>Alkapuri, Vadodara</small><strong>Saanjh Beauty Salon</strong><i>WhatsApp par book karein</i></span>
+          Aapke naam ke saath website ka sample preview. Photos aur services sirf <b>example</b> hain.<br><span class="link">siteblitz.../s/saanjh-beauty-salon</span>
+          <div class="btns"><span>Price batao</span><span>Badlav chahiye</span><span>Insaan se baat</span></div></div>
+      </div>
+    </div>
+    <div class="exits">
+      <div class="x"><span class="xi">&#128197;</span><div><b>Preview 30 din</b>Google mein nahi dikhta, phir band</div></div>
+      <div class="x stop"><span class="xi">&#128683;</span><div><b>Preview mein kabhi nahi</b>Nakli rate, nakli review</div></div>
+      <div class="x you"><span class="xi">&#9997;</span><div><b>7 din ke test mein</b>Aap demo + preview haath se bhejte ho</div></div>
+    </div>
+  </li>
+
+  <li class="step">
+    <div class="dot">4</div>
+    <div class="card">
+      <div class="head"><span class="ic">&#128172;</span><b>Sawaal-jawab</b><span class="tag t-bot who">Bot</span></div>
+      <div class="chat">
+        <div class="m o">kitna lagega?</div>
+        <div class="m b"><b>&#8377;7,999</b>: &#8377;4,000 advance + &#8377;3,999 site ready hone par. 1 page mobile website, services, WhatsApp + call button, basic SEO, 1 revision.
+          <div class="btns"><span>Aage badho</span><span>3 page plan</span><span>Insaan se baat</span></div></div>
+        <div class="m o">domain bhi milega?</div>
+        <div class="m b">Domain package mein nahi hai. Uska kharcha naam ke hisaab se alag lagta hai.</div>
+      </div>
+    </div>
+    <div class="exits">
+      <div class="x"><span class="xi">&#8617;</span><div><b>Kisi bhi kadam par sawaal</b>Jawab, phir wahi kadam wapas</div></div>
+      <div class="x"><span class="xi">&#129300;</span><div><b>Sochta hoon</b>"Yaad dilayein?" Haan &rarr; 1 yaad. Na &rarr; kuch nahi</div></div>
+      <div class="x"><span class="xi">&#9995;</span><div><b>Nahi chahiye</b>1 sawaal: kyun? &rarr; wajah note &rarr; khatam</div></div>
+      <div class="x stop"><span class="xi">&#9940;</span><div><b>STOP / band karo</b>Hamesha ke liye band, har jagah</div></div>
+      <div class="x you"><span class="xi">&#128587;</span><div><b>Insaan se baat / discount</b>Bot rukta hai &rarr; aapko alert</div></div>
+    </div>
+  </li>
+
+  <li class="step">
+    <div class="dot pay">5</div>
+    <div class="card">
+      <div class="head"><span class="ic">&#128179;</span><b>Advance</b><span class="tag t-pay who">Paisa</span></div>
+      <div class="chat">
+        <div class="m o">Aage badho</div>
+        <div class="m b">Launch &#8377;7,999 &middot; kya hai, kya alag, refund: <span class="link">terms</span>
+          <div class="btns"><span>Haan, aage badho</span><span>Sawaal hai</span></div></div>
+        <div class="m b"><div class="payc">Advance<strong>&#8377;4,000</strong>Baaki &#8377;3,999 site ready hone par</div><span class="link">Pay karein (UPI / card)</span></div>
+        <div class="m b">&#9989; &#8377;4,000 confirm. Ab website ki details bhejiye.</div>
+      </div>
+    </div>
+    <div class="exits">
+      <div class="x pay"><span class="xi">&#128274;</span><div><b>"Kar diya" / screenshot</b>"Check kar raha hoon". Bank confirm hone par hi "mil gaya"</div></div>
+      <div class="x"><span class="xi">&#128737;</span><div><b>Bharosa</b>Build se pehle cancel = poora advance wapas</div></div>
+      <div class="x you"><span class="xi">&#128276;</span><div><b>Paisa aaya</b>Aapko Telegram alert</div></div>
+    </div>
+  </li>
+
+  <li class="step">
+    <div class="dot">6</div>
+    <div class="card">
+      <div class="head"><span class="ic">&#128248;</span><b>Asli content</b><span class="tag t-owner who">Owner</span></div>
+      <div class="chat">
+        <div class="m b">Inki zaroorat hai:<br>&#9744; photos &nbsp;&#9744; services + rate &nbsp;&#9744; timing &nbsp;&#9744; logo (agar hai) &nbsp;&#9744; domain ka naam</div>
+        <div class="m o">(6 photos, rate list, timing)</div>
+        <div class="m b">&#9989; Mil gaya. Team check karke start date batayegi.</div>
+      </div>
+    </div>
+    <div class="exits">
+      <div class="x"><span class="xi">&#9203;</span><div><b>Kuch baaki</b>Bot sirf baaki cheez yaad dilata hai</div></div>
+      <div class="x you"><span class="xi">&#9989;</span><div><b>"Ready to build"</b>Aap dabaate ho + start date. Phir 2 working din</div></div>
+      <div class="x stop"><span class="xi">&#128273;</span><div><b>Password / OTP</b>Chat mein kabhi nahi maangna</div></div>
+    </div>
+  </li>
+
+  <li class="step">
+    <div class="dot">7</div>
+    <div class="card">
+      <div class="head"><span class="ic">&#128064;</span><b>Site dekh kar haan</b><span class="tag t-owner who">Owner</span></div>
+      <div class="chat">
+        <div class="m b">Aapki photos ke saath site ready hai: <span class="link">link</span>
+          <div class="btns"><span>Theek hai</span><span>Badlav chahiye</span></div></div>
+        <div class="m o">Theek hai</div>
+      </div>
+    </div>
+    <div class="exits">
+      <div class="x"><span class="xi">&#9998;</span><div><b>Badlav</b>1 round, sab ek saath likh kar</div></div>
+    </div>
+  </li>
+
+  <li class="step">
+    <div class="dot end">8</div>
+    <div class="card">
+      <div class="head"><span class="ic">&#128640;</span><b>Baaki paisa &rarr; live</b><span class="tag t-pay who">Paisa</span></div>
+      <div class="chat">
+        <div class="m b"><div class="payc">Baaki<strong>&#8377;3,999</strong></div><span class="link">Pay karein</span></div>
+        <div class="m b">&#127881; Aapki site live hai: <span class="link">saanjhbeautysalon.in</span></div>
+      </div>
+    </div>
+    <div class="exits">
+      <div class="x you"><span class="xi">&#127760;</span><div><b>Domain + aakhri check</b>Aap</div></div>
+    </div>
+  </li>
+</ol>
+
+<!-- ================= PERSONAL ================= -->
+<h2>Aam bot vs hamara assistant</h2>
+<p class="vs-q">Riyaben: "Aap log genuine ho? Paise lekar gayab toh nahi ho jaoge?"</p>
+<div class="vs">
+  <div class="side meh"><span class="lbl">Aam bot</span>
+    <div class="m b">Build shuru hone se pehle cancel karne par poora advance 7 working days mein wapas hota hai.</div></div>
+  <div class="side wow"><span class="lbl">Hamara assistant</span>
+    <div class="m b">Riyaben, advance se pehle check karna bilkul sahi hai. Aap pehle sample website aur written terms dekh sakti hain. Build shuru hone se pehle cancel karne par poora advance 7 working days mein wapas. Koi jaldi nahi.
+      <div class="btns"><span>Demo dekho</span><span>Refund policy</span><span>Team se baat</span></div></div></div>
+</div>
+<p class="vs-q">Riyaben: "Mere Instagram followers kaise badhenge? Website se fayda hoga?"</p>
+<div class="vs">
+  <div class="side meh"><span class="lbl">Aam bot</span>
+    <div class="m b">Main sirf website services mein madad kar sakta hoon.</div></div>
+  <div class="side wow"><span class="lbl">Hamara assistant</span>
+    <div class="m b">Website se followers apne aap nahi badhte. Instagram par kaam dikhaiye, website par services aur contact ek jagah, aur uska link bio mein. Aapka main goal followers hai ya customers ko services samjhana?
+      <div class="btns"><span>Services dikhana</span><span>Website preview</span><span>Team se baat</span></div></div></div>
+</div>
+<p class="vs-q">5 din baad Riyaben: "Hi, woh website wali baat karni thi."</p>
+<div class="vs">
+  <div class="side meh"><span class="lbl">Aam bot</span>
+    <div class="m b">Namaste! Aap kya dekhna chahenge?</div></div>
+  <div class="side wow"><span class="lbl">Hamara assistant</span>
+    <div class="m b">Namaste Riyaben! Pichhli baar hum Saanjh Beauty Salon ke price aur sample design par the. Aap advance se pehle details check karna chahti thin. Aaj preview dobara dekhna hai ya refund ke baare mein poochhna hai?
+      <div class="btns"><span>Preview dekho</span><span>Sawaal poochho</span><span>Team se baat</span></div></div></div>
+</div>
+<div class="grid3">
+  <div class="box"><h3>&#129504; Yaad rakhta hai</h3><span class="small">Dukaan, bhasha, sawaal, kahan ruke the</span></div>
+  <div class="box"><h3>&#128218; Expert hai</h3><span class="small">Website, Google, Instagram, WhatsApp, salon: ~40 jaanche hue jawab</span></div>
+  <div class="box"><h3>&#9989; Har jawab check</h3><span class="small">Price, din, feature offer file se. Galat lage to fixed jawab</span></div>
+</div>
+
+<!-- ================= HANDOFF ================= -->
+<h2>Bot kab rukta hai aur aap kab aate ho</h2>
+<div class="chain">
+  <div class="ch"><span class="big">&#9888;</span><b>Kuch aisa hua</b>
+    <div class="trig"><span>Insaan se baat</span><span>discount</span><span>shikayat</span><span>2 baar samjha nahi</span><span>voice note</span><span>custom kaam</span></div></div>
+  <div class="ch"><span class="big">&#9208;</span><b>Bot chup</b><span class="small">sirf us chat mein</span></div>
+  <div class="ch"><span class="big">&#128242;</span><b>Aapko Telegram</b><span class="small">"Riyaben: discount pooch rahi hain"</span></div>
+  <div class="ch"><span class="big">&#9997;</span><b>Aap jawab dete ho</b><span class="small">usi number se, phone par</span></div>
+  <div class="ch"><span class="big">&#9654;</span><b>Bot wapas</b><span class="small">sirf jab aap "Resume" dabao</span></div>
+</div>
+
+<!-- ================= INTENTS ================= -->
+<h2>Owner kuch bhi likhe, bot kya kare</h2>
+<div class="box">
+  <div class="intent">
+    <div class="says"><span>kitna?</span><span>price</span><span>rate</span><span>&#8377;?</span></div><div class="arrow">&rarr;</div><div class="does pay">&#8377;7,999 + kya milega</div>
+    <div class="row-sep"></div>
+    <div class="says"><span>kya kya milega</span><span>details</span></div><div class="arrow">&rarr;</div><div class="does">1 page &middot; services &middot; WhatsApp + call &middot; basic SEO &middot; 1 badlav</div>
+    <div class="row-sep"></div>
+    <div class="says"><span>domain?</span><span>.com milega?</span></div><div class="arrow">&rarr;</div><div class="does">Domain package mein nahi &middot; kharcha naam ke hisaab se</div>
+    <div class="row-sep"></div>
+    <div class="says"><span>kab tak?</span><span>kitne din</span></div><div class="arrow">&rarr;</div><div class="does">Content + advance ke 2 working din baad</div>
+    <div class="row-sep"></div>
+    <div class="says"><span>aap kaun ho?</span><span>fraud to nahi?</span></div><div class="arrow">&rarr;</div><div class="does">SiteBlitz, South Gujarat &middot; automated assistant &middot; pehle preview, phir paisa</div>
+    <div class="row-sep"></div>
+    <div class="says"><span>paisa wapas?</span><span>refund</span></div><div class="arrow">&rarr;</div><div class="does">Build se pehle cancel = poora advance wapas (7 working din) &middot; refund page</div>
+    <div class="row-sep"></div>
+    <div class="says"><span>3 page</span><span>bada plan</span></div><div class="arrow">&rarr;</div><div class="does pay">&#8377;17,999 &middot; 3 pages &middot; 7 working din</div>
+    <div class="row-sep"></div>
+    <div class="says"><span>discount</span><span>kam karo</span></div><div class="arrow">&rarr;</div><div class="does you">"&#8377;7,999 approved price hai" &middot; chahein to aapse baat</div>
+    <div class="row-sep"></div>
+    <div class="says"><span>booking system</span><span>online payment</span></div><div class="arrow">&rarr;</div><div class="does you">Launch mein nahi &middot; custom quote &middot; aap</div>
+    <div class="row-sep"></div>
+    <div class="says"><span>cricket score</span><span>loan chahiye</span></div><div class="arrow">&rarr;</div><div class="does">"Main sirf website mein madad karta hoon" + menu</div>
+    <div class="row-sep"></div>
+    <div class="says"><span>STOP</span><span>band karo</span><span>message mat bhejo</span></div><div class="arrow">&rarr;</div><div class="does stop">Hamesha ke liye band &middot; 1 confirm message</div>
+    <div class="row-sep"></div>
+    <div class="says"><span>gaali / spam</span></div><div class="arrow">&rarr;</div><div class="does stop">Bot chup + aapko alert</div>
+  </div>
+</div>
+
+<!-- ================= NEVER ================= -->
+<h2>Bot yeh kabhi nahi karega</h2>
+<div class="never">
+  <div class="nv"><span class="xi">&#128683;</span><div>Naya price, discount ya vaada khud se</div></div>
+  <div class="nv"><span class="xi">&#128683;</span><div>"Google mein number 1" jaisi guarantee</div></div>
+  <div class="nv"><span class="xi">&#128683;</span><div>"Aapki website nahi hai" bina check kiye</div></div>
+  <div class="nv"><span class="xi">&#128683;</span><div>STOP ke baad koi message</div></div>
+  <div class="nv"><span class="xi">&#128683;</span><div>Kisi ko pehla message (owner hi shuru karta hai)</div></div>
+  <div class="nv"><span class="xi">&#128683;</span><div>Bina bank confirm "paisa mil gaya"</div></div>
+  <div class="nv"><span class="xi">&#128683;</span><div>Insaan hone ka natak</div></div>
+  <div class="nv"><span class="xi">&#128683;</span><div>Password ya OTP maangna</div></div>
+  <div class="nv"><span class="xi">&#128683;</span><div>Bina check "site live hai"</div></div>
+</div>
+
+<!-- ================= FOUNDERS' ASSISTANT ================= -->
+<h2>Aapka assistant: leads, yaad, kaam</h2>
+<div class="ops">
+  <div class="tg">
+    <div class="tbar">SiteBlitz assistant<small>Telegram &middot; sirf aap dono</small></div>
+    <div class="tm me">aaj kitne naye leads?</div>
+    <div class="tm bot">Naye 6 &middot; Qualified 3 &middot; Aapka jawab chahiye 2 &middot; Advance 1</div>
+    <div class="tm me">kaunse leads atke hue hain?</div>
+    <div class="tm bot">SB-7K2Q &middot; bharose ka sawaal<br>SB-4M8P &middot; preview maanga, nahi gaya<br>SB-9D2A &middot; link gaya, paisa nahi</div>
+    <div class="tm me">SB-7K2Q ko kal 11 baje yaad dilana</div>
+    <div class="tm bot">&#9989; Kal 11:00 AM aapko yaad dilaunga. (Riyaben ko message nahi jayega.)</div>
+    <div class="tm me">SB-7K2Q ko jawab: kal call karte hain</div>
+    <div class="tm bot">Draft taiyaar. <span class="tbtn">Bhejo</span> <span class="tbtn">Badlo</span></div>
+  </div>
+  <div>
+    <div class="lc">
+      <div class="top"><span>SB-7K2Q &middot; Saanjh Beauty Salon</span><span class="tag t-bot">Qualified</span></div>
+      <div class="rows2">
+        <div><em>Kahan</em>Alkapuri, Vadodara</div>
+        <div><em>Kahan se aaya</em>WhatsApp ad</div>
+        <div><em>Plan</em>Launch &#8377;7,999</div>
+        <div><em>Paisa</em>Abhi nahi</div>
+        <div><em>Rukawat</em>Bharosa / advance</div>
+        <div><em>Agla kadam</em>Demo + refund policy</div>
+      </div>
+    </div>
+    <div class="chips">
+      <span class="auto">&#9889; Har chat se lead card</span><span class="auto">&#9889; Subah 8 baje brief</span><span class="auto">&#9889; Kaam ki list</span><span class="auto">&#9889; Aapko alert</span>
+    </div>
+    <div class="chips">
+      <span class="tap">&#9995; Owner ko message</span><span class="tap">&#9995; Discount / refund</span><span class="tap">&#9995; Site publish</span><span class="tap">&#9995; Ready to build</span>
+    </div>
+    <p class="small" style="margin-top:6px">Hara = apne aap. Laal = sirf aapke tap ke baad. Numbers example hain.</p>
+  </div>
+</div>
+
+<!-- ================= DAY 1 vs BOT ================= -->
+<h2>Pehle din se, aur baad mein</h2>
+<div class="grid2 cols-days">
+  <div class="box">
+    <h3>&#128241; Day 1: WhatsApp Business app <span class="tag t-you">Aap</span></h3>
+    <ul>
+      <li><b>Greeting</b> apne aap: kadam 1 wala message</li>
+      <li><b>Away</b> raat 9 ke baad: "subah 9 baje jawab"</li>
+      <li><b>Quick replies</b>: <code>/hi</code> <code>/preview</code> <code>/price</code> <code>/scope</code> <code>/domain</code> <code>/payment</code> <code>/thinking</code> <code>/no</code> <code>/stop</code> <code>/human</code></li>
+      <li>Koi code nahi. Aap 1 tap mein jawab bhejte ho, "SiteBlitz team" ke naam se.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>&#129302; Bot: WhatsApp Cloud API <span class="tag t-bot">Bot</span></h3>
+    <ul>
+      <li>Upar ke saare 8 kadam apne aap</li>
+      <li>Dukaan data se dhoondhna, preview, payment link</li>
+      <li>Aap sirf tab, jab bot ruke</li>
+      <li>Wahi number par app aur bot saath, agar Meta is number ko allow kare</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Har chat ka label</h2>
+<div class="labels">
+  <span class="lb"><i style="background:#8b9099"></i>Naya</span>
+  <span class="lb"><i style="background:#2456d6"></i>Preview bheja</span>
+  <span class="lb"><i style="background:#17804a"></i>Interested</span>
+  <span class="lb"><i style="background:#6b3fc7"></i>Advance aaya</span>
+  <span class="lb"><i style="background:#b56a00"></i>Content baaki</span>
+  <span class="lb"><i style="background:#0b6b57"></i>Live</span>
+  <span class="lb"><i style="background:#9a958a"></i>Sochta hai</span>
+  <span class="lb"><i style="background:#c0362c"></i>Nahi chahiye</span>
+  <span class="lb"><i style="background:#7a1f18"></i>STOP</span>
+</div>
+
+<!-- ================= ROADMAP ================= -->
+<h2>Kab kya banega</h2>
+<div class="road6">
+  <div class="ph now"><span class="k">0 &middot; abhi, 7 din</span><h3>App + ad test</h3><p>Greeting, quick replies, &#8377;2,000 ka ad. Meta ka "Business AI" milta hai to pehle test.</p><div class="gate"><b>Aage:</b> test chala, har chat note hui</div></div>
+  <div class="ph"><span class="k">1 &middot; hafta 2-3</span><h3>Pakki neev</h3><p>Har message ka jawab, STOP, aapka control. Ad test iska intezaar nahi karega.</p><div class="gate"><b>Aage:</b> 100 test chat, 0 badi galti</div></div>
+  <div class="ph"><span class="k">2 &middot; hafta 4-5</span><h3>Personal jawab</h3><p>Yaad, expert jawab, har jawab ka check. Pehle chupchap test.</p><div class="gate"><b>Aage:</b> 200 jawab, 85/100</div></div>
+  <div class="ph"><span class="k">3 &middot; hafta 6-7</span><h3>Aapka assistant</h3><p>Telegram: leads, yaad, kaam, subah ka brief.</p><div class="gate"><b>Aage:</b> 50 command test, 0 galat kaam</div></div>
+  <div class="ph"><span class="k">4 &middot; pehle order ke baad</span><h3>Paisa + delivery</h3><p>Dukaan dhoondhna, apne aap preview, payment link, content.</p><div class="gate"><b>Aage:</b> 100 payment test, 0 galti</div></div>
+  <div class="ph"><span class="k">5 &middot; mahina 3+</span><h3>Har hafte behtar</h3><p>Asli chats se seekhna, nayi category tabhi jab salon chale.</p><div class="gate"><b>Naap:</b> zyada advance, kam aapka time</div></div>
+</div>
+<p class="small" style="margin-top:8px">Hafte andaza hain. Aage tabhi badhenge jab us kadam ka test pass ho.</p>
+
+<!-- ================= UNDER THE HOOD ================= -->
+<h2>Andar se kaise chalta hai</h2>
+<div class="pipe">
+  <span class="pp">WhatsApp<small>owner ka message</small></span><span class="pa">&rarr;</span>
+  <span class="pp rule">Check<small>asli Meta message? pehle aaya?</small></span><span class="pa">&rarr;</span>
+  <span class="pp rule">Save<small>pehle pakka likho, phir "OK"</small></span><span class="pa">&rarr;</span>
+  <span class="pp rule">STOP?<small>sabse pehle</small></span><span class="pa">&rarr;</span>
+  <span class="pp rule">Rules<small>button, STOP, payment</small></span><span class="pa">&rarr;</span>
+  <span class="pp ai">AI samjhe<small>kya poocha, kis bhasha mein</small></span><span class="pa">&rarr;</span>
+  <span class="pp ai">AI likhe<small>Riyaben ke liye jawab</small></span><span class="pa">&rarr;</span>
+  <span class="pp rule">Check<small>price, din, feature offer file se</small></span><span class="pa">&rarr;</span>
+  <span class="pp">Jawab<small>galat lage to fixed jawab</small></span>
+</div>
+<div class="grid3" style="margin-top:12px">
+  <div class="box"><h3>&#128190; Yaad</h3><span class="small">Har chat ka kadam, bhasha aur label database mein</span></div>
+  <div class="box"><h3>&#128276; Aapko alert</h3><span class="small">Telegram par: naya advance, insaan chahiye, bot confuse</span></div>
+  <div class="box"><h3>&#128737; Suraksha</h3><span class="small">STOP list, sirf Meta ke asli message, koi password chat mein nahi</span></div>
+</div>
+
+<footer>
+  Example ka naam, pata aur domain kalpanik hain. Price aur shartein <code>src/lib/offer.ts</code> se. ChatGPT ke saath 3 round ka review aur har faisla: <b>RESULT.md</b> (isi folder mein). Poora plan: <b>assistant-plan.md</b>. Har message aur rule: <b>bot-spec.md</b>.
+</footer>
+
+</div>
+</body>
+</html>

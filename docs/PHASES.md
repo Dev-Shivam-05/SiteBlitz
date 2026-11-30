@@ -19,10 +19,10 @@ Status: `todo` · `doing` · `done` · `blocked`
 
 ## Now
 
-**Selling-funnel plan researched and reviewed, waiting for the founder's review (SF0, 2026-11-28, D20 proposed).** Nothing
-built or sent. Plan: `docs/debate/2026-11-28-autonomous-selling-funnel/RESULT.md`; explainer for the founder:
-`siteblitz-selling-funnel.html` in the same folder. The founder said the plan is good but needs more work; the next
-session reviews it with him and collects feedback before anything else (see "Selling funnel" below and `docs/HANDOFF.md`).
+**Funnel plan approved (D20, 2026-11-30, "sab theek"); WhatsApp assistant designed, waiting for the founder's go (D21).**
+New business number +91 82000 42940 is on the site (45edb83, not deployed to production). The assistant plan:
+`docs/debate/2026-11-30-whatsapp-sales-bot-design/assistant-plan.md`, visual `bot-flow.html`, decisions `RESULT.md`.
+Nothing sent, bought or deployed. Next: Phase 0 in the founder's hands (Business app setup + eligibility checks) and SF2.
 
 Site state underneath is unchanged since 2026-11-12:
 **Harsh-audit fixes are done locally (Q0-Q7, 2026-11-11, D18).** Next 15.5.29, self-hosted narrowed fonts (2 preloads,
@@ -126,17 +126,32 @@ Review and decisions: `docs/debate/2026-11-28-autonomous-selling-funnel/RESULT.m
 | # | Phase | Status |
 |---|---|---|
 | SF0 | Research (dataset counts, SS Car Rentals as template base, WhatsApp / SMS / hosting / pricing rules), 2 ChatGPT rounds, decision table, Roman-Hindi explainer page | **done** `cbd4381` |
-| SF1 | Walk the founder through the plan, collect his feedback as numbered answers, rework the plan, spec-lock table, wait for `go` | **next** |
-| SF2 | 7-day test preparation: phone check of `/demo/salon` + `/s/`, ad screen capture, ad text, WhatsApp reply scripts, chat log sheet; founder runs the ad (cap Rs 2,000) and answers chats | todo — needs SF1 `go` |
+| SF1 | Walk the founder through the plan, collect his feedback as numbered answers, rework the plan, spec-lock table, wait for `go` | **done** 2026-11-30 — "sab theek" on all six points (D20 approved); site number changed `45edb83` |
+| SF1b | Founder request: design the WhatsApp assistant (3 ChatGPT rounds), detailed plan, spec, low-text visual flow | **done** 2026-11-30 — `docs/debate/2026-11-30-whatsapp-sales-bot-design/` (D21 proposed) |
+| SF2 | 7-day test preparation: phone check of `/demo/salon` + `/s/`, ad screen capture, ad text, chat log sheet; Business app texts are ready in `bot-spec.md`; founder runs the ad (cap Rs 2,000) and answers chats | **next** — SF1 approved |
 | SF3 | After a first paid order: deliver by hand and measure hours; preview engine (template + dataset row), first template family (references first, founder 8/10), Rs 999 booking test | todo — gated on a paid order |
-| SF4 | WhatsApp Cloud API bot + Razorpay link; DLT registration and the no-link SMS test on 1,000 businesses | todo |
+| SF4 | Payment link + DLT registration and the no-link SMS test on 1,000 businesses (the bot itself moved to the WA table below) | todo |
 | SF5 | Coaching institutes at Rs 29,999 by written quote; more cities; abroad by lawful cold email last | todo |
+
+## WhatsApp assistant (D21 proposed, 2026-11-30; plan `docs/debate/2026-11-30-whatsapp-sales-bot-design/assistant-plan.md`)
+
+One unit per session; gates, not dates, move to the next unit. The Rs 2,000 ad test never waits for these.
+
+| # | Phase | Status |
+|---|---|---|
+| WA0 | Founder: Business app profile, greeting, away, business hours, quick replies, labels (`bot-spec.md` Day 1); check Business AI and coexistence eligibility of the number | todo — founder |
+| WA1 | Cloud API foundation: webhook + signature, durable queue + outbox, VPS worker, deterministic intents, STOP, lead updates, fixed replies, human takeover (v1 cut line) | todo — needs D21 go + coexistence |
+| WA2 | Personalisation in shadow: owner memory, ~40 knowledge entries, grounded composer + validator, 200-message blind eval | todo |
+| WA3 | Founders' assistant: Telegram typed commands, internal reminders, summaries, missing-content tasks, better 08:00 brief | todo |
+| WA4 | Money and delivery: dataset lookup, generated previews, acceptance, payment webhooks, content collection, review, balance, publish | todo — gated on a first paid order |
+| WA5 | Weekly improvement loop from real chats | todo |
 
 ## Next 3
 
-A. **SF1 — plan review with the founder** (first thing next session; no building). See `docs/HANDOFF.md`.
-B. **SF2 — 7-day test preparation**, only after the founder's `go` on the reworked plan.
-C. The older items below stay open and were not touched on 2026-11-28.
+A. **Founder decisions on D21** (`RESULT.md` "Recommended next steps"): go on WA0 now and WA1 in parallel, or not.
+B. **SF2 — 7-day test preparation** (approved) together with the founder's WA0 setup.
+C. **WA1** only after D21 go and the number passes coexistence onboarding.
+D. The older items below stay open and were not touched on 2026-11-28 or 2026-11-30.
 
 0. **Owner: review the pushed branch** on the Vercel Preview from a phone (push it yourself with
    `git -C E:\Temp\SiteBlitz push origin v2-redesign` if the session's push was blocked), and **set `NEXT_PUBLIC_SITE_URL` in

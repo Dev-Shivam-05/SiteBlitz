@@ -270,11 +270,14 @@ Choices made while building:
 (rows 12, 13, 18) puts it, the suppression list and the snapshot pages on the always-on stack, and each choice above
 either follows the contract or closes a failure mode it leaves open.
 
-## D20 — Selling funnel: owner-initiated WhatsApp, test before build (2026-11-28, PROPOSED, awaiting the founder's go)
+## D20 — Selling funnel: owner-initiated WhatsApp, test before build (2026-11-28, APPROVED 2026-11-30)
 
 Review: `docs/debate/2026-11-28-autonomous-selling-funnel/RESULT.md` (2 ChatGPT rounds, prompt
-`autonomous-website-factory-sales-partner`). The founder called the plan good but in need of more work; none of the rows
-below is approved until he says `go`.
+`autonomous-website-factory-sales-partner`). On 2026-11-30 the founder answered the six SF1 review points with "sab
+theek": click-to-WhatsApp ad capped at Rs 2,000 as the first touch; he answers chats by hand for 7 days; salons in
+Ahmedabad, Surat, Vadodara, Rajkot and Navsari; Rs 7,999 with a Rs 4,000 advance as in `offer.ts`; no new website
+template before the first paid order. He also bought a business number and asked for it on the site (commit 45edb83),
+and asked to design the WhatsApp assistant now (D21) - the bot build itself still waits for his go on D21.
 
 - No cold WhatsApp (app or API) and no promotional SMS that carries a link. The founder raised the SMS-link fraud fear
   himself; no India click-rate study exists.
@@ -298,3 +301,26 @@ below is approved until he says `go`.
 **Why:** the studio has never had a paid order and has never sent a message; trust and closing, not leads, were the
 recorded bottleneck. An owner-started chat removes the fraud signal and stays inside WhatsApp's rules, and a 7-day test
 costs Rs 2,000 while an engine costs weeks.
+
+## D21 — WhatsApp assistant: personalised words, controlled facts, verified actions (2026-11-30, PROPOSED, awaiting the founder's go)
+
+Review: `docs/debate/2026-11-30-whatsapp-sales-bot-design/RESULT.md` (3 ChatGPT rounds, new prompt
+`siteblitz-whatsapp-sales-bot`). Plan: `assistant-plan.md`; every message and rule: `bot-spec.md`; visual for the
+founder: `bot-flow.html` (same folder). The founder's bar: personalised beyond ChatGPT or Claude, guides whoever writes
+in, and also runs leads, reminders and tasks.
+
+- A business-specific sales and operations assistant, never a general AI service (Meta's 15 Jan 2026 terms).
+- The model understands and phrases; code owns prices, payment state, consent, STOP, reminders to owners, publication
+  and lead ownership. Money, acceptance, refund, STOP, handoff and publish messages are fixed text; every model draft
+  passes a validator or the fixed template goes.
+- Default model Claude Opus 5.5 (quality first, about Rs 1.5-2 per composed reply, estimate); a cheaper model replaces it
+  only if it ties on the 200-message blind benchmark.
+- Built inside the SiteBlitz app (webhook, MongoDB queue and outbox) with one small VPS worker; n8n stays reference only.
+- Founders' assistant over Telegram: typed operations only, allowlisted founder ids, a tap before anything external or
+  consequential.
+- Phases 0-5 with gates; the Rs 2,000 ad test never waits for the bot; payments and generated previews only after a
+  first paid order.
+
+**Why:** the best published agents (Sierra, Intercom Fin, Decagon) pair a strong model with written procedures, grounded
+facts and a check on every reply; Klarna's 2025 reversal shows what happens when cost leads quality. SiteBlitz's edge is
+its own offer, dataset and project state, which a general assistant does not have.

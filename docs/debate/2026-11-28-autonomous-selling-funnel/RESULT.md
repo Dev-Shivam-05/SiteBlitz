@@ -8,6 +8,13 @@ numbers. Stop reason: after round 2 every point is agreed or has a stated reason
 
 Nothing was sent to any business, bought, deployed or changed outside this folder.
 
+**Update 2026-11-30:** the founder approved the SF1 review points with "sab theek" (ad first touch capped at Rs 2,000,
+manual answers for 7 days, salons in Ahmedabad / Surat / Vadodara / Rajkot / Navsari, Rs 7,999 with Rs 4,000 advance, no
+new template before the first paid order) - D20 approved. Row 2's "free entry window up to 7 days" conflicts with vendor
+docs that say 72 hours; budget at 72 h until a Meta invoice settles it (see
+`docs/debate/2026-11-30-whatsapp-sales-bot-design/RESULT.md` row 23). The WhatsApp bot of step 3 is now designed in that
+folder.
+
 ## Decision table
 
 | # | Point | Proposed by | Evidence (file / round) | Claude's verdict | Status |

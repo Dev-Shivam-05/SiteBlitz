@@ -1,0 +1,883 @@
+{
+  "url": "https://chatgpt.com/c/6b0d892e-0ea4-83ee-b416-672473f4f4eb?temporary-chat=true",
+  "editors": [
+    {
+      "tag": "div",
+      "id": null,
+      "aria": "Start writing",
+      "testid": null,
+      "role": "textbox",
+      "editable": true,
+      "placeholder": null,
+      "text": "ROUND 3 - THE FOUNDER RAISED THE BAR: \"WORLD'S BEST\", DEEPLY"
+    },
+    {
+      "tag": "div",
+      "id": null,
+      "aria": "Start writing",
+      "testid": null,
+      "role": "textbox",
+      "editable": true,
+      "placeholder": null,
+      "text": "Namaste! Yeh SiteBlitz ka automatic away reply hai. Hamare r"
+    },
+    {
+      "tag": "div",
+      "id": null,
+      "aria": "Temporary chat",
+      "testid": null,
+      "role": "textbox",
+      "editable": true,
+      "placeholder": null,
+      "text": ""
+    }
+  ],
+  "buttons": [
+    {
+      "tag": "button",
+      "id": "radix-_r_d9_",
+      "aria": "Usage",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "radix-_R_itpl6t79l6b9r7dccgql9arad5_",
+      "aria": "Open profile menu",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Search",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Toggle sidebar",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Unpin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_6l_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Unpin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_6q_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Unpin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_6v_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Unpin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_74_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Unpin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_79_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Unpin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_7e_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Unpin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_7j_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Unpin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_7o_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Unpin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_7t_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Unpin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_82_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_85_-menu-trigger",
+      "aria": "Project sidebar options",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Add new project",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_bl_-menu-trigger",
+      "aria": "Project actions for Aaziko 109",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "New chat in Aaziko 109",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Expand Shivam-Aaziko",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_bo_-menu-trigger",
+      "aria": "Project actions for Shivam-Aaziko",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "New chat in Shivam-Aaziko",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_br_-menu-trigger",
+      "aria": "Project actions for Himanshu",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "New chat in Himanshu",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_bu_-menu-trigger",
+      "aria": "Project actions for Sagar  K Purchase",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "New chat in Sagar  K Purchase",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_c1_-menu-trigger",
+      "aria": "Project actions for Aaziko sales",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "New chat in Aaziko sales",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_98_-menu-trigger",
+      "aria": "Chat sidebar options",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "New chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Pin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_9t_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Pin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_a2_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Pin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_a7_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Pin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_ac_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Pin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_ah_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Pin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_am_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Pin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_ar_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Pin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_b0_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Pin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_b5_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Pin chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "--native-popover-_r_ba_-menu-trigger",
+      "aria": "Chat actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "New chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Save chat",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Pasted text.txt",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Copy message",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Open Design ai modern beauty salon spa website with online booking by Ritusharma3107 | Fiverr",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "radix-_r_i6_",
+      "aria": "Add to Favorites",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Enable word wrap",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Copy code",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Enable word wrap",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Copy code",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Scroll to bottom",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Copy",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "radix-_r_s7_",
+      "aria": "Feedback",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Read aloud",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": "radix-_r_sb_",
+      "aria": "More actions",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Copy message",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Edit message",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Enable word wrap",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Copy code",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Scroll to bottom",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "aria": "Undo last edit",
+      "testid": null,
+      "role": null,
+      "editable": false,
+      "placeholder": null,
+      "text": ""
+    }
+  ],
+  "data_attributes": {
+    "data-chatgpt-project-conversation-drop-target": 2,
+    "data-sidebar-chatgpt-conversation-key": 10,
+    "data-thread-user-message-navigation-content": 1,
+    "data-chatgpt-conversation-selection-target": 1,
+    "data-virtualized-turn": 2,
+    "data-turn-key": 2,
+    "data-content-search-turn-key": 2,
+    "data-talvt-turn-state": 2,
+    "data-conversation-role": 5,
+    "data-chatgpt-search-unit-key": 4,
+    "data-chatgpt-search-message-ids": 5,
+    "data-content-search-unit-key": 4,
+    "data-user-message-bubble": 2,
+    "data-user-message-has-prompt": 2,
+    "data-chatgpt-agent-turn-start": 2,
+    "data-turn-disclosure-button": 1,
+    "data-chatgpt-selection-conversation-id": 3,
+    "data-chatgpt-selection-message-id": 3,
+    "data-dil-source-message-id": 3,
+    "data-dil-message-id": 3,
+    "data-map-composer-conversation": 1,
+    "data-above-composer-conversation-id": 1
+  },
+  "selectors_in_use": {
+    "composer": "div[contenteditable=\"true\"][aria-label=\"Ask ChatGPT\"], div[contenteditable=\"true\"][aria-label=\"Temporary chat\"]",
+    "model_button": "button[aria-label=\"Select ChatGPT model\"]",
+    "effort_slider": "[role=menuitem][aria-label=\"Power\"]",
+    "send": "button[aria-label=\"Send\"]",
+    "assistant": "[data-content-search-unit-key$=\":assistant\"]",
+    "user": "[data-content-search-unit-key$=\":user\"]",
+    "turn": "[data-turn-key]",
+    "copy_reply": "button[aria-label=\"Copy\"]",
+    "stop": "button[data-testid=\"stop-button\"], button[aria-label^=\"Stop\"]"
+  },
+  "matches": {
+    "composer": 1,
+    "model_button": 1,
+    "effort_slider": 0,
+    "send": 1,
+    "assistant": 2,
+    "user": 2,
+    "turn": 2,
+    "copy_reply": 4,
+    "stop": 0
+  }
+}
