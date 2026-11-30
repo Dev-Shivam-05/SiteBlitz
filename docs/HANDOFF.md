@@ -65,8 +65,9 @@ Previous handoff (SF0, selling-funnel research) is in git history: `git show f2c
   Italian, Canadian English), about $0.03-0.05 each; independent Scribe check on Gujarati (99.8 %) and Tamil (99.9 %).
   qwen wrote weak Gujarati / Marathi / Tamil (name "Sita", broken words) -> Claude-written versions voiced; noted on page.
 - ElevenLabs flow "Sitara voice lab" on the founder's account; no ElevenLabs agent created (account has 0 agents).
-- Lead generator counts: 12,739 businesses, 10,212 with phone, 8,582 with a mobile, 8,003 distinct mobiles. World data
-  mobile count was running in `E:\tmp\_sb_research\phone-counts\` (subagent) at handoff time.
+- Lead generator counts: 12,739 businesses, 10,212 with phone, 8,582 with a mobile, 8,003 distinct mobiles. World data:
+  24,392,985 businesses with a mobile (India 2,532,799); details in `sitara-memory-voice.md` s7, raw in
+  `E:\tmp\_sb_research\phone-counts\`.
 - Board: SL0 done, SL1 Sitara Lab next, SL2 call agent, SL3 policy page fixes.
 
 ## Next session starts here

@@ -194,8 +194,24 @@ Counted 2026-11-30 with the `phonenumbers` library (type MOBILE), counts only; s
 | Number type cannot be told | 626 |
 | Landline or other only | 916 |
 
-**World business data** (`E:\SiteBlitz-World-Business-Data`, 86,751,626 businesses, 70,811,521 with any phone per its
-README): the mobile count was still running when this was written; it is added here when it finishes.
+**World business data** (`E:\SiteBlitz-World-Business-Data`, all 249 folders, run 22 min 47 s):
+
+| | Count |
+|---|---|
+| Businesses | 86,751,626 |
+| With any phone | 70,811,520 (README says 70,811,521: one Brazil row whose phone field is a space) |
+| With at least one mobile number | **24,392,985** |
+| Distinct mobile numbers | 21,878,734 |
+| Cannot tell mobile from landline | 19,795,138 (USA 14.8 M, Mexico 2.56 M, Canada 1.36 M, Denmark, Chile) |
+| Landline or other only / invalid only | 26,256,407 / 366,990 |
+| Rows with a WhatsApp link in the source | 247,818 |
+
+India: 4,673,948 businesses, 3,424,442 with a phone, **2,532,799 with a mobile**, 2,223,232 distinct mobiles.
+Gujarat 202,118 · Maharashtra 355,742 · West Bengal 166,137 · Tamil Nadu 187,519 (rows with a mobile).
+Top countries by rows with a mobile: Brazil 2.72 M, India 2.53 M, Vietnam 1.32 M, Italy 1.28 M, Thailand 1.14 M,
+France 1.11 M, Indonesia 1.04 M, UK 1.04 M, Spain 0.85 M, Poland 0.71 M.
+The simple India rule (+91 and 10 digits starting 6-9) is wrong both ways: it lets in landlines whose area code starts
+with 7 or 8 (Ahmedabad 79, Bengaluru 80) and misses 363,136 mobile rows written without +91. Library: `phonenumbers` 9.0.44.
 
 A mobile-type number does not prove the number is on WhatsApp, and none of these numbers may receive a first WhatsApp
 message or call from SiteBlitz (section 1).
