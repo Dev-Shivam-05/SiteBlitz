@@ -145,6 +145,10 @@ One unit per session; gates, not dates, move to the next unit. The Rs 2,000 ad t
 | WA3 | Founders' assistant: Telegram typed commands, internal reminders, summaries, missing-content tasks, better 08:00 brief | todo |
 | WA4 | Money and delivery: dataset lookup, generated previews, acceptance, payment webhooks, content collection, review, balance, publish | todo — gated on a first paid order |
 | WA5 | Weekly improvement loop from real chats | todo |
+| SL0 | Sitara v2 (founder, 2026-11-30): name, global languages, temporary Ollama model in the middle; model lab (18 messages, 10 languages); voice lab (8 local-language voice notes, STT check); frustrated-owner playbook; full memory card | **done** 2026-11-30 — spec `docs/spec/advisor-sitara.md` (approved), additions `sitara-memory-voice.md` (PROPOSED) |
+| SL1 | **Sitara Lab**: local WhatsApp-style chat page (text + photo + voice note in/out), memory card on the side, facts as tokens, fallback when the server is down | next — needs the founder's go on the SL0 additions |
+| SL2 | Sitara voice agent for calls IN (and calls OUT only with permission), ElevenLabs Agents, same rules and memory card | todo |
+| SL3 | Fix the policy pages before any live chat: `/terms` 48 h + 50/50 + USD vs `offer.ts`; `/privacy` processors (AI host, ElevenLabs, Meta) | todo — small, can go with SL1 |
 
 ## Next 3
 

@@ -180,4 +180,22 @@ A founder edit overrides everything. Example values: the fictional Riya, Saanjh 
 
 ## 7. Data counts
 
-See section 7 in `RESULT-v2.md`... (filled below when the count finishes).
+Counted 2026-11-30 with the `phonenumbers` library (type MOBILE), counts only; scripts and outputs in
+`E:\tmp\_sb_research\phone-counts\` (outside the repo).
+
+**Lead generator** (`E:\tmp\Siteblitz_LeadGenerator`, `siteblitz_leads.db`, its default database):
+
+| | Count |
+|---|---|
+| Businesses | 12,739 (10,725 in Gujarat) |
+| With any phone | 10,212 |
+| With at least one mobile number | 8,582 |
+| Distinct mobile numbers | 8,003 |
+| Number type cannot be told | 626 |
+| Landline or other only | 916 |
+
+**World business data** (`E:\SiteBlitz-World-Business-Data`, 86,751,626 businesses, 70,811,521 with any phone per its
+README): the mobile count was still running when this was written; it is added here when it finishes.
+
+A mobile-type number does not prove the number is on WhatsApp, and none of these numbers may receive a first WhatsApp
+message or call from SiteBlitz (section 1).

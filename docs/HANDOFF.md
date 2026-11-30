@@ -53,6 +53,22 @@ Previous handoff (SF0, selling-funnel research) is in git history: `git show f2c
 - Spec-lock proposal **waiting for the founder's one word**: `advisor-v2-proposal.md` (name Sitara, facts as tokens,
   memory card, photo-to-preview, outside-India = written quote, next build = local "Sitara Lab").
 
+## Update 2 on 2026-11-30: spec approved, voice, frustrated owners, memory card
+- Founder: "ye sab theek tha" -> v2 table approved, now `docs/spec/advisor-sitara.md` (+ GLOSSARY: Sitara, Memory card).
+- He then asked: main conversations will be with uninterested / frustrated owners; a voice side (calls or voice notes) in
+  each place's everyday local language; is row 5 real; explain all policies; memory card in full detail; how many mobile
+  numbers the scraped data has.
+- Done: `sitara-memory-voice.md` (rules frame said once: no cold WhatsApp or AI calls; frustrated-owner playbook;
+  voice V1-V7; language-by-place table; row 5 reality = card reading real, `/s/` page real but generic demo text, English,
+  3 verticals, not automatic; policy sources + 2 page fixes owed; memory card groups A-J; data counts).
+- Voice lab: `model-lab/voice.html`, 8 ElevenLabs `eleven_v4` notes (Gujarati x2 + policy, Marathi, Bengali, Tamil,
+  Italian, Canadian English), about $0.03-0.05 each; independent Scribe check on Gujarati (99.8 %) and Tamil (99.9 %).
+  qwen wrote weak Gujarati / Marathi / Tamil (name "Sita", broken words) -> Claude-written versions voiced; noted on page.
+- ElevenLabs flow "Sitara voice lab" on the founder's account; no ElevenLabs agent created (account has 0 agents).
+- Lead generator counts: 12,739 businesses, 10,212 with phone, 8,582 with a mobile, 8,003 distinct mobiles. World data
+  mobile count was running in `E:\tmp\_sb_research\phone-counts\` (subagent) at handoff time.
+- Board: SL0 done, SL1 Sitara Lab next, SL2 call agent, SL3 policy page fixes.
+
 ## Next session starts here
 - Ask the founder (simple Roman Hindi, with the visual open: `start "" "E:\Temp\SiteBlitz\docs\debate\2026-11-30-whatsapp-sales-bot-design\bot-flow.html"`):
   1. Go on **WA0** now (he sets up the Business app with the texts in `bot-spec.md` "Day 1 texts", and checks in the app
