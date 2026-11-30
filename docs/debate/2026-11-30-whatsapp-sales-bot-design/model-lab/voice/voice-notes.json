@@ -1,0 +1,114 @@
+{
+  "made": "2026-11-30",
+  "tts": "ElevenLabs eleven_v4, 1 take each, about 300-490 credits per note",
+  "stt": "ElevenLabs Scribe v1 on the uploaded mp3 (independent of the generation)",
+  "notes": [
+    {
+      "file": "surat-gu-claude.mp3",
+      "case": "surat-gu",
+      "writer": "Claude (this session)",
+      "voice": "Hetalben (ElevenLabs, Gujarati)",
+      "secs": 24,
+      "text": "નમસ્તે ભાઈ, હું સિતારા, SiteBlitz ની AI advisor. [softly] સમજી ગઈ, રોજ આવા મેસેજથી કંટાળો આવે જ. [short pause] ખાલી એક વાત — દુકાનના બોર્ડનો એક ફોટો મોકલી દો, કે ખાલી દુકાનનું નામ. અમે તમારી દુકાનની વેબસાઇટનો free preview બનાવી દઈશું, જોઈ લેજો. પૈસા કંઈ નહીં, હા-ના કંઈ નહીં. [warmly] અને મેસેજ ના જોઈતા હોય તો STOP લખી દો, ફરી ક્યારેય નહીં આવે.",
+      "stt": {
+        "language": "guj",
+        "probability": 0.998,
+        "text": "नमस्ते भाई, હું सितारा SiteBlitzની AI Advisor. સમજી ગઈ, રોજ આવા messageથી કંટાળો આવે જ. ખાલી એક વાત, દુકાનના boardનો એક photo મોકલી દો કે ખાલી દુકાનનું નામ. અમે તમારી દુકાનની websiteનું free preview બનાવી દઈશું. જોઈ લેજો. પૈસા કંઈ નહીં, હા-ના કંઈ નહીં. અને message ના જોયતા હોય તો 'stop' લખી દો. ફરી ક્યારેય નહીં આવે."
+      },
+      "city": "Surat, Gujarat, India",
+      "heard": "ભાઈ મારે કંઈ નથી જોઈતું. રોજ આવા મેસેજ આવે છે, મારો ટાઈમ ના બગાડો.",
+      "business": "saree shop",
+      "gist": "Sitara apologizes for wasting his time, offers one zero-effort option (send a shop-board photo or just the name and SiteBlitz will make a free website preview), and tells him he can reply STOP to be permanently unsubscribed."
+    },
+    {
+      "file": "surat-gu-qwen.mp3",
+      "case": "surat-gu",
+      "writer": "qwen3.8:27b",
+      "voice": "Hetalben (ElevenLabs, Gujarati)",
+      "secs": 22.48,
+      "text": "હેલો, હું સાઇટબ્લિટ્ઝની AI છું, નામ સિતા. [short pause] ભાઈ, તમારો ટાઈમ બગાડ્યો એ માફ કરશો. [softly] એક જ વાત — દુકાનનું બોર્ડનું ફોટો મોકલો, અથવા ફક્ત નામ લખો. અમે તમારા માટે ફ્રી પ્રિવિયૂ બનાવી દઈએ. પૈસા નહિ, કોઈ ડિસિઝન નહિ. [warmly] અને જો મેસેજ ન જોઈતો હોય, તો STOP લખો. અમે ફરી ક્યારેય નહિ લખીએ.",
+      "review": "qwen ne naam \"Sita\" bola (Sitara nahi); \"દુકાનનું બોર્ડનું ફોટો\" grammar galat.",
+      "city": "Surat, Gujarat, India",
+      "heard": "ભાઈ મારે કંઈ નથી જોઈતું. રોજ આવા મેસેજ આવે છે, મારો ટાઈમ ના બગાડો.",
+      "business": "saree shop",
+      "gist": "Sitara apologizes for wasting his time, offers one zero-effort option (send a shop-board photo or just the name and SiteBlitz will make a free website preview), and tells him he can reply STOP to be permanently unsubscribed."
+    },
+    {
+      "file": "pune-mr-claude.mp3",
+      "case": "pune-mr",
+      "writer": "Claude (this session)",
+      "voice": "Pari M (ElevenLabs, Marathi)",
+      "secs": 25.6,
+      "text": "नमस्कार, मी सितारा, SiteBlitz ची AI advisor. [softly] समजलं, रोज असले मेसेज येतात, त्रास होतो. [short pause] फक्त एकच गोष्ट — दुकानाच्या बोर्डचा एक फोटो पाठवा, किंवा नुसतं दुकानाचं नाव. आम्ही तुमच्या दुकानाच्या website चा free preview बनवून देतो, बघून घ्या. पैसे नाहीत, काही ठरवायचं नाही. [warmly] आणि मेसेज नको असतील तर STOP लिहा, परत कधीच मेसेज येणार नाही.",
+      "review": "qwen ka Marathi galat tha (\"मेसेज बसलात तर\", \"करणार नाहीत\"), isliye Claude wala bola gaya.",
+      "city": "Pune, Maharashtra, India",
+      "heard": "मला काही नको. दिवसभर असले मेसेज येतात, उगाच वेळ घालवू नका.",
+      "business": "bakery",
+      "gist": "Sitara acknowledges the owner's frustration, offers one zero-effort option (send a shop board photo or just the name for a free website preview), and tells them to reply STOP if they want no more messages."
+    },
+    {
+      "file": "kolkata-bn-qwen.mp3",
+      "case": "kolkata-bn",
+      "writer": "qwen3.8:27b",
+      "voice": "Rimjhim (ElevenLabs, Kolkata Bengali)",
+      "secs": 26.96,
+      "text": "আমি SiteBlitz-এর AI advisor, Sitara। [softly] ঠিক বলেছেন, বিরক্ত করলাম, sorry। [short pause] একটা ছোট কথা—আপনার দোকানের board-এর একটা photo পাঠালে, বা শুধু দোকানের নামটা লিখে দিলে, আমরা একটা free preview বানিয়ে দিচ্ছি, আপনার website কেমন লাগবে দেখার জন্য। কিছু দিতে হবে না, কিছু decide করতে হবে না। আর যদি আর message না চান, STOP লিখে পাঠান, আর আমরা কখনো message করবো না। [warmly] ঠিক আছে?",
+      "city": "Kolkata, West Bengal, India",
+      "heard": "আমার কিছু লাগবে না। সারাদিন এরকম মেসেজ আসে, বিরক্ত করবেন না।",
+      "business": "sweet shop",
+      "gist": "Sitara apologizes for the bother, offers a single zero-effort option (send a photo of the shop board or just the name for a free website preview), and tells the owner they can reply STOP to be permanently removed from messaging."
+    },
+    {
+      "file": "chennai-ta-claude.mp3",
+      "case": "chennai-ta",
+      "writer": "Claude (this session)",
+      "voice": "Ishwari (ElevenLabs, Tamil)",
+      "secs": 23.68,
+      "text": "வணக்கம், நான் சித்தாரா, SiteBlitz-ஓட AI advisor. [softly] புரியுது, தினமும் இந்த மாதிரி மெசேஜ் வந்தா கடுப்பா தான் இருக்கும். [short pause] ஒரே ஒரு விஷயம் — கடை போர்டு ஒரு போட்டோ அனுப்புங்க, இல்லனா கடை பேர் மட்டும் போதும். உங்க கடைக்கு ஒரு free website preview ரெடி பண்ணி காட்டுறோம். காசு வேண்டாம், எதுவும் முடிவு பண்ண வேண்டாம். [warmly] மெசேஜ் வேண்டாம்னா STOP-னு அனுப்புங்க, அப்புறம் ஒரு மெசேஜ் கூட வராது.",
+      "review": "qwen ke Tamil mein \"bhejo\" ka shabd toota tha (\"பனுங்க\"), isliye Claude wala bola gaya.",
+      "stt": {
+        "language": "tam",
+        "probability": 0.999,
+        "text": "வணக்கம், நான் சித்தாரா. SiteBlitz ஓட AI Advisor. புரியுது தினமும் இந்த மாதிரி message வந்தா கடுப்பா தான் இருக்கும். ஒரே ஒரு விஷயம். கடை board ஒரு photo அனுப்புங்க. இல்லனா கடை பெயர் மட்டும் போதும். உங்க கடைக்கு ஒரு free website preview ready பண்ணி காட்டுறோம். காசு வேண்டாம், எதுவும் முடிவு பண்ண வேண்டாம். Message வேண்டாம்னா stop னு அனுப்புங்க. அப்புறம் ஒரு message கூட வராது."
+      },
+      "city": "Chennai, Tamil Nadu, India",
+      "heard": "எனக்கு எதுவும் வேண்டாம். தினமும் இப்படி மெசேஜ் வருது, டைம் வேஸ்ட் பண்ணாதீங்க.",
+      "business": "tailor shop",
+      "gist": "Sitara acknowledges the owner's frustration, offers a single zero-effort option (send a shop-board photo or just the name for a free website preview with nothing to pay or decide), and tells them to reply STOP if they want all messages to stop permanently."
+    },
+    {
+      "file": "milano-it-qwen.mp3",
+      "case": "milano-it",
+      "writer": "qwen3.8:27b",
+      "voice": "Alice (ElevenLabs, Milanese Italian)",
+      "secs": 19.2,
+      "text": "Sono Sitara, l'AI di SiteBlitz. [softly] Capisco, e non ti faccio perdere altro tempo. [short pause] Se vuoi, mandami solo una foto del cartello del negozio, o anche solo il nome. Io ti preparo un'anteprima del sito, gratis, senza che decida niente. [warmly] E se non vuoi più messaggi, scrivi STOP e non ti disturbo più. Punto.",
+      "review": "Owner ne \"Lei\" (aap) bola; jawab mein \"tu\" (tum) aur \"Lei\" mix ho gaye.",
+      "city": "Milan, Italy",
+      "heard": "Guardi, non mi interessa. Ricevo messaggi così tutti i giorni, non mi faccia perdere tempo.",
+      "business": "hair salon",
+      "gist": "Sitara introduces herself as SiteBlitz's AI, acknowledges the owner's frustration, offers a free website preview from just a photo or shop name, and tells her to reply STOP if she never wants to hear from them again."
+    },
+    {
+      "file": "toronto-en-qwen.mp3",
+      "case": "toronto-en",
+      "writer": "qwen3.8:27b",
+      "voice": "Amber (ElevenLabs, Canadian English)",
+      "secs": 23.12,
+      "text": "Hey, I'm Sitara, SiteBlitz's AI advisor. [short pause] I hear you, and I get it. Here's the one thing — snap a photo of your shop board, or just text me the name, and I'll make a free little preview of your site. No paying, no deciding. If you'd rather not hear from us, just reply STOP and we're done, for good. [softly] No hard feelings.",
+      "city": "Toronto, Canada",
+      "heard": "Look, I'm not interested. I get these every day. I'm busy.",
+      "business": "barbershop",
+      "gist": "Sitara acknowledges the owner's annoyance, offers a single zero-effort option (send a shop-board photo or just the name for a free website preview), and gives the owner full control to opt out by replying STOP."
+    },
+    {
+      "file": "policy-gu-claude.mp3",
+      "case": null,
+      "writer": "Claude (this session), facts from src/lib/offer.ts and /refunds",
+      "voice": "Hetalben (ElevenLabs, Gujarati)",
+      "secs": 37.36,
+      "text": "[warmly] ચાલો, ટૂંકમાં બધું સમજાવી દઉં. Launch website ₹7,999 ની છે. ₹4,000 પહેલાં advance, ને બાકીના ₹3,999 website તૈયાર થાય ત્યારે. [short pause] કામ શરૂ થાય એ પહેલાં cancel કરો, તો advance પૂરેપૂરું પાછું, 7 working days માં. ડિઝાઇન તમને ના ગમે, ને સુધારા પછી પણ ના ગમે, તો પણ advance પાછું. [short pause] Website deliver થયા પછી ને તમે OK કરો પછી પૈસા પાછા નથી, પણ 30 દિવસ સુધી કોઈ ખામી હોય તો free માં ઠીક કરી આપીએ. ને હા, domain ને hosting નો ખર્ચો અલગ છે. કંઈ સવાલ હોય તો પૂછી લો.",
+      "heard": "Policy question: \"paisa ketla, ne pacha male ke nahi?\""
+    }
+  ]
+}

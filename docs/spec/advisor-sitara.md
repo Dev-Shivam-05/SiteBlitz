@@ -1,4 +1,8 @@
-# SiteBlitz WhatsApp advisor v2 - spec lock proposal (2026-11-30, PROPOSED, waiting for the founder's one word)
+# Sitara, the SiteBlitz WhatsApp advisor - spec lock (2026-11-30, APPROVED by the founder: "ye sab theek tha")
+
+Evidence and tools live in `docs/debate/2026-11-30-whatsapp-sales-bot-design/` (`model-lab/`, `tools/`); paths below are
+relative to that folder. Additions asked for after approval (frustrated owners, voice, full memory card, policies,
+preview reality) are in that folder's `sitara-memory-voice.md`, marked PROPOSED until the founder approves them.
 
 Why v2: the founder (2026-11-30, second time) said the plan is still not personal or extraordinary enough, that the
 advisor needs a proper name (stop calling it "bot" / "assistant"), that SiteBlitz serves the whole world from day one

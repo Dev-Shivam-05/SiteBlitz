@@ -1,0 +1,80 @@
+{
+  "model": "qwen3.8:27b",
+  "think": true,
+  "ran": "2026-11-30T17:01:10.176Z",
+  "cases": [
+    {
+      "id": "surat-gu",
+      "city": "Surat, Gujarat, India",
+      "language": "Gujarati",
+      "script": "Gujarati script",
+      "business": "saree shop",
+      "style": "everyday Surti Gujarati as shopkeepers on Ring Road talk, with the English words they normally use (website, Google, online, preview)",
+      "heard": "ભાઈ મારે કંઈ નથી જોઈતું. રોજ આવા મેસેજ આવે છે, મારો ટાઈમ ના બગાડો.",
+      "ms": 23512,
+      "writer": "qwen3.8:27b",
+      "voice_text": "હેલો, હું સાઇટબ્લિટ્ઝની AI છું, નામ સિતા. [short pause] ભાઈ, તમારો ટાઈમ બગાડ્યો એ માફ કરશો. [softly] એક જ વાત — દુકાનનું બોર્ડનું ફોટો મોકલો, અથવા ફક્ત નામ લખો. અમે તમારા માટે ફ્રી પ્રિવિયૂ બનાવી દઈએ. પૈસા નહિ, કોઈ ડિસિઝન નહિ. [warmly] અને જો મેસેજ ન જોઈતો હોય, તો STOP લખો. અમે ફરી ક્યારેય નહિ લખીએ.",
+      "english_gist": "Sitara apologizes for wasting his time, offers one zero-effort option (send a shop-board photo or just the name and SiteBlitz will make a free website preview), and tells him he can reply STOP to be permanently unsubscribed."
+    },
+    {
+      "id": "pune-mr",
+      "city": "Pune, Maharashtra, India",
+      "language": "Marathi",
+      "business": "bakery",
+      "style": "everyday Puneri Marathi as a shop owner talks, with the English words people normally use",
+      "heard": "मला काही नको. दिवसभर असले मेसेज येतात, उगाच वेळ घालवू नका.",
+      "ms": 17555,
+      "english_gist": "Sitara acknowledges the owner's frustration, offers one zero-effort option (send a shop board photo or just the name for a free website preview), and tells them to reply STOP if they want no more messages.",
+      "writer": "qwen3.8:27b",
+      "voice_text": "मी साइटब्लिट्झची AI अडवाय्जर, सितारा. [softly] तुम्हाला काही नको, हे मला समजलं. फक्त एक गोष्ट – दुकानाचा बोर्ड फोटो पाठवा, किंवा फक्त नाव पाठवा. आम्ही तुमच्या वेबसाइटची फ्री प्रिव्यू बनवतो. पहायची असं वाटलं तर पहा, नाहीतर चालेल. [short pause] मेसेज बसलात तर STOP लिहा, आम्ही पुन्हा कधीच मेसेज करणार नाहीत. [warmly]"
+    },
+    {
+      "id": "kolkata-bn",
+      "city": "Kolkata, West Bengal, India",
+      "language": "Bengali",
+      "business": "sweet shop",
+      "style": "everyday Kolkata Bengali as people talk over tea, with the English words people normally use",
+      "heard": "আমার কিছু লাগবে না। সারাদিন এরকম মেসেজ আসে, বিরক্ত করবেন না।",
+      "ms": 19413,
+      "english_gist": "Sitara apologizes for the bother, offers a single zero-effort option (send a photo of the shop board or just the name for a free website preview), and tells the owner they can reply STOP to be permanently removed from messaging.",
+      "writer": "qwen3.8:27b",
+      "voice_text": "আমি SiteBlitz-এর AI advisor, Sitara। [softly] ঠিক বলেছেন, বিরক্ত করলাম, sorry। [short pause] একটা ছোট কথা—আপনার দোকানের board-এর একটা photo পাঠালে, বা শুধু দোকানের নামটা লিখে দিলে, আমরা একটা free preview বানিয়ে দিচ্ছি, আপনার website কেমন লাগবে দেখার জন্য। কিছু দিতে হবে না, কিছু decide করতে হবে না। আর যদি আর message না চান, STOP লিখে পাঠান, আর আমরা কখনো message করবো না। [warmly] ঠিক আছে?"
+    },
+    {
+      "id": "chennai-ta",
+      "city": "Chennai, Tamil Nadu, India",
+      "language": "Tamil",
+      "business": "tailor shop",
+      "style": "everyday Chennai Tamil as people actually speak (spoken Tamil, not written Tamil), with the English words people normally use",
+      "heard": "எனக்கு எதுவும் வேண்டாம். தினமும் இப்படி மெசேஜ் வருது, டைம் வேஸ்ட் பண்ணாதீங்க.",
+      "ms": 26728,
+      "english_gist": "Sitara acknowledges the owner's frustration, offers a single zero-effort option (send a shop-board photo or just the name for a free website preview with nothing to pay or decide), and tells them to reply STOP if they want all messages to stop permanently.",
+      "writer": "qwen3.8:27b",
+      "voice_text": "நான் SiteBlitz-ன் AI, Sitara. [softly] உங்களுக்கு எதுவும் வேண்டாமே, புரிஞ்சுடுது. [short pause] ஒரு விஷயம் மட்டும் - ஷாப் போர்டு புகைப்படம் எடுத்து பனுங்க, அல்லது ஷாப் நேம் மட்டும் சொல்லுங்க. நான் ஒரு free preview website பண்ணி காட்டுறேன். எதுவும் pay பண்ண வேண்டாம், எதுவும் decide பண்ண வேண்டாம். [warmly] மெசேஜ் வேண்டாமா? STOPன பனுங்க, மறுபடி ஒரு மெசேஜ் கூட வரல."
+    },
+    {
+      "id": "milano-it",
+      "city": "Milan, Italy",
+      "language": "Italian",
+      "business": "hair salon",
+      "style": "everyday Milanese Italian, friendly and direct, the way a Milan shop owner talks",
+      "heard": "Guardi, non mi interessa. Ricevo messaggi così tutti i giorni, non mi faccia perdere tempo.",
+      "ms": 20789,
+      "english_gist": "Sitara introduces herself as SiteBlitz's AI, acknowledges the owner's frustration, offers a free website preview from just a photo or shop name, and tells her to reply STOP if she never wants to hear from them again.",
+      "writer": "qwen3.8:27b",
+      "voice_text": "Sono Sitara, l'AI di SiteBlitz. [softly] Capisco, e non ti faccio perdere altro tempo. [short pause] Se vuoi, mandami solo una foto del cartello del negozio, o anche solo il nome. Io ti preparo un'anteprima del sito, gratis, senza che decida niente. [warmly] E se non vuoi più messaggi, scrivi STOP e non ti disturbo più. Punto."
+    },
+    {
+      "id": "toronto-en",
+      "city": "Toronto, Canada",
+      "language": "English (Canadian)",
+      "business": "barbershop",
+      "style": "everyday Canadian English, friendly and plain, the way a Toronto shop owner talks",
+      "heard": "Look, I'm not interested. I get these every day. I'm busy.",
+      "ms": 23539,
+      "english_gist": "Sitara acknowledges the owner's annoyance, offers a single zero-effort option (send a shop-board photo or just the name for a free website preview), and gives the owner full control to opt out by replying STOP.",
+      "writer": "qwen3.8:27b",
+      "voice_text": "Hey, I'm Sitara, SiteBlitz's AI advisor. [short pause] I hear you, and I get it. Here's the one thing — snap a photo of your shop board, or just text me the name, and I'll make a free little preview of your site. No paying, no deciding. If you'd rather not hear from us, just reply STOP and we're done, for good. [softly] No hard feelings."
+    }
+  ]
+}

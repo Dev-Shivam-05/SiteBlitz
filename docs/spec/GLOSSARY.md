@@ -21,3 +21,5 @@ Terms that mean something specific in this codebase. Use these words, not synony
 | **Lander** | An `/for/[slug]` industry landing page from an `IndustryLander` JSON file. |
 | **Volt** | The brand accent colour `#ccff00` (token `--color-volt`). The only bright colour on the site. |
 | **Entrance** | The `<Shell entrance>` prop that plays the `Preloader` curtain. Home page only. |
+| **Sitara** | The SiteBlitz WhatsApp advisor (AI, discloses itself), spec `docs/spec/advisor-sitara.md`. Never called "bot" or "assistant" in founder-facing text. |
+| **Memory card** | The per-person record Sitara keeps (fields, source and confidence per field): `docs/debate/2026-11-30-whatsapp-sales-bot-design/sitara-memory-voice.md` section 6. |

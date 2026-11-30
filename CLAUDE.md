@@ -146,7 +146,7 @@ ode_modules` and stop those PIDs.
   table-only plan was not understandable. A fictional example business name must match no real listing in that city
   (check the Overture extract; "Riya Beauty Salon" matched two in Vadodara).
 - No engine, bot or new template before the first paid order unless the founder decides otherwise after the plan review.
-- The WhatsApp advisor has a proper name (proposed: Sitara, `docs/debate/2026-11-30-whatsapp-sales-bot-design/advisor-v2-proposal.md`);
+- The WhatsApp advisor has a proper name (Sitara, `docs/spec/advisor-sitara.md`);
   never call it "bot" or "assistant" to the founder. It serves the whole world from day one: every language and script, no
   India-first framing. "Personal / extraordinary" was rejected twice as plans on paper: show real model replies he can
   read or try (`tools/model-lab.mjs` + `model-lab/index.html` in that folder).
