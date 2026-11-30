@@ -42,6 +42,17 @@ Previous handoff (SF0, selling-funnel research) is in git history: `git show f2c
   the spec attached, so `SESSION.md` holds both chats.
 - Q8 and the older "Next 3" items untouched.
 
+## Update later on 2026-11-30 (same session): v2 direction
+- Founder: stop saying "bot" / "assistant", give it a proper name; still not personal or extraordinary enough; SiteBlitz is
+  for the whole world from day one (every language); use his temporary Ollama server as the model in the middle.
+- Server saved for every session: Windows user env `AAZIKO_OLLAMA_URL` / `AAZIKO_OLLAMA_API_KEY` + `~/.claude-os/secrets/aaziko-ollama.env`
+  (pointer in the global CLAUDE.md). One model: `qwen3.8:27b` (vision, tools, thinking).
+- Model lab: `docs/debate/2026-11-30-whatsapp-sales-bot-design/tools/model-lab.mjs` (18 fictional messages, 10 languages,
+  6 scripts, card photo) -> `model-lab/results.json`, review notes `model-lab/review.json`, page `model-lab/index.html`
+  (`tools/lab-page.mjs`). Result: understanding 18/18, code checks 18/18, Claude's reading 14/18, median 3.6 s.
+- Spec-lock proposal **waiting for the founder's one word**: `advisor-v2-proposal.md` (name Sitara, facts as tokens,
+  memory card, photo-to-preview, outside-India = written quote, next build = local "Sitara Lab").
+
 ## Next session starts here
 - Ask the founder (simple Roman Hindi, with the visual open: `start "" "E:\Temp\SiteBlitz\docs\debate\2026-11-30-whatsapp-sales-bot-design\bot-flow.html"`):
   1. Go on **WA0** now (he sets up the Business app with the texts in `bot-spec.md` "Day 1 texts", and checks in the app
