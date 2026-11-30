@@ -8,10 +8,12 @@ export const SITE = {
      Every UI that shows the address checks emailLive; flip it only after a real send/receive test. */
   email: "hello@siteblitz.in",
   emailLive: false,
-  phone: "+91 92744 90242",
-  phoneRaw: "919274490242",
+  /* SiteBlitz business number (WhatsApp Business), set by the founder on 2026-11-30 for the selling funnel:
+     the same number runs the ads, this site's buttons and the chats. */
+  phone: "+91 82000 42940",
+  phoneRaw: "918200042940",
   whatsapp: (text: string) =>
-    `https://wa.me/919274490242?text=${encodeURIComponent(text)}`,
+    `https://wa.me/918200042940?text=${encodeURIComponent(text)}`,
   /* Truthful location (FD-22): the studio works from South Gujarat. Never state a city or office the
      business does not operate from; an earlier out-of-state city claim was removed for that reason. */
   region: "Gujarat",
