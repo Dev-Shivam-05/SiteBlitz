@@ -324,3 +324,24 @@ in, and also runs leads, reminders and tasks.
 **Why:** the best published agents (Sierra, Intercom Fin, Decagon) pair a strong model with written procedures, grounded
 facts and a check on every reply; Klarna's 2025 reversal shows what happens when cost leads quality. SiteBlitz's edge is
 its own offer, dataset and project state, which a general assistant does not have.
+
+## D22 — Sitara: the advisor's name, global from day one, temporary model in the middle (2026-11-30, APPROVED)
+
+The founder rejected the D21 plan as not personal or extraordinary enough (second time), asked for a proper name, said
+SiteBlitz serves the whole world from day one, and supplied a temporary Ollama server as the model in the middle. The
+spec-lock table was approved with "ye sab theek tha": `docs/spec/advisor-sitara.md`.
+
+- Name **Sitara**; every first reply discloses it is SiteBlitz's AI advisor; never called "bot" or "assistant".
+- Replies in the language and script the person uses; 10 languages tested; outside India no price is quoted until the
+  founder sets country prices in `offer.ts`.
+- Model in the middle: `qwen3.8:27b` on the founder's temporary server, thinking on, behind one adapter so the model is a
+  setting; fixed replies + Telegram alert when it is down. This replaces D21's "default Claude Opus 5.5" for now.
+- Facts as tokens filled by code; a memory card per person; photo -> own preview as the signature moment.
+
+**Why:** model lab 2026-11-30 (18 messages): understanding 18/18, code checks 18/18, Claude's reading 14/18 with thinking
+off; thinking on fixed the 3 re-run problems at a median 12.9 s. Two problems were re-asks and one dropped a refund
+condition, so facts and memory must be enforced by code, not by the prompt.
+
+Proposed in the same session, NOT yet approved (founder will question them on 2026-12-01): frustrated-owner playbook,
+voice V1-V7 (ElevenLabs notes in/out, calls in, calls out only with permission), full memory card fields and retention,
+two policy-page fixes — all in `docs/debate/2026-11-30-whatsapp-sales-bot-design/sitara-memory-voice.md`.

@@ -19,10 +19,11 @@ Status: `todo` · `doing` · `done` · `blocked`
 
 ## Now
 
-**Funnel plan approved (D20, 2026-11-30, "sab theek"); WhatsApp assistant designed, waiting for the founder's go (D21).**
-New business number +91 82000 42940 is on the site (45edb83, not deployed to production). The assistant plan:
-`docs/debate/2026-11-30-whatsapp-sales-bot-design/assistant-plan.md`, visual `bot-flow.html`, decisions `RESULT.md`.
-Nothing sent, bought or deployed. Next: Phase 0 in the founder's hands (Business app setup + eligibility checks) and SF2.
+**Sitara spec approved (D22, 2026-11-30); its additions (frustrated-owner playbook, voice, memory card) are PROPOSED and the
+founder will question them on 2026-12-01.** Spec `docs/spec/advisor-sitara.md`; additions, data counts and policy fixes in
+`docs/debate/2026-11-30-whatsapp-sales-bot-design/sitara-memory-voice.md`; text lab `model-lab/index.html`, voice lab
+`model-lab/voice.html` (same folder). Funnel plan approved (D20). New number +91 82000 42940 on the site (45edb83, not
+deployed to production). Nothing sent, bought or deployed; no ElevenLabs agent created.
 
 Site state underneath is unchanged since 2026-11-12:
 **Harsh-audit fixes are done locally (Q0-Q7, 2026-11-11, D18).** Next 15.5.29, self-hosted narrowed fonts (2 preloads,
@@ -146,15 +147,16 @@ One unit per session; gates, not dates, move to the next unit. The Rs 2,000 ad t
 | WA4 | Money and delivery: dataset lookup, generated previews, acceptance, payment webhooks, content collection, review, balance, publish | todo — gated on a first paid order |
 | WA5 | Weekly improvement loop from real chats | todo |
 | SL0 | Sitara v2 (founder, 2026-11-30): name, global languages, temporary Ollama model in the middle; model lab (18 messages, 10 languages); voice lab (8 local-language voice notes, STT check); frustrated-owner playbook; full memory card | **done** 2026-11-30 — spec `docs/spec/advisor-sitara.md` (approved), additions `sitara-memory-voice.md` (PROPOSED) |
-| SL1 | **Sitara Lab**: local WhatsApp-style chat page (text + photo + voice note in/out), memory card on the side, facts as tokens, fallback when the server is down | next — needs the founder's go on the SL0 additions |
+| SL1 | **Sitara Lab**: local WhatsApp-style chat page (text + photo + voice note in/out), memory card on the side, facts as tokens, fallback when the server is down | next — founder Q&A 2026-12-01, then his go on the SL0 additions |
 | SL2 | Sitara voice agent for calls IN (and calls OUT only with permission), ElevenLabs Agents, same rules and memory card | todo |
 | SL3 | Fix the policy pages before any live chat: `/terms` 48 h + 50/50 + USD vs `offer.ts`; `/privacy` processors (AI host, ElevenLabs, Meta) | todo — small, can go with SL1 |
 
 ## Next 3
 
-A. **Founder decisions on D21** (`RESULT.md` "Recommended next steps"): go on WA0 now and WA1 in parallel, or not.
-B. **SF2 — 7-day test preparation** (approved) together with the founder's WA0 setup.
-C. **WA1** only after D21 go and the number passes coexistence onboarding.
+A. **Founder Q&A on Sitara (2026-12-01)**: answer his questions on `sitara-memory-voice.md` with the two lab pages open;
+   collect changes; then his one word on the PROPOSED rows.
+B. **SL1 Sitara Lab + SL3 policy-page fixes** after that go (SL3 must land before any live chat).
+C. **SF2 + WA0** (founder: Business app setup, coexistence and Business AI eligibility); WA1 only after coexistence passes.
 D. The older items below stay open and were not touched on 2026-11-28 or 2026-11-30.
 
 0. **Owner: review the pushed branch** on the Vercel Preview from a phone (push it yourself with

@@ -150,6 +150,10 @@ ode_modules` and stop those PIDs.
   never call it "bot" or "assistant" to the founder. It serves the whole world from day one: every language and script, no
   India-first framing. "Personal / extraordinary" was rejected twice as plans on paper: show real model replies he can
   read or try (`tools/model-lab.mjs` + `model-lab/index.html` in that folder).
+- Sitara lab traps (2026-11-30): ElevenLabs `creative_transcribe_audio` wired to a speech node on the same flow returns the
+  script itself (bracket tags included), not a real transcription: upload the mp3 (`creative_create_asset_upload` + PUT)
+  for an independent check. `qwen3.8:27b` writes weak spoken Gujarati / Marathi / Tamil; a JSON field named `script`
+  collided with "Gujarati script" (the model wrote "gu"). Background `node ... | grep` hides progress (grep buffers).
 
 ## Done means
 1. `npm test` and `npm run build` both exit 0.
