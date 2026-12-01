@@ -170,7 +170,7 @@ const FACTS = [
   "Free preview: Sitara can show the owner a preview of THEIR OWN homepage (their business name, type, city) right here in the chat, free. She only needs business name + what they do + city (or a photo of their board / visiting card).",
   "Demo: {DEMO_LINK} is a demo site of a fictional salon (not a real client).",
   "Payment: by UPI to SiteBlitz's UPI ID, which you send in this chat with the exact amount right after they confirm the order (never any other account, never cash to anyone). They send the payment screenshot here; it is checked against the bank and you confirm it here. Work starts after the advance is received.",
-  "Owning it: the build is a one-time fee, no monthly charge for the website itself. Domain renewal and any hosting are separate and are written down before they pay. Register the domain in their own name; the live site, access and content are handed over to them.",
+  "Owning it: the build is a one-time fee, no monthly charge for the website itself. Domain renewal and any hosting are separate and are written down before they pay (they can have their own yearly or monthly cost from the provider: never call hosting free or say there is no hosting charge). Register the domain in their own name; the live site, access and content are handed over to them.",
   "Google: the technical SEO basics are set up and the site is submitted to Google Search Console. Google alone decides if and when it ranks, so nobody can honestly promise rankings, traffic or sales.",
   "How the work goes: (1) they tell you about the business here, (2) they see a free preview of their own homepage, (3) pages, features, content, timeline and price are agreed in writing before any payment, (4) half to start, the designers build, they review it, one consolidated revision round, then the balance and it goes live.",
   "Refund: cancel before the build starts (before the visual direction is shared) and the advance comes back in full within {REFUND_DAYS} working days. Full policy: {REFUNDS_LINK}.",
@@ -378,7 +378,15 @@ export function check(out, ctx) {
   if (usedSpecial && !ctx.specialAllowed) issues.push("offered the special price before it was unlocked - explain the value (or the smaller package) instead");
   // Saying the same sentence twice in one chat ("Samajh sakti hoon, har rupaya mehnat ka hota hai" x3, 2026-12-01).
   const said = new Set(sentences(ctx.sitaraSaid || "").filter((x) => x.split(" ").length >= 5));
-  const again = sentences(fillTokens(text, ctx.tokens || {})).filter((x) => said.has(x));
+  // Key facts may recur ("half after you see it"); a repeated opening line or a mostly copied reply may not.
+  const mine = sentences(fillTokens(text, ctx.tokens || {}));
+  const rep = mine.filter((x) => said.has(x));
+  const again = (mine.length && said.has(mine[0])) || rep.length * 2 >= Math.max(2, mine.length) ? rep : [];
+  // Asked the price -> the amount is in the words, not only in the card that follows (friend: "price to batao pahle").
+  if ((out.intents || []).includes("price") && ctx.india !== false && !ctx.hasOrder
+    && !/\{(LAUNCH|BUSINESS|SPECIAL_LAUNCH|SPECIAL_BUSINESS|MY_LAUNCH|MY_BUSINESS)_(PRICE|TOTAL)\}|₹/.test(text)) {
+    issues.push(`${SOFT}they asked the price but your words give no amount - say {LAUNCH_PRICE} / {BUSINESS_PRICE} (or their special price) first`);
+  }
   if (again.length) issues.push(`${SOFT}repeated a sentence already sent in this chat ("${again[0].slice(0, 60)}") - say it differently or say something new`);
   const ask = out.asks_for && String(out.asks_for).toLowerCase().replace(/\s+/g, "_");
   if (ask && ctx.card && CARD_FIELDS.includes(ask) && filled(ctx.card[ask])) {
@@ -607,7 +615,7 @@ export async function reply(p) {
   const tokens = { ...personTokens(nego), ...(of?.tokens || {}) };
   const nextPush = nego.pushes + 1;
   const priceTalk = nego.special
-    ? "PRICE TALK: their one-time special price WAS ALREADY GIVEN (Launch {SPECIAL_LAUNCH_PRICE}, Business {SPECIAL_BUSINESS_PRICE}). It is final: hold it warmly, never lower, no new number. If they push again: remind them their special price stays reserved for them, give one NEW reason (not said before), and leave the door open kindly."
+    ? "PRICE TALK: their one-time special price WAS ALREADY GIVEN (Launch {SPECIAL_LAUNCH_PRICE}, Business {SPECIAL_BUSINESS_PRICE}). It is final: hold it warmly, never lower, no new number. If they ask WHY it costs this / the reason: that is a question, not a pushback: explain the value point by point from FACTS (what they get, one-time fee, half after they see it, refundable advance, written scope), with new words. If they push again: remind them their special price stays reserved for them, give one NEW reason (not said before), and leave the door open kindly."
     : `PRICE TALK: earlier price pushbacks from them: ${nego.pushes}. If THIS message pushes back on price, it is pushback #${nextPush}: ${
       nextPush >= DISCOUNT_FROM_PUSH ? "the one-time special price is UNLOCKED now: offer it for the package they are looking at, written ONLY as tokens {SPECIAL_LAUNCH_PRICE} ({SPECIAL_LAUNCH_SPLIT}) or {SPECIAL_BUSINESS_PRICE} ({SPECIAL_BUSINESS_SPLIT}), never a typed number, and add action give_special_price."
         : nextPush === 2 ? "offer the smaller option / honest comparison (no discount yet, do not hint at one)."
@@ -640,7 +648,7 @@ export async function reply(p) {
   const sitaraSaid = (p.history || []).filter((m) => m.role !== "user").map((m) => m.text).join(". ");
   // The special price is allowed when this message is the Nth pushback (the model labels it, code counts) or was given before.
   const specialAllowed = (out) => nego.special || (!of && nego.pushes + (isPushback(out, p.userText) ? 1 : 0) >= DISCOUNT_FROM_PUSH);
-  const ctxFor = (out) => ({ userText: p.userText, userScript, card, india, historyText, tokens, sitaraSaid, specialAllowed: specialAllowed(out) });
+  const ctxFor = (out) => ({ userText: p.userText, userScript, card, india, historyText, tokens, sitaraSaid, specialAllowed: specialAllowed(out), hasOrder: !!of });
   let res = await ask(messages);
   let issues = check(res.out, ctxFor(res.out));
   let tries = 1;
@@ -653,10 +661,25 @@ export async function reply(p) {
     res = { ...res2, ms: res.ms + res2.ms };
     issues = issues2;
   }
-  // A bubble that repeats an earlier sentence is dropped when something new is left to send.
+  // A bubble that repeats an earlier sentence is dropped when something new is left to send. When (almost) nothing new
+  // is left, one clean third try without the repeated draft in view (live test 2026-12-01: "reason batao" got the
+  // special-price message again word for word, because the retry kept copying its own draft).
   if (issues.some((i) => i.startsWith(SOFT + "repeated"))) {
     const said = new Set(sentences(sitaraSaid).filter((x) => x.split(" ").length >= 5));
-    const fresh = (res.out.bubbles || []).filter((b) => !sentences(fillTokens(b, tokens)).some((x) => said.has(x)));
+    // Drop only bubbles that are entirely repeats; a bubble mixing a known fact with new words stays.
+    const freshOf = (out) => (out.bubbles || []).filter((b) => !sentences(fillTokens(b, tokens)).every((x) => said.has(x)));
+    let fresh = freshOf(res.out);
+    if (fresh.join(" ").split(/\s+/).length < 15) {
+      const third = [...messages, { role: "system", content: `Do not repeat anything you already said in this chat. Answer exactly what they asked now ("${String(p.userText).slice(0, 200)}") with NEW content: if they ask why / reason / detail, explain the value point by point from FACTS.` }];
+      const res3 = await ask(third);
+      const issues3 = check(res3.out, ctxFor(res3.out));
+      if (!issues3.some((i) => !i.startsWith(SOFT))) {
+        res = { ...res3, ms: res.ms + res3.ms };
+        issues = issues3;
+        tries = 3;
+        fresh = freshOf(res.out);
+      }
+    }
     if (fresh.length) res.out.bubbles = fresh;
   }
   // Only style problems left after the retry: send it anyway and keep them as warnings for the log.
