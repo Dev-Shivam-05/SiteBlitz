@@ -151,11 +151,13 @@ One unit per session; gates, not dates, move to the next unit. The Rs 2,000 ad t
 | SL2 | Sitara voice agent for calls IN (and calls OUT only with permission), ElevenLabs Agents, same rules and memory card | todo |
 | SL3 | Fix the policy pages before any live chat: `/terms` 48 h + 50/50 + USD vs `offer.ts`; `/privacy` processors (AI host, ElevenLabs, Meta) | todo — small, can go with SL1 |
 | SL-TG | **Sitara on Telegram** (founder 2026-12-01): @sitara_siteblitz_bot, own-homepage preview image, 2-tap order, status timeline, voice in/out, founder alerts + take-over | **done** 2026-12-01 — `bots/sitara/`, D23; friend test pending |
+| SL-TG2 | Founder: "not reliable / worth it yet": owner's model in the middle managing data with actions, real order facts, selling playbook + one follow-up, scrolling homepage preview (album + video), human voice (Gemini Kore), env-load + ffmpeg hang fixes | **done** 2026-12-01 — D24, `737d6f8`..; lab 40/43 then 18/18 on the weak cases, median 6-7 s; Telegram e2e v2 passed |
 
 ## Next 3
 
-A. **Friend test of @sitara_siteblitz_bot** (founder + one friend as customers): collect every odd reply; fix in
-   `bots/sitara/brain.mjs`; then SL3 (policy pages must name Gemini, Microsoft voices, Telegram) before real customers.
+A. **Friend test of Sitara v2** (D24, founder + one friend as customers, incl. a real voice note and a photo): collect
+   every odd reply; fix in `bots/sitara/brain.mjs`; then SL3 (policy pages must name Gemini incl. voice, Microsoft
+   voices, Telegram) before real customers.
 B. **SL3 policy fixes**, then the founder's go on the Sitara PROPOSED rows; SL1 web lab is now optional (Telegram covers it).
 C. **SF2 + WA0** (founder: Business app setup, coexistence and Business AI eligibility); WA1 only after coexistence passes.
 D. The older items below stay open and were not touched on 2026-11-28 or 2026-11-30.

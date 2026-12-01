@@ -94,7 +94,13 @@ ode_modules` and stop those PIDs.
 `, `\s` broke twice): patch files
   with a Python script or the Edit tool instead.
 - e2e: `py -3 -I bots/sitara/e2e_tg.py --part chat|order|voice|admin` drives the owner's Telegram Web (admin part needs
-  `SITARA_SELF_ALERTS=1` on the bot). Telegram Web cannot record voice notes; test STT outside it.
+  `SITARA_SELF_ALERTS=1` on the bot). Telegram Web cannot record voice notes; test STT outside it. `--part v2` runs the
+  whole customer path (preview video, objection, order, order facts, voice) and prints the preview / voice timings.
+- (2026-12-01, D24) `sitara.mjs` loads `.env` AFTER its imports run: never read `process.env` at module top level in
+  `brain.mjs` (Gemini keys read at import were empty, so Gemini never ran for a day). Every ffmpeg call in `worker.py` needs
+  `-nostdin` + `stdin=DEVNULL` or it reads the JSON command pipe and hangs. qwen with thinking took 22-50 s on the
+  actions prompt: thinking is off by default (`SITARA_THINK=1` turns it on). Gemini TTS alone varied 5-37 s: both TTS
+  models race on two keys. Gemini image models are 429 on these free keys (no generated photos).
 
 ## Conventions — follow these, don't improve them
 1. API routes return `{ ok: boolean, ... }`; errors `{ ok:false, error }` with a real status code.

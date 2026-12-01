@@ -363,3 +363,25 @@ talking to a close person. Built as `bots/sitara/` (@sitara_siteblitz_bot), runn
 better Roman Gujarati. Qwen is free and unlimited; Gemini's free tier hit 429/503 during the tests, so it backs qwen up
 instead of replacing it. ChatGPT round (`docs/debate/2026-12-01-sitara-telegram-human/RESULT.md`): no artificial delays,
 1-2 bubbles, answer the actual question first, no repetitive selling.
+
+## D24 — Sitara v2: the owner's model runs the chat; real preview; human voice (2026-12-01, founder's instruction)
+
+Founder: "bot accha hai par reliable and worth nahi... model ko middle me rakhiye, woh khud data add aur manage kare;
+preview worth nahi; voice me time lagta hai aur real feel nahi." Then: "best human-like voice finalize kijiye, go."
+- Brain: qwen3.8:27b (the owner's server) answers every message, **without the thinking pass**; Gemini only on error or
+  after 25 s. The model chooses actions (make / remake preview, show packages, order buttons, call team, voice on/off),
+  a team note, and keeps its own card (`facts`, `interest`, `objection`). Code still owns prices, amounts, dates, links.
+- Order facts from the database (paid so far, still to pay, ready-by date = 7 / 2 working days counted Mon-Fri, the
+  later and safer date while Saturdays are undecided), as per-person tokens the code fills.
+- Selling: trade-specific value line, one step per reply, objection answers (price -> Launch + refundable advance,
+  trust -> own preview + design first, Instagram -> a place fully theirs), one zero-cost offer to a "no", then stop.
+  One follow-up per person ever, 20-30 h after silence, 10:00-20:00 IST, never after stop / no / order / take-over.
+- Preview: a real 390 px homepage (7 trade families, licensed stand-in photos only where they fit, "sample" labels),
+  sent as 3 crisp phone screens + a 9 s video of it scrolling inside a phone. Gemini image models are 429 on the free keys.
+- Voice: Gemini 3.8 TTS, voice Kore (most natural pace of the 4 samples sent to the founder), both TTS models raced on two
+  keys; edge-tts fallback. Speech-to-text: gemini-3.5-transcribe.
+
+**Why:** the bot read the Gemini keys before `.env` was loaded, so Gemini never ran (no fallback, no speech-to-text:
+a voice note took 67 s and came back garbled). Thinking on the bigger prompt took 22-50 s; without it 6-8 s, lab 40/43
+clean, then 18/18 on the weak cases after examples. Telegram e2e: reply ~8 s, preview video ~45 s after the message,
+voice note ~13 s after the message (brain 7.4 s + voice 4.3 s).

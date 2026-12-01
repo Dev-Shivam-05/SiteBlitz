@@ -1,44 +1,48 @@
-# HANDOFF — SiteBlitz — Phase SL-TG (Sitara on Telegram) — 2026-12-01
+# HANDOFF — SiteBlitz — Phase SL-TG2 (Sitara v2) — 2026-12-01
 
-Previous handoff (SF1 + SF1b + SL0) is in git history: `git show 08fbd06:docs/HANDOFF.md`.
+Previous handoff (SL-TG, Sitara on Telegram) is in git history: `git show 3e7daef:docs/HANDOFF.md`.
 
 ## Done
-- **@sitara_siteblitz_bot is running** (https://t.me/sitara_siteblitz_bot) from `bots/sitara/` on this PC, PID in
-  `bots/sitara/data/sitara.pid`; Task Scheduler "SiteBlitz Sitara bot" restarts it at logon.
-- Verified on real Telegram from the owner's account (`bots/sitara/e2e_tg.py`, shots in `bots/sitara/data/e2e/`):
-  /start → Hinglish business message → warm 2-bubble reply → **preview image of the customer's own homepage** (laptop + phone)
-  with buttons → Order → package buttons → order card image → Confirm → status timeline image + one-tap number share →
-  /status; "real insaan ho ya bot?" → honest, warm answer; /voice → **voice-note replies** (Hindi, 20 s, caption = text);
-  admin /orders → alert → "➡️ Advance received" → customer gets the new timeline + a warm line.
-- Brain lab (`node bots/sitara/lab.mjs`, 18 lab messages + 5 multi-turn): qwen 34/37 clean, median 12.7 s (3 empty server
-  answers); Gemini 36/37, median 2.5 s. Server down: Gemini answers in 2.6 s; no Gemini: fixed fallback in < 1 s + alert.
-- ChatGPT debate round on human feel: `docs/debate/2026-12-01-sitara-telegram-human/RESULT.md`; its rules are in the prompt.
+- Founder's ask: "not reliable / worth it yet; put my model in the middle and let it manage the data; preview not worth
+  it; voice slow and not real". All three reworked and running on @sitara_siteblitz_bot (PID in `bots/sitara/data/sitara.pid`).
+- Root bug: `brain.mjs` read the Gemini keys at import, before `sitara.mjs` loaded `.env` → Gemini never ran (no
+  fallback, no speech-to-text: a voice note took 67 s and came back garbled). Fixed (keys read per call).
+- Brain: the owner's qwen3.8:27b answers every message, no thinking pass (6-8 s instead of 22-50 s); it picks actions
+  (make / remake preview, packages, order buttons, call team, voice on/off), writes team notes, keeps `facts` /
+  `interest` / `objection` on the card. Real order facts (paid so far, still to pay, ready-by date) as tokens. Selling
+  playbook with examples; checks for odd words ("turka") and "I build it". One follow-up per person after 20-30 h silence.
+- Preview: a real phone homepage in 7 trade families → album of 3 crisp screens + 9 s video scrolling inside a phone.
+- Voice: Gemini 3.8 TTS voice **Kore** (owner: "best human-like, you finalize"), two models raced on two keys (4-6 s);
+  speech-to-text gemini-3.5-transcribe; worker starts in ~3 s (was 48-238 s; whisper loads only if needed).
+- Verified: lab (`bots/sitara/data/lab/run-2026-12-01-nothink.log`) 40/43 clean, median 7.3 s; weak cases re-run 18/18,
+  median 6 s. Real Telegram (`py -3 -I bots/sitara/e2e_tg.py --part v2`, shots `bots/sitara/data/e2e/v2-*.png`): reply
+  ~8 s, preview video 45 s after the message, order facts correct (₹9,000 advance, ₹8,999 balance, "if everything
+  comes today, ready by Thu 10 Dec"), voice note ~13 s after the message.
 
 ## Files changed
-- `bots/sitara/sitara.mjs` — Telegram loop, conversation, preview / order / status flows, admin alerts, take-over, replies.
-- `bots/sitara/brain.mjs` — prompt, JSON schema, `{TOKENS}` from `src/lib/offer.ts`, checks + retry, qwen↔Gemini hedge, Gemini STT.
-- `bots/sitara/store.mjs` — SQLite memory (node:sqlite): people/card, messages, orders, offset.
-- `bots/sitara/cards.mjs` — HTML for the 3 images (1080×1350).
-- `bots/sitara/worker.py` — edge-tts voice notes, Chrome rendering, local whisper fallback.
-- `bots/sitara/lab.mjs`, `e2e_tg.py`, `start.ps1`, `README.md` — checks, Telegram e2e, start/stop, how-to.
-- `.gitignore` — `bots/sitara/data/` (customer data), pycache. Secrets only in `bots/sitara/.env` (ignored).
-- `docs/DECISIONS.md` D23 · `docs/PHASES.md` Now / Next 3 / SL-TG row · `CLAUDE.md` Sitara bot traps.
+- `bots/sitara/brain.mjs` — lazy Gemini keys, qwen-first without thinking, actions + card fields, order facts, selling
+  playbook + examples, odd-word / self-build / token checks, richer preview copy, Gemini TTS race, STT model list.
+- `bots/sitara/sitara.mjs` — actions wired, order state to the brain, album + video preview, Gemini voice + edge
+  fallback, team notes, one follow-up timer.
+- `bots/sitara/cards.mjs` — preview page / stage / bezel templates, photo picking (`photosFor`).
+- `bots/sitara/worker.py` — `preview` op (slices + ffmpeg scroll video), full-page/transparent render, `-nostdin`, warm = browser only.
+- `bots/sitara/lab.mjs`, `e2e_tg.py` (part v2), `README.md`, `assets/` (2 licensed photos + CREDITS.md).
+- `docs/DECISIONS.md` D24 · `docs/PHASES.md` SL-TG2 + Next 3 · `CLAUDE.md` Sitara traps.
 
 ## Decisions made
-- D23: Telegram first; qwen primary with Gemini hedge after 7 s (Gemini free tier hit 429/503, so it backs up, not leads);
-  human feel = warmth + memory + speed, AI disclosure kept; payment only via the team's verified link.
+- D24 (above). Working days for the ready-by date are counted Mon-Fri (later, safer date) until the founder says
+  whether Saturday counts. Follow-up timing 20-30 h / 10:00-20:00 IST / once — set by me, not by the founder.
 
 ## Known broken / deliberately skipped
-- Voice note IN and photo IN were not driven through Telegram (Web automation cannot record or easily attach); the STT path
-  (Gemini, ~2 s) and card-photo reading (lab case `vision-card`) were tested outside Telegram only.
-- Not tested with a second real person yet (friend test is the next step); admin alerts for the owner's own chat are skipped
-  by design (`SITARA_SELF_ALERTS=1` shows them).
-- `/privacy` does not name Gemini (voice notes, fallback chats), Microsoft voices or Telegram — SL3 before real customers.
-- No native-speaker review of Gujarati / Marathi / Tamil; qwen said one odd word ("turka") in Hinglish once.
-- Bot runs only while this PC is on; Ollama server is a temporary workstation. `npm test` / `npm run build` not re-run
-  (no `src/` change this session).
+- Not tested: a real voice note IN and a photo IN through Telegram (Telegram Web cannot record); STT tested on a file.
+- Preview photos exist only for beauty, food (thali), coaching, textile and furniture; other trades get a designed hero
+  without a photo (no wrong photo). Gemini image generation is 429 on the free keys.
+- Packages card and some fixed lines are English for Hinglish customers (unchanged from SL-TG).
+- Free-tier Gemini keys: one hit 429 on gemini-3.5-flash today; voice and STT depend on them (edge-tts / whisper fallback).
+- `npm test` / `npm run build` not run: no `src/` change. The owner's test chat was reset; its old data is in
+  `bots/sitara/data/sitara-backup-2026-12-01-before-v2-e2e.db`.
 
 ## Next session starts here
-- Phase A: friend test of @sitara_siteblitz_bot, then fix every odd reply in `bots/sitara/brain.mjs`; SL3 policy pages after.
-- First command: `/boot`, then `Get-Content E:\Temp\SiteBlitz\bots\sitara\data\sitara.log -Tail 40` to read what the friend's chat did.
-- Watch out for: restart the bot only with `start.ps1` (one polling instance per token; a second copy steals updates).
+- Phase A: friend test of Sitara v2 (one real voice note, one photo of a shop board), fix odd replies, then SL3 policy pages.
+- First command: `/boot`, then `Get-Content E:\Temp\SiteBlitz\bots\sitara\data\sitara.log -Tail 40`.
+- Watch out for: restart only with `start.ps1`; `SITARA_THINK=1` brings back 22-50 s replies.
