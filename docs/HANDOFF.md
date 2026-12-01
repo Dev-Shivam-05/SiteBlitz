@@ -36,8 +36,10 @@ Previous handoff (SL-TG2, Sitara v2) is in git history: `git show 601161d:docs/H
 - D25 (above). The special price shows only inside a chat after the 3rd pushback; public prices are unchanged.
 
 ## Known broken / deliberately skipped
-- **`SITARA_UPI_ID` / `SITARA_UPI_NAME` are not set** (need the founder's UPI ID). Until then the customer gets
-  "payment details thodi der me" and the founders get an alert. The UPI message itself is untested live.
+- UPI set 2026-12-01 from the founder's PhonePe screenshots (`.env`: `SITARA_UPI_ID`, `SITARA_UPI_NAME`,
+  `SITARA_UPI_QR` = cropped QR in `data/upi-qr.png`); live test `--part pay` sent QR + ID + ₹4,000 and Sitara repeated
+  them when asked. PhonePe showed "Max amount: ₹2,000" for this payee: an advance of ₹3,500+ may be refused; untested
+  with real money. Owner's and friend's chats reset for their review test (backup `sitara-backup-2026-12-01-before-review-test.db`).
 - Reply time: brain median ~8-9 s alone; replies that need a retry take 12-25 s (3 of 11 live replies were over 10 s).
 - First Accept tap in the live quote test did nothing (it was made while another reply was running); the second tap
   worked. Cause not found; a `tap` log line now records every button press.
