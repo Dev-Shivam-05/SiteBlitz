@@ -385,3 +385,27 @@ preview worth nahi; voice me time lagta hai aur real feel nahi." Then: "best hum
 a voice note took 67 s and came back garbled). Thinking on the bigger prompt took 22-50 s; without it 6-8 s, lab 40/43
 clean, then 18/18 on the weak cases after examples. Telegram e2e: reply ~8 s, preview video ~45 s after the message,
 voice note ~13 s after the message (brain 7.4 s + voice 4.3 s).
+
+## D25 — Sitara handles the customer end to end, price included (2026-12-01, founder's instruction)
+
+Founder, after a friend's test: "not that much worth; it hands over to team members. It should have the power to handle
+the complete client end to end; if we only give it status updates it should handle the whole conversation. No 'team will
+contact'. Price and features: it does it itself, and explains every single thing in detail." Spec table approved ("ok"):
+1. No handover: Sitara never says a teammate / the team will reply, call or explain (code check `HANDOVER`); alerts to
+   the founders are FYI. A failed reply is retried by Sitara herself after 20 s instead of passing to a person.
+2. Price questions are answered in detail from `offer.ts` facts only (one-time fee, inclusions, half after review,
+   refundable advance, own preview first, ownership, Google basics without promises). Explaining replies may run to 120 words.
+3. Pushback ladder, counted by code (model label + a word check): #1 value, #2 smaller package / honest comparison,
+   #3+ one-time special price, then held. Once per person (`nego:<chat>` in kv).
+4. Floor: Launch ₹6,999 (₹3,500 + ₹3,499), Business ₹15,999 (₹8,000 + ₹7,999). Never lower; no discount on custom quotes.
+5. Extra pages ₹2,500 each on any package. Custom work: Sitara collects the scope; founder sends `/quote SB-x <amount>
+   <scope>`; Sitara presents it with an Accept button.
+6. Payment: after Confirm, Sitara sends the UPI ID with the exact amount (`SITARA_UPI_ID` / `SITARA_UPI_NAME`); the
+   customer's screenshot is forwarded to the founders, who tap ➡️ Advance received once it is in the bank. Balance details
+   go out with "Ready for your review".
+7. Status: stage buttons or `/st SB-x <text>`; Sitara tells the customer and answers follow-ups from the notes.
+
+**Why:** in the friend's chat (2026-12-01) Sitara answered 4 price messages with "a teammate will reply" 3 times, never
+explained the price, and repeated one line 3 times. **Where:** `bots/sitara/brain.mjs` (`SPECIAL`, `EXTRA_PAGE_INR`,
+`termsFor`, PRICE TALK, checks), `sitara.mjs`, `store.mjs` (orders.terms), `cards.mjs`. Prices on the public site are
+unchanged; the special price exists only inside a chat after the 3rd pushback.

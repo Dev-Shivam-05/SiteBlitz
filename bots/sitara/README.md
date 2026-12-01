@@ -3,13 +3,19 @@
 SiteBlitz's AI advisor (spec: `docs/spec/advisor-sitara.md`, D22). Customers write first; Sitara answers in their language
 (text or voice note), keeps her own memory card, sends a preview of **their own** homepage (3 phone screens + a 9 s
 scrolling video), takes the order in 2 taps, knows the order's real amounts and dates, and pushes a status timeline at
-every stage. The founders get alerts and her notes, and can step in at any time.
+every stage. The founders get FYI alerts and her notes; she never hands the customer over (D25).
 
 Since 2026-12-01 (owner: "put my model in the middle and let it manage everything"): the owner's qwen3.8:27b answers every
 message and chooses **actions** (its tools): `make_preview`, `remake_preview`, `show_packages`, `show_order_buttons`,
-`call_team`, `voice_on`, `voice_off`, plus a `team_note` and the card fields `facts`, `interest`, `objection`. Code still owns
-every price, amount, date and link (tokens), and payment stays with the team. Gemini only steps in when qwen errors or
-passes the 25 s thinking cap.
+`give_special_price`, `voice_on`, `voice_off`, plus a `team_note`, `extra_pages` and the card fields `facts`, `interest`,
+`objection`. Code still owns every price, amount, date and link (tokens). Gemini only steps in when qwen errors.
+
+**D25 (2026-12-01, founder: "no team handover; she handles the client end to end, price included"):** there is no
+"a teammate will reply" any more (a code check rejects it). Price talk is a ladder the code counts: pushback 1 = explain
+the value, 2 = the smaller package / honest comparison, 3+ = the one-time special price (Launch 6,999, Business 15,999,
+the floor; `SPECIAL` in `brain.mjs`), then she holds it. Extra pages 2,500 each. After "Confirm" she sends the UPI
+details with the exact amount herself (`SITARA_UPI_ID`, `SITARA_UPI_NAME` in `.env`); the founders only confirm the
+money arrived (➡️ button), send status lines (`/st`) and price custom work (`/quote`).
 
 ## Try it
 - Customer: open https://t.me/sitara_siteblitz_bot, press START, write about your business (any language, or a voice
@@ -17,16 +23,20 @@ passes the 25 s thinking cap.
 - Buttons: ✨ free preview · 💰 packages · 🎙 voice notes on/off. Commands: `/status`, `/packages`, `/voice`, `/start`.
 
 ## Founder (admin) side — the chat id in `TELEGRAM_ADMIN_IDS`
-- Every new conversation, preview, order, "needs a teammate" moment and fallback arrives as an alert with the memory card.
-- **Reply to an alert** → your message goes to that customer as "Team SiteBlitz".
-- Alert buttons: ⏸ Take over (Sitara goes quiet in that chat, their messages come to you) / ▶️ Resume ·
-  ⬅️ / ➡️ order stage (the customer instantly gets the new timeline image + a warm line in their language).
-- `/orders` lists open orders with their buttons · `/say <chat_id> <text>`.
-- Your own chat with the bot is a customer chat; alerts about it are skipped (set `SITARA_SELF_ALERTS=1` to see them).
+Sitara talks to the customer; you only feed her facts. Alerts are FYI: new conversation, preview, special price given,
+order, payment screenshot (forwarded), her notes.
+- `/st SB-1001 <update, any language>` → Sitara tells the customer warmly and answers their follow-up questions from it.
+- `/quote SB-1002 <amount> <scope and timeline>` → Sitara presents the custom price (half + half) with an Accept button;
+  on Accept the order is confirmed and she sends the UPI details.
+- Alert buttons: ⬅️ / ➡️ order stage. Tap ➡️ Advance received only after the money is in your bank; ➡️ Ready for your
+  review also sends the balance UPI details. ⏸ Take over / ▶️ Resume still exist if you ever want the chat.
+- Reply to an alert, or `/say <chat_id> <text>`, sends a message as "Team SiteBlitz" (optional, never needed).
+- `/orders` lists open orders with their buttons. Your own chat with the bot is a customer chat; alerts about it are
+  skipped (set `SITARA_SELF_ALERTS=1` to see them).
 
 Order stages: Order confirmed → Advance received → Details received (delivery clock starts) → Design direction →
 Building → Ready for your review → Balance received → Live.
-Payment is never taken by the bot: after "Confirm" the team sends the verified payment link in the chat (reply to the alert).
+Payment: UPI to `SITARA_UPI_ID` only. Without it set, the founders get an alert and the customer is told the details follow.
 
 ## Run
 ```powershell

@@ -171,6 +171,38 @@ def main():
                 pg.wait_for_timeout(3000)
                 c.shot("voice-reply")
                 c.say("/voice", settle=3)
+            if a.part == "d25":
+                # D25: the friend's real chat (2026-12-01), then order at the special price, payment step, and a
+                # founder status line via /st. Needs a fresh customer card for the owner's chat (reset first).
+                c.say("/start", settle=4)
+                c.shot("start")
+                times = []
+                for msg in ["Mujhe kya aap pricing bata sakte ho", "Price to batao pahle kya haii", "But ye pricing to jyada haii bht",
+                            "Pricing bht jyada hai ye main is price pe kyun banawau mujhe isse Kam me ban ja raha hai",
+                            "But mujhe ye 7999 hi jyada lag raha haii", "Accha but mujhe reason to batao ki pricing itni jyada kyun haii",
+                            "Mujhe isse bhi kam price main kahin or bana ke de rahe hain"]:
+                    times.append(c.say(msg, settle=8, timeout=200))
+                    c.shot("nego")
+                    log("   < " + " || ".join(c.last_in(3)))
+                log(f"reply times: {times}")
+                c.say("theek hai 6999 wala Launch karte hai", settle=8, timeout=200)
+                c.shot("go-ahead")
+                c.say("/packages", settle=4)
+                c.shot("packages-special")
+                c.tap("Launch", settle=5)
+                c.shot("order-card")
+                c.tap("Confirm", settle=8)
+                c.shot("confirmed")
+                ids = re.findall(r"SB-\d+", " ".join(pg.locator(".bubble").all_inner_texts()))
+                oid = ids[-1] if ids else None
+                log(f"order id {oid}")
+                c.say("payment kaise karna hai aur kitna?", settle=8, timeout=200)
+                c.shot("payment-question")
+                if oid:
+                    c.say(f"/st {oid} Aapka design direction kal shaam tak ready ho jayega, hum yahin bhejenge", settle=10, timeout=200)
+                    c.shot("status-line")
+                    c.say("accha toh design kab tak aayega?", settle=8, timeout=200)
+                    c.shot("status-followup")
             if a.part == "admin":
                 # Needs the bot started with SITARA_SELF_ALERTS=1 (the owner is admin and customer in one chat).
                 c.say("/orders", settle=4)
