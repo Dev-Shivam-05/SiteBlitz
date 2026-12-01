@@ -8,7 +8,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PACKAGES } from "../../src/lib/offer.ts";
 import { openStore } from "./store.mjs";
-import { reply as brainReply, previewCopy, statusLine, fillTokens, dominantScript, TOKENS, transcribeGemini, geminiReady, speakGemini, termsFor, splitOf, EXTRA_PAGE_INR } from "./brain.mjs";
+import { reply as brainReply, previewCopy, statusLine, fillTokens, dominantScript, TOKENS, transcribeGemini, geminiReady, speakGemini, termsFor, splitOf, EXTRA_PAGE_INR, isIndia } from "./brain.mjs";
 import { previewPageHtml, previewStageHtml, previewBezelHtml, SCREEN, orderHtml, statusHtml, STAGES } from "./cards.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -351,7 +351,7 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   person = store.getPerson(chatId);
   const ready = card.business_name && card.business_type;
   const willPreview = ready && ((acts.has("make_preview") && !person.preview_sent) || acts.has("remake_preview"));
-  const india = !card.country || /india|bharat|भारत/i.test(card.country);
+  const india = isIndia(card.country);
   // Someone who already ordered gets their status button, never a second "order" button.
   const existing = store.latestOrder(chatId);
   const ordered = existing && ["confirmed", "quote", "done"].includes(existing.state);
@@ -445,7 +445,7 @@ async function sendPreview(chatId) {
 async function showPackages(chatId) {
   const person = store.getPerson(chatId);
   const key = keyOf(person);
-  const india = !person.card?.country || /india|bharat|भारत/i.test(person.card.country);
+  const india = isIndia(person.card?.country);
   if (!india) {
     await converse(person, chatId, { text: "(tapped Packages)", event: "They tapped 'Packages'. They are outside India: no price yet; you will send their country's price here in writing." });
     return;
@@ -718,7 +718,7 @@ async function onCallback(q) {
   if (cmd === "pk") return showPackages(chatId);
   if (cmd === "vo") return toggleVoice(chatId);
   if (cmd === "ord") {
-    const india = !person.card?.country || /india|bharat|भारत/i.test(person.card.country);
+    const india = isIndia(person.card?.country);
     if (!india) {
       await alertAdmins(person, "🌍 Wants to order (outside India): send price in writing");
       return converse(person, chatId, { text: "(tapped: order this website)", event: "They tapped 'Order this website'. They are outside India: you will send the price for their country here in writing as soon as it is ready (no time promise)." });

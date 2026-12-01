@@ -87,6 +87,9 @@ export function personTokens(nego = {}) {
   return t;
 }
 
+/** India unless the card names another country. The model has stored "in" (ISO code) as the country (2026-12-01). */
+export const isIndia = (country) => !country || /^\s*(in|ind)\s*$/i.test(country) || /india|bharat|hindustan|भारत|ભારત|unknown|not (specified|given)/i.test(country);
+
 export function fillTokens(s, extra = {}) {
   return String(s).replace(/\{([A-Z_]+)\}/g, (m, k) => (k in extra ? extra[k] : k in TOKENS ? TOKENS[k] : m));
 }
@@ -649,7 +652,7 @@ function historyMessages(history) {
 export async function reply(p) {
   const card = p.card || {};
   const userScript = p.kind === "voice" ? null : dominantScript(p.userText);
-  const india = card.country ? /india|bharat|भारत/i.test(card.country) : undefined;
+  const india = card.country ? isIndia(card.country) : undefined;
   const of = orderFacts(p.order);
   const nego = { pushes: 0, special: false, extra_pages: 0, ...(p.nego || {}) };
   const tokens = { ...personTokens(nego), ...(of?.tokens || {}) };
