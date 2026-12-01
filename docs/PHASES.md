@@ -19,11 +19,11 @@ Status: `todo` · `doing` · `done` · `blocked`
 
 ## Now
 
-**Sitara spec approved (D22, 2026-11-30); its additions (frustrated-owner playbook, voice, memory card) are PROPOSED and the
-founder will question them on 2026-12-01.** Spec `docs/spec/advisor-sitara.md`; additions, data counts and policy fixes in
-`docs/debate/2026-11-30-whatsapp-sales-bot-design/sitara-memory-voice.md`; text lab `model-lab/index.html`, voice lab
-`model-lab/voice.html` (same folder). Funnel plan approved (D20). New number +91 82000 42940 on the site (45edb83, not
-deployed to production). Nothing sent, bought or deployed; no ElevenLabs agent created.
+**Sitara is live on Telegram for testing (D23, 2026-12-01): @sitara_siteblitz_bot, code in `bots/sitara/` (README there).**
+Runs on this PC (Task Scheduler "SiteBlitz Sitara bot" at logon); qwen brain hedged by Gemini; preview / order / status
+images; voice notes out (edge-tts) and in (Gemini STT, whisper fallback). Verified on real Telegram: chat → preview, order →
+confirm → timeline, AI question, voice reply, admin stage push. Not yet: a second person's test, voice note IN and photo IN
+through Telegram, native-speaker review. The Sitara PROPOSED rows (playbook, V1-V7, memory card) are still unapproved.
 
 Site state underneath is unchanged since 2026-11-12:
 **Harsh-audit fixes are done locally (Q0-Q7, 2026-11-11, D18).** Next 15.5.29, self-hosted narrowed fonts (2 preloads,
@@ -150,12 +150,13 @@ One unit per session; gates, not dates, move to the next unit. The Rs 2,000 ad t
 | SL1 | **Sitara Lab**: local WhatsApp-style chat page (text + photo + voice note in/out), memory card on the side, facts as tokens, fallback when the server is down | next — founder Q&A 2026-12-01, then his go on the SL0 additions |
 | SL2 | Sitara voice agent for calls IN (and calls OUT only with permission), ElevenLabs Agents, same rules and memory card | todo |
 | SL3 | Fix the policy pages before any live chat: `/terms` 48 h + 50/50 + USD vs `offer.ts`; `/privacy` processors (AI host, ElevenLabs, Meta) | todo — small, can go with SL1 |
+| SL-TG | **Sitara on Telegram** (founder 2026-12-01): @sitara_siteblitz_bot, own-homepage preview image, 2-tap order, status timeline, voice in/out, founder alerts + take-over | **done** 2026-12-01 — `bots/sitara/`, D23; friend test pending |
 
 ## Next 3
 
-A. **Founder Q&A on Sitara (2026-12-01)**: answer his questions on `sitara-memory-voice.md` with the two lab pages open;
-   collect changes; then his one word on the PROPOSED rows.
-B. **SL1 Sitara Lab + SL3 policy-page fixes** after that go (SL3 must land before any live chat).
+A. **Friend test of @sitara_siteblitz_bot** (founder + one friend as customers): collect every odd reply; fix in
+   `bots/sitara/brain.mjs`; then SL3 (policy pages must name Gemini, Microsoft voices, Telegram) before real customers.
+B. **SL3 policy fixes**, then the founder's go on the Sitara PROPOSED rows; SL1 web lab is now optional (Telegram covers it).
 C. **SF2 + WA0** (founder: Business app setup, coexistence and Business AI eligibility); WA1 only after coexistence passes.
 D. The older items below stay open and were not touched on 2026-11-28 or 2026-11-30.
 

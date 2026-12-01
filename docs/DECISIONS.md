@@ -345,3 +345,21 @@ condition, so facts and memory must be enforced by code, not by the prompt.
 Proposed in the same session, NOT yet approved (founder will question them on 2026-12-01): frustrated-owner playbook,
 voice V1-V7 (ElevenLabs notes in/out, calls in, calls out only with permission), full memory card fields and retention,
 two policy-page fixes — all in `docs/debate/2026-11-30-whatsapp-sales-bot-design/sitara-memory-voice.md`.
+
+## D23 — Sitara goes to Telegram first, as a ready-to-test bot (2026-12-01, founder's instruction)
+
+The founder asked for "a complete ready-for-production bot" on Telegram, built ASAP with heavy subagents and a /debate
+round: personalised help, easy order confirmation, rich status updates (not plain text), voice replies, and a feel of
+talking to a close person. Built as `bots/sitara/` (@sitara_siteblitz_bot), running on this PC.
+
+- Channel: Telegram long polling (no public URL, no Meta onboarding). WhatsApp (WA1) still waits for coexistence.
+- Brain: qwen3.8:27b stays primary (D22); Gemini (founder's existing keys) starts after 7 s or on error and the first
+  answer wins; Gemini also does speech-to-text. Voices: Microsoft neural voices via edge-tts (free).
+- Human feel = warmth + memory + speed, never a disguise: the AI disclosure stays and "are you a bot?" gets a plain yes.
+- Ordering: package buttons → order card image → Confirm; payment only via the team's verified link; 8-stage timeline
+  image pushed when a founder taps the next stage on an alert.
+
+**Why:** lab 2026-12-01: qwen 34/37 clean (3 empty server answers), median 12.7 s; Gemini 36/37 clean, median 2.5 s,
+better Roman Gujarati. Qwen is free and unlimited; Gemini's free tier hit 429/503 during the tests, so it backs qwen up
+instead of replacing it. ChatGPT round (`docs/debate/2026-12-01-sitara-telegram-human/RESULT.md`): no artificial delays,
+1-2 bubbles, answer the actual question first, no repetitive selling.

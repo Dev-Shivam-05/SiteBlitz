@@ -84,6 +84,18 @@ ode_modules` and stop those PIDs.
   never "has a website" or "own website". Data comes from `E:\SiteBlitz-World-Business-Data` via scratch scripts in
   `E:	mp\_sb_research`; counts only, no business names.
 
+## Sitara Telegram bot (bots/sitara, learned 2026-12-01, D23)
+- Start/restart only with `Start-Process powershell -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','E:\Temp\SiteBlitzots\sitara\start.ps1' -WindowStyle Hidden`
+  (no `-Wait`; calling start.ps1 directly from a tool hangs the tool, though the bot survives stopping it). One polling copy per token.
+- Windows Application Control blocks PyAV's DLL (and the cached mongod): faster-whisper runs with a stub `av` + ffmpeg decode;
+  set `HF_HUB_OFFLINE=1` or the hub check hangs minutes. Whisper on this CPU: small ~14 s, turbo ~40 s per 7 s note.
+- edge-tts 7.3.1 got HTTP 403; 7.2.8 works. Gemini 2.5 models return 404 for these keys; use gemini-3.x (3.5-flash, 3.1-flash-lite).
+- Writing JS through a bash heredoc into a JS template string eats backslashes (`?
+`, `\s` broke twice): patch files
+  with a Python script or the Edit tool instead.
+- e2e: `py -3 -I bots/sitara/e2e_tg.py --part chat|order|voice|admin` drives the owner's Telegram Web (admin part needs
+  `SITARA_SELF_ALERTS=1` on the bot). Telegram Web cannot record voice notes; test STT outside it.
+
 ## Conventions — follow these, don't improve them
 1. API routes return `{ ok: boolean, ... }`; errors `{ ok:false, error }` with a real status code.
    `/api/track` is the deliberate exception: always 204, never throws.
