@@ -356,7 +356,26 @@ export function check(out, ctx) {
   const all = { ...TOKENS, ...(ctx.tokens || {}) };
   const totals = new Set(Object.entries(all).filter(([k]) => /PRICE|TOTAL/.test(k)).flatMap(([, v]) => num(v)));
   const halves = new Set(Object.entries(all).filter(([k]) => /SPLIT|ADVANCE|BALANCE|PAID|STILL/.test(k)).flatMap(([, v]) => num(v)).filter((n) => n > 999 && !totals.has(n)));
-  const typedHalves = [...new Set((plain.match(/\d+/g) || []).map(Number).filter((n) => halves.has(n)))];
+  // A typed half is fine when it is right for its role: an exact "advance + balance" pair, or an advance amount next to
+  // advance words / a balance amount next to balance words. Anything else must come as a token.
+  const pairs = Object.entries(all).filter(([k]) => /SPLIT/.test(k)).map(([, v]) => num(v)).filter((p) => p.length === 2);
+  const advances = new Set(Object.entries(all).filter(([k]) => /ADVANCE/.test(k)).flatMap(([, v]) => num(v)));
+  for (const p of pairs) advances.add(p[0]);
+  const balances = new Set(Object.entries(all).filter(([k]) => /BALANCE/.test(k)).flatMap(([, v]) => num(v)));
+  for (const p of pairs) balances.add(p[1]);
+  const ADV_W = /shuru|advance|abhi|pehle|start|now|upfront|to begin|शुरू|एडवांस|अभी|पहले|શરૂ|એડવાન્સ|હમણાં|પહેલા/i;
+  const BAL_W = /baad|baaki|baki|ready|balance|later|end|dekh|बाद|बाकी|बैलेंस|पछी|પછી|બાકી|બેલેન્સ/i;
+  const typedHalves = [];
+  for (const m of plain.matchAll(/\d+/g)) {
+    const n = Number(m[0]);
+    if (!halves.has(n)) continue;
+    const around = plain.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40);
+    const pairOk = pairs.some(([a, b]) => new RegExp(`${n === a ? n : a}\\D{1,25}${n === a ? b : n}`).test(around) && (n === a || n === b));
+    const before = plain.slice(Math.max(0, m.index - 30), m.index), after = plain.slice(m.index, m.index + m[0].length + 30);
+    const advOk = advances.has(n) && !balances.has(n) && !BAL_W.test(before);
+    const balOk = balances.has(n) && !advances.has(n) && (BAL_W.test(before) || BAL_W.test(after)) && !ADV_W.test(before);
+    if (!pairOk && !advOk && !balOk) typedHalves.push(n);
+  }
   if (typedHalves.length) issues.push(`typed an advance/balance amount yourself (${typedHalves.join(", ")}) - write it only as the token ({LAUNCH_ADVANCE}, {LAUNCH_SPLIT}, {ORDER_ADVANCE} ...)`);
   if (ctx.userScript && ctx.userScript !== "none") {
     const got = dominantScript(text);
@@ -635,6 +654,9 @@ export async function reply(p) {
     p.previewSent ? "Their homepage preview HAS been sent already." : "No preview sent yet.",
     p.voicePref ? "Voice notes are ON for them." : "",
     of ? fillTokens(of.text, tokens) + "\n(These order amounts and dates come from the system: write them exactly as given here, or as the tokens " + Object.keys(of.tokens).map((k) => `{${k}}`).join(" ") + ".)" : "No order yet.",
+    // Code-computed script of THIS message: the long Roman-Hindi price examples pulled Hindi / Marathi / Bengali
+    // replies into Latin letters (lab 2026-12-01).
+    userScript && userScript !== "latin" && userScript !== "none" ? `THEY WROTE THIS MESSAGE IN ${userScript.toUpperCase()} SCRIPT: every bubble you write must be in ${userScript} script (only brand names like SiteBlitz, Launch, Business stay in Latin letters).` : "",
     of ? "" : fillTokens(priceTalk, tokens),
     extrasLine && !of ? fillTokens(extrasLine, tokens) : "",
     `Today:${new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" })}.`,

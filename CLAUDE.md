@@ -92,7 +92,13 @@ ode_modules` and stop those PIDs.
 - edge-tts 7.3.1 got HTTP 403; 7.2.8 works. Gemini 2.5 models return 404 for these keys; use gemini-3.x (3.5-flash, 3.1-flash-lite).
 - Writing JS through a bash heredoc into a JS template string eats backslashes (`?
 `, `\s` broke twice): patch files
-  with a Python script or the Edit tool instead.
+  with the Edit tool. A Python or Node patch script fed through a heredoc mangles them too (`\b` became a backspace
+  character, `\n` a real newline: three times on 2026-12-01): any replacement containing a backslash goes through Edit.
+- (D25) Sitara's prices: special price / extra pages live in `brain.mjs` (`SPECIAL`, `EXTRA_PAGE_INR`), per person in
+  kv `nego:<chat>`, per order in `orders.terms`. Prompt examples use `<their business name>`: a concrete example name
+  ("Saanjh Beauty Salon") was copied into another person's chat. Advance/balance amounts reach the customer only as
+  tokens (the model swapped ₹4,000 and ₹3,999 live). Resetting the owner's test chat: detach old orders
+  (`chat_id = -id`), never delete them: order ids come from `COUNT(*)`.
 - e2e: `py -3 -I bots/sitara/e2e_tg.py --part chat|order|voice|admin` drives the owner's Telegram Web (admin part needs
   `SITARA_SELF_ALERTS=1` on the bot). Telegram Web cannot record voice notes; test STT outside it. `--part v2` runs the
   whole customer path (preview video, objection, order, order facts, voice) and prints the preview / voice timings.
