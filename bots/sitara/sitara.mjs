@@ -708,6 +708,7 @@ async function onCallback(q) {
   const isAdmin = ADMINS.has(q.from.id);
   const person = store.person(chatId, q.from);
   const [cmd, arg] = data.split(":");
+  log("tap", chatId, data);
 
   if (isAdmin && ["an", "ab", "at", "ar"].includes(cmd)) return adminButton(cmd, arg, q);
   if (cmd === "pv") {

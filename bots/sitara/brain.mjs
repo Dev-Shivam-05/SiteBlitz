@@ -394,7 +394,12 @@ export function check(out, ctx) {
   if (typedHalves.length) issues.push(`typed an advance/balance amount yourself (${typedHalves.join(", ")}) - write it only as the token ({LAUNCH_ADVANCE}, {LAUNCH_SPLIT}, {ORDER_ADVANCE} ...)`);
   if (ctx.userScript && ctx.userScript !== "none") {
     const got = dominantScript(text);
-    if (got !== ctx.userScript) issues.push(`wrote in ${got} script but the person writes in ${ctx.userScript} script`);
+    // A native-script reply with English product words ("Business package, mobile-first design") is still theirs:
+    // fine when at least 25% of its letters are in their script.
+    const theirs = ctx.userScript !== "latin" && SCRIPTS[ctx.userScript] ? (text.match(SCRIPTS[ctx.userScript]) || []).length : 0;
+    const letters = Object.values(SCRIPTS).reduce((n, re) => n + (text.match(re) || []).length, 0);
+    const mixedOk = theirs > 0 && theirs >= 0.25 * letters;
+    if (got !== ctx.userScript && !mixedOk) issues.push(`wrote in ${got} script but the person writes in ${ctx.userScript} script`);
   }
   if (ctx.india === false && /(₹|\{(LAUNCH|BUSINESS)_(PRICE|SPLIT)\}|\brs\.?\s?\d|rupee)/i.test(text)) {
     issues.push("quoted an Indian price to a business outside India");

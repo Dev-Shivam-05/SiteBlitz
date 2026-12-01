@@ -225,6 +225,9 @@ def main():
                     c.shot("quote-discount")
                     c.tap("Accept", settle=8)
                     c.shot("quote-accepted")
+            if a.part == "accept":
+                c.tap("Accept", settle=8, timeout=120)
+                c.shot("quote-accepted")
             if a.part == "admin":
                 # Needs the bot started with SITARA_SELF_ALERTS=1 (the owner is admin and customer in one chat).
                 c.say("/orders", settle=4)
