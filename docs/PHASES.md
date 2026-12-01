@@ -152,7 +152,7 @@ One unit per session; gates, not dates, move to the next unit. The Rs 2,000 ad t
 | SL3 | Fix the policy pages before any live chat: `/terms` 48 h + 50/50 + USD vs `offer.ts`; `/privacy` processors (AI host, ElevenLabs, Meta) | todo — small, can go with SL1 |
 | SL-TG | **Sitara on Telegram** (founder 2026-12-01): @sitara_siteblitz_bot, own-homepage preview image, 2-tap order, status timeline, voice in/out, founder alerts + take-over | **done** 2026-12-01 — `bots/sitara/`, D23; friend test pending |
 | SL-TG2 | Founder: "not reliable / worth it yet": owner's model in the middle managing data with actions, real order facts, selling playbook + one follow-up, scrolling homepage preview (album + video), human voice (Gemini Kore), env-load + ffmpeg hang fixes | **done** 2026-12-01 — D24, `737d6f8`..; lab 40/43 then 18/18 on the weak cases, median 6-7 s; Telegram e2e v2 passed |
-| SL-TG3 | Founder after the friend test: "hands over to team, not worth it": Sitara handles the client end to end: no handover, price explained in detail, pushback ladder + one-time special price (floor 6,999 / 15,999), extra pages 2,500, UPI details + screenshot forwarding, `/st` status and `/quote` custom price commands | **in progress** 2026-12-01 — D25 |
+| SL-TG3 | Founder after the friend test: "hands over to team, not worth it": Sitara handles the client end to end: no handover, price explained in detail, pushback ladder + one-time special price (floor 6,999 / 15,999), extra pages 2,500, UPI details + screenshot forwarding, `/st` status and `/quote` custom price commands | **done** 2026-12-01 — D25; live friend replay + custom quote passed; UPI ID pending from the founder |
 
 ## Next 3
 
