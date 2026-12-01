@@ -244,7 +244,7 @@ function cardLines(person) {
   const who = [u.first_name, u.last_name].filter(Boolean).join(" ") + (u.username ? ` @${u.username}` : "");
   const rows = [
     ["Who", who], ["Name", c.name], ["Business", c.business_name], ["Type", c.business_type],
-    ["Where", [c.area, c.city, c.country].filter(Boolean).join(", ")], ["Services", (c.services || []).join(", ")],
+    ["Where", [...new Set([c.area, c.city, c.country].filter(Boolean).join(", ").split(/,\s*/))].join(", ")], ["Services", (c.services || []).join(", ")],
     ["Wants", c.wants], ["Worry", c.worry], ["Stage", c.stage], ["Phone", person.phone],
   ];
   return rows.filter(([, v]) => v).map(([k, v]) => `<b>${k}:</b> ${esc(v)}`).join("\n");
@@ -260,6 +260,8 @@ async function alertAdmins(person, title, extra = "", order) {
     ]);
   }
   for (const admin of ADMINS) {
+    // A founder testing as a customer in their own chat would get alerts mixed into the conversation.
+    if (admin === person.chat_id && process.env.SITARA_SELF_ALERTS !== "1") continue;
     await tg("sendMessage", {
       chat_id: admin, parse_mode: "HTML", link_preview_options: { is_disabled: true },
       text: `<b>${esc(title)}</b>  #c${person.chat_id}\n${cardLines(person)}${extra ? "\n\n" + extra : ""}\n\n<i>Reply to this message to answer the customer as the team.</i>`,
@@ -318,8 +320,12 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   const willPreview = ready && (out.ready_for_preview || out.intents.includes("preview_request")) &&
     (!person.preview_sent || out.intents.includes("preview_request"));
   const india = !card.country || /india|bharat|भारत/i.test(card.country);
+  // Someone who already ordered gets their status button, never a second "order" button.
+  const existing = store.latestOrder(chatId);
+  const ordered = existing && ["confirmed", "quote", "done"].includes(existing.state);
   let markup = null;
-  if (out.wants_order) markup = india ? packageButtons(key) : null;
+  if (ordered) markup = existing.state === "confirmed" ? kb([[{ text: b("status", key), callback_data: "st" }]]) : null;
+  else if (out.wants_order) markup = india ? packageButtons(key) : null;
   else if (!willPreview && ready && person.preview_sent) markup = kb([[{ text: b("order", key), callback_data: "ord" }]]);
 
   const textOut = out.bubbles.map(fillTokens);
@@ -362,7 +368,9 @@ async function sendPreview(chatId) {
     store.setCard(chatId, { ...person.card, stage: "preview" });
     store.addMessage(chatId, "assistant", `[sent the homepage preview image for ${person.card.business_name}: "${copy.headline}"]`, "photo");
     stop();
-    await tgFile("sendPhoto", "photo", png, { chat_id: [...ADMINS][0], caption: `Preview sent #c${chatId}` });
+    for (const admin of ADMINS) {
+      if (admin !== chatId) await tgFile("sendPhoto", "photo", png, { chat_id: admin, caption: `Preview sent #c${chatId}` });
+    }
   } catch (e) {
     stop();
     log("preview failed", chatId, String(e.message || e));

@@ -1,0 +1,151 @@
+"""End-to-end check of Sitara through real Telegram Web, as the owner's account (a customer's view).
+    python -I bots/sitara/e2e_tg.py [--bot sitara_siteblitz_bot] [--out E:/Temp/SiteBlitz/bots/sitara/data/e2e]
+Uses the owner's logged-in Telegram Web profile (C:/Users/shiva/.tg-automation/tg-web) - nothing from it is copied
+or printed. Sends a scripted conversation, taps the inline buttons, and screenshots every state.
+"""
+import argparse
+import re
+import sys
+import time
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+PROFILE = Path(r"C:\Users\shiva\.tg-automation\tg-web")
+
+
+def log(msg):
+    print(f"{time.strftime('%H:%M:%S')} {msg}", flush=True)
+
+
+class Chat:
+    def __init__(self, pg, out):
+        self.pg, self.out, self.n, self.prefix = pg, out, 0, ""
+
+    def sig(self):
+        bubbles = self.pg.locator(".bubble.is-in")
+        texts = self.pg.locator(".bubble.is-in").all_inner_texts()
+        return (bubbles.count(), texts[-1][-120:] if texts else "")
+
+    def wait_new(self, before, timeout=150, settle=6, want=None):
+        """Wait until incoming bubbles change, then until nothing new arrives for `settle` s (multi-bubble replies)."""
+        t0 = time.time()
+        while time.time() - t0 < timeout:
+            self.pg.wait_for_timeout(1000)
+            if self.sig() != before:
+                break
+        else:
+            raise TimeoutError("no reply")
+        last, quiet = self.sig(), 0
+        while quiet < settle and time.time() - t0 < timeout:
+            self.pg.wait_for_timeout(1000)
+            now = self.sig()
+            quiet = quiet + 1 if now == last else 0
+            last = now
+            if want and quiet >= 1 and not self.pg.locator(want).count():
+                quiet = 0
+        return round(time.time() - t0, 1)
+
+    def send(self, text):
+        box = self.pg.locator(".input-message-input").first
+        box.click()
+        self.pg.keyboard.type(text, delay=15)
+        self.pg.keyboard.press("Enter")
+
+    def say(self, text, **kw):
+        before = self.sig()
+        self.send(text)
+        s = self.wait_new(before, **kw)
+        log(f"> {text!r}  replied in {s}s")
+        return s
+
+    def tap(self, label, **kw):
+        btn = self.pg.locator(".reply-markup-button").filter(has_text=re.compile(re.escape(label), re.I)).last
+        btn.wait_for(timeout=20000)
+        before = self.sig()
+        btn.click()
+        s = self.wait_new(before, **kw)
+        log(f"[tap] {label}  replied in {s}s")
+        return s
+
+    def shot(self, name):
+        self.n += 1
+        p = self.out / f"{self.prefix}{self.n:02d}-{name}.png"
+        self.pg.wait_for_timeout(1200)
+        self.pg.screenshot(path=str(p))
+        log(f"shot {p.name}")
+
+    def last_in(self, k=3):
+        return [t.strip()[:300] for t in self.pg.locator(".bubble.is-in").all_inner_texts()[-k:]]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--bot", default="sitara_siteblitz_bot")
+    ap.add_argument("--out", default=r"E:\Temp\SiteBlitz\bots\sitara\data\e2e")
+    ap.add_argument("--part", default="all", help="all | chat | order | voice")
+    a = ap.parse_args()
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p:
+        try:
+            ctx = p.chromium.launch_persistent_context(str(PROFILE), channel="msedge", headless=False,
+                                                       viewport={"width": 900, "height": 1000})
+        except Exception as e:
+            if "existing browser session" in str(e) or "already in use" in str(e):
+                log("profile busy")
+                sys.exit(3)
+            raise
+        pg = ctx.pages[0] if ctx.pages else ctx.new_page()
+        pg.goto(f"https://web.telegram.org/k/#@{a.bot}")
+        pg.locator(".input-message-input").first.wait_for(timeout=40000)
+        pg.wait_for_timeout(3000)
+        c = Chat(pg, out)
+        c.prefix = a.part + "-"
+        try:
+            if a.part in ("all", "chat"):
+                c.say("/start", settle=4)
+                c.shot("start")
+                c.say("Namaste! mera beauty parlour hai, Saanjh Beauty Salon, Alkapuri Vadodara me. bridal makeup sabse zyada karte hai", settle=10, timeout=200)
+                c.shot("first-reply")
+                # The preview image follows the text reply; wait for a photo bubble.
+                t0 = time.time()
+                while time.time() - t0 < 150 and not pg.locator(".bubble.is-in .media-photo").count():
+                    pg.wait_for_timeout(1500)
+                pg.wait_for_timeout(4000)
+                c.shot("preview")
+                log("last: " + " || ".join(c.last_in()))
+            if a.part in ("all", "order"):
+                c.tap("order", settle=3)
+                c.shot("packages")
+                c.tap("Business", settle=4)
+                c.shot("order-card")
+                c.tap("Confirm", settle=6)
+                c.shot("confirmed")
+                try:
+                    pg.locator(".reply-keyboard button, .reply-keyboard .btn").filter(has_text=re.compile("Abhi nahi|Not now", re.I)).first.click(timeout=5000)
+                    pg.wait_for_timeout(2500)
+                except Exception:
+                    pass
+                c.say("/status", settle=4)
+                c.shot("status")
+            if a.part in ("all", "voice"):
+                c.say("ek baat batao, aap real insaan ho ya bot?", settle=6)
+                c.shot("ai-question")
+                c.say("/voice", settle=5)
+                c.say("accha, website ka balance payment kab dena hota hai?", settle=8, timeout=200)
+                c.shot("voice-reply")
+                c.say("/voice", settle=3)
+            if a.part == "admin":
+                # Needs the bot started with SITARA_SELF_ALERTS=1 (the owner is admin and customer in one chat).
+                c.say("/orders", settle=4)
+                c.shot("orders-alert")
+                c.tap("Advance received", settle=8, timeout=120)
+                c.shot("stage-update")
+            log("last: " + " || ".join(c.last_in()))
+        finally:
+            ctx.close()
+
+
+if __name__ == "__main__":
+    main()

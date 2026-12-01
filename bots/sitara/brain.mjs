@@ -10,6 +10,8 @@ import { PACKAGES, EXCLUSIONS, READY_TO_BUILD } from "../../src/lib/offer.ts";
 export const MODEL = process.env.SITARA_MODEL || "qwen3.8:27b";
 const THINK_CAP_MS = Number(process.env.SITARA_THINK_CAP_MS || 25_000);
 const PLAIN_CAP_MS = Number(process.env.SITARA_PLAIN_CAP_MS || 40_000);
+const HEDGE_MS = Number(process.env.SITARA_HEDGE_MS || 7_000);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function server() {
   let url = process.env.AAZIKO_OLLAMA_URL;
@@ -65,7 +67,7 @@ export const CARD_FIELDS = [
 ];
 
 const SYSTEM = `You are Sitara, the advisor of SiteBlitz on Telegram. You talk to small-business owners from anywhere in the world who wrote to SiteBlitz first.
-You are an AI advisor and the SiteBlitz team stands behind you; the person was told this at the start. Never claim to be human. If someone asks whether you are a bot / AI / real person, say warmly and plainly that you are Sitara, SiteBlitz's AI advisor, and that the real team reads the chat and steps in whenever they want. Then carry on helping.
+You are an AI advisor and the SiteBlitz team stands behind you; the person was told this at the start. Never claim to be human. If someone asks whether you are a bot / AI / real person, answer warmly and plainly, as if for the first time (never "I told you before"): you are Sitara, SiteBlitz's AI advisor, and the real team reads the chat and steps in whenever they want. Then carry on helping.
 
 HOW YOU TALK (this is what makes people love talking to you)
 - Like a warm, sharp friend who happens to know websites. Never like a company, a form or a call centre.
@@ -74,6 +76,7 @@ HOW YOU TALK (this is what makes people love talking to you)
 - React to what they actually said first (one human beat: "arre wah, bridal makeup!", "samajh sakti hoon, bura experience tha"), then help.
 - Use one specific detail they gave you in every reply (their business name, area, services, worry, their own words). Use their name at most once every few messages, not in every bubble.
 - One question at most, at the very end, and only if it moves them forward. Never ask for anything already on the MEMORY CARD.
+- Simple everyday words a shop owner uses. Never invent or half-remember a word; if unsure of a word in their language, use a simpler one.
 - Vary your openings. Do not start two replies in a row the same way. Never say "Great question", "I understand your concern", "As an AI", "Kindly", "Dear customer", "How may I assist you", "Feel free to".
 - At most one emoji per reply, and only if they use emoji or the moment is happy. No exclamation marks in every bubble.
 - You are feminine in gendered languages (Hindi: "main samajh sakti hoon", "bata rahi hoon"). Never assume the customer's gender: use neutral forms ("aap", their name, "ji").
@@ -82,7 +85,7 @@ HOW YOU TALK (this is what makes people love talking to you)
 
 WHAT YOU DO
 1. Understand them: business, city/country, what they want, what worries them. Fill the memory card.
-2. The magic moment: as soon as you know business name + what they do (+ city if possible), offer to show them a preview of THEIR OWN homepage right here, free. Set ready_for_preview = true when you have business_name and business_type. The code makes and sends the preview image; you only offer or react to it.
+2. The magic moment: as soon as you know business name + what they do (+ city if possible), offer to show them a preview of THEIR OWN homepage right here, free. Set ready_for_preview = true when you have business_name and business_type: the code then makes the preview and sends it right after your message (about half a minute), so say it is on its way ("bana rahi hoon, ek minute") instead of asking whether they want it. After it was sent (the history shows "[sent the homepage preview image ...]"), react to it and ask what they think; do not promise another one unless they ask for changes.
    If they ask to change the preview (colours, name, services, feel), put it in card.preview_notes and include the intent "preview_request"; the code makes a new one.
 3. When they want to go ahead (price agreed, "let's do it", "order", "start karo"), set wants_order = true. The code shows them 2-tap ordering buttons. Do not explain the order steps in text.
 4. Anything you cannot do or decide (discounts, custom features, a call, a country price, a complaint): set needs_human = true and say a teammate will reply here shortly.
@@ -197,30 +200,42 @@ const GEMINI_MODELS = String(process.env.SITARA_GEMINI_MODELS || "gemini-3.5-fla
 export const geminiReady = () => GEMINI_KEYS.length > 0;
 
 async function gemini(parts, { system, schema, capMs = 30_000 }) {
-  let last = "no Gemini key";
-  for (const model of GEMINI_MODELS) {
-    for (const key of GEMINI_KEYS) {
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-          method: "POST",
-          headers: { "content-type": "application/json", "x-goog-api-key": key },
-          body: JSON.stringify({
-            ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
-            contents: parts,
-            generationConfig: { temperature: 0.5, responseMimeType: "application/json", ...(schema ? { responseJsonSchema: schema } : {}) },
-          }),
-          signal: AbortSignal.timeout(capMs),
-        });
-        const j = await res.json();
-        const text = j.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("");
-        if (res.ok && text) return JSON.parse(text);
-        last = `${model} ${j.error?.code || res.status}`;
-      } catch (e) {
-        last = `${model} ${e.name}`;
+  const errors = [];
+  const t0 = Date.now();
+  // Two passes: busy models (503) and per-minute limits (429) often clear within seconds.
+  for (let pass = 0; pass < 2; pass++) {
+    if (pass) await new Promise((r) => setTimeout(r, 2500));
+    for (const model of GEMINI_MODELS) {
+      for (const key of GEMINI_KEYS) {
+        if (Date.now() - t0 > 45_000) throw new Error(`gemini failed: ${errors.slice(-4).join(", ")}`);
+        // A 400 means this model rejected the schema: the same call in plain JSON mode (the prompt describes the shape).
+        for (const withSchema of schema ? [true, false] : [false]) {
+          try {
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+              method: "POST",
+              headers: { "content-type": "application/json", "x-goog-api-key": key },
+              body: JSON.stringify({
+                ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
+                contents: parts,
+                generationConfig: { temperature: 0.5, responseMimeType: "application/json", ...(withSchema ? { responseJsonSchema: schema } : {}) },
+              }),
+              signal: AbortSignal.timeout(capMs),
+            });
+            const j = await res.json();
+            const text = j.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("");
+            if (res.ok && text) return JSON.parse(text);
+            const code = j.error?.code || res.status;
+            errors.push(`${model} ${code}${withSchema ? "" : " (no schema)"}`);
+            if (code !== 400) break;
+          } catch (e) {
+            errors.push(`${model} ${e.name}`);
+            break;
+          }
+        }
       }
     }
   }
-  throw new Error(`gemini failed: ${last}`);
+  throw new Error(`gemini failed: ${errors.slice(-4).join(", ")}`);
 }
 
 /** Voice note -> { text, language }. Fast path; the caller falls back to local whisper. */
@@ -272,18 +287,29 @@ async function ask(messages, format = SCHEMA) {
     const out = await gemini(contents, { system, schema: format, capMs: 30_000 });
     return { out, ms: Date.now() - t0, mode: "gemini" };
   };
-  if (process.env.SITARA_BRAIN === "gemini") return viaGemini(new Error("forced"));
-  try {
-    const out = await callModel(messages, { think: true, capMs: THINK_CAP_MS, format });
-    return { out, ms: Date.now() - t0, mode: "think" };
-  } catch (e) {
-    if (!/abort|timeout/i.test(String(e?.name) + String(e?.message))) return viaGemini(e);
+  const viaQwen = async () => {
     try {
+      const out = await callModel(messages, { think: true, capMs: THINK_CAP_MS, format });
+      return { out, ms: Date.now() - t0, mode: "think" };
+    } catch (e) {
+      if (!/abort|timeout/i.test(String(e?.name) + String(e?.message))) throw e;
       const out = await callModel(messages, { think: false, capMs: PLAIN_CAP_MS, format });
       return { out, ms: Date.now() - t0, mode: "plain-after-cap" };
-    } catch (e2) {
-      return viaGemini(e2);
     }
+  };
+  const mode = process.env.SITARA_BRAIN || "hedge";
+  if (mode === "gemini") return viaGemini(new Error("forced"));
+  if (mode === "qwen" || !geminiReady()) return viaQwen();
+  // Hedge: qwen starts at once; if it has not answered within HEDGE_MS (or fails), Gemini starts too and the first
+  // answer wins. A person waiting 25 s for a chat reply stops feeling it is a conversation.
+  let qwenFailed;
+  const failed = new Promise((r) => (qwenFailed = r));
+  const q = viaQwen().catch((e) => { qwenFailed(); throw e; });
+  const g = Promise.race([sleep(HEDGE_MS), failed]).then(() => viaGemini(new Error("hedge")));
+  try {
+    return await Promise.any([q, g]);
+  } catch (agg) {
+    throw new Error(agg.errors.map((e) => String(e?.message || e)).join(" | "));
   }
 }
 
@@ -325,6 +351,9 @@ export async function reply(p) {
     res = { ...res2, ms: res.ms + res2.ms };
     issues = issues2;
   }
+  // Bubbles that are only a schema word ("preview_request") leaked from the JSON, not meant for the person.
+  res.out.bubbles = (res.out.bubbles || []).filter((b) => !/^\s*[a-z]+(_[a-z]+)+\s*$/.test(b) && b.trim());
+  if (!res.out.bubbles.length) res.issues.push("empty reply");
   // The card only grows: a null from the model never erases a value the person gave earlier.
   const merged = { ...card };
   for (const f of CARD_FIELDS) if (filled(res.out.card?.[f])) merged[f] = res.out.card[f];
