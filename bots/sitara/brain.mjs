@@ -359,6 +359,10 @@ export function check(out, ctx) {
   // A typed half is fine when it is right for its role: an exact "advance + balance" pair, or an advance amount next to
   // advance words / a balance amount next to balance words. Anything else must come as a token.
   const pairs = Object.entries(all).filter(([k]) => /SPLIT/.test(k)).map(([, v]) => num(v)).filter((p) => p.length === 2);
+  for (const [k, v] of Object.entries(all)) {
+    const bal = k.endsWith("_ADVANCE") && all[k.replace(/_ADVANCE$/, "_BALANCE")];
+    if (bal) pairs.push([num(v)[0], num(bal)[0]]);
+  }
   const advances = new Set(Object.entries(all).filter(([k]) => /ADVANCE/.test(k)).flatMap(([, v]) => num(v)));
   for (const p of pairs) advances.add(p[0]);
   const balances = new Set(Object.entries(all).filter(([k]) => /BALANCE/.test(k)).flatMap(([, v]) => num(v)));
@@ -374,7 +378,15 @@ export function check(out, ctx) {
     const before = plain.slice(Math.max(0, m.index - 30), m.index), after = plain.slice(m.index, m.index + m[0].length + 30);
     const advOk = advances.has(n) && !balances.has(n) && !BAL_W.test(before);
     const balOk = balances.has(n) && !advances.has(n) && (BAL_W.test(before) || BAL_W.test(after)) && !ADV_W.test(before);
-    if (!pairOk && !advOk && !balOk) typedHalves.push(n);
+    // Equal halves (a custom quote of 35,000 = 17,500 + 17,500) cannot be swapped.
+    const sameOk = pairs.some(([a, b]) => a === b && a === n);
+    if (!pairOk && !advOk && !balOk && !sameOk) typedHalves.push(n);
+  }
+  // A custom order waiting for / showing its quote: no amount except the founders' exact quote (live test: the model
+  // presented a "₹15,999 quote" while the real quote was not in its facts).
+  if (ctx.quoteAmounts) {
+    const wrong = [...new Set((plain.match(/\d+/g) || []).map(Number).filter((n) => n >= 1000 && !ctx.quoteAmounts.has(n)))];
+    if (wrong.length) issues.push(`an amount that is not their custom quote (${wrong.join(", ")}) - ${ctx.quoteAmounts.size ? "use {ORDER_TOTAL} {ORDER_ADVANCE} {ORDER_BALANCE}" : "their price is not ready yet: give no amount"}`);
   }
   if (typedHalves.length) issues.push(`typed an advance/balance amount yourself (${typedHalves.join(", ")}) - write it only as the token ({LAUNCH_ADVANCE}, {LAUNCH_SPLIT}, {ORDER_ADVANCE} ...)`);
   if (ctx.userScript && ctx.userScript !== "none") {
@@ -411,6 +423,7 @@ export function check(out, ctx) {
   const again = (mine.length && said.has(mine[0])) || rep.length * 2 >= Math.max(2, mine.length) ? rep : [];
   // Asked the price -> the amount is in the words, not only in the card that follows (friend: "price to batao pahle").
   if ((out.intents || []).includes("price") && ctx.india !== false && !ctx.hasOrder
+    && !(out.intents || []).some((i) => i === "out_of_scope_feature" || i === "scope")
     && !/\{(LAUNCH|BUSINESS|SPECIAL_LAUNCH|SPECIAL_BUSINESS|MY_LAUNCH|MY_BUSINESS)_(PRICE|TOTAL)\}|₹/.test(text)) {
     issues.push(`${SOFT}they asked the price but your words give no amount - say {LAUNCH_PRICE} / {BUSINESS_PRICE} (or their special price) first`);
   }
@@ -678,7 +691,8 @@ export async function reply(p) {
   const sitaraSaid = (p.history || []).filter((m) => m.role !== "user").map((m) => m.text).join(". ");
   // The special price is allowed when this message is the Nth pushback (the model labels it, code counts) or was given before.
   const specialAllowed = (out) => nego.special || (!of && nego.pushes + (isPushback(out, p.userText) ? 1 : 0) >= DISCOUNT_FROM_PUSH);
-  const ctxFor = (out) => ({ userText: p.userText, userScript, card, india, historyText, tokens, sitaraSaid, specialAllowed: specialAllowed(out), hasOrder: !!of });
+  const ctxFor = (out) => ({ userText: p.userText, userScript, card, india, historyText, tokens, sitaraSaid, specialAllowed: specialAllowed(out), hasOrder: !!of,
+    quoteAmounts: p.order?.state === "quote" ? new Set(Object.values(of?.tokens || {}).flatMap((v) => (toAscii(v).match(/\d+/g) || []).map(Number))) : null });
   let res = await ask(messages);
   let issues = check(res.out, ctxFor(res.out));
   let tries = 1;

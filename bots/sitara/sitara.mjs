@@ -298,7 +298,8 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   if (retry) history = history.filter((m) => !Object.values(COPY.fallback).includes(m.text));
   const last = history[history.length - 1];
   if (last && last.role === "user" && last.text === text) history = history.slice(0, -1);
-  const key = langKey(person, text) || keyOf(person);
+  // System texts like "(their written custom price is ready)" say nothing about the person's language: keep theirs.
+  const key = event || /^\(.*\)$/.test(String(text).trim()) ? keyOf(person) : langKey(person, text) || keyOf(person);
   const stop = busy(chatId, "typing");
   let res = null, err = null;
   try {
@@ -788,6 +789,8 @@ async function adminCommand(chatId, text) {
     let o = store.order(qm[1].toUpperCase());
     const total = Number(qm[2].replace(/,/g, ""));
     if (!o || !(total >= 1000 && total <= 5_000_000)) return tg("sendMessage", { chat_id: chatId, text: "Usage: /quote SB-1002 35000 <scope and timeline>  (order must exist, amount 1,000 to 50,00,000)" });
+    // Only a custom order that is waiting for its price (live test 2026-12-01 re-priced a confirmed Launch order).
+    if (o.state !== "quote") return tg("sendMessage", { chat_id: chatId, text: `${o.id} is ${o.state} (${o.package}), not a custom order waiting for a quote. Nothing changed.` });
     const [advance, balance] = splitOf(total);
     o = store.updateOrder(o.id, { state: "quote", terms: { ...o.terms, total, advance, balance, scope: qm[3].trim().slice(0, 600), quoted_at: new Date().toISOString() } });
     const person = store.getPerson(o.chat_id);
@@ -795,7 +798,7 @@ async function adminCommand(chatId, text) {
     enqueue(o.chat_id, async () => {
       await converse(person, o.chat_id, {
         text: "(their written custom price is ready)",
-        event: `Their custom quote ${o.id} is ready: present it warmly and clearly in their language (total, half to start, half at the end, the scope and timeline exactly as written), answer anything they ask, then they accept with the button under your message. No discount on custom quotes.`,
+        event: `Their custom quote ${o.id} is ready: present it warmly and clearly in their language (total, half to start, half at the end, the scope and timeline exactly as written), answer anything they ask, then they accept with the button under your message. No discount on custom quotes. Never add a feature, page or promise that is not in the founders' scope text.`,
       });
       await tg("sendMessage", { chat_id: o.chat_id, text: keyOf(person) === "en" ? `${o.id} · ${rs(total)}` : `${o.id} · ${rs(total)} · accept karne ke liye 👇`, reply_markup: kb([[{ text: keyOf(person) === "en" ? "✅ Accept quote" : "✅ Quote accept karo", callback_data: `qa:${o.id}` }]]) });
     });

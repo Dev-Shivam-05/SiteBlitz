@@ -203,6 +203,28 @@ def main():
                     c.shot("status-line")
                     c.say("accha toh design kab tak aayega?", settle=8, timeout=200)
                     c.shot("status-followup")
+            if a.part == "quote":
+                # D25: custom work priced by the founder with /quote, presented by Sitara, accepted with one tap.
+                c.say("mujhe online saree bechne ke liye website chahiye, payment bhi online lena hai, 40 sarees hai", settle=8, timeout=200)
+                c.shot("custom-ask")
+                c.say("/packages", settle=4)
+                c.tap("Custom", settle=5)
+                c.tap("Confirm", settle=8)
+                c.shot("custom-confirmed")
+                # The custom confirmation shows no order id; read the newest order of this chat (read-only).
+                import sqlite3
+                db = sqlite3.connect("file:E:/Temp/SiteBlitz/bots/sitara/data/sitara.db?mode=ro", uri=True)
+                row = db.execute("SELECT id, state FROM orders WHERE chat_id = 5589536490 ORDER BY created DESC LIMIT 1").fetchone()
+                db.close()
+                oid = row[0] if row and row[1] == "quote" else None
+                log(f"order id {oid}")
+                if oid:
+                    c.say(f"/quote {oid} 35000 Online saree shop: 40 products, online payment, 15 working days after we have everything", settle=12, timeout=200)
+                    c.shot("quote-presented")
+                    c.say("isme discount milega kya?", settle=8, timeout=200)
+                    c.shot("quote-discount")
+                    c.tap("Accept", settle=8)
+                    c.shot("quote-accepted")
             if a.part == "admin":
                 # Needs the bot started with SITARA_SELF_ALERTS=1 (the owner is admin and customer in one chat).
                 c.say("/orders", settle=4)
