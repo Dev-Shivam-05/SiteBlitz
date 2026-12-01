@@ -208,8 +208,8 @@ async function sendBubbles(chatId, bubbles, markup) {
   for (let i = 0; i < list.length; i++) {
     if (i > 0) {
       await tg("sendChatAction", { chat_id: chatId, action: "typing" });
-      // Reading-and-typing pause between bubbles: longer bubbles take a little longer, never more than ~2.6 s.
-      await sleep(Math.min(2600, 700 + list[i].length * 22));
+      // Short natural gap between bubbles (debate 2026-12-01: 250-900 ms; never hold back a finished answer for long).
+      await sleep(Math.min(900, 300 + list[i].length * 4));
     }
     await tg("sendMessage", {
       chat_id: chatId, text: list[i], link_preview_options: { is_disabled: true },

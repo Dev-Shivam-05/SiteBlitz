@@ -49,7 +49,7 @@ Env knobs: `SITARA_BRAIN` (hedge · qwen · gemini), `SITARA_HEDGE_MS` (7000), `
 
 ## Known limits
 - Runs on this PC: when the PC sleeps or is off, the bot is offline (messages wait in Telegram for up to 24 h and are
-  answered when it starts again). Move to a VPS or set a Task Scheduler logon task for always-on.
+  answered when it starts again). Task Scheduler entry "SiteBlitz Sitara bot" starts it at logon (2026-12-01). For 24x7, move it to a VPS.
 - The temporary Ollama server is someone's workstation; Gemini covers when it is down or slow.
 - Voice notes and fallback chats go to Google (Gemini); voices are Microsoft neural voices via edge-tts. `/privacy` must
   name these processors before real customers (SL3).
