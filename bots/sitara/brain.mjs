@@ -363,43 +363,45 @@ const TTS_STYLE = "Say in a warm, cheerful, friendly, fast-paced conversational 
 
 /** Text -> OGG/Opus voice note at `out`. Throws when every model and key fails (the caller falls back to edge-tts). */
 export async function speakGemini(text, out) {
-  const errors = [];
-  // Gemini speech took 6.8 s to 36.7 s for the same line on 2026-12-01: two tries of 12 s at most, then edge-tts.
-  let tries = 0;
-  for (const model of TTS_MODELS) {
-    for (const key of geminiKeys()) {
-      if (++tries > 2) break;
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-          method: "POST",
-          headers: { "content-type": "application/json", "x-goog-api-key": key },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: `${TTS_STYLE} ${text}` }] }],
-            generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: TTS_VOICE } } } },
-          }),
-          signal: AbortSignal.timeout(12_000),
-        });
-        const j = await res.json();
-        const part = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
-        if (!part) { errors.push(`${model} ${j.error?.code || res.status}`); continue; }
-        const raw = out + ".raw";
-        writeFileSync(raw, Buffer.from(part.inlineData.data, "base64"));
-        // The answer has been WAV (with a header); bare L16 PCM has no header, so ffmpeg must be told its format.
-        const mime = part.inlineData.mimeType || "";
-        const pcm = /L16|pcm/i.test(mime) && !/wav/i.test(mime);
-        const r = spawnSync(process.env.FFMPEG || "ffmpeg", [
-          "-nostdin", "-y", "-loglevel", "error", ...(pcm ? ["-f", "s16le", "-ar", "24000", "-ac", "1"] : []), "-i", raw,
-          "-c:a", "libopus", "-b:a", "48k", "-ar", "48000", "-ac", "1", out,
-        ], { windowsHide: true });
-        try { unlinkSync(raw); } catch {}
-        if (r.status !== 0) { errors.push(`ffmpeg ${String(r.stderr).slice(0, 80)}`); continue; }
-        return { model };
-      } catch (e) {
-        errors.push(`${model} ${e.name}`);
-      }
-    }
+  // Both TTS models start at once on different keys and the first finished note wins: on 2026-12-01 one model alone
+  // took 5-37 s for the same line (two 12 s timeouts in the Telegram test), the pair answered in 3.6-6.5 s.
+  const keys = geminiKeys();
+  if (!keys.length) throw new Error("gemini tts failed: no keys");
+  const ctrl = new AbortController();
+  const attempt = async (model, key, i) => {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: `${TTS_STYLE} ${text}` }] }],
+        generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: TTS_VOICE } } } },
+      }),
+      signal: AbortSignal.any([ctrl.signal, AbortSignal.timeout(15_000)]),
+    });
+    const j = await res.json();
+    const part = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+    if (!part) throw new Error(`${model} ${j.error?.code || res.status}`);
+    const raw = `${out}.${i}.raw`;
+    writeFileSync(raw, Buffer.from(part.inlineData.data, "base64"));
+    return { model, raw, mime: part.inlineData.mimeType || "" };
+  };
+  let win;
+  try {
+    win = await Promise.any(TTS_MODELS.map((m, i) => attempt(m, keys[i % keys.length], i)));
+  } catch (agg) {
+    throw new Error(`gemini tts failed: ${(agg.errors || [agg]).map((e) => `${e.name === "TimeoutError" ? "timeout" : e.message}`).join(", ")}`);
+  } finally {
+    ctrl.abort();
   }
-  throw new Error(`gemini tts failed: ${errors.slice(-4).join(", ")}`);
+  // The answer has been WAV (with a header); bare L16 PCM has no header, so ffmpeg must be told its format.
+  const pcm = /L16|pcm/i.test(win.mime) && !/wav/i.test(win.mime);
+  const r = spawnSync(process.env.FFMPEG || "ffmpeg", [
+    "-nostdin", "-y", "-loglevel", "error", ...(pcm ? ["-f", "s16le", "-ar", "24000", "-ac", "1"] : []), "-i", win.raw,
+    "-c:a", "libopus", "-b:a", "48k", "-ar", "48000", "-ac", "1", out,
+  ], { windowsHide: true });
+  for (let i = 0; i < TTS_MODELS.length; i++) { try { unlinkSync(`${out}.${i}.raw`); } catch {} }
+  if (r.status !== 0) throw new Error(`gemini tts failed: ffmpeg ${String(r.stderr).slice(0, 80)}`);
+  return { model: win.model };
 }
 
 function toGemini(messages) {
