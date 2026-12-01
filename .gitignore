@@ -28,3 +28,7 @@ next-env.d.ts
 
 # screenshot tool output (scripts/shoot.mjs)
 .shots/
+
+# Sitara bot runtime: memory database, media, logs (customer data, never committed)
+bots/sitara/data/
+bots/sitara/__pycache__/

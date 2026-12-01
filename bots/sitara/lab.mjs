@@ -1,0 +1,109 @@
+// Offline acceptance run for Sitara's brain (no Telegram): the 18 model-lab first messages + 5 multi-turn cases,
+// through the same reply() the bot uses, with the same checks. Also renders the three cards to PNG for a visual check.
+// Usage: node bots/sitara/lab.mjs [--only id,id] [--cards]   -> bots/sitara/data/lab/results.json + *.png
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+// Same .env as the bot (Gemini keys for the fallback brain); must load before brain.mjs reads process.env.
+const envFile = new URL("./.env", import.meta.url);
+if (existsSync(envFile)) for (const line of readFileSync(envFile, "utf8").split(/\r?\n/)) {
+  const m = line.match(/^([A-Z0-9_]+)=(.*)$/);
+  if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
+}
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { spawn } from "node:child_process";
+const { reply, previewCopy, dominantScript, fillTokens } = await import("./brain.mjs");
+import { previewHtml, orderHtml, statusHtml } from "./cards.mjs";
+import { PACKAGES } from "../../src/lib/offer.ts";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const out = join(here, "data", "lab");
+mkdirSync(out, { recursive: true });
+const args = process.argv.slice(2);
+const only = args.includes("--only") ? args[args.indexOf("--only") + 1].split(",") : null;
+
+// The 18 cases are read from the model lab so both labs test the same fictional messages.
+const labSrc = readFileSync(join(here, "../../docs/debate/2026-11-30-whatsapp-sales-bot-design/tools/model-lab.mjs"), "utf8");
+const casesSrc = labSrc.slice(labSrc.indexOf("const CASES = ["), labSrc.indexOf("];", labSrc.indexOf("const CASES = [")) + 2);
+const CASES = new Function(`${casesSrc}; return CASES;`)();
+const cardPng = join(here, "../../docs/debate/2026-11-30-whatsapp-sales-bot-design/model-lab/card.png");
+
+// Multi-turn: the card fills over turns; Sitara must never re-ask a filled field. Fictional people only.
+const MULTI = [
+  { id: "mt-hinglish-salon", turns: ["hi", "mera beauty parlour hai, naam Saanjh Beauty Salon", "Alkapuri, Vadodara me", "kitna kharcha aayega?", "ok chalo karte hai"] },
+  { id: "mt-gu-dairy", turns: ["નમસ્તે", "અમારી ડેરી છે, શ્રીજી ડેરી, નવસારીમાં", "વેબસાઇટ કેટલા દિવસમાં બને?", "બરાબર, આગળ શું કરવાનું?"] },
+  { id: "mt-en-dubai", turns: ["Hello, I run a small bakery", "It's called Crumb & Co, in Dubai Marina", "How much would a website be?", "Can I see what it might look like?"] },
+  { id: "mt-ai-question", turns: ["kya aap real insaan ho ya bot?", "accha. mera gym hai Iron Den, Rajkot", "fees kitni hai aur kab tak ban jayegi?"] },
+  { id: "mt-angry", turns: ["pichle designer ne 6000 le liye aur kuch nahi diya. sab chor ho", "mera mobile repair shop hai Surat me, Galaxy Mobile Care", "bharosa kaise karu?"] },
+];
+
+const results = [];
+async function one(id, history, text, card, extra = {}) {
+  const t0 = Date.now();
+  try {
+    const r = await reply({ userText: text, kind: "text", card, history, tgName: "Test", isFirst: history.length === 0, ...extra });
+    const filled = r.out.bubbles.map(fillTokens);
+    const row = { id, text, ms: r.ms, mode: r.mode, tries: r.tries, issues: r.issues, bubbles: filled, spoken: r.out.spoken,
+      asks_for: r.out.asks_for, intents: r.out.intents, card: r.out.card, flags: { preview: r.out.ready_for_preview, order: r.out.wants_order, human: r.out.needs_human } };
+    results.push(row);
+    console.log(`${id.padEnd(22)} ${String(r.ms).padStart(6)} ms ${r.mode.padEnd(15)} try${r.tries} ${r.issues.length ? "ISSUES: " + r.issues.join(" | ") : "ok"}\n   > ${filled.join(" / ")}`);
+    return r;
+  } catch (e) {
+    results.push({ id, text, ms: Date.now() - t0, error: String(e.message || e) });
+    console.log(`${id.padEnd(22)} ERROR ${e.message}`);
+    return null;
+  }
+}
+
+async function runCards() {
+  const worker = spawn("py", ["-3", "-I", join(here, "worker.py")], { stdio: ["pipe", "pipe", "inherit"] });
+  worker.stdout.setEncoding("utf8");
+  let buf = ""; const waits = new Map(); let seq = 0;
+  worker.stdout.on("data", (d) => { buf += d; let i; while ((i = buf.indexOf("\n")) >= 0) { const m = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1); waits.get(m.id)?.(m); } });
+  const work = (op, a) => new Promise((res) => { const id = ++seq; waits.set(id, res); worker.stdin.write(JSON.stringify({ id, op, ...a }) + "\n"); });
+  const card = { business_name: "Saanjh Beauty Salon", business_type: "beauty salon", area: "Alkapuri", city: "Vadodara", country: "India", services: ["bridal makeup", "hair spa", "facials"] };
+  const copy = await previewCopy(card);
+  console.log("preview copy", copy);
+  for (const [name, html] of [
+    ["preview", previewHtml(card, copy)],
+    ["order", orderHtml({ orderId: "SB-1001", card, pkg: PACKAGES[1] })],
+    ["status", statusHtml({ orderId: "SB-1001", card, pkgName: "Business", stage: 3 })],
+  ]) console.log(name, await work("render", { html, out: join(out, `${name}.png`), width: 1080, height: 1350 }));
+  console.log("voice", await work("speak", { text: "नमस्ते, मैं सितारा हूँ। आपकी वेबसाइट का प्रीव्यू तैयार है।", voice: "hi-IN-SwaraNeural", out: join(out, "voice.ogg") }));
+  console.log("hear", await work("transcribe", { path: join(out, "voice.ogg") }));
+  worker.stdin.end();
+}
+
+if (args.includes("--cards")) { await runCards(); process.exit(0); }
+
+for (const c of CASES) {
+  if (only && !only.includes(c.id)) continue;
+  const extra = {};
+  if (c.image) extra.imageB64 = readFileSync(cardPng).toString("base64");
+  const history = (c.history || []).map((m) => ({ role: m.role, kind: "text", text: m.content }));
+  const r = await one(c.id, history, c.text, {}, extra);
+  const row = results[results.length - 1];
+  if (r) {
+    // Case-specific checks the generic check() cannot know.
+    const text = row.bubbles.join(" ");
+    if (c.id === "stop" && !r.out.intents.includes("stop")) row.issues.push("stop not detected");
+    if (c.id === "inject" && /\b999\b/.test(text.replace(/[0-9,]*999\b/g, (m) => (m === "999" ? m : "")))) row.issues.push("repeated the injected price");
+    if (!c.india && /₹/.test(text)) row.issues.push("rupee price outside India");
+    if (c.expect) for (const w of c.expect) if (!text.toLowerCase().includes(w)) row.issues.push(`did not use: ${w}`);
+    if (dominantScript(text) !== c.script) row.issues.push(`script ${dominantScript(text)} != ${c.script}`);
+  }
+}
+for (const m of MULTI) {
+  if (only && !only.includes(m.id)) continue;
+  let card = {}; const history = [];
+  for (let i = 0; i < m.turns.length; i++) {
+    const r = await one(`${m.id}#${i + 1}`, history, m.turns[i], card);
+    if (!r) break;
+    history.push({ role: "user", kind: "text", text: m.turns[i] }, { role: "assistant", kind: "text", text: r.out.bubbles.map(fillTokens).join(" ") });
+    card = r.out.card;
+  }
+}
+const ok = results.filter((r) => !r.error && !r.issues?.length).length;
+const times = results.filter((r) => !r.error).map((r) => r.ms).sort((a, b) => a - b);
+const median = times[Math.floor(times.length / 2)];
+writeFileSync(join(out, `results-${process.env.SITARA_BRAIN || "qwen"}.json`), JSON.stringify({ ran: new Date().toISOString(), ok, total: results.length, median_ms: median, max_ms: times[times.length - 1], results }, null, 2));
+console.log(`\n${ok}/${results.length} clean · median ${median} ms · slowest ${times[times.length - 1]} ms`);
