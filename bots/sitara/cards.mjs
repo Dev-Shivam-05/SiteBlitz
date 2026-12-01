@@ -1,6 +1,10 @@
-// HTML for the three images Sitara sends: the person's own homepage preview, the order summary card and the status
+// HTML for what Sitara renders: the person's own homepage preview (page, stage, phone bezel), the order summary card and the status
 // timeline card. Rendered to PNG by worker.py (headless Chrome). 1080 x 1350 (4:5) so Telegram shows them large.
 // Every value from a person is HTML-escaped here; the preview marks services, photos and contact as "sample" (D20 rule).
+
+import { readFileSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -16,81 +20,186 @@ const BASE = `
   body{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,"Nirmala UI",sans-serif;-webkit-font-smoothing:antialiased}
 `;
 
-/** The person's own homepage, shown inside a phone and a laptop frame on the SiteBlitz dark stage. */
-export function previewHtml(card, copy) {
+// ---------- the homepage preview (redone 2026-12-01: owner said the old laptop + phone mockup was "not worth it") ----------
+// One real phone-width homepage (390 CSS px) built from the memory card and the model's copy, rendered tall. The bot sends
+// it as an album of crisp phone screens, then as a 9 s video of the page scrolling inside a phone on the SiteBlitz stage.
+const here = dirname(fileURLToPath(import.meta.url));
+const PHOTO_FILES = {
+  mehndi: join(here, "assets", "beauty-mehndi.webp"),
+  thali: join(here, "assets", "food-thali.webp"),
+  salon: join(here, "..", "..", "public", "photos", "salon-interior.webp"),
+  basin: join(here, "..", "..", "public", "photos", "salon-basin.webp"),
+  classroom: join(here, "..", "..", "public", "photos", "coaching-classroom.webp"),
+  chairs: join(here, "..", "..", "public", "photos", "coaching-chairs.webp"),
+  textile: join(here, "..", "..", "public", "photos", "hero-textile-shop.webp"),
+  showroom: join(here, "..", "..", "public", "photos", "showroom-interior.webp"),
+  dining: join(here, "..", "..", "public", "photos", "showroom-dining.webp"),
+};
+const photoCache = new Map();
+function photo(id) {
+  if (!id || !PHOTO_FILES[id] || !existsSync(PHOTO_FILES[id])) return null;
+  if (!photoCache.has(id)) photoCache.set(id, `data:image/webp;base64,${readFileSync(PHOTO_FILES[id]).toString("base64")}`);
+  return photoCache.get(id);
+}
+
+/** Licensed stand-in photos only where they truly fit the trade; otherwise no photo (never a wrong one). */
+export function photosFor(card, family) {
+  const t = [card.business_type, ...(card.services || []), card.business_name].join(" ").toLowerCase();
+  if (family === "beauty") {
+    return /bridal|bride|mehndi|mehendi|henna|dulhan|wedding|makeup|make-up/.test(t) ? ["mehndi", "salon"] : ["salon", "basin"];
+  }
+  if (family === "food" && /thali|restaurant|dhaba|bhojan|food|tiffin|mess|kitchen|catering|lunch|dinner/.test(t)) return ["thali"];
+  if (family === "education") return ["classroom", "chairs"];
+  if (family === "retail") {
+    if (/sari|saree|textile|cloth|fabric|garment|fashion|boutique|kurti|dress|suit/.test(t)) return ["textile"];
+    if (/furniture|sofa|interior|decor|home/.test(t)) return ["showroom", "dining"];
+  }
+  return [];
+}
+
+const THEMES = {
+  beauty: { bg: "#fbf6f2", ink: "#2b1d22", muted: "#76656a", card: "#ffffff", line: "#eadfd9", head: `Georgia,"Times New Roman","Nirmala UI",serif`, weight: 700, dark: false },
+  food: { bg: "#17110d", ink: "#fbf3e6", muted: "#cbb9a4", card: "#221a14", line: "#3a2e24", head: `"Segoe UI Black","Arial Black","Nirmala UI",sans-serif`, weight: 900, dark: true },
+  education: { bg: "#f5f7ff", ink: "#101a3a", muted: "#56607f", card: "#ffffff", line: "#dfe4f5", head: `"Segoe UI","Nirmala UI",sans-serif`, weight: 800, dark: false },
+  retail: { bg: "#f7f5ef", ink: "#1c1c18", muted: "#66665c", card: "#ffffff", line: "#e6e3d8", head: `Georgia,"Nirmala UI",serif`, weight: 700, dark: false },
+  health: { bg: "#f2faf8", ink: "#0f2a26", muted: "#4f6b66", card: "#ffffff", line: "#d6ebe6", head: `"Segoe UI","Nirmala UI",sans-serif`, weight: 700, dark: false },
+  fitness: { bg: "#0e0f10", ink: "#f4f4f0", muted: "#a9aaa4", card: "#18191b", line: "#2a2b2e", head: `"Segoe UI Black","Arial Black","Nirmala UI",sans-serif`, weight: 900, dark: true },
+  services: { bg: "#ffffff", ink: "#151515", muted: "#5d5d5d", card: "#f6f6f4", line: "#e8e8e4", head: `"Segoe UI","Nirmala UI",sans-serif`, weight: 800, dark: false },
+};
+const WA = `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>`;
+
+/** The customer's own homepage at phone width (390 CSS px). Every person-given value is escaped. */
+export function previewPageHtml(card, copy) {
+  const family = THEMES[copy.family] ? copy.family : "services";
+  const th = THEMES[family];
   const [accent, soft] = ACCENTS[copy.accent] || ACCENTS.violet;
   const name = esc(card.business_name || "Your business");
-  const place = esc([card.area, card.city].filter(Boolean).join(", ") || card.country || "");
-  const services = (copy.services || []).slice(0, 3);
-  const site = (scale, mobile = false) => `
-    <div class="site${mobile ? " m" : ""}" style="--a:${accent};--s:${soft};zoom:${scale}">
-      <nav><b>${name}</b><span>Home</span><span>Services</span><span>Contact</span></nav>
-      <header>
-        <div class="ic">${esc(copy.icon || "★")}</div>
-        <h1>${esc(copy.headline)}</h1>
-        <p>${esc(copy.sub)}</p>
-        <div class="btns"><span class="b1">${esc(copy.cta)}</span><span class="b2">WhatsApp</span></div>
-        ${place ? `<div class="loc">📍 ${place}</div>` : ""}
-      </header>
-      <section class="svc">
-        ${services.map((s) => `<div class="card"><i></i><h3>${esc(s.title)}</h3><p>${esc(s.line)}</p><em>sample</em></div>`).join("")}
-      </section>
-      <section class="about"><div class="ph"><span>your photo here</span></div><p>${esc(copy.about)}</p></section>
-    </div>`;
-  return `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}
-  body{background:#0a0a0c;color:#f5f5f0;position:relative}
-  .glow{position:absolute;inset:0;background:radial-gradient(700px 500px at 75% 20%,${accent}33,transparent 70%),radial-gradient(600px 500px at 10% 90%,#ccff0018,transparent 70%)}
-  .top{position:absolute;left:72px;top:64px;right:72px}
-  .kick{font-size:22px;letter-spacing:.18em;text-transform:uppercase;color:#ccff00;font-weight:700}
-  .title{font-size:58px;font-weight:800;line-height:1.05;margin-top:14px;max-width:900px}
-  .title i{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:${accent}}
-  .laptop{position:absolute;left:72px;top:270px;width:760px;height:520px;border-radius:22px;background:#1b1b20;padding:16px 16px 0;box-shadow:0 40px 90px #000a}
-  .laptop .scr{width:100%;height:100%;border-radius:10px 10px 0 0;overflow:hidden;background:#fff}
-  .base{position:absolute;left:30px;top:790px;width:844px;height:22px;border-radius:0 0 26px 26px;background:linear-gradient(#2a2a30,#141418)}
-  .phone{position:absolute;right:70px;top:400px;width:300px;height:620px;border-radius:44px;background:#111;padding:12px;box-shadow:0 40px 90px #000c;border:2px solid #2c2c33}
-  .phone .scr{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff}
-  .foot{position:absolute;left:72px;right:72px;bottom:60px;display:flex;justify-content:space-between;align-items:flex-end}
-  .rib{font-size:24px;color:#c9c9c0}.rib b{color:#f5f5f0}
-  .tag{font-size:20px;padding:10px 18px;border:1px solid #ffffff2a;border-radius:999px;color:#c9c9c0}
-  .site{width:1000px;color:#141414;font-family:"Segoe UI",system-ui,sans-serif;background:#fff}
-  .site nav{display:flex;gap:28px;align-items:center;padding:22px 40px;font-size:18px;color:#555}
-  .site nav b{margin-right:auto;font-size:22px;color:#111}
-  .site header{padding:50px 40px 60px;background:linear-gradient(160deg,var(--s),#fff 70%)}
-  .site .ic{font-size:54px}
-  .site h1{font-size:58px;line-height:1.05;margin:16px 0 14px;max-width:760px;letter-spacing:-.02em}
-  .site header p{font-size:22px;color:#444;max-width:640px}
-  .site .btns{display:flex;gap:14px;margin-top:28px}
-  .site .b1{background:var(--a);color:#fff;padding:16px 28px;border-radius:999px;font-weight:700;font-size:20px}
-  .site .b2{border:2px solid #111;padding:14px 26px;border-radius:999px;font-weight:700;font-size:20px}
-  .site .loc{margin-top:22px;font-size:18px;color:#666}
-  .site .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:40px}
-  .site .card{position:relative;border:1px solid #eee;border-radius:20px;padding:24px;background:#fff}
-  .site .card i{display:block;width:44px;height:44px;border-radius:12px;background:var(--s);margin-bottom:14px}
-  .site .card h3{font-size:22px;margin-bottom:8px}.site .card p{font-size:17px;color:#555}
-  .site .card em{position:absolute;top:14px;right:14px;font-size:12px;font-style:normal;color:#999;border:1px solid #ddd;border-radius:999px;padding:2px 8px}
-  .site .about{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;padding:0 40px 50px;align-items:center}
-  .site .ph{height:200px;border-radius:20px;background:repeating-linear-gradient(45deg,var(--s),var(--s) 14px,#fff 14px,#fff 28px);display:grid;place-items:center}
-  .site .ph span{background:#fff;padding:6px 12px;border-radius:999px;font-size:14px;color:#888}
-  .site .about p{font-size:19px;color:#444;line-height:1.5}
-  .site.m{width:390px}
-  .site.m nav{padding:14px 18px;gap:0;font-size:13px}.site.m nav span{display:none}.site.m nav b{font-size:16px}
-  .site.m nav:after{content:"☰";font-size:20px;color:#111}
-  .site.m header{padding:24px 18px 30px}.site.m .ic{font-size:34px}
-  .site.m h1{font-size:34px;margin:10px 0 10px}.site.m header p{font-size:15px}
-  .site.m .btns{margin-top:18px;gap:10px}.site.m .b1,.site.m .b2{font-size:14px;padding:11px 16px}
-  .site.m .loc{font-size:13px;margin-top:14px}
-  .site.m .svc{grid-template-columns:1fr;gap:10px;padding:18px}.site.m .card{padding:16px;border-radius:16px}
-  .site.m .card i{width:32px;height:32px;margin-bottom:8px}.site.m .card h3{font-size:17px}.site.m .card p{font-size:13px}
-  .site.m .about{grid-template-columns:1fr;padding:0 18px 24px}.site.m .ph{height:120px}.site.m .about p{font-size:14px}
-  .chips{position:absolute;left:72px;right:72px;top:1105px;display:flex;gap:14px;flex-wrap:wrap}
-  .chips span{font-size:22px;padding:12px 20px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff1f;color:#e6e6de}
-  </style></head><body><div class="glow"></div>
-  <div class="top"><div class="kick">Preview for ${name}</div><div class="title">Your website, <i>already started</i>.</div></div>
-  <div class="laptop"><div class="scr">${site(0.728)}</div></div><div class="base"></div>
-  <div class="phone"><div class="scr">${site(0.708, true)}</div></div>
-  <div class="chips"><span>📱 Made for phones first</span><span>💬 WhatsApp + call buttons</span><span>🔎 Basic SEO setup</span></div>
-  <div class="foot"><div class="rib">Preview for <b>${name}</b> · designed by <b>SiteBlitz</b></div><div class="tag">services, photos = sample</div></div>
+  const place = esc([...new Set([card.area, card.city].filter(Boolean))].join(", ") || card.country || "");
+  const pics = photosFor(card, family).map(photo).filter(Boolean);
+  const hero = pics[0];
+  const initial = esc((card.business_name || "S").trim().charAt(0).toUpperCase());
+  const services = (copy.services || []).slice(0, 4);
+  const why = (copy.why || []).slice(0, 3);
+  const onAccent = ["amber", "lime"].includes(copy.accent) ? "#111" : "#fff";
+  const tile = (src, i) => src
+    ? `<figure class="g"><img src="${src}" alt=""><span class="chip">sample photo</span></figure>`
+    : `<figure class="g ph"><span>${i ? "Your work, your photos" : "Your shop, your photos"}</span></figure>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:390px;background:${th.bg}}
+  body{font-family:"Segoe UI","Nirmala UI",system-ui,sans-serif;color:${th.ink};-webkit-font-smoothing:antialiased;padding-top:30px}
+  h1,h2,h3{font-family:${th.head};font-weight:${th.weight};letter-spacing:-.01em}
+  nav{display:flex;align-items:center;gap:10px;padding:14px 18px;background:${th.bg};border-bottom:1px solid ${th.line}}
+  .mono{width:34px;height:34px;border-radius:50%;background:${accent};color:${onAccent};display:grid;place-items:center;font-weight:800;font-size:16px}
+  nav b{font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  nav .call{font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;border:1.5px solid ${th.ink}}
+  .hero{position:relative;min-height:${hero ? 600 : 520}px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 20px 30px;overflow:hidden;
+    background:${hero ? "#000" : th.dark ? `radial-gradient(420px 340px at 85% 8%,${accent}50,transparent 70%),${th.bg}` : `radial-gradient(420px 320px at 85% 10%,${accent}55,transparent 70%),linear-gradient(170deg,${soft},${th.bg} 75%)`};color:${hero ? "#fff" : th.ink}}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0000 25%,#000000a8 62%,#000000e0)}
+  .hero .big{position:absolute;right:16px;top:22px;font-size:104px;line-height:1}
+  .hero>*:not(img):not(.shade):not(.big):not(.chip){position:relative}
+  .hero .loc{display:inline-flex;align-self:flex-start;gap:6px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;background:${hero ? "#ffffff26" : th.card};border:1px solid ${hero ? "#ffffff40" : th.line};margin-bottom:16px}
+  .hero h1{font-size:40px;line-height:1.04;margin-bottom:12px}
+  .hero .local{font-family:Georgia,"Nirmala UI",serif;font-style:italic;font-size:21px;color:${hero ? "#fff" : accent};margin-bottom:10px;line-height:1.3}
+  .hero p{font-size:16px;line-height:1.45;opacity:.92;max-width:330px}
+  .btns{display:flex;gap:10px;margin-top:22px}
+  .b1{display:inline-flex;align-items:center;gap:8px;background:${accent};color:${onAccent};padding:14px 18px;border-radius:999px;font-weight:800;font-size:15px}
+  .b2{display:inline-flex;align-items:center;padding:13px 18px;border-radius:999px;font-weight:700;font-size:15px;border:1.5px solid currentColor}
+  .hero .chip{position:absolute;top:14px;right:14px}
+  .chip{font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;background:#000000a0;color:#fff;letter-spacing:.02em}
+  .why{display:grid;gap:10px;padding:22px 20px;background:${th.card};border-bottom:1px solid ${th.line}}
+  .why div{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600}
+  .why i{flex:none;width:24px;height:24px;border-radius:50%;background:${accent};color:${onAccent};display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:900}
+  section{padding:34px 20px}
+  .kick{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:${accent};margin-bottom:8px}
+  h2{font-size:28px;line-height:1.1;margin-bottom:18px}
+  .svc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .card{background:${th.card};border:1px solid ${th.line};border-radius:18px;padding:16px 14px;min-height:132px}
+  .card .ic{width:34px;height:34px;border-radius:10px;background:${th.dark ? accent + "2e" : soft};color:${accent};display:grid;place-items:center;font-size:18px;margin-bottom:10px}
+  .card h3{font-size:16px;line-height:1.2;margin-bottom:6px;font-family:"Segoe UI","Nirmala UI",sans-serif;font-weight:800}
+  .card p{font-size:13px;line-height:1.4;color:${th.muted}}
+  .note{font-size:12px;color:${th.muted};margin-top:12px}
+  .gal{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+  .g{position:relative;height:220px;border-radius:18px;overflow:hidden;background:${soft}}
+  .g img{width:100%;height:100%;object-fit:cover}
+  .g .chip{position:absolute;left:10px;bottom:10px}
+  .g.ph{display:grid;place-items:center;border:1px solid ${th.line};background:repeating-linear-gradient(45deg,${th.dark ? accent + "1f" : soft},${th.dark ? accent + "1f" : soft} 12px,${th.card} 12px,${th.card} 24px)}
+  .g.ph span{background:${th.card};color:${th.muted};font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;text-align:center}
+  .about p{font-size:16px;line-height:1.6;color:${th.dark ? th.muted : th.ink};opacity:.9}
+  .visit{background:${th.card};border-top:1px solid ${th.line}}
+  .map{position:relative;height:190px;border-radius:18px;overflow:hidden;border:1px solid ${th.line};
+    background:linear-gradient(${th.line} 1px,transparent 1px) 0 0/38px 38px,linear-gradient(90deg,${th.line} 1px,transparent 1px) 0 0/38px 38px,${th.dark ? "#1d1d1f" : "#f1f3ef"}}
+  .map:before{content:"";position:absolute;left:-20px;right:-20px;top:92px;height:16px;background:${th.dark ? "#333" : "#fff"};transform:rotate(-12deg);box-shadow:0 0 0 1px ${th.line}}
+  .map:after{content:"";position:absolute;left:150px;top:-20px;bottom:-20px;width:14px;background:${th.dark ? "#333" : "#fff"};transform:rotate(18deg);box-shadow:0 0 0 1px ${th.line}}
+  .pin{position:absolute;left:50%;top:44%;transform:translate(-50%,-100%);z-index:2;background:${accent};color:${onAccent};font-size:13px;font-weight:800;padding:8px 12px;border-radius:12px;white-space:nowrap;box-shadow:0 8px 20px #0003}
+  .pin:after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:${accent}}
+  .addr{margin:16px 0 4px;font-size:16px;font-weight:700}
+  .visit .btns{margin-top:14px}
+  footer{padding:28px 20px 40px;font-size:13px;color:${th.muted};line-height:1.6;border-top:1px solid ${th.line}}
+  footer b{color:${th.ink}}
+  </style></head><body>
+  <nav><span class="mono">${initial}</span><b>${name}</b><span class="call">Call</span></nav>
+  <header class="hero">
+    ${hero ? `<img src="${hero}" alt=""><div class="shade"></div><span class="chip">sample photo</span>` : `<div class="big">${esc(copy.icon || "★")}</div>`}
+    ${place ? `<span class="loc">📍 ${place}</span>` : ""}
+    <h1>${esc(copy.headline)}</h1>
+    ${copy.local_line ? `<div class="local">${esc(copy.local_line)}</div>` : ""}
+    <p>${esc(copy.sub)}</p>
+    <div class="btns"><span class="b1">${WA} ${esc(copy.cta || "WhatsApp us")}</span><span class="b2">Call now</span></div>
+  </header>
+  ${why.length ? `<div class="why">${why.map((w) => `<div><i>✓</i>${esc(w)}</div>`).join("")}</div>` : ""}
+  <section><div class="kick">What we do</div><h2>Services at ${name}</h2>
+    <div class="svc">${services.map((s, i) => `<div class="card"><div class="ic">${["✦", "❖", "✿", "◆"][i % 4]}</div><h3>${esc(s.title)}</h3><p>${esc(s.line)}</p></div>`).join("")}</div>
+    <div class="note">Sample services: your real list and prices go here.</div></section>
+  <section style="padding-top:0"><div class="gal">${tile(pics[1] || null, 0)}${tile(pics[2] || null, 1)}</div></section>
+  <section class="about"><div class="kick">About us</div><h2>${name}</h2><p>${esc(copy.about)}</p></section>
+  <section class="visit"><div class="kick">Visit us</div><h2>Find us${card.area ? " in " + esc(card.area) : ""}</h2>
+    <div class="map"><span class="pin">📍 ${name}</span></div>
+    <div class="addr">${place || name}</div>
+    <div class="btns"><span class="b1">${WA} WhatsApp</span><span class="b2">Directions</span></div></section>
+  <footer><b>${name}</b>${place ? " · " + place : ""}<br>Preview for ${name} · designed by SiteBlitz<br>Photos, services and map are samples.</footer>
   </body></html>`;
+}
+
+const STAGE_TITLE = {
+  hiR: ["Aapki website,", "aisi dikhegi."], hi: ["आपकी वेबसाइट,", "ऐसी दिखेगी।"], gu: ["તમારી વેબસાઇટ,", "આવી દેખાશે."],
+  en: ["Your website,", "already started."],
+};
+// Phone geometry on the 1080 x 1920 stage: the scrolling page fills the screen hole exactly (564 x 1204).
+export const PHONE = { x: 240, y: 470, w: 600, h: 1240, border: 18 };
+export const SCREEN = { x: PHONE.x + PHONE.border, y: PHONE.y + PHONE.border, w: PHONE.w - 2 * PHONE.border, h: PHONE.h - 2 * PHONE.border };
+
+/** The SiteBlitz stage behind the phone (opaque). */
+export function previewStageHtml(card, copy, key = "en") {
+  const [accent] = ACCENTS[copy.accent] || ACCENTS.violet;
+  const name = esc(card.business_name || "Your business");
+  const [t1, t2] = STAGE_TITLE[key] || STAGE_TITLE.en;
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0a0c;color:#f5f5f0;font-family:"Segoe UI","Nirmala UI",system-ui,sans-serif}
+  .glow{position:absolute;inset:0;background:radial-gradient(760px 620px at 80% 30%,${accent}40,transparent 70%),radial-gradient(700px 600px at 10% 85%,#ccff001c,transparent 70%)}
+  .top{position:absolute;left:84px;right:84px;top:110px}
+  .kick{font-size:26px;letter-spacing:.2em;text-transform:uppercase;color:#ccff00;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .t{font-size:78px;font-weight:800;line-height:1.02;margin-top:18px;letter-spacing:-.02em}
+  .t i{display:block;font-family:Georgia,"Nirmala UI",serif;font-weight:400;color:${accent}}
+  .shadow{position:absolute;left:${PHONE.x}px;top:${PHONE.y}px;width:${PHONE.w}px;height:${PHONE.h}px;border-radius:78px;box-shadow:0 60px 140px #000d,0 0 0 1px #ffffff14}
+  .foot{position:absolute;left:84px;right:84px;bottom:84px;display:flex;justify-content:space-between;align-items:center;font-size:26px;color:#c9c9c0}
+  .foot b{color:#f5f5f0}.tag{font-size:22px;padding:10px 18px;border:1px solid #ffffff2a;border-radius:999px}
+  </style></head><body><div class="glow"></div>
+  <div class="top"><div class="kick">Preview · ${name}</div><div class="t">${esc(t1)}<i>${esc(t2)}</i></div></div>
+  <div class="shadow"></div>
+  <div class="foot"><div>designed by <b>SiteBlitz</b></div><div class="tag">photos, services = sample</div></div>
+  </body></html>`;
+}
+
+/** The phone body drawn over the scrolling page: transparent everywhere except the bezel and the camera pill. */
+export function previewBezelHtml() {
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  *{margin:0;padding:0}html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+  .ph{box-sizing:border-box;position:absolute;left:${PHONE.x}px;top:${PHONE.y}px;width:${PHONE.w}px;height:${PHONE.h}px;border:${PHONE.border}px solid #111214;border-radius:78px;box-shadow:inset 0 0 0 2px #2c2c33,0 0 0 2px #3a3a42}
+  .pill{position:absolute;left:${PHONE.x + PHONE.w / 2 - 70}px;top:${PHONE.y + PHONE.border + 14}px;width:140px;height:38px;border-radius:999px;background:#050505}
+  </style></head><body><div class="ph"></div><div class="pill"></div></body></html>`;
 }
 
 /** Order summary: what they are about to confirm. */

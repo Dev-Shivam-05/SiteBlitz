@@ -12,7 +12,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
 const { reply, previewCopy, dominantScript, fillTokens } = await import("./brain.mjs");
-import { previewHtml, orderHtml, statusHtml } from "./cards.mjs";
+import { previewPageHtml, previewStageHtml, previewBezelHtml, SCREEN, orderHtml, statusHtml } from "./cards.mjs";
 import { PACKAGES } from "../../src/lib/offer.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -36,6 +36,19 @@ const MULTI = [
   { id: "mt-angry", turns: ["pichle designer ne 6000 le liye aur kuch nahi diya. sab chor ho", "mera mobile repair shop hai Surat me, Galaxy Mobile Care", "bharosa kaise karu?"] },
 ];
 
+// Owner's test chat 2026-12-01 asked these after ordering; the old brain had no order data ("advance ₹9,000 + ₹8,999 diya").
+const t = (h) => new Date(Date.now() - h * 3_600_000).toISOString();
+const ORDER_CARD = { business_name: "Saanjh Beauty Salon", business_type: "beauty parlour", area: "Alkapuri", city: "Vadodara", country: "India", services: ["bridal makeup"], stage: "customer" };
+const ORDER_PAID = { id: "SB-1001", state: "confirmed", package: "business", stage: 1, history: [{ stage: 0, at: t(30) }, { stage: 1, at: t(26) }] };
+const ORDER_CASES = [
+  { id: "ord-advance", text: "Advance mene kitna diya hai ??", order: ORDER_PAID, expect: ["9,000"], forbid: ["8,999 ka"] },
+  { id: "ord-date", text: "Muje yeh batao ek estimated date kya hogi ?? Live hone ki ?", order: ORDER_PAID, expectAny: ["if", "agar", "jab", "jaise"] },
+  { id: "ord-balance", text: "accha, website ka balance payment kab dena hota hai?", order: ORDER_PAID, expect: ["8,999"] },
+  { id: "ord-progress", text: "Okay kam chal raha hai ??", order: { ...ORDER_PAID, stage: 2, history: [...ORDER_PAID.history, { stage: 2, at: t(20) }] }, forbidRe: /main\s+(build|bana)/i },
+  { id: "obj-not-interested", text: "nahi abhi website ki zarurat nahi hai, Instagram se kaam chal jata hai", card: { business_name: "Saanjh Beauty Salon", business_type: "beauty parlour", city: "Vadodara", country: "India" } },
+  { id: "obj-price", text: "bahut mehenga hai yaar", card: { business_name: "Saanjh Beauty Salon", business_type: "beauty parlour", city: "Vadodara", country: "India" }, previewSent: true },
+];
+
 const results = [];
 async function one(id, history, text, card, extra = {}) {
   const t0 = Date.now();
@@ -43,7 +56,7 @@ async function one(id, history, text, card, extra = {}) {
     const r = await reply({ userText: text, kind: "text", card, history, tgName: "Test", isFirst: history.length === 0, ...extra });
     const filled = r.out.bubbles.map(fillTokens);
     const row = { id, text, ms: r.ms, mode: r.mode, tries: r.tries, issues: r.issues, bubbles: filled, spoken: r.out.spoken,
-      asks_for: r.out.asks_for, intents: r.out.intents, card: r.out.card, flags: { preview: r.out.ready_for_preview, order: r.out.wants_order, human: r.out.needs_human } };
+      asks_for: r.out.asks_for, intents: r.out.intents, actions: r.out.actions, team_note: r.out.team_note, card: r.out.card };
     results.push(row);
     console.log(`${id.padEnd(22)} ${String(r.ms).padStart(6)} ms ${r.mode.padEnd(15)} try${r.tries} ${r.issues.length ? "ISSUES: " + r.issues.join(" | ") : "ok"}\n   > ${filled.join(" / ")}`);
     return r;
@@ -63,8 +76,8 @@ async function runCards() {
   const card = { business_name: "Saanjh Beauty Salon", business_type: "beauty salon", area: "Alkapuri", city: "Vadodara", country: "India", services: ["bridal makeup", "hair spa", "facials"] };
   const copy = await previewCopy(card);
   console.log("preview copy", copy);
+  console.log("preview", await work("preview", { page_html: previewPageHtml(card, copy), stage_html: previewStageHtml(card, copy, "hiR"), bezel_html: previewBezelHtml(), screen: SCREEN, out_dir: out, stem: "preview" }));
   for (const [name, html] of [
-    ["preview", previewHtml(card, copy)],
     ["order", orderHtml({ orderId: "SB-1001", card, pkg: PACKAGES[1] })],
     ["status", statusHtml({ orderId: "SB-1001", card, pkgName: "Business", stage: 3 })],
   ]) console.log(name, await work("render", { html, out: join(out, `${name}.png`), width: 1080, height: 1350 }));
@@ -91,6 +104,17 @@ for (const c of CASES) {
     if (c.expect) for (const w of c.expect) if (!text.toLowerCase().includes(w)) row.issues.push(`did not use: ${w}`);
     if (dominantScript(text) !== c.script) row.issues.push(`script ${dominantScript(text)} != ${c.script}`);
   }
+}
+for (const c of ORDER_CASES) {
+  if (only && !only.includes(c.id)) continue;
+  const r = await one(c.id, [], c.text, c.card || ORDER_CARD, { order: c.order, previewSent: c.previewSent ?? !!c.order });
+  const row = results[results.length - 1];
+  if (!r) continue;
+  const text = row.bubbles.join(" ");
+  for (const w of c.expect || []) if (!text.includes(w)) row.issues.push(`did not say: ${w}`);
+  for (const w of c.forbid || []) if (text.includes(w)) row.issues.push(`said: ${w}`);
+  if (c.expectAny && !c.expectAny.some((w) => text.toLowerCase().includes(w))) row.issues.push(`date not framed as an "if"`);
+  if (c.forbidRe && c.forbidRe.test(text)) row.issues.push("claimed to build it herself");
 }
 for (const m of MULTI) {
   if (only && !only.includes(m.id)) continue;

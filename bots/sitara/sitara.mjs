@@ -8,8 +8,8 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PACKAGES } from "../../src/lib/offer.ts";
 import { openStore } from "./store.mjs";
-import { reply as brainReply, previewCopy, statusLine, fillTokens, dominantScript, TOKENS, transcribeGemini, geminiReady } from "./brain.mjs";
-import { previewHtml, orderHtml, statusHtml, STAGES } from "./cards.mjs";
+import { reply as brainReply, previewCopy, statusLine, fillTokens, dominantScript, TOKENS, transcribeGemini, geminiReady, speakGemini } from "./brain.mjs";
+import { previewPageHtml, previewStageHtml, previewBezelHtml, SCREEN, orderHtml, statusHtml, STAGES } from "./cards.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const DATA = join(here, "data");
@@ -174,11 +174,17 @@ const COPY = {
     gu: "તમારો મેસેજ મળી ગયો 🙏 હું ધ્યાનથી જોઈ રહી છું, ટીમ પણ સાથે છે. થોડી વારમાં અહીં જ જવાબ મળશે.",
     en: "Got your message 🙏 I'm looking at it properly and the team is with me. You'll have an answer right here shortly.",
   },
+  previewAlbum: {
+    hiR: (n) => `📱 <b>${esc(n)}</b> — aapki website phone pe. Photos pe tap karke zoom kijiye.`,
+    hi: (n) => `📱 <b>${esc(n)}</b> — आपकी वेबसाइट फ़ोन पर। फ़ोटो पर टैप करके ज़ूम कीजिए।`,
+    gu: (n) => `📱 <b>${esc(n)}</b> — તમારી વેબસાઇટ ફોન પર. ફોટા પર ટૅપ કરીને ઝૂમ કરો.`,
+    en: (n) => `📱 <b>${esc(n)}</b>: your website on a phone. Tap the photos to zoom in.`,
+  },
   previewCaption: {
-    hiR: (b) => `✨ <b>${esc(b)}</b> — ye raha aapki website ki pehli jhalak. Phone aur laptop dono pe.\n\n<i>Services aur photos abhi sample hain; asli wale aapke honge.</i>`,
-    hi: (b) => `✨ <b>${esc(b)}</b> — ये रही आपकी वेबसाइट की पहली झलक। फ़ोन और लैपटॉप दोनों पर।\n\n<i>सर्विसेज़ और फ़ोटो अभी सैंपल हैं।</i>`,
-    gu: (b) => `✨ <b>${esc(b)}</b> — આ રહી તમારી વેબસાઇટની પહેલી ઝલક. ફોન અને લેપટોપ બંને પર.\n\n<i>સર્વિસ અને ફોટા હજી સેમ્પલ છે.</i>`,
-    en: (b) => `✨ <b>${esc(b)}</b>: here's a first look at your website, on phone and laptop.\n\n<i>Services and photos are samples for now; the real ones will be yours.</i>`,
+    hiR: (b) => `✨ <b>${esc(b)}</b> — aise scroll hogi aapki website.\n\n<i>Services aur photos abhi sample hain; asli wale aapke honge. Kuch badalna ho to bas likh dijiye.</i>`,
+    hi: (b) => `✨ <b>${esc(b)}</b> — ऐसे स्क्रॉल होगी आपकी वेबसाइट।\n\n<i>सर्विसेज़ और फ़ोटो अभी सैंपल हैं। कुछ बदलना हो तो बस लिख दीजिए।</i>`,
+    gu: (b) => `✨ <b>${esc(b)}</b> — આ રીતે સ્ક્રોલ થશે તમારી વેબસાઇટ.\n\n<i>સર્વિસ અને ફોટા હજી સેમ્પલ છે. કંઈ બદલવું હોય તો લખી દો.</i>`,
+    en: (b) => `✨ <b>${esc(b)}</b>: this is how your website scrolls.\n\n<i>Services and photos are samples for now; the real ones will be yours. Tell me anything you'd change.</i>`,
   },
 };
 const pick = (table, key) => table[key] ?? table.en;
@@ -221,7 +227,14 @@ async function sendBubbles(chatId, bubbles, markup) {
 async function sendVoice(chatId, spoken, caption, locale, markup) {
   const stop = busy(chatId, "record_voice");
   const out = mediaPath("ogg");
-  const r = await work("speak", { text: fillTokens(spoken).replace(/https?:\/\/\S+/g, ""), voice: voiceFor(locale), out, rate: "+4%" }, 60_000);
+  const text = fillTokens(spoken).replace(/https?:\/\/\S+/g, "");
+  const t0 = Date.now();
+  let r = { ok: false };
+  if (geminiReady()) {
+    try { const g = await speakGemini(text, out); r = { ok: true }; log("voice", chatId, g.model, Date.now() - t0, "ms"); }
+    catch (e) { log("gemini tts failed, edge-tts", String(e.message || e)); }
+  }
+  if (!r.ok) r = await work("speak", { text, voice: voiceFor(locale), out, rate: "+4%" }, 60_000);
   stop();
   if (!r.ok) { log("tts failed", r.error); return false; }
   const sent = await tgFile("sendVoice", "voice", out, {
@@ -289,7 +302,10 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   let res = null, err = null;
   try {
     res = await Promise.race([
-      brainReply({ userText: text, kind, imageB64, card: person.card, history, tgName: person.tg_user?.first_name, isFirst, event }),
+      brainReply({
+        userText: text, kind, imageB64, card: person.card, history, tgName: person.tg_user?.first_name, isFirst, event,
+        order: store.latestOrder(chatId), previewSent: !!person.preview_sent, voicePref: !!person.voice_pref,
+      }),
       sleep(70_000).then(() => { throw new Error("overall cap 70 s"); }),
     ]);
   } catch (e) { err = String(e.message || e); }
@@ -303,7 +319,7 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
     return;
   }
   const out = res.out;
-  log("reply", chatId, { ms: res.ms, mode: res.mode, tries: res.tries, intents: out.intents });
+  log("reply", chatId, { ms: res.ms, mode: res.mode, tries: res.tries, intents: out.intents, actions: out.actions, interest: out.card?.interest });
   const card = { ...out.card, lang_key: key === "en" && person.card?.lang_key ? person.card.lang_key : key, voice: out.voice };
   store.setCard(chatId, card);
   person = store.getPerson(chatId);
@@ -316,9 +332,12 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
     return;
   }
 
+  const acts = new Set(out.actions || []);
+  if (acts.has("voice_on") && !person.voice_pref) store.setFlag(chatId, "voice_pref", 1);
+  if (acts.has("voice_off") && person.voice_pref) store.setFlag(chatId, "voice_pref", 0);
+  person = store.getPerson(chatId);
   const ready = card.business_name && card.business_type;
-  const willPreview = ready && (out.ready_for_preview || out.intents.includes("preview_request")) &&
-    (!person.preview_sent || out.intents.includes("preview_request"));
+  const willPreview = ready && ((acts.has("make_preview") && !person.preview_sent) || acts.has("remake_preview"));
   const india = !card.country || /india|bharat|भारत/i.test(card.country);
   // Someone who already ordered gets their status button, never a second "order" button.
   const existing = store.latestOrder(chatId);
@@ -329,7 +348,7 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   else if (!willPreview && ready && person.preview_sent) markup = kb([[{ text: b("order", key), callback_data: "ord" }]]);
 
   const textOut = out.bubbles.map(fillTokens);
-  const wantsVoice = kind === "voice" || person.voice_pref;
+  const wantsVoice = kind === "voice" || !!person.voice_pref;
   let sent = false;
   if (wantsVoice) sent = await sendVoice(chatId, out.spoken, textOut.join("\n\n"), out.voice, markup);
   if (!sent) await sendBubbles(chatId, out.bubbles, markup);
@@ -337,10 +356,12 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
 
   if (isFirst) await alertAdmins(person, "🌟 New conversation", `<b>First message:</b> ${esc(text)}`);
   if (out.needs_human) await alertAdmins(person, "🙋 Needs a teammate", `<b>They wrote:</b> ${esc(text)}\n<b>Sitara said:</b> ${esc(textOut.join(" "))}`);
+  else if (out.team_note) await alertAdmins(person, "📝 Sitara's note", `${esc(out.team_note)}\n<b>They wrote:</b> ${esc(text)}`);
   if (out.wants_order && !india) {
     await alertAdmins(person, "🌍 Order interest outside India: send a written price", `<b>They wrote:</b> ${esc(text)}`);
   }
   if (willPreview) await sendPreview(chatId);
+  else if (acts.has("show_packages") && !out.wants_order && !ordered) await showPackages(chatId);
 }
 
 function packageButtons(key) {
@@ -352,29 +373,57 @@ function packageButtons(key) {
   ]);
 }
 
+/** sendMediaGroup with local files (an album of photos); Telegram albums cannot carry buttons. */
+async function tgAlbum(chatId, paths, caption) {
+  const form = new FormData();
+  form.append("chat_id", String(chatId));
+  form.append("media", JSON.stringify(paths.map((p, i) => ({ type: "photo", media: `attach://f${i}`, ...(i === 0 && caption ? { caption, parse_mode: "HTML" } : {}) }))));
+  paths.forEach((p, i) => form.append(`f${i}`, new Blob([readFileSync(p)]), `f${i}.jpg`));
+  try {
+    const res = await fetch(`${API}/sendMediaGroup`, { method: "POST", body: form, signal: AbortSignal.timeout(90_000) });
+    const j = await res.json();
+    if (!j.ok) log("tg album error", j.description);
+    return j.ok;
+  } catch (e) { log("tg album fail", String(e.message || e)); return false; }
+}
+
 async function sendPreview(chatId) {
   const person = store.getPerson(chatId);
   const key = keyOf(person);
-  const stop = busy(chatId, "upload_photo");
+  const stop = busy(chatId, "upload_video");
+  const t0 = Date.now();
+  const files = [];
   try {
     const copy = await previewCopy(person.card);
-    const png = await render(previewHtml(person.card, copy));
-    if (!png) throw new Error("render failed");
-    await tgFile("sendPhoto", "photo", png, {
+    const stem = `pv-${chatId}-${Date.now()}`;
+    const r = await work("preview", {
+      page_html: previewPageHtml(person.card, copy), stage_html: previewStageHtml(person.card, copy, key), bezel_html: previewBezelHtml(),
+      screen: SCREEN, out_dir: join(DATA, "media"), stem,
+    }, 120_000);
+    if (!r.ok) throw new Error(r.error || "preview render failed");
+    files.push(r.page, r.video, ...r.slices);
+    const buttons = kb([[{ text: b("order", key), callback_data: "ord" }], [{ text: b("change", key), callback_data: "chg" }, { text: b("packages", key), callback_data: "pk" }]]);
+    // Album first (crisp phone screens they can zoom), then the scrolling video carrying the buttons as the last message.
+    await tgAlbum(chatId, r.slices, pick(COPY.previewAlbum, key)(person.card.business_name));
+    const sent = await tgFile("sendVideo", "video", r.video, {
       chat_id: chatId, parse_mode: "HTML", caption: pick(COPY.previewCaption, key)(person.card.business_name),
-      reply_markup: kb([[{ text: b("order", key), callback_data: "ord" }], [{ text: b("change", key), callback_data: "chg" }, { text: b("packages", key), callback_data: "pk" }]]),
+      width: 1080, height: 1920, supports_streaming: true, reply_markup: buttons,
     });
+    if (!sent) throw new Error("sendVideo failed");
     store.setFlag(chatId, "preview_sent", 1);
     store.setCard(chatId, { ...person.card, stage: "preview" });
-    store.addMessage(chatId, "assistant", `[sent the homepage preview image for ${person.card.business_name}: "${copy.headline}"]`, "photo");
+    store.addMessage(chatId, "assistant", `[sent the homepage preview (3 phone screens + a scrolling video) for ${person.card.business_name}: headline "${copy.headline}", line "${copy.local_line}", services ${copy.services.map((s) => s.title).join(", ")}]`, "photo");
     stop();
+    log("preview", chatId, Date.now() - t0, "ms");
     for (const admin of ADMINS) {
-      if (admin !== chatId) await tgFile("sendPhoto", "photo", png, { chat_id: admin, caption: `Preview sent #c${chatId}` });
+      if (admin !== chatId) await tgFile("sendVideo", "video", r.video, { chat_id: admin, caption: `Preview sent #c${chatId}` });
     }
   } catch (e) {
     stop();
     log("preview failed", chatId, String(e.message || e));
     await alertAdmins(person, "⚠️ Preview failed — please send one by hand", esc(String(e.message || e)));
+  } finally {
+    for (const f of files) { try { unlinkSync(f); } catch {} }
   }
 }
 
@@ -676,6 +725,34 @@ async function adminCommand(chatId, text) {
   return tg("sendMessage", { chat_id: chatId, text: "Admin: reply to any alert to talk as the team · /orders · /say <chat_id> <text> · buttons on alerts move order stages and take over / resume." });
 }
 
+// ---------- one gentle follow-up (owner 2026-12-01: "convert even the ones who are not interested") ----------
+// Exactly one nudge per person, ever: 20-30 h after their last message when Sitara spoke last, between 10:00 and 20:00
+// IST, never after "stop" / "said no" / an order / a team take-over. They started the chat, so this stays inside it.
+const FOLLOW_MIN_H = 20, FOLLOW_MAX_H = 30;
+async function followUps() {
+  const hourIst = Number(new Date().toLocaleString("en-US", { hour: "numeric", hour12: false, timeZone: "Asia/Kolkata" }));
+  if (hourIst < 10 || hourIst >= 20) return;
+  const rows = store.db.prepare(`
+    SELECT p.chat_id,
+      (SELECT ts FROM messages m WHERE m.chat_id = p.chat_id AND m.role = 'user' ORDER BY id DESC LIMIT 1) AS last_user,
+      (SELECT role FROM messages m WHERE m.chat_id = p.chat_id ORDER BY id DESC LIMIT 1) AS last_role
+    FROM people p WHERE COALESCE(p.stopped, 0) = 0 AND COALESCE(p.paused, 0) = 0`).all();
+  for (const r of rows) {
+    if (!r.last_user || r.last_role !== "assistant" || ADMINS.has(r.chat_id)) continue;
+    const hours = (Date.now() - Date.parse(r.last_user)) / 3_600_000;
+    if (hours < FOLLOW_MIN_H || hours > FOLLOW_MAX_H || store.get(`followup:${r.chat_id}`)) continue;
+    const person = store.getPerson(r.chat_id);
+    const order = store.latestOrder(r.chat_id);
+    if (person.card?.interest === "said_no" || (order && order.state !== "draft")) continue;
+    store.set(`followup:${r.chat_id}`, new Date().toISOString());
+    log("follow-up", r.chat_id, Math.round(hours), "h");
+    enqueue(r.chat_id, () => converse(person, r.chat_id, {
+      text: "(no reply for about a day)",
+      event: `FOLLOW-UP: they have not replied for about ${Math.round(hours)} hours. Write ONE short, warm, specific nudge that picks up exactly where you left off (their preview, their question, their worry) and makes it easy to answer in one word. No pressure, no guilt, no "just checking in", no new pitch. This is the only follow-up they will ever get.`,
+    }));
+  }
+}
+
 // ---------- per-chat queue so one person's messages are answered in order ----------
 const queues = new Map();
 function enqueue(chatId, fn) {
@@ -698,6 +775,7 @@ async function main() {
   ] });
   await tg("setMyShortDescription", { short_description: "Sitara, SiteBlitz's AI advisor (team behind her). Your own website preview, free, in your language." });
   await tg("setMyDescription", { description: "Hi, I'm Sitara, SiteBlitz's AI advisor. The SiteBlitz team reads along and steps in anytime. Tell me about your business, in any language, by text or voice note, and I'll show you a free preview of your own website. Ordering takes 2 taps, and you get live status updates right here." });
+  setInterval(() => followUps().catch((e) => log("follow-up error", String(e?.message || e))), 10 * 60_000);
   let offset = Number(store.get("offset") || 0);
   for (;;) {
     let updates;

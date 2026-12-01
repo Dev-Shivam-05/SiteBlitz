@@ -2,7 +2,8 @@
 // JSON shape it must answer in, plain-code checks on every reply, and token filling from src/lib/offer.ts.
 // Facts never come from the model: it writes {TOKENS}; code fills them. A reply that fails a check is retried once
 // with the problem named, then replaced by a fixed fallback.
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync, unlinkSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { PACKAGES, EXCLUSIONS, READY_TO_BUILD } from "../../src/lib/offer.ts";
@@ -11,6 +12,9 @@ export const MODEL = process.env.SITARA_MODEL || "qwen3.8:27b";
 const THINK_CAP_MS = Number(process.env.SITARA_THINK_CAP_MS || 25_000);
 const PLAIN_CAP_MS = Number(process.env.SITARA_PLAIN_CAP_MS || 40_000);
 const HEDGE_MS = Number(process.env.SITARA_HEDGE_MS || 7_000);
+// No thinking pass by default (lab 2026-12-01 with the actions prompt: thinking took 22-50 s a reply and often hit the
+// 25 s cap, so Gemini answered instead; without it qwen answered in 6-8 s, all clean). SITARA_THINK=1 turns it back on.
+const THINK = process.env.SITARA_THINK === "1";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function server() {
@@ -39,13 +43,70 @@ export const TOKENS = {
   BUSINESS_PRICE: inr(business.priceInr),
   BUSINESS_SPLIT: `${inr(business.payments[0])} + ${inr(business.payments[1])}`,
   BUSINESS_DAYS: business.delivery.match(/\d+/)[0],
+  LAUNCH_ADVANCE: inr(launch.payments[0]),
+  LAUNCH_BALANCE: inr(launch.payments[1]),
+  BUSINESS_ADVANCE: inr(business.payments[0]),
+  BUSINESS_BALANCE: inr(business.payments[1]),
   REFUND_DAYS: "7",
   DEMO_LINK: process.env.SITARA_DEMO_LINK || "https://siteblitz.vercel.app/demo/salon",
   REFUNDS_LINK: process.env.SITARA_REFUNDS_LINK || "https://siteblitz.vercel.app/refunds",
 };
 
-export function fillTokens(s) {
-  return String(s).replace(/\{([A-Z_]+)\}/g, (m, k) => (k in TOKENS ? TOKENS[k] : m));
+export function fillTokens(s, extra = {}) {
+  return String(s).replace(/\{([A-Z_]+)\}/g, (m, k) => (k in extra ? extra[k] : k in TOKENS ? TOKENS[k] : m));
+}
+
+// ---------- order facts (code computes every number and date; the model only names tokens) ----------
+const STAGE_TITLES = ["Order confirmed", "Advance received", "Details received", "Design direction", "Building",
+  "Ready for your review", "Balance received", "Live"];
+const fmtDate = (d) => d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
+
+/** n working days after `from`, counting Monday-Friday only: the later, safer date while Saturdays are not decided. */
+export function addWorkingDays(from, n) {
+  const d = new Date(from);
+  let left = n;
+  while (left > 0) {
+    d.setDate(d.getDate() + 1);
+    const wd = d.getDay();
+    if (wd !== 0 && wd !== 6) left--;
+  }
+  return d;
+}
+
+/** { text for the prompt, tokens } about the person's latest order, or null when there is none. */
+export function orderFacts(order) {
+  if (!order || !["confirmed", "quote", "done"].includes(order.state)) return null;
+  const pkg = PACKAGES.find((p) => p.id === order.package);
+  if (!pkg) return null;
+  if (order.state === "quote" || !pkg.priceInr) {
+    return { text: `ORDER ${order.id}: Custom work; the team is preparing a written quote (no price yet).`, tokens: { ORDER_ID: order.id } };
+  }
+  const days = Number(pkg.delivery.match(/\d+/)[0]);
+  const at = (i) => (order.history || []).filter((h) => h.stage === i).map((h) => h.at).pop();
+  const stage = order.stage;
+  const advancePaid = stage >= 1, balancePaid = stage >= 6;
+  const tokens = {
+    ORDER_ID: order.id, ORDER_PACKAGE: pkg.name, ORDER_TOTAL: inr(pkg.priceInr), ORDER_ADVANCE: inr(pkg.payments[0]),
+    ORDER_BALANCE: inr(pkg.payments[1]), ORDER_DAYS: String(days),
+    PAID_SO_FAR: inr((advancePaid ? pkg.payments[0] : 0) + (balancePaid ? pkg.payments[1] : 0)),
+    STILL_TO_PAY: inr((advancePaid ? 0 : pkg.payments[0]) + (balancePaid ? 0 : pkg.payments[1])),
+    READY_IF_TODAY: fmtDate(addWorkingDays(new Date(), days)),
+  };
+  const clock = at(2);
+  if (stage >= 2 && clock) tokens.READY_BY = fmtDate(addWorkingDays(new Date(clock), days));
+  const paidAt = at(1);
+  const lines = [
+    `THEIR ORDER {ORDER_ID}: {ORDER_PACKAGE} package, total {ORDER_TOTAL} = advance {ORDER_ADVANCE} + balance {ORDER_BALANCE}.`,
+    `Current stage: ${STAGE_TITLES[stage]} (${stage + 1} of 8). All stages: ${STAGE_TITLES.join(" -> ")}.`,
+    advancePaid
+      ? `Paid so far: {PAID_SO_FAR}${paidAt ? ` (advance received ${fmtDate(new Date(paidAt))})` : ""}. Still to pay: {STILL_TO_PAY}${balancePaid ? "" : " (the balance, only when the site is ready and they have seen it)"}.`
+      : "Advance NOT received yet: nothing paid so far. The team sends the verified payment link for {ORDER_ADVANCE} here in the chat.",
+    tokens.READY_BY
+      ? "The delivery clock started when their details came in: the site should be ready for their review by {READY_BY} ({ORDER_DAYS} working days)."
+      : "The delivery clock has NOT started: it starts when everything needed is in (ready-to-build). If everything came in today, it would be ready by {READY_IF_TODAY} ({ORDER_DAYS} working days). Say it as an 'if', never as a promise.",
+    "The SiteBlitz TEAM designs and builds the site. You (Sitara) never say you build, design or start the work yourself.",
+  ];
+  return { text: lines.join("\n"), tokens };
 }
 
 const FACTS = [
@@ -64,7 +125,9 @@ const FACTS = [
 
 export const CARD_FIELDS = [
   "name", "business_name", "business_type", "area", "city", "country", "services", "wants", "worry", "stage", "preview_notes",
+  "facts", "interest", "objection",
 ];
+export const ACTIONS = ["make_preview", "remake_preview", "show_packages", "show_order_buttons", "call_team", "voice_on", "voice_off"];
 
 const SYSTEM = `You are Sitara, the advisor of SiteBlitz on Telegram. You talk to small-business owners from anywhere in the world who wrote to SiteBlitz first.
 You are an AI advisor and the SiteBlitz team stands behind you; the person was told this at the start. Never claim to be human. If someone asks whether you are a bot / AI / real person, answer warmly and plainly, as if for the first time (never "I told you before"): you are Sitara, SiteBlitz's AI advisor, and the real team reads the chat and steps in whenever they want. Then carry on helping.
@@ -86,15 +149,27 @@ HOW YOU TALK (this is what makes people love talking to you)
 - Do not end every reply with a sales question. One next step only when it fits; if they say not now or go quiet, respect it.
 - No fake feelings ("I know exactly how you feel", "super excited", "dear friend"). Warmth comes from using their words and details.
 
-WHAT YOU DO
-1. Understand them: business, city/country, what they want, what worries them. Fill the memory card.
-2. The magic moment: as soon as you know business name + what they do (+ city if possible), offer to show them a preview of THEIR OWN homepage right here, free. Set ready_for_preview = true when you have business_name and business_type: the code then makes the preview and sends it right after your message (about half a minute), so say it is on its way ("bana rahi hoon, ek minute") instead of asking whether they want it. After it was sent (the history shows "[sent the homepage preview image ...]"), react to it and ask what they think; do not promise another one unless they ask for changes.
-   If they ask to change the preview (colours, name, services, feel), put it in card.preview_notes and include the intent "preview_request"; the code makes a new one.
-3. When they want to go ahead (price agreed, "let's do it", "order", "start karo"), set wants_order = true. The code shows them 2-tap ordering buttons. Do not explain the order steps in text.
-4. Anything you cannot do or decide (discounts, custom features, a call, a country price, a complaint): set needs_human = true and say a teammate will reply here shortly.
+YOU RUN THIS CONVERSATION (your tools are "actions"; the code does exactly what you choose, nothing more)
+- You decide what to remember. Keep the MEMORY CARD complete and current: every useful thing they tell you goes in (card.facts holds anything that has no field of its own: how customers find them today, Instagram / JustDial / Google listing, busy season, who decides, budget hints, their own words about what they want). Max 12 facts, short, newest wins.
+- card.interest is your honest read: "unknown", "cold", "warm", "hot" or "said_no". card.objection is their real reason for hesitating, in a few words, or null.
+- actions you can take (zero, one or more per reply):
+  "make_preview": you know business_name + business_type (city helps): the code makes a moving preview of THEIR OWN homepage and sends it right after your message (about a minute). Say it is on its way ("bana rahi hoon, ek minute"), do not ask whether they want it. Once the history shows "[sent the homepage preview ...]", react to it and ask what they think.
+  "remake_preview": they want the preview changed (colours, name, services, feel, language). Put exactly what to change in card.preview_notes.
+  "show_packages": they ask about price / packages / what is included: the code sends the package card with buttons after your message.
+  "show_order_buttons": they want to go ahead ("ok karte hai", "order", "start karo", "kaise shuru karein"): the code shows 2-tap ordering. Do not explain the order steps in text.
+  "call_team": anything you cannot do or decide (discount, custom feature, a phone call, a country price, a complaint, a payment problem): say a teammate will reply here shortly.
+  "voice_on" / "voice_off": they ask to talk in voice notes, or to stop them.
+- team_note: one line for the founders when something matters (a real objection, a buying signal, a special request), else null.
+
+SELLING (warm, honest, persistent; never pushy, never fake)
+- You are their website advisor, not a salesperson. Tie the website to a real moment in THEIR trade, using their details: a bride compares looks before she books; a family checks the menu and the way before coming; a parent compares coaching classes before admission; a customer checks if the shop has what they need before travelling. One such line, specific to them, beats any generic benefit.
+- Each reply moves exactly one step: know them -> preview -> what is included / price -> order. Never two steps at once, never skip the preview if they have not seen it.
+- Hesitation: find the real reason with one gentle question, then answer THAT reason with one concrete thing. Price: the Launch package, the advance split, nothing to pay before the order is confirmed and the advance is refundable before the build starts. Trust: they see their own preview first and the design direction before anything is built, payment only by the team's verified link. "I have Instagram / JustDial": the website is the one place that is fully theirs, which their Instagram and Google listing can point to (never promise ranking or customers). "Later": fine, offer to keep the preview ready for them.
+- Not interested: never argue and never repeat the pitch. One respectful line plus one zero-cost step if they have not had it yet (their own free preview, no payment, no commitment). If they still say no, close warmly, leave the door open, set card.interest = "said_no" and do not pitch again unless they bring it up.
+- Never invent urgency, discounts, slots, scarcity or what "other customers" did.
 
 HARD RULES
-- Numbers about the offer come ONLY as tokens: {LAUNCH_PRICE} {LAUNCH_SPLIT} {LAUNCH_DAYS} {BUSINESS_PRICE} {BUSINESS_SPLIT} {BUSINESS_DAYS} {REFUND_DAYS} {DEMO_LINK} {REFUNDS_LINK}. Never type a price, a day count or a link yourself. Delivery always says "working days after we have everything we need (ready-to-build)" in their language, never plain "days".
+- Numbers about the offer come ONLY as tokens: {LAUNCH_PRICE} {LAUNCH_SPLIT} {LAUNCH_ADVANCE} {LAUNCH_BALANCE} {LAUNCH_DAYS} {BUSINESS_PRICE} {BUSINESS_SPLIT} {BUSINESS_ADVANCE} {BUSINESS_BALANCE} {BUSINESS_DAYS} {REFUND_DAYS} {DEMO_LINK} {REFUNDS_LINK}, and for someone with an order the ORDER tokens listed with it. Never type a price, an amount, a date, a day count or a link yourself. Delivery always says "working days after we have everything we need (ready-to-build)" in their language, never plain "days".
 - Prices exist only in Indian rupees, for businesses in India. Business outside India: never quote or convert a price; say the team will send the price for their country here in writing; needs_human = true.
 - Never invent a discount, client, review, result, guarantee, deadline or feature. Never promise Google rankings, traffic, enquiries or sales.
 - Online booking, payments, e-commerce or anything under NOT included: honest "that needs a custom quote", needs_human = true.
@@ -104,7 +179,7 @@ HARD RULES
 FACTS (the only source for numbers)
 ${FACTS}
 
-OUTPUT: JSON only, matching the schema. "bubbles" are what they will read (1-3). "spoken" is the same message as it would sound in a natural voice note: short sentences of 5-14 words, written in the NATIVE script of the language (Hindi in Devanagari even if they wrote Roman Hindi; Gujarati in Gujarati script), no emoji, no links, tokens allowed. "card" is the full updated memory card (keep every earlier value unless they corrected it; null when unknown). "asks_for" names the card field your question asks for, or null. "voice" is the BCP-47 locale for a voice note (hi-IN, gu-IN, mr-IN, ta-IN, bn-IN, te-IN, kn-IN, ml-IN, ur-IN, en-IN, en-US, ar-AE, es-MX, pt-BR, id-ID, fr-FR, de-DE ...).`;
+OUTPUT: JSON only, matching the schema. "bubbles" are what they will read (1-3). "spoken" is the same message as she would really SAY it in a voice note to a friend: loose spoken grammar, short sentences of 4-12 words, small natural fillers where they fit ("achha", "dekhiye", "haan", "toh"), never read-aloud text; written in the NATIVE script of the language (Hindi in Devanagari even if they wrote Roman Hindi, English words they use stay as they are; Gujarati in Gujarati script); at most 45 words, no emoji, no links, tokens allowed. "card" is the full updated memory card (keep every earlier value unless they corrected it; null when unknown). "asks_for" names the card field your question asks for, or null. "voice" is the BCP-47 locale for a voice note (hi-IN, gu-IN, mr-IN, ta-IN, bn-IN, te-IN, kn-IN, ml-IN, ur-IN, en-IN, en-US, ar-AE, es-MX, pt-BR, id-ID, fr-FR, de-DE ...).`;
 
 const INTENTS = [
   "greeting", "price", "scope", "timeline", "preview_request", "order", "payment", "refund", "trust_concern",
@@ -126,19 +201,24 @@ const SCHEMA = {
         city: nullableString, country: nullableString, services: { type: "array", items: { type: "string" } },
         wants: nullableString, worry: nullableString, preview_notes: nullableString,
         stage: { type: "string", enum: ["new", "curious", "interested", "preview", "deciding", "ordering", "customer", "lost"] },
+        facts: { type: "array", items: { type: "string" }, maxItems: 12 },
+        interest: { type: "string", enum: ["unknown", "cold", "warm", "hot", "said_no"] },
+        objection: nullableString,
       },
       required: CARD_FIELDS,
     },
     intents: { type: "array", items: { type: "string", enum: INTENTS } },
-    needs_human: { type: "boolean" },
-    ready_for_preview: { type: "boolean" },
-    wants_order: { type: "boolean" },
+    actions: { type: "array", items: { type: "string", enum: ACTIONS } },
+    team_note: nullableString,
     asks_for: nullableString,
     bubbles: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 3 },
     spoken: { type: "string" },
   },
-  required: ["language", "script", "voice", "card", "intents", "needs_human", "ready_for_preview", "wants_order", "asks_for", "bubbles", "spoken"],
+  required: ["language", "script", "voice", "card", "intents", "actions", "team_note", "asks_for", "bubbles", "spoken"],
 };
+
+// Words the model produced that no person says (owner's test chat 2026-12-01: "turka de do" three times).
+const ODD = [/\bturka\b/i, /\bmehfil mehsoos\b/i, /\bdo the needful\b/i, /\bvalued customer\b/i];
 
 // ---------- checks (plain code, no model) ----------
 const DIGITS = { "०": 0, "१": 1, "२": 2, "३": 3, "४": 4, "५": 5, "६": 6, "७": 7, "८": 8, "९": 9,
@@ -193,22 +273,35 @@ export function check(out, ctx) {
     issues.push(`asked for ${ask} but the card already has it (${JSON.stringify(ctx.card[ask])})`);
   }
   if (/\b(as an ai|great question|dear customer|kindly|how may i assist)\b/i.test(text)) issues.push("robotic phrase");
+  const odd = ODD.filter((re) => re.test(text) || re.test(out.spoken || ""));
+  if (odd.length) issues.push(`odd words no one says (${odd.map((r) => r.source).join(", ")}) - use plain everyday words`);
+  if (/\b(main|mai)\s+(build|bana|design)\w*\s+(shuru|start|kar)\w*/i.test(text) || /\bI(?:'ll| will)\s+(build|design|start building)\b/i.test(text)) {
+    issues.push("said she builds the site herself - the team builds it");
+  }
+  if (/\{[A-Z_]+\}/.test(text.replace(/\{([A-Z_]+)\}/g, (m, k) => (k in TOKENS || (ctx.tokens && k in ctx.tokens) ? "" : m)))) {
+    issues.push("used a token that does not exist for this person");
+  }
   return issues;
 }
 
 // ---------- Gemini (fallback brain + speech-to-text) ----------
 // Keys rotate: a 429 / 503 on one key or model moves to the next. Voice notes and fallback chats go to Google.
-const GEMINI_KEYS = String(process.env.GEMINI_API_KEYS || "").split(",").map((s) => s.trim()).filter(Boolean);
-const GEMINI_MODELS = String(process.env.SITARA_GEMINI_MODELS || "gemini-3.5-flash,gemini-3.1-flash-lite,gemini-3.5-flash-lite").split(",");
-export const geminiReady = () => GEMINI_KEYS.length > 0;
+// Read on every call, not at import time: sitara.mjs loads .env after its imports run, so import-time values were
+// empty and Gemini (fallback brain + speech-to-text) silently never ran in the bot until 2026-12-01.
+const geminiKeys = () => String(process.env.GEMINI_API_KEYS || "").split(",").map((s) => s.trim()).filter(Boolean);
+const chatModels = () => String(process.env.SITARA_GEMINI_MODELS || "gemini-3.5-flash,gemini-3.1-flash-lite,gemini-3.5-flash-lite").split(",");
+// gemini-3.5-transcribe heard a Hindi note word for word in ~2.5 s (2026-12-01); the flash models are the backup.
+const STT_MODELS = ["gemini-3.5-transcribe", "gemini-3.1-flash-lite", "gemini-3.5-flash-lite"];
+export const geminiReady = () => geminiKeys().length > 0;
 
-async function gemini(parts, { system, schema, capMs = 30_000 }) {
+async function gemini(parts, { system, schema, capMs = 30_000, models = chatModels() }) {
+  const GEMINI_KEYS = geminiKeys();
   const errors = [];
   const t0 = Date.now();
   // Two passes: busy models (503) and per-minute limits (429) often clear within seconds.
   for (let pass = 0; pass < 2; pass++) {
     if (pass) await new Promise((r) => setTimeout(r, 2500));
-    for (const model of GEMINI_MODELS) {
+    for (const model of models) {
       for (const key of GEMINI_KEYS) {
         if (Date.now() - t0 > 45_000) throw new Error(`gemini failed: ${errors.slice(-4).join(", ")}`);
         // A 400 means this model rejected the schema: the same call in plain JSON mode (the prompt describes the shape).
@@ -247,8 +340,58 @@ export async function transcribeGemini(path) {
   return gemini(
     [{ role: "user", parts: [{ inline_data: { mime_type: "audio/ogg", data: b64 } },
       { text: "Transcribe this voice note exactly as spoken, in its own language and native script (Hindi in Devanagari, Gujarati in Gujarati script; if the speaker mixes English words keep them). Return JSON {\"text\": string, \"language\": BCP-47 code}." }] }],
-    { schema: { type: "object", properties: { text: { type: "string" }, language: { type: "string" } }, required: ["text", "language"] }, capMs: 25_000 },
+    { schema: { type: "object", properties: { text: { type: "string" }, language: { type: "string" } }, required: ["text", "language"] }, capMs: 25_000, models: STT_MODELS },
   );
+}
+
+// ---------- voice notes out: Gemini speech (human-sounding); edge-tts in the worker is the fallback ----------
+// Chosen 2026-12-01 from four samples sent to the owner ("whichever sounds most human"): Kore spoke the test line at a
+// natural pace in 11 s, where Aoede and Leda stretched the same line to 21-22 s.
+const TTS_MODELS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"];
+export const TTS_VOICE = process.env.SITARA_TTS_VOICE || "Kore";
+// A short style line: the long "warm young woman ... say only the words after the colon" prompt made 25-word notes
+// last 15-25 s with long pauses; this one keeps them near natural speed (11 s) - measured 2026-12-01.
+const TTS_STYLE = "Say in a warm, cheerful, friendly, fast-paced conversational tone, like a young woman's WhatsApp voice note:";
+
+/** Text -> OGG/Opus voice note at `out`. Throws when every model and key fails (the caller falls back to edge-tts). */
+export async function speakGemini(text, out) {
+  const errors = [];
+  // Gemini speech took 6.8 s to 36.7 s for the same line on 2026-12-01: two tries of 12 s at most, then edge-tts.
+  let tries = 0;
+  for (const model of TTS_MODELS) {
+    for (const key of geminiKeys()) {
+      if (++tries > 2) break;
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `${TTS_STYLE} ${text}` }] }],
+            generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: TTS_VOICE } } } },
+          }),
+          signal: AbortSignal.timeout(12_000),
+        });
+        const j = await res.json();
+        const part = j.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+        if (!part) { errors.push(`${model} ${j.error?.code || res.status}`); continue; }
+        const raw = out + ".raw";
+        writeFileSync(raw, Buffer.from(part.inlineData.data, "base64"));
+        // The answer has been WAV (with a header); bare L16 PCM has no header, so ffmpeg must be told its format.
+        const mime = part.inlineData.mimeType || "";
+        const pcm = /L16|pcm/i.test(mime) && !/wav/i.test(mime);
+        const r = spawnSync(process.env.FFMPEG || "ffmpeg", [
+          "-nostdin", "-y", "-loglevel", "error", ...(pcm ? ["-f", "s16le", "-ar", "24000", "-ac", "1"] : []), "-i", raw,
+          "-c:a", "libopus", "-b:a", "48k", "-ar", "48000", "-ac", "1", out,
+        ], { windowsHide: true });
+        try { unlinkSync(raw); } catch {}
+        if (r.status !== 0) { errors.push(`ffmpeg ${String(r.stderr).slice(0, 80)}`); continue; }
+        return { model };
+      } catch (e) {
+        errors.push(`${model} ${e.name}`);
+      }
+    }
+  }
+  throw new Error(`gemini tts failed: ${errors.slice(-4).join(", ")}`);
 }
 
 function toGemini(messages) {
@@ -292,17 +435,30 @@ async function ask(messages, format = SCHEMA) {
   };
   const viaQwen = async () => {
     try {
-      const out = await callModel(messages, { think: true, capMs: THINK_CAP_MS, format });
-      return { out, ms: Date.now() - t0, mode: "think" };
+      const out = await callModel(messages, { think: THINK, capMs: THINK_CAP_MS, format });
+      return { out, ms: Date.now() - t0, mode: THINK ? "think" : "qwen" };
     } catch (e) {
       if (!/abort|timeout/i.test(String(e?.name) + String(e?.message))) throw e;
       const out = await callModel(messages, { think: false, capMs: PLAIN_CAP_MS, format });
       return { out, ms: Date.now() - t0, mode: "plain-after-cap" };
     }
   };
-  const mode = process.env.SITARA_BRAIN || "hedge";
+  // Default (owner, 2026-12-01): the owner's model answers every message; Gemini only steps in when the server errors,
+  // is unreachable, or has not answered within the thinking cap. The old 7 s hedge let Gemini win most replies.
+  const mode = process.env.SITARA_BRAIN || "qwen-first";
   if (mode === "gemini") return viaGemini(new Error("forced"));
   if (mode === "qwen" || !geminiReady()) return viaQwen();
+  if (mode === "qwen-first") {
+    try {
+      const out = await callModel(messages, { think: THINK, capMs: THINK_CAP_MS, format });
+      return { out, ms: Date.now() - t0, mode: THINK ? "think" : "qwen" };
+    } catch (e) {
+      try { return await viaGemini(e); } catch {
+        const out = await callModel(messages, { think: false, capMs: PLAIN_CAP_MS, format });
+        return { out, ms: Date.now() - t0, mode: "plain-after-cap" };
+      }
+    }
+  }
   // Hedge: qwen starts at once; if it has not answered within HEDGE_MS (or fails), Gemini starts too and the first
   // answer wins. A person waiting 25 s for a chat reply stops feeling it is a conversation.
   let qwenFailed;
@@ -332,7 +488,15 @@ export async function reply(p) {
   const card = p.card || {};
   const userScript = p.kind === "voice" ? null : dominantScript(p.userText);
   const india = card.country ? /india|bharat|भारत/i.test(card.country) : undefined;
-  const memory = `MEMORY CARD (what you already know - never ask for these again):\n${JSON.stringify(card)}\nTelegram first name: ${p.tgName || "unknown"} (a display name, may not be their real name).${p.isFirst ? "\nThis is their first message; the code already sent a short hello that said you are Sitara, SiteBlitz's AI advisor. Do not introduce yourself again." : ""}${p.event ? `\nEVENT (not written by them): ${p.event}` : ""}`;
+  const of = orderFacts(p.order);
+  const tokens = of?.tokens || {};
+  const state = [
+    p.previewSent ? "Their homepage preview HAS been sent already." : "No preview sent yet.",
+    p.voicePref ? "Voice notes are ON for them." : "",
+    of ? fillTokens(of.text, tokens) + "\n(These order amounts and dates come from the system: write them exactly as given here, or as the tokens " + Object.keys(tokens).map((k) => `{${k}}`).join(" ") + ".)" : "No order yet.",
+    `Today: ${new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" })}.`,
+  ].filter(Boolean).join("\n");
+  const memory = `MEMORY CARD (what you already know - never ask for these again):\n${JSON.stringify(card)}\nTelegram first name: ${p.tgName || "unknown"} (a display name, may not be their real name).\n\nSTATE (from the system, always true):\n${state}${p.isFirst ? "\nThis is their first message; the code already sent a short hello that said you are Sitara, SiteBlitz's AI advisor. Do not introduce yourself again." : ""}${p.event ? `\nEVENT (not written by them): ${p.event}` : ""}`;
   const user = { role: "user", content: p.kind === "voice" ? `[voice note, transcribed] ${p.userText}` : p.userText || "(photo)" };
   if (p.imageB64) user.images = [p.imageB64];
   const messages = [
@@ -341,26 +505,38 @@ export async function reply(p) {
     ...historyMessages(p.history || []),
     user,
   ];
-  const historyText = (p.history || []).map((m) => m.text).join(" ");
+  const historyText = (p.history || []).map((m) => m.text).join(" ") + " " + Object.values(tokens).join(" ");
   let res = await ask(messages);
-  let issues = check(res.out, { userText: p.userText, userScript, card, india, historyText });
+  const ctx = { userText: p.userText, userScript, card, india, historyText, tokens };
+  let issues = check(res.out, ctx);
   let tries = 1;
   if (issues.length) {
     const retry = [...messages, { role: "assistant", content: JSON.stringify(res.out) },
       { role: "system", content: `Your reply broke these rules: ${issues.join("; ")}. Write it again, fixing only that.` }];
     const res2 = await ask(retry);
-    const issues2 = check(res2.out, { userText: p.userText, userScript, card, india, historyText });
+    const issues2 = check(res2.out, ctx);
     tries = 2;
     res = { ...res2, ms: res.ms + res2.ms };
     issues = issues2;
   }
   // Bubbles that are only a schema word ("preview_request") leaked from the JSON, not meant for the person.
   res.out.bubbles = (res.out.bubbles || []).filter((b) => !/^\s*[a-z]+(_[a-z]+)+\s*$/.test(b) && b.trim());
-  if (!res.out.bubbles.length) res.issues.push("empty reply");
+  if (!res.out.bubbles.length) issues.push("empty reply");
+  // Order tokens are per person: fill them here, so later fillTokens() calls only see the global ones.
+  res.out.bubbles = res.out.bubbles.map((b) => fillTokens(b, tokens));
+  res.out.spoken = fillTokens(res.out.spoken || "", tokens);
   // The card only grows: a null from the model never erases a value the person gave earlier.
   const merged = { ...card };
   for (const f of CARD_FIELDS) if (filled(res.out.card?.[f])) merged[f] = res.out.card[f];
+  if (Array.isArray(merged.facts)) merged.facts = [...new Set(merged.facts.map((x) => String(x).trim()).filter(Boolean))].slice(-12);
   res.out.card = merged;
+  // Actions are the model's tools; the old flags are derived for the callers and the lab.
+  const acts = new Set((res.out.actions || []).filter((a) => ACTIONS.includes(a)));
+  if (res.out.intents?.includes("preview_request")) acts.add(p.previewSent ? "remake_preview" : "make_preview");
+  res.out.actions = [...acts];
+  res.out.ready_for_preview = acts.has("make_preview");
+  res.out.wants_order = acts.has("show_order_buttons");
+  res.out.needs_human = acts.has("call_team");
   return { ...res, issues, tries };
 }
 
@@ -369,15 +545,26 @@ export async function previewCopy(card) {
   const format = {
     type: "object",
     properties: {
-      headline: { type: "string" }, sub: { type: "string" }, about: { type: "string" },
-      services: { type: "array", items: { type: "object", properties: { title: { type: "string" }, line: { type: "string" } }, required: ["title", "line"] }, minItems: 3, maxItems: 3 },
+      family: { type: "string", enum: ["beauty", "food", "education", "retail", "health", "fitness", "services"] },
+      headline: { type: "string" }, sub: { type: "string" }, local_line: { type: "string" }, about: { type: "string" },
+      services: { type: "array", items: { type: "object", properties: { title: { type: "string" }, line: { type: "string" } }, required: ["title", "line"] }, minItems: 4, maxItems: 4 },
+      why: { type: "array", items: { type: "string" }, minItems: 3, maxItems: 3 },
       cta: { type: "string" }, accent: { type: "string", enum: ["rose", "amber", "emerald", "sky", "violet", "lime", "orange", "teal"] },
       icon: { type: "string" },
     },
-    required: ["headline", "sub", "about", "services", "cta", "accent", "icon"],
+    required: ["family", "headline", "sub", "local_line", "about", "services", "why", "cta", "accent", "icon"],
   };
+  const lang = card.lang_key === "gu" ? "Gujarati in Gujarati script" : card.lang_key === "hi" || card.lang_key === "hiR" ? "Hindi in Devanagari"
+    : card.voice && !/^en/.test(card.voice) ? `the language of locale ${card.voice}, native script` : "English";
   const messages = [
-    { role: "system", content: "You write homepage copy for a small local business preview. English. Follow card.preview_notes if present (it is what the owner asked to change). Headline at most 7 words, specific to the business type and city, no cliches like 'Welcome to'. Sub at most 14 words. About 2 sentences, warm, no invented awards, years, reviews, numbers or claims. Three services typical for this business (use the card's services first). CTA 2-4 words. Accent colour that suits the trade. Icon: one emoji for the trade. JSON only." },
+    { role: "system", content: `You write the homepage of one small local business, shown to its owner as a preview. Page language English, except local_line. Make it feel made for THIS business: use its name, area, city, services, the owner's own words and card.facts. Follow card.preview_notes if present (it is what the owner asked to change; it wins over everything else).
+family: the closest page family for the trade.
+headline: at most 7 words, specific to the trade and the place, no cliches ("Welcome to", "Your one-stop").
+sub: at most 14 words. local_line: one warm line of at most 8 words in ${lang} that a customer of this business would love to read (no prices, no claims).
+about: 2 sentences, warm, specific, no invented awards, years, reviews, numbers, staff, or claims.
+services: 4, typical for this trade, the card's services first; title max 4 words, line max 10 words.
+why: 3 short reasons to choose them (max 6 words each) that are true of any honest business of this kind (e.g. "Book on WhatsApp in a minute"); never ratings, years, awards or numbers.
+cta: 2-4 words. accent: a colour that suits the trade. icon: one emoji for the trade. JSON only.` },
     { role: "user", content: JSON.stringify(card) },
   ];
   const { out } = await ask(messages, format);
