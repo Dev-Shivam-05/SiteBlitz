@@ -42,7 +42,12 @@ export function openStore(file) {
     );
     CREATE TABLE IF NOT EXISTS kv (key TEXT PRIMARY KEY, value TEXT NOT NULL);
   `);
+  // D25: the price this order is really for (special price, extra pages, a custom quote, founders' status notes).
+  if (!db.prepare("PRAGMA table_info(orders)").all().some((c) => c.name === "terms")) {
+    db.exec("ALTER TABLE orders ADD COLUMN terms TEXT NOT NULL DEFAULT '{}'");
+  }
   const now = () => new Date().toISOString();
+  const order = (row) => row && { ...row, history: JSON.parse(row.history), terms: JSON.parse(row.terms || "{}") };
 
   const getPerson = db.prepare("SELECT * FROM people WHERE chat_id = ?");
   const insertPerson = db.prepare(
@@ -90,26 +95,31 @@ export function openStore(file) {
       return this.order(id);
     },
     order(id) {
-      const row = db.prepare("SELECT * FROM orders WHERE id = ?").get(id);
-      return row && { ...row, history: JSON.parse(row.history) };
+      return order(db.prepare("SELECT * FROM orders WHERE id = ?").get(id));
     },
     latestOrder(chatId) {
-      const row = db.prepare("SELECT * FROM orders WHERE chat_id = ? ORDER BY created DESC LIMIT 1").get(chatId);
-      return row && { ...row, history: JSON.parse(row.history) };
+      return order(db.prepare("SELECT * FROM orders WHERE chat_id = ? ORDER BY created DESC LIMIT 1").get(chatId));
     },
     openOrders() {
       return db
         .prepare("SELECT * FROM orders WHERE state IN ('confirmed','quote') ORDER BY created DESC LIMIT 30")
         .all()
-        .map((r) => ({ ...r, history: JSON.parse(r.history) }));
+        .map(order);
     },
     updateOrder(id, patch) {
       const o = this.order(id);
       const next = { ...o, ...patch };
-      db.prepare("UPDATE orders SET package = ?, stage = ?, history = ?, state = ?, updated = ? WHERE id = ?").run(
-        next.package, next.stage, JSON.stringify(next.history), next.state, now(), id,
+      db.prepare("UPDATE orders SET package = ?, stage = ?, history = ?, state = ?, terms = ?, updated = ? WHERE id = ?").run(
+        next.package, next.stage, JSON.stringify(next.history), next.state, JSON.stringify(next.terms || {}), now(), id,
       );
       return this.order(id);
+    },
+    /** Price talk state per person: { pushes, special, special_at, extra_pages }. */
+    nego(chatId) {
+      try { return JSON.parse(this.get(`nego:${chatId}`) || "{}"); } catch { return {}; }
+    },
+    setNego(chatId, value) {
+      this.set(`nego:${chatId}`, JSON.stringify(value || {}));
     },
     get(key) {
       return db.prepare("SELECT value FROM kv WHERE key = ?").get(key)?.value ?? null;

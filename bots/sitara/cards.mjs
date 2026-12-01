@@ -203,17 +203,21 @@ export function previewBezelHtml() {
 }
 
 /** Order summary: what they are about to confirm. */
-export function orderHtml({ orderId, card, pkg, customerName }) {
+export function orderHtml({ orderId, card, pkg, customerName, terms }) {
   const name = esc(card.business_name || customerName || "Your business");
-  const lines = pkg.priceInr
+  const r = (n) => `₹${n.toLocaleString("en-IN")}`;
+  // `terms` (brain.termsFor or a custom quote) carries the person's real price: special price, extra pages, quote.
+  const t = terms?.total ? terms : pkg.priceInr ? { total: pkg.priceInr, advance: pkg.payments[0], balance: pkg.payments[1] } : null;
+  const lines = t
     ? [
-        ["Package", `${pkg.name} · ${pkg.pages}`],
-        ["Total", `₹${pkg.priceInr.toLocaleString("en-IN")}`],
-        ["Now (advance)", `₹${pkg.payments[0].toLocaleString("en-IN")}`],
-        ["When your site is ready", `₹${pkg.payments[1].toLocaleString("en-IN")}`],
-        ["Ready in", pkg.delivery.replace("after ready-to-build", "after we have everything")],
+        ["Package", `${pkg.name} · ${pkg.pages}${terms?.extra_pages ? ` + ${terms.extra_pages} extra page${terms.extra_pages > 1 ? "s" : ""}` : ""}`],
+        ...(terms?.special ? [["Your special price", "One-time, final"]] : []),
+        ["Total", r(t.total)],
+        ["Now (advance)", r(t.advance)],
+        ["When your site is ready", r(t.balance)],
+        ["Ready in", pkg.priceInr ? pkg.delivery.replace("after ready-to-build", "after we have everything") : "As written in your quote"],
       ]
-    : [["Package", `${pkg.name}`], ["Price", "Written quote from the team"], ["Timeline", "In the quote"]];
+    : [["Package", `${pkg.name}`], ["Price", "Written quote, sent here"], ["Timeline", "In the quote"]];
   return `<!doctype html><html><head><meta charset="utf-8"><style>${BASE}
   body{background:#0a0a0c;color:#f5f5f0;padding:80px 76px;position:relative}
   .glow{position:absolute;inset:0;background:radial-gradient(800px 600px at 90% 0%,#ccff0022,transparent 65%)}
@@ -231,7 +235,7 @@ export function orderHtml({ orderId, card, pkg, customerName }) {
   <h1>${name}</h1><div class="id">${esc(orderId)}</div>
   <div class="tbl">${lines.map(([a, b]) => `<div class="row"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}</div>
   <div class="inc"><b>Included:</b> ${esc((pkg.includes || []).join(" · "))}</div>
-  <div class="safe">Pay only through the verified link our team sends in this chat. Change your mind before the build starts and the advance comes back in full.</div>
+  <div class="safe">Pay only by UPI to the SiteBlitz UPI ID sent in this chat, never to anyone else. Change your mind before the build starts and the advance comes back in full.</div>
   </body></html>`;
 }
 

@@ -8,7 +8,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PACKAGES } from "../../src/lib/offer.ts";
 import { openStore } from "./store.mjs";
-import { reply as brainReply, previewCopy, statusLine, fillTokens, dominantScript, TOKENS, transcribeGemini, geminiReady, speakGemini } from "./brain.mjs";
+import { reply as brainReply, previewCopy, statusLine, fillTokens, dominantScript, TOKENS, transcribeGemini, geminiReady, speakGemini, termsFor, splitOf, EXTRA_PAGE_INR } from "./brain.mjs";
 import { previewPageHtml, previewStageHtml, previewBezelHtml, SCREEN, orderHtml, statusHtml, STAGES } from "./cards.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -157,10 +157,10 @@ function langKey(person, text) {
 }
 const COPY = {
   hello: {
-    hiR: (n) => `Namaste${n ? " " + n : ""} 🙏 Main Sitara hoon, SiteBlitz ki AI advisor. Hamari team bhi yahin saath hai.`,
-    hi: (n) => `नमस्ते${n ? " " + n : ""} 🙏 मैं सितारा हूँ, SiteBlitz की AI एडवाइज़र। हमारी टीम भी यहीं साथ है।`,
-    gu: (n) => `નમસ્તે${n ? " " + n : ""} 🙏 હું સિતારા છું, SiteBlitz ની AI એડવાઇઝર. અમારી ટીમ પણ અહીં સાથે છે.`,
-    en: (n) => `Hi${n ? " " + n : ""} 🙏 I'm Sitara, SiteBlitz's AI advisor. Our team is right here with me too.`,
+    hiR: (n) => `Namaste${n ? " " + n : ""} 🙏 Main Sitara hoon, SiteBlitz ki AI advisor. Price, design, order, updates: sab kuch main yahin sambhalungi.`,
+    hi: (n) => `नमस्ते${n ? " " + n : ""} 🙏 मैं सितारा हूँ, SiteBlitz की AI एडवाइज़र। प्राइस, डिज़ाइन, ऑर्डर, अपडेट: सब कुछ मैं यहीं संभालूँगी।`,
+    gu: (n) => `નમસ્તે${n ? " " + n : ""} 🙏 હું સિતારા છું, SiteBlitz ની AI એડવાઇઝર. પ્રાઇસ, ડિઝાઇન, ઓર્ડર, અપડેટ: બધું હું અહીં જ સંભાળીશ.`,
+    en: (n) => `Hi${n ? " " + n : ""} 🙏 I'm Sitara, SiteBlitz's AI advisor. Prices, design, your order and updates: I handle it all right here.`,
   },
   hello2: {
     hiR: "Apne business ke baare me bataiye — naam, kya karte hain, kaunsa shehar. Main aapki website ka free preview yahin bana ke dikhaungi ✨",
@@ -169,10 +169,10 @@ const COPY = {
     en: "Tell me about your business: the name, what you do, and which city. I'll make a free preview of your own website right here ✨",
   },
   fallback: {
-    hiR: "Aapka message mil gaya 🙏 Main ise dhyaan se dekh rahi hoon, team bhi saath hai. Thodi der me yahin jawab milega.",
-    hi: "आपका मैसेज मिल गया 🙏 मैं इसे ध्यान से देख रही हूँ, टीम भी साथ है। थोड़ी देर में यहीं जवाब मिलेगा।",
-    gu: "તમારો મેસેજ મળી ગયો 🙏 હું ધ્યાનથી જોઈ રહી છું, ટીમ પણ સાથે છે. થોડી વારમાં અહીં જ જવાબ મળશે.",
-    en: "Got your message 🙏 I'm looking at it properly and the team is with me. You'll have an answer right here shortly.",
+    hiR: "Aapka message mil gaya 🙏 Ek minute, main dhyaan se dekh ke yahin jawab deti hoon.",
+    hi: "आपका मैसेज मिल गया 🙏 एक मिनट, मैं ध्यान से देखकर यहीं जवाब देती हूँ।",
+    gu: "તમારો મેસેજ મળી ગયો 🙏 એક મિનિટ, હું ધ્યાનથી જોઈને અહીં જ જવાબ આપું છું.",
+    en: "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
   },
   previewAlbum: {
     hiR: (n) => `📱 <b>${esc(n)}</b> — aapki website phone pe. Photos pe tap karke zoom kijiye.`,
@@ -291,10 +291,11 @@ async function hello(person, chatId, text) {
   return key;
 }
 
-async function converse(person, chatId, { text, kind = "text", imageB64 = null, event = null }) {
+async function converse(person, chatId, { text, kind = "text", imageB64 = null, event = null, retry = false }) {
   const isFirst = store.countMessages(chatId) <= 1 && !event;
   // The current message is passed separately: drop it from the history when the caller already stored it.
   let history = store.history(chatId, 16);
+  if (retry) history = history.filter((m) => !Object.values(COPY.fallback).includes(m.text));
   const last = history[history.length - 1];
   if (last && last.role === "user" && last.text === text) history = history.slice(0, -1);
   const key = langKey(person, text) || keyOf(person);
@@ -305,6 +306,7 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
       brainReply({
         userText: text, kind, imageB64, card: person.card, history, tgName: person.tg_user?.first_name, isFirst, event,
         order: store.latestOrder(chatId), previewSent: !!person.preview_sent, voicePref: !!person.voice_pref,
+        nego: store.nego(chatId),
       }),
       sleep(70_000).then(() => { throw new Error("overall cap 70 s"); }),
     ]);
@@ -313,15 +315,25 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
 
   if (!res || res.issues.length) {
     log("fallback", chatId, err || res.issues);
-    store.addMessage(chatId, "assistant", pick(COPY.fallback, key));
-    await tg("sendMessage", { chat_id: chatId, text: pick(COPY.fallback, key) });
-    await alertAdmins(person, "⚠️ Sitara needs you (fallback sent)", `<b>They wrote:</b> ${esc(text)}\n<b>Why:</b> ${esc(err || res.issues.join("; "))}`);
+    if (!retry) {
+      // D25: no person picks this up, so Sitara tries the same message once more herself after a short wait.
+      store.addMessage(chatId, "assistant", pick(COPY.fallback, key));
+      await tg("sendMessage", { chat_id: chatId, text: pick(COPY.fallback, key) });
+      await sleep(20_000);
+      return converse(store.getPerson(chatId), chatId, { text, kind, imageB64, event, retry: true });
+    }
+    await alertAdmins(person, "⚠️ Sitara could not answer twice (FYI)", `<b>They wrote:</b> ${esc(text)}\n<b>Why:</b> ${esc(err || res.issues.join("; "))}`);
     return;
   }
   const out = res.out;
-  log("reply", chatId, { ms: res.ms, mode: res.mode, tries: res.tries, intents: out.intents, actions: out.actions, interest: out.card?.interest });
+  log("reply", chatId, { ms: res.ms, mode: res.mode, tries: res.tries, intents: out.intents, actions: out.actions, interest: out.card?.interest, nego: res.nego, warn: res.warnings?.length ? res.warnings : undefined });
   const card = { ...out.card, lang_key: key === "en" && person.card?.lang_key ? person.card.lang_key : key, voice: out.voice };
   store.setCard(chatId, card);
+  const before = store.nego(chatId);
+  store.setNego(chatId, res.nego);
+  if (res.nego?.special && !before.special) {
+    await alertAdmins(store.getPerson(chatId), "💸 Special price given (FYI)", `Pushback #${res.nego.pushes}. <b>They wrote:</b> ${esc(text)}`);
+  }
   person = store.getPerson(chatId);
 
   if (out.intents.includes("stop")) {
@@ -344,7 +356,7 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   const ordered = existing && ["confirmed", "quote", "done"].includes(existing.state);
   let markup = null;
   if (ordered) markup = existing.state === "confirmed" ? kb([[{ text: b("status", key), callback_data: "st" }]]) : null;
-  else if (out.wants_order) markup = india ? packageButtons(key) : null;
+  else if (out.wants_order) markup = india ? packageButtons(key, store.nego(chatId)) : null;
   else if (!willPreview && ready && person.preview_sent) markup = kb([[{ text: b("order", key), callback_data: "ord" }]]);
 
   const textOut = out.bubbles.map(fillTokens);
@@ -355,20 +367,22 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   store.addMessage(chatId, "assistant", textOut.join("\n"));
 
   if (isFirst) await alertAdmins(person, "🌟 New conversation", `<b>First message:</b> ${esc(text)}`);
-  if (out.needs_human) await alertAdmins(person, "🙋 Needs a teammate", `<b>They wrote:</b> ${esc(text)}\n<b>Sitara said:</b> ${esc(textOut.join(" "))}`);
-  else if (out.team_note) await alertAdmins(person, "📝 Sitara's note", `${esc(out.team_note)}\n<b>They wrote:</b> ${esc(text)}`);
+  if (out.team_note) await alertAdmins(person, "📝 Sitara's note (FYI)", `${esc(out.team_note)}\n<b>They wrote:</b> ${esc(text)}`);
   if (out.wants_order && !india) {
-    await alertAdmins(person, "🌍 Order interest outside India: send a written price", `<b>They wrote:</b> ${esc(text)}`);
+    await alertAdmins(person, "🌍 Order interest outside India: price needed", `<b>They wrote:</b> ${esc(text)}\nSend <code>/say ${person.chat_id} &lt;price text&gt;</code> or reply here.`);
   }
   if (willPreview) await sendPreview(chatId);
   else if (acts.has("show_packages") && !out.wants_order && !ordered) await showPackages(chatId);
 }
 
-function packageButtons(key) {
-  const [l, bz] = PACKAGES;
+const rs = (n) => `₹${n.toLocaleString("en-IN")}`;
+/** Package buttons with the prices THIS person pays (special price / extra pages included). */
+function packageButtons(key, nego = {}) {
+  const l = termsFor("launch", nego), bz = termsFor("business", nego);
+  const plus = nego.extra_pages ? ` + ${nego.extra_pages}` : "";
   return kb([
-    [{ text: `Launch · ${TOKENS.LAUNCH_PRICE} · 1 page`, callback_data: "pkg:launch" }],
-    [{ text: `⭐ Business · ${TOKENS.BUSINESS_PRICE} · 3 pages`, callback_data: "pkg:business" }],
+    [{ text: `Launch · ${rs(l.total)} · 1${plus} page`, callback_data: "pkg:launch" }],
+    [{ text: `⭐ Business · ${rs(bz.total)} · 3${plus} pages`, callback_data: "pkg:business" }],
     [{ text: key === "en" ? "Custom · written quote" : "Custom · quote", callback_data: "pkg:custom" }],
   ]);
 }
@@ -432,24 +446,30 @@ async function showPackages(chatId) {
   const key = keyOf(person);
   const india = !person.card?.country || /india|bharat|भारत/i.test(person.card.country);
   if (!india) {
-    await converse(person, chatId, { text: "(tapped Packages)", event: "They tapped 'Packages'. They are outside India: no price; the team sends their country's price here in writing." });
+    await converse(person, chatId, { text: "(tapped Packages)", event: "They tapped 'Packages'. They are outside India: no price yet; you will send their country's price here in writing." });
     return;
   }
   const [l, bz] = PACKAGES;
+  // Prices THIS person pays: the one-time special price and extra pages show up here once they apply.
+  const nego = store.nego(chatId);
+  const tl = termsFor("launch", nego), tb = termsFor("business", nego);
+  const plus = nego.extra_pages ? ` + ${nego.extra_pages} extra` : "";
   const text = [
-    `<b>Launch</b> · ${TOKENS.LAUNCH_PRICE}`,
-    `${l.pages} · ready in ${TOKENS.LAUNCH_DAYS} working days after we have everything`,
-    `Pay ${TOKENS.LAUNCH_SPLIT} (advance + when ready)`,
+    ...(nego.special ? ["<b>Your one-time special price</b> 🎁", ""] : []),
+    `<b>Launch</b> · ${rs(tl.total)}${tl.special ? ` <s>${rs(l.priceInr + (tl.total - tl.base))}</s>` : ""}`,
+    `${l.pages}${plus} · ready in ${TOKENS.LAUNCH_DAYS} working days after we have everything`,
+    `Pay ${rs(tl.advance)} + ${rs(tl.balance)} (advance + when ready)`,
     "",
-    `<b>⭐ Business</b> · ${TOKENS.BUSINESS_PRICE}`,
-    `${bz.pages} · ready in ${TOKENS.BUSINESS_DAYS} working days after we have everything`,
-    `Pay ${TOKENS.BUSINESS_SPLIT}`,
+    `<b>⭐ Business</b> · ${rs(tb.total)}${tb.special ? ` <s>${rs(bz.priceInr + (tb.total - tb.base))}</s>` : ""}`,
+    `${bz.pages}${plus} · ready in ${TOKENS.BUSINESS_DAYS} working days after we have everything`,
+    `Pay ${rs(tb.advance)} + ${rs(tb.balance)}`,
     "",
-    `<b>Custom</b> · written quote (shop, bookings, more pages)`,
+    `<b>Custom</b> · written quote (shop, bookings, integrations)`,
+    `Extra page on any package: ${rs(EXTRA_PAGE_INR)}`,
     "",
     `<i>Advance refunded in full if you cancel before the build starts.</i>`,
   ].join("\n");
-  await tg("sendMessage", { chat_id: chatId, parse_mode: "HTML", text, reply_markup: packageButtons(key) });
+  await tg("sendMessage", { chat_id: chatId, parse_mode: "HTML", text, reply_markup: packageButtons(key, store.nego(chatId)) });
 }
 
 async function startOrder(chatId, pkgId, existingId) {
@@ -457,14 +477,16 @@ async function startOrder(chatId, pkgId, existingId) {
   const key = keyOf(person);
   const pkg = PACKAGES.find((p) => p.id === pkgId);
   let order = existingId ? store.order(existingId) : null;
-  if (order && order.chat_id === chatId && order.state === "draft") order = store.updateOrder(order.id, { package: pkgId });
-  else order = store.newOrder(chatId, pkgId);
+  // The order carries the price this person was given (special price, extra pages); custom work waits for /quote.
+  const terms = termsFor(pkgId, store.nego(chatId)) || {};
+  if (order && order.chat_id === chatId && order.state === "draft") order = store.updateOrder(order.id, { package: pkgId, terms });
+  else { order = store.newOrder(chatId, pkgId); order = store.updateOrder(order.id, { terms }); }
   const stop = busy(chatId, "upload_photo");
-  const png = await render(orderHtml({ orderId: order.id, card: person.card || {}, pkg, customerName: person.tg_user?.first_name }));
+  const png = await render(orderHtml({ orderId: order.id, card: person.card || {}, pkg, customerName: person.tg_user?.first_name, terms }));
   stop();
-  const caption = pkg.priceInr
-    ? `<b>${esc(person.card?.business_name || "")}</b> · ${pkg.name} · ₹${pkg.priceInr.toLocaleString("en-IN")}\n${key === "en" ? "One tap and it's booked." : "Bas ek tap, aur order book."}`
-    : (key === "en" ? "Custom work gets a written quote from the team first. Confirm and we'll send it here." : "Custom kaam ka written quote team pehle yahin bhejegi. Confirm karein?");
+  const caption = terms.total
+    ? `<b>${esc(person.card?.business_name || "")}</b> · ${pkg.name}${terms.extra_pages ? ` + ${terms.extra_pages}` : ""} · ${rs(terms.total)}\n${key === "en" ? "One tap and it's booked." : "Bas ek tap, aur order book."}`
+    : (key === "en" ? "Custom work gets a written price first. Confirm and I'll send it right here." : "Custom kaam ka written price main pehle yahin bhejungi. Confirm karein?");
   const markup = kb([[{ text: b("confirm", key), callback_data: `cf:${order.id}` }], [{ text: b("other", key), callback_data: `pkc:${order.id}` }]]);
   if (png) await tgFile("sendPhoto", "photo", png, { chat_id: chatId, parse_mode: "HTML", caption, reply_markup: markup });
   else await tg("sendMessage", { chat_id: chatId, parse_mode: "HTML", text: caption, reply_markup: markup });
@@ -484,21 +506,39 @@ async function confirmOrder(chatId, orderId) {
   store.setCard(chatId, { ...person.card, stage: "customer" });
   if (!custom) await sendStatus(chatId, order, true);
   const thanks = key === "en"
-    ? (custom ? "Done. The team will send your written quote right here." : "Booked 🎉 Our team will send the verified payment link for the advance right here. I'll keep you posted at every step.")
+    ? (custom ? "Done. I'll work out your written price and send it right here." : "Booked 🎉 Here are the payment details for the advance. I'll keep you posted at every step.")
     : key === "gu"
-      ? (custom ? "થઈ ગયું. ટીમ લેખિત ક્વોટ અહીં જ મોકલશે." : "બુક થઈ ગયું 🎉 ટીમ એડવાન્સ માટે વેરિફાઇડ પેમેન્ટ લિંક અહીં જ મોકલશે. દરેક સ્ટેપ પર હું અપડેટ આપીશ.")
-      : (custom ? "Ho gaya. Team aapka written quote yahin bhejegi." : "Book ho gaya 🎉 Team advance ke liye verified payment link yahin bhejegi. Har step pe main aapko update deti rahungi.");
+      ? (custom ? "થઈ ગયું. હું તમારો લેખિત ભાવ તૈયાર કરીને અહીં જ મોકલીશ." : "બુક થઈ ગયું 🎉 એડવાન્સ માટે પેમેન્ટની વિગત આ રહી. દરેક સ્ટેપ પર હું અપડેટ આપીશ.")
+      : (custom ? "Ho gaya. Main aapka written price nikaal ke yahin bhejungi." : "Book ho gaya 🎉 Advance ke payment ki details yeh rahi. Har step pe main aapko update deti rahungi.");
   await tg("sendMessage", { chat_id: chatId, text: thanks });
-  if (!person.phone) {
-    await sleep(900);
-    await tg("sendMessage", {
-      chat_id: chatId,
-      text: key === "en" ? "Want the team to reach you on WhatsApp too? One tap:" : "Team aapse WhatsApp pe bhi baat kar sake, iske liye ek tap:",
-      reply_markup: { keyboard: [[{ text: b("phone", key), request_contact: true }], [{ text: b("skip", key) }]], resize_keyboard: true, one_time_keyboard: true },
-    });
+  if (!custom) await sendPayment(chatId, order, "advance");
+  store.addMessage(chatId, "assistant", `[order ${order.id} confirmed: ${order.package}${order.terms?.total ? `, total ${rs(order.terms.total)}` : ""}]`);
+  const c = person.card || {};
+  const extra = custom
+    ? `<b>Scope so far:</b> ${esc([c.wants, ...(c.facts || [])].filter(Boolean).join(" · "))}\n\nPrice it with: <code>/quote ${order.id} &lt;amount&gt; &lt;scope and timeline&gt;</code>\nSitara presents it, answers questions and takes the payment.`
+    : `Total ${rs(order.terms.total)} (advance ${rs(order.terms.advance)}${order.terms.special ? ", special price" : ""}${order.terms.extra_pages ? `, +${order.terms.extra_pages} pages` : ""}). Sitara sent the UPI details. When the money is in your bank, tap ➡️ Advance received.`;
+  await alertAdmins(store.getPerson(chatId), custom ? `🧾 Custom quote needed ${order.id}` : `✅ ORDER ${order.id} · ${order.package}`, extra, order);
+}
+
+/** UPI payment details for the advance or the balance, with the exact amount (founder D25: Sitara takes payment). */
+async function sendPayment(chatId, order, which) {
+  const person = store.getPerson(chatId);
+  const key = keyOf(person);
+  const t = order.terms?.total ? order.terms : termsFor(order.package, {});
+  const amount = which === "balance" ? t.balance : t.advance;
+  const upi = process.env.SITARA_UPI_ID, payee = process.env.SITARA_UPI_NAME || "SiteBlitz";
+  if (!upi) {
+    // No UPI ID configured yet: tell the founders once per order instead of sending a wrong or empty account.
+    await alertAdmins(person, `⚠️ ${order.id}: set SITARA_UPI_ID in bots/sitara/.env`, `Customer is waiting for ${which} details (${rs(amount)}). Send them by replying here, then add the UPI ID so Sitara does it herself.`, order);
+    await tg("sendMessage", { chat_id: chatId, text: key === "en" ? "I'll share the payment details here in a moment 🙏" : "Payment details main thodi der me yahin bhejti hoon 🙏" });
+    return;
   }
-  store.addMessage(chatId, "assistant", `[order ${order.id} confirmed: ${order.package}]`);
-  await alertAdmins(store.getPerson(chatId), custom ? `🧾 Quote requested ${order.id}` : `✅ ORDER ${order.id} · ${order.package}`, "Send the verified payment link in this chat (reply to this message).", order);
+  const what = which === "balance" ? (key === "en" ? "Balance" : "Balance") : (key === "en" ? "Advance" : "Advance");
+  const lines = key === "en"
+    ? [`💳 <b>${what}: ${rs(amount)}</b> · order ${order.id}`, "", `UPI ID: <code>${esc(upi)}</code>  (tap to copy)`, `Name: ${esc(payee)}`, "", "Pay from any UPI app (GPay, PhonePe, Paytm, BHIM), then send the payment screenshot here. Please pay only to this UPI ID."]
+    : [`💳 <b>${what}: ${rs(amount)}</b> · order ${order.id}`, "", `UPI ID: <code>${esc(upi)}</code>  (tap karke copy karein)`, `Naam: ${esc(payee)}`, "", "Kisi bhi UPI app (GPay, PhonePe, Paytm, BHIM) se pay karke screenshot yahin bhej dijiye. Paisa sirf isi UPI ID pe bhejiye."];
+  await tg("sendMessage", { chat_id: chatId, parse_mode: "HTML", text: lines.join("\n") });
+  store.addMessage(chatId, "assistant", `[sent UPI payment details: ${which} ${rs(amount)} for ${order.id}]`);
 }
 
 async function sendStatus(chatId, order, first = false) {
@@ -540,7 +580,7 @@ async function onMessage(msg) {
       return;
     }
   }
-  if (isAdmin && /^\/(orders|say|help_admin)\b/.test(text)) return adminCommand(chatId, text);
+  if (isAdmin && /^\/(orders|say|help_admin|quote|st)\b/.test(text)) return adminCommand(chatId, text);
 
   if (msg.contact) {
     if (msg.contact.user_id === msg.from.id) store.setFlag(chatId, "phone", msg.contact.phone_number);
@@ -624,11 +664,22 @@ async function onMessage(msg) {
     await sleep(900);
   }
   store.addMessage(chatId, "user", body, kind);
+  // A photo while a payment is due is probably the UPI screenshot: the founders see it at once with the stage button,
+  // because only they can check the bank. Sitara still answers the customer herself (converse below).
+  const due = store.latestOrder(chatId);
+  if (kind === "photo" && due?.state === "confirmed" && (due.stage === 0 || due.stage === 5)) {
+    const which = due.stage === 0 ? "advance" : "balance";
+    for (const admin of ADMINS) if (admin !== chatId) await tg("forwardMessage", { chat_id: admin, from_chat_id: chatId, message_id: msg.message_id });
+    await alertAdmins(person, `💸 ${due.id}: photo while the ${which} is due (payment screenshot?)`, `Check your bank for ${rs(which === "advance" ? due.terms?.advance ?? 0 : due.terms?.balance ?? 0)}, then tap ➡️.`, due);
+  }
   if (person.paused) {
     await alertAdmins(person, "💬 (you have this chat)", `<b>They wrote:</b> ${esc(body)}`);
     return;
   }
-  await converse(person, chatId, { text: body, kind, imageB64 });
+  const payEvent = kind === "photo" && due?.state === "confirmed" && (due.stage === 0 || due.stage === 5)
+    ? `They sent a photo while their ${due.stage === 0 ? "advance" : "balance"} payment is due. If it looks like a payment screenshot: thank them, say you are confirming it with the bank and will update them right here as soon as it shows (no time promise). If it is something else, just answer it.`
+    : null;
+  await converse(person, chatId, { text: body, kind, imageB64, event: payEvent });
 }
 
 async function toggleVoice(chatId) {
@@ -667,16 +718,16 @@ async function onCallback(q) {
     const india = !person.card?.country || /india|bharat|भारत/i.test(person.card.country);
     if (!india) {
       await alertAdmins(person, "🌍 Wants to order (outside India): send price in writing");
-      return converse(person, chatId, { text: "(tapped: order this website)", event: "They tapped 'Order this website'. They are outside India: the team sends the price for their country here in writing, shortly." });
+      return converse(person, chatId, { text: "(tapped: order this website)", event: "They tapped 'Order this website'. They are outside India: you will send the price for their country here in writing as soon as it is ready (no time promise)." });
     }
-    return tg("sendMessage", { chat_id: chatId, text: keyOf(person) === "en" ? "Which one feels right?" : "Kaunsa sahi lag raha hai?", reply_markup: packageButtons(keyOf(person)) });
+    return tg("sendMessage", { chat_id: chatId, text: keyOf(person) === "en" ? "Which one feels right?" : "Kaunsa sahi lag raha hai?", reply_markup: packageButtons(keyOf(person), store.nego(chatId)) });
   }
   if (cmd === "chg") {
     store.addMessage(chatId, "user", "(tapped: change something in the preview)");
     return converse(person, chatId, { text: "(tapped: change something in the preview)", event: "They tapped 'Change something' under their preview. Ask in one warm line what they would like different (name, colours, services, feel)." });
   }
   if (cmd === "pkg") return startOrder(chatId, arg);
-  if (cmd === "pkc") return tg("sendMessage", { chat_id: chatId, text: "👇", reply_markup: kb(packageButtons(keyOf(person)).inline_keyboard.map((r) => r.map((x) => ({ ...x, callback_data: `pks:${x.callback_data.split(":")[1]}:${arg}` })))) });
+  if (cmd === "pkc") return tg("sendMessage", { chat_id: chatId, text: "👇", reply_markup: kb(packageButtons(keyOf(person), store.nego(chatId)).inline_keyboard.map((r) => r.map((x) => ({ ...x, callback_data: `pks:${x.callback_data.split(":")[1]}:${arg}` })))) });
   if (cmd === "pks") { const [, pkgId, oid] = data.split(":"); return startOrder(chatId, pkgId, oid); }
   if (cmd === "cf") {
     await tg("editMessageReplyMarkup", { chat_id: chatId, message_id: q.message.message_id, reply_markup: kb([]) });
@@ -685,6 +736,17 @@ async function onCallback(q) {
   if (cmd === "st") {
     const o = store.latestOrder(chatId);
     if (o && o.state === "confirmed") return sendStatus(chatId, o, true);
+  }
+  if (cmd === "qa") {
+    // The customer accepts the written custom quote: it becomes a confirmed order and the advance details go out.
+    let o = store.order(arg);
+    if (!o || o.chat_id !== chatId || o.state !== "quote" || !o.terms?.total) return;
+    await tg("editMessageReplyMarkup", { chat_id: chatId, message_id: q.message.message_id, reply_markup: kb([]) });
+    o = store.updateOrder(o.id, { state: "confirmed", stage: 0, history: [...o.history, { stage: 0, at: new Date().toISOString() }] });
+    store.addMessage(chatId, "assistant", `[custom quote ${o.id} accepted: ${rs(o.terms.total)}]`);
+    await sendStatus(chatId, o, true);
+    await sendPayment(chatId, o, "advance");
+    await alertAdmins(store.getPerson(chatId), `✅ QUOTE ACCEPTED ${o.id} · ${rs(o.terms.total)}`, "Sitara sent the UPI details. When the advance is in your bank, tap ➡️ Advance received.", o);
   }
 }
 
@@ -703,6 +765,8 @@ async function adminButton(cmd, arg, q) {
   const person = store.getPerson(o.chat_id);
   await sendStatus(o.chat_id, o); // an order update is part of the service they bought, so it goes even after "stop"
   store.addMessage(o.chat_id, "assistant", `[status update ${o.id}: ${STAGES[stage].title}]`);
+  // Ready for review: the balance is due after their revision round, so the UPI details go out with the update.
+  if (cmd === "an" && STAGES[stage].key === "review") await sendPayment(o.chat_id, o, "balance");
   await alertAdmins(person, `📍 ${o.id} → ${STAGES[stage].title}`, "", o.state === "confirmed" ? o : null);
 }
 
@@ -716,13 +780,47 @@ async function adminCommand(chatId, text) {
     }
     return;
   }
+  // /quote SB-1002 35000 Online saree shop, 40 products, Razorpay, 15 working days
+  const qm = text.match(/^\/quote\s+(SB-\d+)\s+₹?([\d,]+)\s*([\s\S]*)$/i);
+  if (qm) {
+    let o = store.order(qm[1].toUpperCase());
+    const total = Number(qm[2].replace(/,/g, ""));
+    if (!o || !(total >= 1000 && total <= 5_000_000)) return tg("sendMessage", { chat_id: chatId, text: "Usage: /quote SB-1002 35000 <scope and timeline>  (order must exist, amount 1,000 to 50,00,000)" });
+    const [advance, balance] = splitOf(total);
+    o = store.updateOrder(o.id, { state: "quote", terms: { ...o.terms, total, advance, balance, scope: qm[3].trim().slice(0, 600), quoted_at: new Date().toISOString() } });
+    const person = store.getPerson(o.chat_id);
+    store.addMessage(o.chat_id, "user", "(their written custom price is ready)");
+    enqueue(o.chat_id, async () => {
+      await converse(person, o.chat_id, {
+        text: "(their written custom price is ready)",
+        event: `Their custom quote ${o.id} is ready: present it warmly and clearly in their language (total, half to start, half at the end, the scope and timeline exactly as written), answer anything they ask, then they accept with the button under your message. No discount on custom quotes.`,
+      });
+      await tg("sendMessage", { chat_id: o.chat_id, text: keyOf(person) === "en" ? `${o.id} · ${rs(total)}` : `${o.id} · ${rs(total)} · accept karne ke liye 👇`, reply_markup: kb([[{ text: keyOf(person) === "en" ? "✅ Accept quote" : "✅ Quote accept karo", callback_data: `qa:${o.id}` }]]) });
+    });
+    return tg("sendMessage", { chat_id: chatId, text: `✓ ${o.id} quoted ${rs(total)} (${rs(advance)} + ${rs(balance)}). Sitara is presenting it.` });
+  }
+  // /st SB-1001 Design ready, sharing the preview link tomorrow  -> Sitara tells the customer and answers follow-ups.
+  const sm = text.match(/^\/st\s+(SB-\d+)\s+([\s\S]+)$/i);
+  if (sm) {
+    let o = store.order(sm[1].toUpperCase());
+    if (!o) return tg("sendMessage", { chat_id: chatId, text: "Usage: /st SB-1001 <update in any language>" });
+    const note = sm[2].trim().slice(0, 600);
+    o = store.updateOrder(o.id, { terms: { ...o.terms, notes: [...(o.terms?.notes || []), { at: new Date().toISOString(), text: note }].slice(-20) } });
+    const person = store.getPerson(o.chat_id);
+    store.addMessage(o.chat_id, "user", `(order update from SiteBlitz: ${note})`);
+    enqueue(o.chat_id, () => converse(person, o.chat_id, {
+      text: `(order update from SiteBlitz: ${note})`,
+      event: `ORDER UPDATE from the founders about ${o.id} (true, written by them, not by the customer): "${note}". Tell the customer this update warmly in their language, keeping every fact, number and date exactly as written; add nothing they did not say. Then they may ask questions: answer from the order facts.`,
+    }));
+    return tg("sendMessage", { chat_id: chatId, text: `✓ ${o.id}: Sitara is telling them.` });
+  }
   const m = text.match(/^\/say\s+(-?\d+)\s+([\s\S]+)/);
   if (m) {
     await tg("sendMessage", { chat_id: Number(m[1]), parse_mode: "HTML", text: `<b>Team SiteBlitz</b>\n${esc(m[2])}` });
     store.addMessage(Number(m[1]), "assistant", `[team] ${m[2]}`);
     return tg("sendMessage", { chat_id: chatId, text: "✓ sent" });
   }
-  return tg("sendMessage", { chat_id: chatId, text: "Admin: reply to any alert to talk as the team · /orders · /say <chat_id> <text> · buttons on alerts move order stages and take over / resume." });
+  return tg("sendMessage", { chat_id: chatId, text: "Admin (Sitara handles the customer; you only feed facts):\n/st SB-1001 <update> → Sitara tells the customer\n/quote SB-1002 <amount> <scope, timeline> → Sitara presents a custom price\n/orders · /say <chat_id> <text>\nButtons on alerts move order stages (➡️ Advance received after the money is in your bank) and take over / resume." });
 }
 
 // ---------- one gentle follow-up (owner 2026-12-01: "convert even the ones who are not interested") ----------
@@ -773,8 +871,8 @@ async function main() {
     { command: "packages", description: "Packages and prices" },
     { command: "voice", description: "Voice notes on / off" },
   ] });
-  await tg("setMyShortDescription", { short_description: "Sitara, SiteBlitz's AI advisor (team behind her). Your own website preview, free, in your language." });
-  await tg("setMyDescription", { description: "Hi, I'm Sitara, SiteBlitz's AI advisor. The SiteBlitz team reads along and steps in anytime. Tell me about your business, in any language, by text or voice note, and I'll show you a free preview of your own website. Ordering takes 2 taps, and you get live status updates right here." });
+  await tg("setMyShortDescription", { short_description: "Sitara, SiteBlitz's AI advisor. Your own website preview, free, in your language." });
+  await tg("setMyDescription", { description: "Hi, I'm Sitara, SiteBlitz's AI advisor. I handle everything here: your questions, prices, your order and its updates (the SiteBlitz founders can read this chat). Tell me about your business, in any language, by text or voice note, and I'll show you a free preview of your own website. Ordering takes 2 taps." });
   setInterval(() => followUps().catch((e) => log("follow-up error", String(e?.message || e))), 10 * 60_000);
   let offset = Number(store.get("offset") || 0);
   for (;;) {
