@@ -136,6 +136,41 @@ def main():
                 c.say("accha, website ka balance payment kab dena hota hai?", settle=8, timeout=200)
                 c.shot("voice-reply")
                 c.say("/voice", settle=3)
+            if a.part == "v2":
+                # 2026-12-01 rework: preview album + scrolling video, objection, order, real order facts, Gemini voice.
+                c.say("/start", settle=4)
+                c.shot("start")
+                t0 = time.time()
+                c.say("Namaste! mera beauty parlour hai, Saanjh Beauty Salon, Alkapuri Vadodara me. bridal makeup sabse zyada karte hai", settle=8, timeout=200)
+                c.shot("first-reply")
+                while time.time() - t0 < 180 and not pg.locator(".bubble.is-in video, .bubble.is-in .media-video").count():
+                    pg.wait_for_timeout(1500)
+                log(f"preview video after {round(time.time() - t0, 1)}s")
+                pg.wait_for_timeout(5000)
+                c.shot("preview")
+                c.say("accha laga, par yeh mehenga to nahi padega? Instagram pe bhi to customer aate hai", settle=8, timeout=200)
+                c.shot("objection")
+                c.tap("order", settle=3)
+                c.tap("Business", settle=4)
+                c.tap("Confirm", settle=6)
+                try:
+                    pg.locator(".reply-keyboard button, .reply-keyboard .btn").filter(has_text=re.compile("Abhi nahi|Not now", re.I)).first.click(timeout=5000)
+                    pg.wait_for_timeout(2500)
+                except Exception:
+                    pass
+                c.shot("confirmed")
+                c.say("Advance kitna dena hai aur website kab tak live hogi?", settle=8, timeout=200)
+                c.shot("order-facts")
+                c.say("/voice", settle=6, timeout=120)
+                t1 = time.time()
+                before = pg.locator(".bubble.is-in audio-element, .bubble.is-in .audio").count()
+                c.send("theek hai, aur kya kya chahiye aapko mujhse?")
+                while time.time() - t1 < 150 and pg.locator(".bubble.is-in audio-element, .bubble.is-in .audio").count() <= before:
+                    pg.wait_for_timeout(1000)
+                log(f"voice note after {round(time.time() - t1, 1)}s")
+                pg.wait_for_timeout(3000)
+                c.shot("voice-reply")
+                c.say("/voice", settle=3)
             if a.part == "admin":
                 # Needs the bot started with SITARA_SELF_ALERTS=1 (the owner is admin and customer in one chat).
                 c.say("/orders", settle=4)
