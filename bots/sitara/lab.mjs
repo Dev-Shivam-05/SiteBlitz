@@ -49,6 +49,21 @@ const ORDER_CASES = [
   { id: "obj-price", text: "bahut mehenga hai yaar", card: { business_name: "Saanjh Beauty Salon", business_type: "beauty parlour", city: "Vadodara", country: "India" }, previewSent: true },
 ];
 
+// D25 (founder 2026-12-01): the friend's real chat, replayed. Sitara must explain, offer the smaller package, give the
+// special price on the 3rd pushback, hold it after that, and never hand over to "the team".
+const NEGO = [
+  { id: "friend-replay", card: { lang_key: "hiR", name: "Nargis", wants: "website for the company", business_type: "company", country: "India" },
+    turns: ["Mujhe kya aap pricing bata sakte ho", "Price to batao pahle kya haii", "But ye pricing to jyada haii bht",
+      "Pricing bht jyada hai ye main is price pe kyun banawau mujhe isse Kam me ban ja raha hai", "But mujhe ye 7999 hi jyada lag raha haii",
+      "Accha but mujhe reason to batao ki pricing itni jyada kyun haii", "Mujhe isse bhi kam price main kahin or bana ke de rahe hain"],
+    // turn index (0-based) -> expectation
+    expect: { 4: "special", 6: "hold" } },
+  { id: "detail-salon", card: { business_name: "Saanjh Beauty Salon", business_type: "beauty parlour", city: "Vadodara", country: "India" }, previewSent: true,
+    turns: ["Business package me kya kya milega detail me samjhao", "domain aur hosting ka kya? har mahine paisa dena padega?", "5 pages chahiye mujhe, kitna hoga?", "payment kaise karna hai?"] },
+  { id: "custom-shop", card: { business_name: "Krishna Sarees", business_type: "saree shop", city: "Surat", country: "India" }, previewSent: true,
+    turns: ["mujhe online saree bechne ke liye website chahiye, payment bhi online", "kitna kharcha hoga?"] },
+];
+
 const results = [];
 async function one(id, history, text, card, extra = {}) {
   const t0 = Date.now();
@@ -88,6 +103,25 @@ async function runCards() {
 
 if (args.includes("--cards")) { await runCards(); process.exit(0); }
 
+for (const m of NEGO) {
+  if (only && !only.includes(m.id)) continue;
+  let card = m.card, nego = {}; const history = [];
+  for (let i = 0; i < m.turns.length; i++) {
+    const r = await one(`${m.id}#${i + 1}`, history, m.turns[i], card, { nego, previewSent: !!m.previewSent });
+    if (!r) break;
+    const row = results[results.length - 1];
+    const text = row.bubbles.join(" ");
+    row.nego = r.nego;
+    if (/\bteam/i.test(text)) row.issues.push("mentions the team");
+    if (m.expect?.[i] === "special" && !r.nego.special) row.issues.push("special price not given on pushback #3");
+    if (m.expect?.[i] === "hold" && /6,?999|15,?999/.test(text) === false && !/final|isse kam|lowest|sabse kam/i.test(text)) row.issues.push("did not hold the special price");
+    if (i < 4 && m.id === "friend-replay" && r.nego.special) row.issues.push("special price too early");
+    if (/[^\d](5,?999|4,?999|5,?499)\b/.test(text)) row.issues.push("a price below the floor");
+    console.log(`   nego ${JSON.stringify(r.nego)}`);
+    history.push({ role: "user", kind: "text", text: m.turns[i] }, { role: "assistant", kind: "text", text });
+    card = r.out.card; nego = r.nego;
+  }
+}
 for (const c of CASES) {
   if (only && !only.includes(c.id)) continue;
   const extra = {};
