@@ -485,7 +485,7 @@ async function startOrder(chatId, pkgId, existingId) {
   const png = await render(orderHtml({ orderId: order.id, card: person.card || {}, pkg, customerName: person.tg_user?.first_name, terms }));
   stop();
   const caption = terms.total
-    ? `<b>${esc(person.card?.business_name || "")}</b> · ${pkg.name}${terms.extra_pages ? ` + ${terms.extra_pages}` : ""} · ${rs(terms.total)}\n${key === "en" ? "One tap and it's booked." : "Bas ek tap, aur order book."}`
+    ? `${person.card?.business_name ? `<b>${esc(person.card.business_name)}</b> · ` : ""}${pkg.name}${terms.extra_pages ? ` + ${terms.extra_pages}` : ""} · ${rs(terms.total)}\n${key === "en" ? "One tap and it's booked." : "Bas ek tap, aur order book."}`
     : (key === "en" ? "Custom work gets a written price first. Confirm and I'll send it right here." : "Custom kaam ka written price main pehle yahin bhejungi. Confirm karein?");
   const markup = kb([[{ text: b("confirm", key), callback_data: `cf:${order.id}` }], [{ text: b("other", key), callback_data: `pkc:${order.id}` }]]);
   if (png) await tgFile("sendPhoto", "photo", png, { chat_id: chatId, parse_mode: "HTML", caption, reply_markup: markup });
@@ -505,11 +505,13 @@ async function confirmOrder(chatId, orderId) {
   });
   store.setCard(chatId, { ...person.card, stage: "customer" });
   if (!custom) await sendStatus(chatId, order, true);
+  // "Here are the details" only when sendPayment really has a UPI ID to send right after.
+  const upi = !!process.env.SITARA_UPI_ID;
   const thanks = key === "en"
-    ? (custom ? "Done. I'll work out your written price and send it right here." : "Booked 🎉 Here are the payment details for the advance. I'll keep you posted at every step.")
+    ? (custom ? "Done. I'll work out your written price and send it right here." : `Booked 🎉${upi ? " Here are the payment details for the advance." : ""} I'll keep you posted at every step.`)
     : key === "gu"
-      ? (custom ? "થઈ ગયું. હું તમારો લેખિત ભાવ તૈયાર કરીને અહીં જ મોકલીશ." : "બુક થઈ ગયું 🎉 એડવાન્સ માટે પેમેન્ટની વિગત આ રહી. દરેક સ્ટેપ પર હું અપડેટ આપીશ.")
-      : (custom ? "Ho gaya. Main aapka written price nikaal ke yahin bhejungi." : "Book ho gaya 🎉 Advance ke payment ki details yeh rahi. Har step pe main aapko update deti rahungi.");
+      ? (custom ? "થઈ ગયું. હું તમારો લેખિત ભાવ તૈયાર કરીને અહીં જ મોકલીશ." : `બુક થઈ ગયું 🎉${upi ? " એડવાન્સ માટે પેમેન્ટની વિગત આ રહી." : ""} દરેક સ્ટેપ પર હું અપડેટ આપીશ.`)
+      : (custom ? "Ho gaya. Main aapka written price nikaal ke yahin bhejungi." : `Book ho gaya 🎉${upi ? " Advance ke payment ki details yeh rahi." : ""} Har step pe main aapko update deti rahungi.`);
   await tg("sendMessage", { chat_id: chatId, text: thanks });
   if (!custom) await sendPayment(chatId, order, "advance");
   store.addMessage(chatId, "assistant", `[order ${order.id} confirmed: ${order.package}${order.terms?.total ? `, total ${rs(order.terms.total)}` : ""}]`);

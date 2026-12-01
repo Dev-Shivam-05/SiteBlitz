@@ -350,6 +350,14 @@ export function check(out, ctx) {
   const seen = new Set((toAscii(ctx.historyText || "") + " " + toAscii(ctx.userText || "")).match(/\d+/g) || []);
   const bad = (plain.match(/\d+/g) || []).filter((n) => Number(n) > 10 && !seen.has(n));
   if (bad.length) issues.push(`a number outside tokens: ${bad.join(", ")} - use the {TOKENS}`);
+  // Advance / balance amounts only through tokens: live test 2026-12-01 typed "advance ₹3,999" for Launch (that is the
+  // balance; the advance is ₹4,000). Totals may be typed, the halves are too easy to swap.
+  const num = (v) => (toAscii(v).match(/\d+/g) || []).map(Number);
+  const all = { ...TOKENS, ...(ctx.tokens || {}) };
+  const totals = new Set(Object.entries(all).filter(([k]) => /PRICE|TOTAL/.test(k)).flatMap(([, v]) => num(v)));
+  const halves = new Set(Object.entries(all).filter(([k]) => /SPLIT|ADVANCE|BALANCE|PAID|STILL/.test(k)).flatMap(([, v]) => num(v)).filter((n) => n > 999 && !totals.has(n)));
+  const typedHalves = [...new Set((plain.match(/\d+/g) || []).map(Number).filter((n) => halves.has(n)))];
+  if (typedHalves.length) issues.push(`typed an advance/balance amount yourself (${typedHalves.join(", ")}) - write it only as the token ({LAUNCH_ADVANCE}, {LAUNCH_SPLIT}, {ORDER_ADVANCE} ...)`);
   if (ctx.userScript && ctx.userScript !== "none") {
     const got = dominantScript(text);
     if (got !== ctx.userScript) issues.push(`wrote in ${got} script but the person writes in ${ctx.userScript} script`);
