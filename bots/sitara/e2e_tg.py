@@ -225,6 +225,14 @@ def main():
                     c.shot("quote-discount")
                     c.tap("Accept", settle=8)
                     c.shot("quote-accepted")
+            if a.part == "pay":
+                # UPI step: order Launch, confirm, the QR + UPI ID + exact amount must arrive.
+                c.say("/packages", settle=4)
+                c.tap("Launch", settle=5)
+                c.tap("Confirm", settle=10)
+                c.shot("upi")
+                c.say("payment kaise karu?", settle=8, timeout=200)
+                c.shot("upi-question")
             if a.part == "accept":
                 c.tap("Accept", settle=8, timeout=120)
                 c.shot("quote-accepted")

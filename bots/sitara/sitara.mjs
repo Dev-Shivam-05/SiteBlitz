@@ -540,8 +540,12 @@ async function sendPayment(chatId, order, which) {
   const lines = key === "en"
     ? [`💳 <b>${what}: ${rs(amount)}</b> · order ${order.id}`, "", `UPI ID: <code>${esc(upi)}</code>  (tap to copy)`, `Name: ${esc(payee)}`, "", "Pay from any UPI app (GPay, PhonePe, Paytm, BHIM), then send the payment screenshot here. Please pay only to this UPI ID."]
     : [`💳 <b>${what}: ${rs(amount)}</b> · order ${order.id}`, "", `UPI ID: <code>${esc(upi)}</code>  (tap karke copy karein)`, `Naam: ${esc(payee)}`, "", "Kisi bhi UPI app (GPay, PhonePe, Paytm, BHIM) se pay karke screenshot yahin bhej dijiye. Paisa sirf isi UPI ID pe bhejiye."];
-  await tg("sendMessage", { chat_id: chatId, parse_mode: "HTML", text: lines.join("\n") });
-  store.addMessage(chatId, "assistant", `[sent UPI payment details: ${which} ${rs(amount)} for ${order.id}]`);
+  // The founder's own UPI QR (SITARA_UPI_QR, kept in the git-ignored data folder) goes with the details when present:
+  // a customer on a second phone or laptop can scan it; on the same phone they copy the UPI ID.
+  const qr = process.env.SITARA_UPI_QR;
+  const sent = qr && existsSync(qr) ? await tgFile("sendPhoto", "photo", qr, { chat_id: chatId, parse_mode: "HTML", caption: lines.join("\n") }) : null;
+  if (!sent) await tg("sendMessage", { chat_id: chatId, parse_mode: "HTML", text: lines.join("\n") });
+  store.addMessage(chatId, "assistant", `[sent UPI payment details: ${which} ${rs(amount)} for ${order.id}, UPI ID ${upi}]`);
 }
 
 async function sendStatus(chatId, order, first = false) {

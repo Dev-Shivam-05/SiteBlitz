@@ -151,7 +151,7 @@ export function orderFacts(order) {
     `Current stage: ${STAGE_TITLES[stage]} (${stage + 1} of 8). All stages: ${STAGE_TITLES.join(" -> ")}.`,
     advancePaid
       ? `Paid so far: {PAID_SO_FAR}${paidAt ? ` (advance received ${fmtDate(new Date(paidAt))})` : ""}. Still to pay: {STILL_TO_PAY}${balancePaid ? "" : " (the balance, only when the site is ready and they have seen it)"}.`
-      : "Advance NOT received yet: nothing paid so far. You sent the UPI payment details for {ORDER_ADVANCE} in this chat; once they pay they send the screenshot here, it is checked against the bank and you confirm it here.",
+      : `Advance NOT received yet: nothing paid so far. You sent the UPI payment details for {ORDER_ADVANCE} in this chat${process.env.SITARA_UPI_ID ? ` (UPI ID ${process.env.SITARA_UPI_ID}, name ${process.env.SITARA_UPI_NAME || "SiteBlitz"}, plus a QR photo); if they ask again, give that exact UPI ID and amount` : ""}; once they pay they send the screenshot here, it is checked against the bank and you confirm it here.`,
     stage === 5 && !balancePaid ? "The site is ready for their review: after their one revision round, the balance {ORDER_BALANCE} is paid by UPI here (details already sent in this chat), then it goes live." : "",
     !days ? "" : tokens.READY_BY
       ? "The delivery clock started when their details came in: the site should be ready for their review by {READY_BY} ({ORDER_DAYS} working days)."
