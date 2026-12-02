@@ -61,6 +61,40 @@ describe("calc.mjs", () => {
     expect(w.map((s: { amount: number }) => s.amount)).toEqual([7500, 2500]);
   });
 
+  it("follows calc-spec for product sellers: markup, minimum price, prepaid vs COD order, discount impact", () => {
+    const { tokens, lines } = calc.computeAll({ avg_ticket: 1000, cost_per_client: 600, packing_cost: 30, shipping_cost: 70, fee_pct: 2,
+      cod_fee: 40, refusal_pct: 20, target_margin_pct: 30, discount_pct: 10 });
+    expect(tokens.CALC_MARGIN_PCT).toBe("40%");
+    expect(tokens.CALC_MARKUP_PCT).toBe("67%");
+    expect(tokens.CALC_MIN_PRICE).toBe("₹1,030"); // 700 / (1 - 0.30 - 0.02) = 1029.4 -> rounds up to the whole rupee
+    expect(tokens.CALC_ORDER_PROFIT).toBe("₹280"); // 1000 - 600 - 30 - 70 - 20
+    expect(tokens.CALC_COD_ORDER_PROFIT).toBe("₹206"); // 280 - 40 - 0.2 x (140 + 30)
+    expect(tokens.CALC_DISCOUNT_EXTRA_PCT).toBe("33%"); // 0.4 / 0.3 - 1
+    expect(lines.some((l: string) => l.startsWith("NOTE"))).toBe(false);
+  });
+
+  it("gives no break-even or payback when a sale makes no profit, and notes a discount above the margin", () => {
+    const r = calc.computeAll({ clients_per_month: 50, avg_ticket: 500, cost_per_client: 520, costs_month: 10000, discount_pct: 50 },
+      { websitePrices: [["", 7999, "Launch"]] });
+    expect(r.tokens.CALC_BREAK_EVEN_CLIENTS).toBeUndefined();
+    expect(r.tokens.CALC_PAYBACK_CLIENTS).toBeUndefined();
+    expect(r.lines.join(" ")).toContain("no profit");
+  });
+
+  it("flags figures outside the guard ranges and skips them until confirmed", () => {
+    expect(calc.suspects({ clients_per_month: 50000, margin_pct: 99, bookings_month: 9, enquiries_month: 5 }))
+      .toEqual(expect.arrayContaining(["clients_per_month", "margin_pct", "bookings_month"]));
+    expect(calc.computeAll({ clients_per_month: 50000, avg_ticket: 100 }, { skip: ["clients_per_month"] }).tokens.CALC_REVENUE).toBeUndefined();
+  });
+
+  it("splits by the calc-spec weights, case-insensitively, average weight for unlisted channels", () => {
+    const w = { Google: 30, Instagram: 25, WhatsApp: 20, Referrals: 15, Facebook: 10 };
+    const s = calc.marketingSplit(10000, ["instagram", "word of mouth", "Google Maps"], w)!;
+    expect(s.map((x: { amount: number }) => x.amount)).toEqual([3333, 2666, 4001]);
+    expect(calc.segmentOf({ business_type: "beauty parlour" })).toBe("service");
+    expect(calc.computeAll({ turnover_month: 100000 }, { segment: "shop" }).tokens.CALC_BUDGET_HIGH).toBe("₹6,000");
+  });
+
   it("gives the share of enquiries that book", () => {
     expect(calc.computeAll({ enquiries_month: 60, bookings_month: 35 }).tokens.CALC_CONVERSION_PCT).toBe("58%");
   });
@@ -164,6 +198,18 @@ describe("brain checks", () => {
     expect(g("Achha, toh aap abhi soch rahi hain.")).toBe(true);
     expect(g("Achha, toh aap abhi soch rahe hain.")).toBe(false);
     expect(g("Aapki website ready ho gayi hai.")).toBe(false);
+  });
+
+  it("answers a woman who speaks of herself in the feminine without a gender flag", () => {
+    const out = { ...base, bubbles: ["FSSAI zaroori hai kyunki aap khana bech rahi hain."] };
+    expect(brain.check(out, { ...ctx, userFem: true }).some((i: string) => i.includes("assumed the customer"))).toBe(false);
+  });
+
+  it("never promises a preview without the action, or a second one after it was sent", () => {
+    const say = { ...base, bubbles: ["Ek free homepage preview bana rahi hoon, ek minute."] };
+    expect(brain.check(say, ctx).some((i: string) => i.includes("make_preview action"))).toBe(true);
+    expect(brain.check({ ...say, actions: ["make_preview"] }, ctx).some((i: string) => i.includes("preview"))).toBe(false);
+    expect(brain.check({ ...say, actions: ["make_preview"] }, { ...ctx, previewSent: true }).some((i: string) => i.includes("already sent"))).toBe(true);
   });
 
   it("fills tokens safely when called through .map (index as second argument)", () => {

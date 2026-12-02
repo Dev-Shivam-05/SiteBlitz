@@ -59,7 +59,7 @@ export function clip(text, max) {
 /** A JSON card as compact "key: value" lines (nested objects one level deep; long arrays shortened). */
 // Not injected into chat replies: sources, the code, the preview design (designHint() feeds the preview) and the market
 // price band (research context, never quoted: a number in the prompt would also pass the invented-number check).
-export function cardText(obj, skip = /^(code|sources?|links?|urls?|evidence|_.*|last_reviewed|reviewed|version|design|price_band.*|market_price.*)$/i) {
+export function cardText(obj, skip = /^(code|sources?|links?|urls?|evidence|_.*|last_reviewed|reviewed|version|design|density.*|price_band.*|market_price.*)$/i) {
   if (!obj || typeof obj !== "object") return "";
   const val = (v) => Array.isArray(v) ? v.slice(0, 8).map((x) => (typeof x === "object" ? Object.values(x).join(" - ") : x)).join("; ")
     : v && typeof v === "object" ? Object.entries(v).filter(([k]) => !skip.test(k)).map(([k, x]) => `${k}: ${typeof x === "object" ? JSON.stringify(x) : x}`).join("; ")
@@ -212,6 +212,25 @@ function pickSections(md, re, max) {
   return secs.length ? clip(secs.map((s) => `${s.title}\n${s.body}`).join("\n\n"), max) : "";
 }
 
+/**
+ * The one "## " section for their trade: most whole-word hits of the card's trade words in the heading wins ("home
+ * bakery" -> "Bakery, cake shop, home baker", not "Home services"). Individuals match the portfolio section.
+ */
+// Words too generic to decide a trade on their own ("home bakery" is a bakery, not a home service).
+const WEAK = new Set(["home", "shop", "store", "small", "local", "online", "business", "service", "services", "centre", "center", "studio", "class", "classes", "house"]);
+export function bestTradeSection(secs, card = {}, min = 0.5) {
+  const words = norm(`${card.business_type || ""} ${card.role || ""} ${(card.services || []).join(" ")} ${card.person_type === "individual" ? "portfolio" : ""}`)
+    .split(" ").filter((w) => w.length > 2);
+  if (!words.length) return null;
+  let best = null, score = 0;
+  for (const s of secs) {
+    const title = norm(s.title);
+    const hits = words.reduce((a, w) => a + (hasWord(title, w) || hasWord(title, w.replace(/s$/, "")) ? (WEAK.has(w) ? 0.5 : 1) : 0), 0);
+    if (hits > score) { best = s; score = hits; }
+  }
+  return score >= min ? best : null;
+}
+
 // ---------- which SOP sections fit this moment ----------
 // Situations are read from the card, this message and the last replies; each maps to SOP section titles. Value stories
 // are cut to the line for their trade.
@@ -235,10 +254,11 @@ export function sopSections(secs, card = {}, userText = "", history = []) {
   }
   // Value story: only the line for their trade (matched on business type / services words).
   const vs = secs.find((x) => /value stor/i.test(x.title));
-  const words = norm(`${card.business_type || ""} ${(card.services || []).join(" ")}`).split(" ").filter((w) => w.length > 3);
-  if (vs && words.length) {
-    const line = vs.body.split("\n").find((l) => /^\s*-/.test(l) && words.some((w) => l.toLowerCase().includes(w.slice(0, 5))));
-    if (line) out.push(`Value story for their trade: ${line.replace(/^\s*-\s*/, "")}`);
+  if (vs) {
+    // Each story line starts with its trades before the colon ("- Salon / parlour: ..."); scored like the audience sections.
+    const lines = vs.body.split("\n").filter((l) => /^\s*-/.test(l)).map((l) => ({ title: l.replace(/^\s*-\s*/, "").split(":")[0], body: l.replace(/^\s*-\s*/, "") }));
+    const hit = bestTradeSection(lines, { ...card, person_type: null }, 1);
+    if (hit) out.push(`Value story for their trade: ${hit.body}`);
   }
   return out.slice(0, 4);
 }
@@ -296,11 +316,10 @@ export function knowledgeFor(card = {}, { userText = "", history = [], budget = 
   if (!card.audience) {
     const aud = readCached(join(kdir(), "audience-inference.md"));
     if (aud) {
-      const words = norm(`${card.business_type || ""} ${(card.services || []).join(" ")}`).split(" ").filter((w) => w.length > 3);
       const secs = sections(aud);
-      const trade = secs.filter((s) => words.some((w) => s.title.toLowerCase().includes(w)));
+      const trade = bestTradeSection(secs.filter((s) => s.title !== "intro"), card);
       const general = secs.filter((s) => /intro|how|general|rule|method/i.test(s.title)).slice(0, 1);
-      const body = [...general, ...trade].map((s) => `${s.title}\n${s.body}`).join("\n\n");
+      const body = [...general, ...(trade ? [trade] : [])].map((s) => `${s.title}\n${s.body}`).join("\n\n");
       if (body) add("AUDIENCE INFERENCE (infer their customers yourself; ask at most once)", body, budget * 0.15, "audience-inference.md");
     }
   }

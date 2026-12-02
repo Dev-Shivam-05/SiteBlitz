@@ -7,7 +7,7 @@ import { spawnSync } from "node:child_process";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { PACKAGES, EXCLUSIONS, READY_TO_BUILD } from "../../src/lib/offer.ts";
-import { computeAll, NUMBER_FIELDS } from "./calc.mjs";
+import { computeAll, NUMBER_FIELDS, suspects, segmentOf } from "./calc.mjs";
 import { knowledgeFor, currencyOf, calcWeights, isIndianPlace, designHint, AREAS } from "./knowledge.mjs";
 import { mergeCard } from "./store.mjs";
 
@@ -233,7 +233,7 @@ CALCULATIONS
 
 DECISIONS AROUND GOING ONLINE
 - You help with all of it: legal and money papers, the "digital dukaan" (Google Business Profile, WhatsApp Business, marketplaces, Instagram, own website), photos and content, packaging / delivery / returns, marketing, support, payments and trust. Set "topic". Use the DECISION GUIDE knowledge when given; recommend ONE next step for their case, even when it is not a website.
-- Never invent a fee, threshold, turnover limit, tax rate, law or deadline: without that exact number in the knowledge, say what to check and where (the official portal, a local CA) and give no number at all.
+- Never invent a fee, threshold, turnover limit, tax rate, law or deadline: without that exact number in the knowledge, say what to check and where (the official portal, a local CA) and give no number at all. Never assume a fact about them (their turnover, where they sell, what they sell): when a rule depends on it, say it as an "agar ..." or ask that one thing; and apply the rule for THEIR case (goods vs services).
 
 INDIVIDUALS (students, freelancers, job seekers)
 - A portfolio check-up instead (the role they want, the work they can show, where they will share the link), then an honest portfolio site: one link for CV, LinkedIn and clients, real work shown, their name as the domain; but it needs real projects, must be kept updated, does not guarantee interviews, and a free LinkedIn / GitHub / Behance profile may be enough to start. They decide. It is Launch (one page), same price talk; preview with business_name = their name, business_type = "portfolio - <role>".
@@ -509,14 +509,24 @@ export function check(out, ctx) {
   }
   if ((text.match(/[?？؟]/g) || []).length > 1) issues.push(`${SOFT}more than one question - keep only the one that matters most, at the end`);
   // Never assume the customer's gender (Roman Hindi): "aap soch rahi hain" -> the neutral "rahe hain".
-  // Only "aap" as the subject: "aapki site ban gayi hai" is about the (feminine) site, not the person.
-  if (/\baap\s+(?:[a-z]+\s+){0,3}?(rahi|sakti|chahti|karti|leti|deti|baithi)\s+(hain|ho|thi|thin|hongi)\b/i.test(text)) {
+  // Only "aap" as the subject: "aapki site ban gayi hai" is about the (feminine) site, not the person. Someone who speaks of
+  // herself in the feminine ("ghar se cake bechti hoon") is answered in the feminine.
+  if (!ctx.userFem && /\baap\s+(?:[a-z]+\s+){0,3}?(rahi|sakti|chahti|karti|leti|deti|baithi)\s+(hain|ho|thi|thin|hongi)\b/i.test(text)) {
     issues.push(`${SOFT}assumed the customer is a woman ("...rahi/sakti hain") - use the neutral form ("rahe hain", "sakte hain")`);
   }
   // Energy: a short line from them gets a short answer (unless they asked something that needs explaining).
   const theirWords = String(ctx.userText || "").trim().split(/\s+/).filter(Boolean).length;
   if (theirWords && theirWords <= 4 && !explaining && !(out.actions || []).includes("calculate") && words > 45) {
     issues.push(`${SOFT}they wrote ${theirWords} word(s) and you wrote ${words}: answer in one or two short lines`);
+  }
+  // A preview promised in words must be an action, or nothing arrives (lab 2026-12-02: "preview bana rahi hoon" with no
+  // action, after the preview had already been sent).
+  const acts = out.actions || [];
+  const promisesPreview = /preview[^.!?।]{0,40}\b(bana rahi|banati|bana deti|bhej rahi|bhejti|bana ke bhej|sending|making|on its way|coming)|\b(bana rahi|bhej rahi|sending|making)\b[^.!?।]{0,30}preview|प्रीव्यू[^।.!?]{0,30}(बना रही|भेज रही)|પ્રિવ્યૂ[^।.!?]{0,30}(બનાવ|મોકલ)/i.test(text);
+  if (promisesPreview && ctx.previewSent && !acts.includes("remake_preview")) {
+    issues.push("promised a preview, but their preview was already sent: talk about the one they have, or add remake_preview only if they asked for changes");
+  } else if (promisesPreview && !ctx.previewSent && !acts.includes("make_preview")) {
+    issues.push("said a preview is on its way but did not add the make_preview action (nothing would arrive) - add it, or do not promise it");
   }
   // The audience is inferred; asked about at most once in the whole chat.
   if (ask === "audience" && ctx.card?.audience_asked) issues.push("asked about their audience again - you already asked once: infer it yourself");
@@ -774,7 +784,11 @@ export async function reply(p) {
   // Knowledge for this person and this message: country / state card, the SOP core, the decision area, audience hints.
   const kn = knowledgeFor(card, { userText: `${p.userText || ""} ${p.event || ""}`, history: p.history || [] });
   // The calculator, on their own figures in their currency. Payback is against the package prices THEY would pay (India).
+  // A figure outside its guard range (calc-spec) is used only once the owner confirmed it: it is asked back once, and the
+  // same value still standing on the next turn counts as confirmed (card.figures_checked, code-owned).
+  const unconfirmed = (c) => suspects(c.numbers || {}).filter((k) => (c.figures_checked || {})[k] !== c.numbers[k]);
   const calcOf = (c) => computeAll(c.numbers || {}, {
+    segment: segmentOf(c), skip: unconfirmed(c),
     currency: currencyOf(c), channels: c.channels || [], weights: calcWeights(),
     websitePrices: !of && isIndia(c.country) ? [["", termsFor("launch", nego).total, "Launch"], ["_BUSINESS", termsFor("business", nego).total, "Business"]] : [],
   });
@@ -797,6 +811,7 @@ export async function reply(p) {
       c.audience_asked ? "You already asked about their audience once: never again; infer it." : "",
       pitched ? "You pitched (preview / package / price) in your last 2 replies and they did not ask about it: this reply helps, listens or asks about THEM, with no pitch." : "",
       calc.lines.length ? `CALCULATIONS (worked out by code from their own numbers in card.numbers; quote a result only as its token, explain what it means):\n${calc.lines.join("\n")}` : "",
+      unconfirmed(c).length ? `FIGURES TO CONFIRM (unusual, so not used yet): ${unconfirmed(c).map((k) => `${k} = ${c.numbers[k]}`).join(", ")}. Ask back once, lightly ("<value> a month, sahi likha hai?").` : "",
       `Today:${new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" })}.`,
     ].filter(Boolean).join("\n");
     const memory = `MEMORY CARD (what you already know - never ask for these again):\n${JSON.stringify(c)}\nTelegram first name: ${p.tgName || "unknown"} (a display name, may not be their real name).\n\nSTATE (from the system, always true):\n${state}${p.isFirst ? "\nThis is their first message; the code already sent a short hello that said you are Sitara, SiteBlitz's AI advisor. Do not introduce yourself again." : ""}${p.event ? `\nEVENT (not written by them): ${p.event}` : ""}`;
@@ -820,7 +835,11 @@ export async function reply(p) {
   const sitaraSaid = (p.history || []).filter((m) => m.role !== "user").map((m) => m.text).join(". ");
   // The special price is allowed when this message is the Nth pushback (the model labels it, code counts) or was given before.
   const specialAllowed = (out) => nego.special || (!of && nego.pushes + (isPushback(out, p.userText) ? 1 : 0) >= DISCOUNT_FROM_PUSH);
+  // She spoke of herself in the feminine (Roman Hindi first person): answering in the feminine is right, not an assumption.
+  const userFem = /\b(bechti|karti|chahti|chalati|banati|sochti|rehti|rahti|leti|deti|rahi|sakti|gayi)\s+(hoon|hun|hu|thi)\b/i
+    .test([...(p.history || []).filter((m) => m.role === "user").map((m) => m.text), p.userText].join(" "));
   const ctxFor = (out) => ({ userText: p.userText, userScript, card, india, historyText, tokens, sitaraSaid, specialAllowed: specialAllowed(out), hasOrder: !!of,
+    previewSent: !!p.previewSent, userFem,
     quoteAmounts: p.order?.state === "quote" ? new Set(Object.values(of?.tokens || {}).flatMap((v) => (toAscii(v).match(/\d+/g) || []).map(Number))) : null });
 
   let messages = build(card, calc);
@@ -899,6 +918,8 @@ export async function reply(p) {
   const merged = mergeCard(cardBase, res.out.card, CARD_FIELDS);
   if (!issues.length && String(res.out.asks_for || "").toLowerCase() === "audience") merged.audience_asked = true;
   if (AREAS[res.out.topic]) merged.decision_area = res.out.topic;
+  const toCheck = unconfirmed(merged);
+  if (toCheck.length) merged.figures_checked = { ...(merged.figures_checked || {}), ...Object.fromEntries(toCheck.map((k) => [k, merged.numbers[k]])) };
   res.out.card = merged;
   // Actions are the model's tools; the old flags are derived for the callers and the lab.
   const acts = new Set((res.out.actions || []).filter((a) => ACTIONS.includes(a)));
