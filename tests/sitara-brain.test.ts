@@ -323,3 +323,40 @@ describe("eval fixes 2026-12-02 (in-gj-ahmedabad-student, lab memory)", () => {
     expect(has(good, "by name", c, { intents: ["value_question"] }) || has(good, "THEIR business", c, { intents: ["value_question"] })).toBe(false);
   });
 });
+
+describe("eval fix loop 2026-12-02 (13 failing scenarios on a66015e)", () => {
+  const base = { intents: ["other"], actions: [], asks_for: null, spoken: "" };
+  const tokensIN = () => brain.personTokens({}, "IN");
+  const ctx = { userText: "price?", userScript: "latin", card: {}, india: true, historyText: "", tokens: {}, sitaraSaid: "", specialAllowed: false };
+  const has = (bubbles: string[], what: string, c: object = ctx) => brain.check({ ...base, bubbles }, c).some((i: string) => i.includes(what));
+
+  it("domain claims in the eval wording (in-dl-jobseeker, us-ny-jobseeker)", () => {
+    expect(has(["Isme aapka apna domain, WhatsApp aur call buttons, aur basic SEO bhi set-up hota hai."], "domain is included")).toBe(true);
+    expect(has(["It is a one-time fee, which includes your own name as the domain and your custom colours."], "domain is included")).toBe(true);
+  });
+
+  it("a wrong amount next to a package name (in-dl-jobseeker: Launch ₹8,000)", () => {
+    const t = tokensIN();
+    const c = { ...ctx, tokens: t, historyText: "8000 " + Object.values(t).join(" ") };
+    expect(has(["Aapke liye Launch package (₹8,000) hi perfect hai."], "wrong amount for Launch", c)).toBe(true);
+    expect(has(["Launch package ₹7,999 ka hai, shuru me ₹4,000."], "wrong amount", c)).toBe(false);
+  });
+
+  it("online booking, email and team hand-offs (ae-sharjah-garage-ar, au-melbourne, id-bali, us-tx-houston)", () => {
+    expect(has(["الموقع بيساعد أصحاب السيارات في الشارقة يعرفوا تخصصكم ويحجزوا موعد بضغطة زر."], "online booking", { ...ctx, userScript: "arabic" })).toBe(true);
+    expect(has(["I've sent the details for our packages to your email, Dave."], "by email")).toBe(true);
+    expect(has(["Saya akan segera diskusikan dengan tim dan kirimkan rincian harganya di sini ya."], "handed over")).toBe(true);
+    expect(has(["I have logged this for our founders and will share the price here."], "handed over")).toBe(true);
+  });
+
+  it("a second 'working on your price' promise is flagged (in-rj-udaipur-homestay-booking)", () => {
+    const said = "I am working on the exact scope and price for this right now, and I will send it to you here in writing as soon as it is ready.";
+    expect(has(["I am finalizing the exact price and launch timeline for your booking system right now."], "already promised", { ...ctx, sitaraSaid: said })).toBe(true);
+  });
+
+  it("monthly sales alone give the price as a share of a month's sales (us-tx-houston-plumber-numbers)", () => {
+    const { tokens } = calc.computeAll({ turnover_month: 45000 }, { currency: "USD", websitePrices: [["", 299, "Launch"], ["_BUSINESS", 649, "Business"]] });
+    expect(tokens.CALC_PRICE_SHARE_OF_SALES).toBe("under 1%");
+    expect(tokens.CALC_PRICE_SHARE_OF_SALES_BUSINESS).toBe("1%");
+  });
+});

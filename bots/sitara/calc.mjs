@@ -234,6 +234,9 @@ export function computeAll(numbers = {}, { currency = "INR", channels = [], weig
   // Payback against one website price (n.website_price) or several ([suffix, price, label]: "" = Launch, "_BUSINESS").
   const prices = websitePrices?.length ? websitePrices : num(n.website_price) ? [["", num(n.website_price), "the website"]] : [];
   for (const [suffix, price, label] of prices) {
+    // With only their monthly sales (us-tx-houston-plumber-numbers: "$45k a month, is it worth it?") the honest number is
+    // the one-time price as a share of one month's sales.
+    if (rev) put(`CALC_PRICE_SHARE_OF_SALES${suffix}`, rev * 0.01 > price ? "under 1%" : pct((price / rev) * 100), `${label} (${m(price)} one time) as a share of one month's sales`);
     const wp = websitePayback({ ...n, website_price: price });
     if (!wp) continue;
     put(`CALC_PAYBACK_CLIENTS${suffix}`, count(wp.clients), wp.basis === "margin"
