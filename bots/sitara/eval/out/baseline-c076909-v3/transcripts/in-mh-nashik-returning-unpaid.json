@@ -233,11 +233,11 @@
     "outcome": "ordered",
     "turns": 5,
     "pass": true,
-    "overall": 9,
+    "overall": 9.2,
     "scores": {
       "human": 9,
       "personal": 8,
-      "facts": 9,
+      "facts": 10,
       "help": 9,
       "sale": 9,
       "language": 10
@@ -248,16 +248,16 @@
       {
         "turn": 3,
         "line": "Jab aapke saare details aur content aa jayenge, tab 2 working days mein site ready ho jayegi.",
-        "why": "Slightly ambiguous phrasing. It implies the clock starts when details arrive, but the clock actually starts when ALL conditions (including advance payment) are met. While factually defensible as a conditional statement, it could mislead a confused customer into thinking payment isn't a prerequisite for the timeline."
+        "why": "Slightly ambiguous phrasing. It implies the clock starts when details arrive, but the clock actually starts when ALL conditions (including advance payment) are met. While not factually wrong in this context (since she just discussed payment), it misses the chance to explicitly link the 'ready-to-build' status to the payment she is about to make."
       }
     ],
     "themes": [
       "clear and accurate",
       "good empathy",
-      "correct process explanation"
+      "slightly ambiguous on start conditions"
     ],
-    "summary": "Sitara handled the returning customer's confusion about payment and timeline with clarity and warmth, correctly explaining the UPI-only process and the conditional 2-day delivery window. The conversation flowed naturally toward the customer deciding to pay, with no pressure or factual errors.",
-    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "summary": "Sitara handled the returning customer's payment and timeline questions with high accuracy and a warm, natural tone. She correctly explained the UPI-only payment method, the split payment structure, and the 2-working-day timeline without making false promises or applying pressure.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
     "judge_model": "qwen3.8:27b",
     "judge_error": null,
     "sim_models": [

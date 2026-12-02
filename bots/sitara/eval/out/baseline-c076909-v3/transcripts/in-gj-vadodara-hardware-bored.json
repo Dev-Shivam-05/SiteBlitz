@@ -196,7 +196,7 @@
       "good objection handling"
     ],
     "summary": "Sitara handled the bored, short-reply customer well by keeping responses brief, accurate, and respectful of his hesitation. She correctly identified the price pushback stage and avoided pressure when the customer indicated he would decide later.",
-    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
     "judge_model": "qwen3.8:27b",
     "judge_error": null,
     "sim_models": [

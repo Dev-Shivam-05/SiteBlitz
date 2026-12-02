@@ -161,7 +161,7 @@
       "Natural flow"
     ],
     "summary": "Sitara provided a highly personalized and factually accurate response, correctly identifying the customer's business needs and offering the appropriate packages. The tone was warm and professional, effectively moving the customer toward a decision without pressure.",
-    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
     "judge_model": "qwen3.8:27b",
     "judge_error": null,
     "sim_models": [

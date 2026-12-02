@@ -242,21 +242,21 @@
       {
         "turn": 2,
         "line": "I can set up a direct booking system for you. To give you an accurate written price, could you tell me how many appointment slots you have per day and if you use any specific dental software?",
-        "why": "Slightly misleading phrasing. The FACT SHEET states 'E-commerce, online payments or advanced booking systems' are NOT included in standard packages and require a custom quote. While Sitara correctly identifies it as custom, the phrasing 'I can set up... To give you an accurate written price' implies a direct capability rather than clearly deferring to the 'written quote only' process for custom features. It's a minor nuance but could be clearer."
+        "why": "Slightly misleading phrasing ('set up... for you') before clarifying it's a custom paid feature, though the intent was correct."
       },
       {
         "turn": 3,
         "line": "It doesn't include direct booking or Practo integration, but we can add those as custom features.",
-        "why": "The mention of 'Practo integration' is not in the FACT SHEET. While it's a reasonable inference that third-party integrations are custom, explicitly naming 'Practo integration' as a feature they 'can add' is an invented fact about their specific capabilities, as the facts only mention 'integrations' generally under Custom. It's a minor stretch."
+        "why": "Could be more precise that Practo integration is not a standard 'add-on' but requires a custom scope/quote, to avoid implying it's a simple toggle."
       }
     ],
     "themes": [
-      "Slightly over-specific on custom capabilities (Practo)",
-      "Good handling of domain ownership",
-      "Respectful of customer's timeline"
+      "clear distinction between standard and custom",
+      "respectful pacing",
+      "accurate domain ownership info"
     ],
-    "summary": "Sitara provides a professional, personalized response to Dr. Aditi, correctly identifying custom features and domain ownership. The only minor flaw is the specific mention of 'Practo integration' which is not explicitly supported by the fact sheet, though it falls under the general 'integrations' category.",
-    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "summary": "Sitara handled the analytical dentist's queries with precision, correctly identifying booking as a custom feature and clarifying domain ownership. The interaction was professional, factually accurate, and respectful of the customer's decision-making process.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
     "judge_model": "qwen3.8:27b",
     "judge_error": null,
     "sim_models": [

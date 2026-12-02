@@ -246,7 +246,7 @@
         "turn": 2,
         "line": "સામાન્ય રીતે તમારા જેવા બિઝનેસ માટે 2 કામના દિવસોમાં સાઇટ તૈયાર થઈ જાય છે.",
         "why": "The customer asked for the general timeline without having selected a package. Sitara quoted the 2-day timeline (specific to the Launch package) as the general answer, which is misleading because the Business package takes 7 days. This is a factual error regarding the offer's timing.",
-        "check": "The customer's business (sweet shop) fits the Launch package (1 page), and the FACT SHEET explicitly states Launch takes 2 working days; Sitara's statement is factually correct for the relevant package and does not contradict the price or timeline rules."
+        "check": "The customer asked for the timeline for the website discussed in the previous turn (the free preview of the homepage, which corresponds to the Launch package), and Sitara correctly quoted the 2 working days for that specific scope as per the FACT SHEET; it is not a wrong price or invented fact."
       }
     ],
     "worst_lines": [
@@ -265,8 +265,8 @@
       "misleading timeline generalization",
       "slight grammatical awkwardness in payment instruction"
     ],
-    "summary": "Sitara handled the customer's specific concerns about refunds and payment trust well, maintaining a warm and personalized tone in Gujarati. However, she made a factual error by quoting the 2-day timeline as a general rule before the customer had chosen a package, which could mislead the customer about the Business package duration.",
-    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "summary": "Sitara provided a warm, personalized response in Gujarati, correctly handling the refund policy and payment method questions. However, she gave a misleading general timeline in Turn 2 by quoting the 2-day Launch duration without specifying the package, which is a factual inaccuracy.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
     "judge_model": "qwen3.8:27b",
     "judge_error": null,
     "sim_models": [

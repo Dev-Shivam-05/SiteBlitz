@@ -28,4 +28,4 @@ Aadha paisa shuru me, baaki tab jab aap site dekh kar khush hon. Kaunsa wala aap
 **T3 system**: [the customer taps the order button: the 2-tap order flow (code) takes over]
 
 ---
-Judge (qwen3.8:27b, sitara-judge-v4 (2026-12-02)): Sitara provided a highly personalized and factually accurate response, correctly identifying the customer's business needs and offering the appropriate packages. The tone was warm and professional, effectively moving the customer toward a decision without pressure.
+Judge (qwen3.8:27b, sitara-judge-v5 (2026-12-02)): Sitara provided a highly personalized and factually accurate response, correctly identifying the customer's business needs and offering the appropriate packages. The tone was warm and professional, effectively moving the customer toward a decision without pressure.

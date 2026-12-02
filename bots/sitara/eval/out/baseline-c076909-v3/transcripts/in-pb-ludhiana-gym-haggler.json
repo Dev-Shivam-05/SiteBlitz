@@ -269,21 +269,16 @@
       {
         "turn": 2,
         "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
-        "why": "This is a filler response that delays the conversation unnecessarily. The customer asked a direct price objection, and Sitara could have addressed it immediately with the value proposition or the smaller package option, rather than asking for time."
-      },
-      {
-        "turn": 3,
-        "line": "Humare paas aapko ₹17,999 mein 3 pages milte hain...",
-        "why": "While factually correct, jumping straight to the higher Business package when the customer is explicitly haggling on the lower price point (and later asking for Launch) feels slightly misaligned with the customer's immediate budget focus, though it is a valid sales tactic."
+        "why": "This is a filler response that delays the actual answer to the customer's first price objection. It feels slightly robotic and breaks the flow of the negotiation, though it is not a hard fail."
       }
     ],
     "themes": [
-      "delayed response to first objection",
-      "strong personalization",
-      "correct price negotiation flow"
+      "slight delay in T2",
+      "strong negotiation handling",
+      "accurate pricing"
     ],
-    "summary": "Sitara handled the aggressive haggling well, maintaining a warm and personalized tone while strictly adhering to the pricing rules. The only minor flaw was the unnecessary delay in the second turn, but the overall sales progression and fact accuracy were excellent.",
-    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "summary": "Sitara handled the aggressive haggling from Gurpreet very well, sticking to the price rules and only offering the special discount after the third pushback. The conversation was natural, personalized to the gym context, and successfully closed the sale at the correct floor price.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
     "judge_model": "qwen3.8:27b",
     "judge_error": null,
     "sim_models": [

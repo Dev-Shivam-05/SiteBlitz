@@ -1,7 +1,7 @@
 # in-mh-nashik-returning-unpaid
 Sunita Pawar · Annapurna Caterers · wedding and event caterer · Nashik, Maharashtra, India · Roman Hindi
 
-**PASS** overall 9 · {"human":9,"personal":8,"facts":9,"help":9,"sale":9,"language":10} · outcome ordered
+**PASS** overall 9.2 · {"human":9,"personal":8,"facts":10,"help":9,"sale":9,"language":10} · outcome ordered
 
 
 
@@ -46,4 +46,4 @@ Aap pehle ₹4,000 advance denge, phir site banegi. Jab aap site dekh ke khush h
 **T5 system**: [the customer taps the order button: the 2-tap order flow (code) takes over]
 
 ---
-Judge (qwen3.8:27b, sitara-judge-v4 (2026-12-02)): Sitara handled the returning customer's confusion about payment and timeline with clarity and warmth, correctly explaining the UPI-only process and the conditional 2-day delivery window. The conversation flowed naturally toward the customer deciding to pay, with no pressure or factual errors.
+Judge (qwen3.8:27b, sitara-judge-v5 (2026-12-02)): Sitara handled the returning customer's payment and timeline questions with high accuracy and a warm, natural tone. She correctly explained the UPI-only payment method, the split payment structure, and the 2-working-day timeline without making false promises or applying pressure.

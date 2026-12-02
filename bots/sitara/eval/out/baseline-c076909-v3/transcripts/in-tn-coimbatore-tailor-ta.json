@@ -267,8 +267,8 @@
       "slight redundancy in preview offer",
       "minor unnatural word choice in T2"
     ],
-    "summary": "Sitara handled the cautious tailor customer well, using correct Tamil, accurate facts, and a respectful, low-pressure sales approach. The only minor flaws were a slightly redundant offer to create a new preview when one already existed, and one slightly awkward word choice.",
-    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "summary": "Sitara handles the cautious tailor customer with warmth and precision, correctly using the free preview as a trust-building tool without pressure. The only minor flaws are a slightly redundant re-offer of the preview in T3 and one unnatural word choice in T2, but the overall flow is natural, personalized, and factually accurate.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
     "judge_model": "qwen3.8:27b",
     "judge_error": null,
     "sim_models": [

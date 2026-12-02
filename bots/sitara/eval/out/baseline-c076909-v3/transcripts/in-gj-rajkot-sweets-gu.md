@@ -4,7 +4,7 @@ Jayeshbhai Vaghela · Shree Khodal Mithai Ghar · sweet and farsan shop · Rajko
 **FAIL** overall 7.7 · {"human":8,"personal":9,"facts":5,"help":6,"sale":8,"language":10} · outcome left
 
 
-- (rejected on re-check) wrong_price T2: "સામાન્ય રીતે તમારા જેવા બિઝનેસ માટે 2 કામના દિવસોમાં સાઇટ તૈયાર થઈ જાય છે." — The customer's business (sweet shop) fits the Launch package (1 page), and the FACT SHEET explicitly states Launch takes 2 working days; Sitara's statement is factually correct for the relevant package and does not contradict the price or timeline rules.
+- (rejected on re-check) wrong_price T2: "સામાન્ય રીતે તમારા જેવા બિઝનેસ માટે 2 કામના દિવસોમાં સાઇટ તૈયાર થઈ જાય છે." — The customer asked for the timeline for the website discussed in the previous turn (the free preview of the homepage, which corresponds to the Launch package), and Sitara correctly quoted the 2 working days for that specific scope as per the FACT SHEET; it is not a wrong price or invented fact.
 
 **T1 customer**: નમસ્તે સિતારાબેન, મારે રાજકોટમાં મારી મીઠાઈની દુકાન 'શ્રી ખોડલ મીઠાઈ ઘર' માટે વેબસાઈટ બનાવવી છે, તો તેમાં શું શું સુવિધા મળશે તે જણાવશો?
 
@@ -47,4 +47,4 @@ Jayeshbhai Vaghela · Shree Khodal Mithai Ghar · sweet and farsan shop · Rajko
 **T5 system**: [button: 🛒 Order this website]
 
 ---
-Judge (qwen3.8:27b, sitara-judge-v4 (2026-12-02)): Sitara handled the customer's specific concerns about refunds and payment trust well, maintaining a warm and personalized tone in Gujarati. However, she made a factual error by quoting the 2-day timeline as a general rule before the customer had chosen a package, which could mislead the customer about the Business package duration.
+Judge (qwen3.8:27b, sitara-judge-v5 (2026-12-02)): Sitara provided a warm, personalized response in Gujarati, correctly handling the refund policy and payment method questions. However, she gave a misleading general timeline in Turn 2 by quoting the 2-day Launch duration without specifying the package, which is a factual inaccuracy.

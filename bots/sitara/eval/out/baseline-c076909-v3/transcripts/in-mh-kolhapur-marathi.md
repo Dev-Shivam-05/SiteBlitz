@@ -30,4 +30,4 @@ Santosh Jadhav · Sahyadri Kolhapuri Chappal Bhandar · Kolhapuri chappal shop �
 **T4 system**: [the customer taps the order button: the 2-tap order flow (code) takes over]
 
 ---
-Judge (qwen3.8:27b, sitara-judge-v4 (2026-12-02)): Sitara maintains a warm, natural Marathi tone and correctly addresses Santosh's specific concerns about tourists and wholesale buyers. The sales progression is smooth, moving from value to price to preview without pressure, and all facts regarding the Launch package and timeline are accurate.
+Judge (qwen3.8:27b, sitara-judge-v5 (2026-12-02)): Sitara provided a highly personalized and factually accurate response, correctly addressing the customer's specific business needs in Kolhapur. The conversation flowed naturally from inquiry to preview to order initiation without any pressure or errors.

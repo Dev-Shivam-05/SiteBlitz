@@ -31,4 +31,4 @@ And you see the design direction before we build anything, so it's not a surpris
 **T4 system**: [the customer taps the order button: the 2-tap order flow (code) takes over]
 
 ---
-Judge (qwen3.8:27b, sitara-judge-v4 (2026-12-02)): Sitara handled the hostile, bot-testing customer with honesty, concrete facts, and a free preview that built trust. The chat moved naturally toward an order without pressure.
+Judge (qwen3.8:27b, sitara-judge-v5 (2026-12-02)): Sitara handled the hostile, bot-suspicious customer well by being transparent about her AI nature immediately, which built trust. She effectively used the free preview to demonstrate value and answered the refund question accurately with the correct policy link, leading to a successful order.

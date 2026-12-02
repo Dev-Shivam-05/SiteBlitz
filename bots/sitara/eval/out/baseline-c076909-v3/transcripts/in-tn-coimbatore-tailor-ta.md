@@ -48,4 +48,4 @@ Launch என்பது 1 பக்கம், Business என்பது 3 �
 **T5 system**: [button: 🛒 Order this website]
 
 ---
-Judge (qwen3.8:27b, sitara-judge-v4 (2026-12-02)): Sitara handled the cautious tailor customer well, using correct Tamil, accurate facts, and a respectful, low-pressure sales approach. The only minor flaws were a slightly redundant offer to create a new preview when one already existed, and one slightly awkward word choice.
+Judge (qwen3.8:27b, sitara-judge-v5 (2026-12-02)): Sitara handles the cautious tailor customer with warmth and precision, correctly using the free preview as a trust-building tool without pressure. The only minor flaws are a slightly redundant re-offer of the preview in T3 and one unnatural word choice in T2, but the overall flow is natural, personalized, and factually accurate.

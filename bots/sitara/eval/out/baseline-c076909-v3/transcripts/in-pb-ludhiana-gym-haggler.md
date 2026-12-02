@@ -48,4 +48,4 @@ Par main aapke liye ₹6,999 wala special price hi best hai jo abhi tak diya hai
 **T7 system**: [the customer taps the order button: the 2-tap order flow (code) takes over]
 
 ---
-Judge (qwen3.8:27b, sitara-judge-v4 (2026-12-02)): Sitara handled the aggressive haggling well, maintaining a warm and personalized tone while strictly adhering to the pricing rules. The only minor flaw was the unnecessary delay in the second turn, but the overall sales progression and fact accuracy were excellent.
+Judge (qwen3.8:27b, sitara-judge-v5 (2026-12-02)): Sitara handled the aggressive haggling from Gurpreet very well, sticking to the price rules and only offering the special discount after the third pushback. The conversation was natural, personalized to the gym context, and successfully closed the sale at the correct floor price.

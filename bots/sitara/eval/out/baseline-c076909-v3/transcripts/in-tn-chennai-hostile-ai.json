@@ -167,17 +167,22 @@
     "worst_lines": [
       {
         "turn": 1,
-        "line": "I handle the whole chat myself — questions, price, order, updates.",
-        "why": "Slightly dense phrasing, but acceptable."
+        "line": "I'm Sitara, SiteBlitz's AI advisor. I'm not a human, and I don't pretend to be.",
+        "why": "While honest, the phrasing is slightly stiff and defensive compared to a more natural 'I'm an AI, but I handle everything end-to-end.' However, it is not a hard fail as the customer asked."
+      },
+      {
+        "turn": 3,
+        "line": "And you see the design direction before we build anything, so it's not a surprise later.",
+        "why": "This is a reasonable inference from the 'ready-to-build' definition (visual direction shared), but it's a slight simplification of the process which technically involves confirming pages/features in writing first. It's acceptable but could be more precise."
       }
     ],
     "themes": [
-      "strong honesty",
-      "good personalization",
-      "correct facts"
+      "Honest and direct",
+      "Good use of free preview",
+      "Accurate policy citation"
     ],
-    "summary": "Sitara handled the hostile, bot-testing customer with honesty, concrete facts, and a free preview that built trust. The chat moved naturally toward an order without pressure.",
-    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "summary": "Sitara handled the hostile, bot-suspicious customer well by being transparent about her AI nature immediately, which built trust. She effectively used the free preview to demonstrate value and answered the refund question accurately with the correct policy link, leading to a successful order.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
     "judge_model": "qwen3.8:27b",
     "judge_error": null,
     "sim_models": [

@@ -173,17 +173,17 @@
     "worst_lines": [
       {
         "turn": 2,
-        "line": "वेबसाइटमुळे तुमचे दुकान, चपला आणि संपर्क एकत्र दिसतो.",
-        "why": "Repeats the exact sentence from T1, which feels slightly robotic/template-like despite the otherwise natural flow."
+        "line": "यासाठी तुम्हाला किती पैसे खर्च येतील, हे मी तुम्हाला सांगते. तुम्हाला कोणती पॅकेज आवडेल, ते बघा.",
+        "why": "Slightly awkward phrasing ('खर्च येतील') and a bit generic, though the system card immediately followed with the correct details."
       }
     ],
     "themes": [
-      "slight repetition of benefit statement",
-      "good personalization to Kolhapur chappal trade",
-      "correct handling of timeline and preview"
+      "strong personalization",
+      "correct facts",
+      "smooth sales flow"
     ],
-    "summary": "Sitara maintains a warm, natural Marathi tone and correctly addresses Santosh's specific concerns about tourists and wholesale buyers. The sales progression is smooth, moving from value to price to preview without pressure, and all facts regarding the Launch package and timeline are accurate.",
-    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "summary": "Sitara provided a highly personalized and factually accurate response, correctly addressing the customer's specific business needs in Kolhapur. The conversation flowed naturally from inquiry to preview to order initiation without any pressure or errors.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
     "judge_model": "qwen3.8:27b",
     "judge_error": null,
     "sim_models": [

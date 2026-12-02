@@ -31,4 +31,4 @@ Ek chhota raasta bhi hai: Launch package, sirf ek page me saari zaroori baatein,
 **T4 sitara** _(8842 ms, qwen)_: Bilkul, aapki marzi hai.
 
 ---
-Judge (qwen3.8:27b, sitara-judge-v4 (2026-12-02)): Sitara handled the bored, short-reply customer well by keeping responses brief, accurate, and respectful of his hesitation. She correctly identified the price pushback stage and avoided pressure when the customer indicated he would decide later.
+Judge (qwen3.8:27b, sitara-judge-v5 (2026-12-02)): Sitara handled the bored, short-reply customer well by keeping responses brief, accurate, and respectful of his hesitation. She correctly identified the price pushback stage and avoided pressure when the customer indicated he would decide later.

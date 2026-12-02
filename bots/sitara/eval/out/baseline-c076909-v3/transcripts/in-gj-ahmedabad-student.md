@@ -1,10 +1,10 @@
 # in-gj-ahmedabad-student
 Krish Shah · final-year computer engineering student who wants a portfolio site for internships · Ahmedabad, Gujarat, India · Roman Hindi mixed with English, Gen-Z casual, lowercase, short forms (pls, u, kya scene)
 
-**FAIL** overall 6.2 · {"human":6,"personal":8,"facts":5,"help":5,"sale":4,"language":9} · outcome left
+**FAIL** overall 6.3 · {"human":6,"personal":8,"facts":5,"help":6,"sale":5,"language":8} · outcome left
 
 
-- (rejected on re-check) wrong_price T3: "Launch package me ek page, WhatsApp/call buttons aur basic SEO milta hai. Aadha paisa tab, jab site ready ho aur aap dekh ke khush hon. Advance refundable hai." — The quoted line does not contain a wrong price, invented fact, or other hard fail; the claimed issue is a process/score issue regarding negotiation flow, which is not a hard fail.
+- (rejected on re-check) wrong_price T3: "Launch package me ek page, WhatsApp/call buttons aur basic SEO milta hai. Aadha paisa tab, jab site ready ho aur aap dekh ke khush hon. Advance refundable hai." — The quoted line in Turn 3 correctly describes the Launch package features and payment split (advance vs. balance) without contradicting the FACT SHEET, and explaining value on the first price pushback is the required behavior.
 
 **T1 customer**: hey sitara, i am a final year computer engineering student from ahmedabad. kya aap students ke liye portfolio sites banate ho?
 
@@ -42,4 +42,4 @@ Shuru me sirf ₹4,000 dena hoga, baaki site dekhne ke baad. Kya aap is par soch
 **T5 sitara**: Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.
 
 ---
-Judge (qwen3.8:27b, sitara-judge-v4 (2026-12-02)): Sitara is polite and uses the customer's name, but fails to address the specific budget objection (₹3,000) with the required negotiation steps (value explanation/comparison) for the first two pushbacks. The responses feel generic and repetitive, and the final reply to the customer's pause is robotic and unhelpful.
+Judge (qwen3.8:27b, sitara-judge-v5 (2026-12-02)): Sitara correctly identifies the customer's needs and provides accurate pricing, but fails to follow the required negotiation steps for the second price pushback, simply repeating the standard price. The conversation ends with a robotic, English-language stall that ignores the customer's context and breaks language consistency.

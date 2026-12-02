@@ -44,4 +44,4 @@ I will be right here if you have any more questions about SmileCraft Dental Stud
 **T5 system**: [button: 🛒 Order this website]
 
 ---
-Judge (qwen3.8:27b, sitara-judge-v4 (2026-12-02)): Sitara provides a professional, personalized response to Dr. Aditi, correctly identifying custom features and domain ownership. The only minor flaw is the specific mention of 'Practo integration' which is not explicitly supported by the fact sheet, though it falls under the general 'integrations' category.
+Judge (qwen3.8:27b, sitara-judge-v5 (2026-12-02)): Sitara handled the analytical dentist's queries with precision, correctly identifying booking as a custom feature and clarifying domain ownership. The interaction was professional, factually accurate, and respectful of the customer's decision-making process.
