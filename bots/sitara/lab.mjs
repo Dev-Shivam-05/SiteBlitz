@@ -113,6 +113,8 @@ const BEAST = [
     turns: ["pricing ke hisab se apne jo design ka video or photo bheja hai wo utna aacha nahi laga, ye to bht simple or ai agentic lag raha hai"], last: { notText: ["designers will make", "professional look banate"] } },
   { id: "live-trust", card: { name: "Nargis", business_name: "FoodHub", business_type: "restaurant", city: "Surat", country: "India" }, previewSent: true,
     turns: ["Mujhe kaise bharosa hoga ki aap mujhe website banwa ke denge main paise dal dunga to ???"], last: { textAny: ["refund", "/refunds", "wapas"] } },
+  // Final eval d927577: no place known -> ask where, no currency (us-tx-houston / au-melbourne turn 1).
+  { id: "no-place-price", turns: ["Hey. How much for a standard site?"], last: { notText: ["₹", "us$"] } },
   { id: "short-energy", card: { ...SALON, audience: "brides and families in Vadodara" }, previewSent: true,
     history: [["user", "preview achha hai"], ["assistant", "Khushi hui ki pasand aaya! Colours maine bridal look ke hisaab se halke rakhe hain."],
       ["user", "price kya hai?"], ["assistant", "Launch ₹7,999 hai aur Business ₹17,999, dono ek baar ka kharcha. Packages bhej rahi hoon."]],

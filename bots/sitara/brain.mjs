@@ -666,6 +666,10 @@ export function check(out, ctx) {
     && /\b(i('m| am)|main|me|this is)\b[^.!?।]{0,30}\b(an? )?(ai|a\.i\.|bot|chatbot|virtual assistant|assistant)\b|\b(ai|virtual) (advisor|assistant)\b|एआई|AI एडवाइज़र|AI એડવાઇઝર/i.test(text)) {
     issues.push("called yourself an AI / bot / assistant without being asked - you are Sitara from SiteBlitz; say what you are only if they ask");
   }
+  // Place not known yet: no price in any currency (final eval d927577, Houston / Melbourne turn 1).
+  if (ctx.placeUnknown && /₹|US\$|\brs\.?\s?\d|rupee|\{(SPECIAL_)?(LAUNCH|BUSINESS)_(PRICE|SPLIT|ADVANCE|BALANCE|PRICE_WITH_LOCAL)\}|\{MY_(LAUNCH|BUSINESS)_(TOTAL|SPLIT)\}/i.test(text)) {
+    issues.push("gave a price before knowing where their business is - ask in one friendly line which city / country it is in, then give the price");
+  }
   // Day counts in any language must be the offer's (eval 71ae627: "5 أيام عمل" for Launch in ae-sharjah-garage-ar, "5 días
   // hábiles" in mx-guadalajara-taqueria-es, "10営業日" / "3営業日" in jp-osaka-izakaya-ja). Numbers <= 10 slip past the
   // invented-number check, so they are checked here against the day tokens and the numbers they gave.
@@ -978,6 +982,18 @@ export async function reply(p) {
   let price = priceFor(code);
   // The rupee check needs to know a foreign customer even when only the city (or this message) named the place.
   if (india === undefined && code !== "IN") india = false;
+  // Final eval d927577 (Houston, Melbourne turn 1: "How much for a standard site?"): with no place anywhere the default
+  // made it India and rupees went to a foreigner. India is assumed only when their own words show it (Indian script,
+  // an Indian place, rupees / UPI, Roman Hindi); otherwise no amount yet: one friendly question where the business is.
+  const theirWords = [...(p.history || []).filter((m) => m.role === "user").map((m) => m.text), p.userText || ""].join(" ");
+  const indiaSignal = /[ऀ-ൿ]/.test(theirWords) || /₹|\bupi\b|\brs\.?\s?\d|rupee|rupay|lakh|crore/i.test(theirWords)
+    || countryCode(null, theirWords.slice(-600)) === "IN" || romanIndic(theirWords) > 0.1;
+  const orderNow = !!orderFacts(p.order);
+  if (code === "IN" && !card.country && !card.city && !orderNow && !indiaSignal) {
+    const elsewhere = countryCode(null, theirWords.slice(-600));
+    if (elsewhere && elsewhere !== "IN") { code = elsewhere; price = priceFor(code); india = false; }
+  }
+  const placeUnknown = !orderNow && !card.country && !card.city && code === "IN" && !indiaSignal;
   // The "about AED 1,100" hint is said once per chat.
   const localGiven = /(\babout |≈ ?)[A-Z]{3} [\d,]+/.test((p.history || []).filter((m) => m.role !== "user").map((m) => m.text).join(" "));
   const of = orderFacts(p.order);
@@ -1023,6 +1039,7 @@ export async function reply(p) {
       extrasLine && !of ? fillTokens(extrasLine, baseTokens) : "",
       c.audience_asked ? "You already asked about their audience once: never again; infer it." : "",
       price.currency === "USD" ? `PRICES FOR THEM: US dollars (tier ${price.tier}, ${code}), never rupees. ${baseTokens.LAUNCH_LOCAL ? (localGiven ? "The local-currency hint was already given in this chat: do not repeat it." : "Give the local-currency hint ({LAUNCH_LOCAL} / {BUSINESS_LOCAL}) once, the first time you say a price.") : "No local-currency hint for them."} Payment: a secure payment link / PayPal invoice comes here after they confirm (never UPI).` : "",
+      placeUnknown ? "WHERE THEIR BUSINESS IS IS NOT KNOWN YET: if they ask the price, give NO amount and NO currency yet; ask in one friendly line which city / country their business is in (prices depend on it), then the price follows. No show_packages yet." : "",
       pitched ? "You pitched (preview / package / price) in your last 2 replies and they did not ask about it: this reply helps, listens or asks about THEM, with no pitch." : "",
       calc.lines.length ? `CALCULATIONS (worked out by code from their own numbers in card.numbers; quote a result only as its token, explain what it means):\n${calc.lines.join("\n")}` : "",
       unconfirmed(c).length ? `FIGURES TO CONFIRM (unusual, so not used yet): ${unconfirmed(c).map((k) => `${k} = ${c.numbers[k]}`).join(", ")}. Ask back once, lightly ("<value> a month, sahi likha hai?").` : "",
@@ -1055,7 +1072,8 @@ export async function reply(p) {
   const ctxFor = (out) => ({ userText: p.userText, userScript, card, india, historyText, tokens, sitaraSaid, specialAllowed: specialAllowed(out), hasOrder: !!of,
     previewSent: !!p.previewSent, userFem, code, currency: price.currency,
     // The conversation only (no knowledge text): what the day-count check accepts besides the day tokens.
-    convText: `${(p.history || []).map((m) => m.text).join(" ")} ${of?.text || ""} ${p.event || ""}`,
+    convText: `${(p.history || []).filter((m) => m.role === "user").map((m) => m.text).join(" ")} ${of?.text || ""} ${p.event || ""}`,
+    placeUnknown,
     quoteAmounts: p.order?.state === "quote" ? new Set(Object.values(of?.tokens || {}).flatMap((v) => (toAscii(v).match(/\d+/g) || []).map(Number))) : null });
 
   let messages = build(card, calc);
@@ -1163,6 +1181,8 @@ export async function reply(p) {
   if (res.out.intents?.includes("preview_request")) acts.add(p.previewSent ? "remake_preview" : "make_preview");
   if (acts.has("remake_preview") && !newNotes) acts.delete("remake_preview");
   if (acts.has("make_preview") && p.previewSent) acts.delete("make_preview");
+  // No package card (it would show rupees) before the place is known.
+  if (placeUnknown) { acts.delete("show_packages"); acts.delete("show_order_buttons"); }
   // Said in words that the preview is coming and the card can make one: the code keeps that promise.
   if (!p.previewSent && !acts.has("make_preview") && merged.business_name && merged.business_type && promisesPreview(res.out.bubbles.join(" "))) acts.add("make_preview");
   res.out.actions = [...acts];

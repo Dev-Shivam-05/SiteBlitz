@@ -488,3 +488,28 @@ describe("live feedback 2026-12-02 (Nargis 7561050966, Shivam 5589536490)", () =
     expect(has(["Aadha advance kaam shuru karne ke liye, aur balance tab jab aap poori site dekh lein."], "advance is paid only after", c)).toBe(false);
   });
 });
+
+describe("final eval d927577: no currency before the place is known; preview days from the person only", () => {
+  const base = { intents: ["price"], actions: [], asks_for: null, spoken: "" };
+  it("a price with no known place is rejected; asking where is fine", () => {
+    const tokens = brain.personTokens({}, "IN");
+    const c = { userText: "Hey. How much for a standard site?", userScript: "latin", card: {}, india: undefined, tokens, sitaraSaid: "",
+      historyText: Object.values(tokens).join(" "), specialAllowed: false, code: "IN", currency: "INR", placeUnknown: true };
+    expect(brain.check({ ...base, bubbles: ["Launch is {LAUNCH_PRICE}, and Business is {BUSINESS_PRICE}."] }, c)
+      .some((i: string) => i.includes("before knowing where their business is"))).toBe(true);
+    expect(brain.check({ ...base, bubbles: ["Happy to help! Which city or country is your business in? Prices depend on it."] }, c)
+      .some((i: string) => i.includes("before knowing where"))).toBe(false);
+  });
+  it("Sitara's own '3ページ' does not make '3営業日' acceptable", () => {
+    const c = { userText: "写真を送ったら、何日くらいで完成しますか？", userScript: "other", card: {}, india: false, tokens: {}, sitaraSaid: "",
+      historyText: "3ページの「Business」プラン", convText: "大阪で小さな居酒屋をやっています。", specialAllowed: false };
+    expect(brain.check({ ...base, intents: ["timeline"], bubbles: ["最初のデザイン案は、詳細をいただいてから3営業日以内にお見せしますね。"] }, c)
+      .some((i: string) => i.includes("day count that is not in the offer"))).toBe(true);
+  });
+  it("reply() set-up runs for a no-place English price question", async () => {
+    const prev = { brain: process.env.SITARA_BRAIN, keys: process.env.GEMINI_API_KEYS };
+    process.env.SITARA_BRAIN = "gemini"; process.env.GEMINI_API_KEYS = "";
+    try { await expect(brain.reply({ userText: "Hey. How much for a standard site?", card: {}, history: [] })).rejects.toThrow("forced"); }
+    finally { for (const [k, v] of [["SITARA_BRAIN", prev.brain], ["GEMINI_API_KEYS", prev.keys]] as const) { if (v === undefined) delete process.env[k]; else process.env[k] = v; } }
+  });
+});
