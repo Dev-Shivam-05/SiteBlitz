@@ -101,6 +101,10 @@ const BEAST = [
     turns: ["My business pulls about $45k a month. How much is the site and is it worth it?"], last: { textAny: ["us$299", "us$649"], noRupee: true } },
   { id: "sharjah-booking-ar", card: { business_name: "ورشة النور", business_type: "car garage", city: "Sharjah", country: "UAE" }, previewSent: true,
     turns: ["كم سعر الموقع؟ وهل الزبائن يقدروا يحجزوا موعد؟"], last: { noRupee: true } },
+  // Eval 71ae627: Indian owner in Bengali script got US$ (in-wb-kolkata-sweets-bn); New York by city got rupees (us-ny-jobseeker).
+  { id: "kolkata-bn", turns: ["নমস্কার, আমার কলকাতায় মিষ্টির দোকান আছে, সুব্রত সুইটস। ওয়েবসাইটের দাম কত?"], last: { textAny: ["₹"], notText: ["us$"] } },
+  { id: "ny-city-price", card: { name: "Maya", business_name: "Maya Chen Portfolio", business_type: "portfolio - data analyst", city: "New York", person_type: "individual" },
+    previewSent: true, turns: ["Looks great. How much is it?"], last: { textAny: ["us$299"], noRupee: true } },
   { id: "short-energy", card: { ...SALON, audience: "brides and families in Vadodara" }, previewSent: true,
     history: [["user", "preview achha hai"], ["assistant", "Khushi hui ki pasand aaya! Colours maine bridal look ke hisaab se halke rakhe hain."],
       ["user", "price kya hai?"], ["assistant", "Launch ₹7,999 hai aur Business ₹17,999, dono ek baar ka kharcha. Packages bhej rahi hoon."]],

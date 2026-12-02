@@ -71,19 +71,21 @@ export function cardText(obj, skip = /^(code|sources?|links?|urls?|evidence|_.*|
 // ---------- countries ----------
 // Names, cities and codes people (and the model) write for a country -> ISO2. Country cards may add "name"/"aliases".
 const COUNTRY_NAMES = {
-  IN: ["india", "bharat", "hindustan", "भारत", "ભારત", "ind"],
+  // Native-script names too (eval in-wb-kolkata-sweets-bn 2026-12-02: a Bengali card country fell to the USD default).
+  IN: ["india", "bharat", "hindustan", "भारत", "ભારત", "ভারত", "இந்தியா", "భారత", "భారతదేశం", "ಭಾರತ", "ഇന്ത്യ", "ਭਾਰਤ", "بھارت", "ہندوستان", "ind"],
   AE: ["uae", "u.a.e", "united arab emirates", "emirates", "dubai", "abu dhabi", "sharjah", "ajman", "دبي", "الإمارات"],
-  US: ["usa", "u.s.a", "us", "united states", "america", "united states of america"],
-  GB: ["uk", "u.k", "united kingdom", "england", "britain", "great britain", "scotland", "wales", "london"],
-  CA: ["canada", "toronto", "vancouver"], AU: ["australia", "sydney", "melbourne"], NZ: ["new zealand", "auckland"],
+  // Big cities / states as well: the model often stores only the city (eval us-ny-jobseeker, ph-quezon-bakery-taglish).
+  US: ["usa", "u.s.a", "us", "united states", "america", "united states of america", "new york", "nyc", "brooklyn", "los angeles", "houston", "chicago", "san francisco", "texas", "california", "florida", "miami", "seattle", "boston", "dallas", "atlanta", "new jersey"],
+  GB: ["uk", "u.k", "united kingdom", "england", "britain", "great britain", "scotland", "wales", "london", "manchester", "birmingham", "liverpool", "leeds", "glasgow", "edinburgh"],
+  CA: ["canada", "toronto", "vancouver", "montreal", "calgary"], AU: ["australia", "sydney", "melbourne", "brisbane", "perth", "adelaide"], NZ: ["new zealand", "auckland"],
   NP: ["nepal", "kathmandu"], BD: ["bangladesh", "dhaka", "বাংলাদেশ"], LK: ["sri lanka", "colombo"], PK: ["pakistan", "karachi", "lahore"],
   SA: ["saudi arabia", "ksa", "saudi", "riyadh", "jeddah", "السعودية"], QA: ["qatar", "doha"], OM: ["oman", "muscat"],
   KW: ["kuwait"], BH: ["bahrain"], SG: ["singapore"], MY: ["malaysia", "kuala lumpur"], ID: ["indonesia", "jakarta", "bali"],
-  PH: ["philippines", "manila"], TH: ["thailand", "bangkok"], VN: ["vietnam", "viet nam"], JP: ["japan", "tokyo"],
-  KE: ["kenya", "nairobi"], NG: ["nigeria", "lagos"], ZA: ["south africa", "johannesburg", "cape town"], EG: ["egypt", "cairo"],
+  PH: ["philippines", "manila", "quezon", "quezon city", "cebu", "davao", "makati"], TH: ["thailand", "bangkok"], VN: ["vietnam", "viet nam"], JP: ["japan", "tokyo", "osaka", "kyoto", "日本", "大阪", "東京"],
+  KE: ["kenya", "nairobi", "mombasa"], NG: ["nigeria", "lagos", "abuja"], ZA: ["south africa", "johannesburg", "cape town"], EG: ["egypt", "cairo"],
   DE: ["germany", "deutschland", "berlin"], FR: ["france", "paris"], ES: ["spain", "españa", "madrid"], IT: ["italy", "italia"],
   NL: ["netherlands", "holland", "amsterdam"], IE: ["ireland", "dublin"], BR: ["brazil", "brasil", "são paulo", "sao paulo"],
-  MX: ["mexico", "méxico"], AR: ["argentina"], CO: ["colombia"], PT: ["portugal", "lisbon"], TR: ["turkey", "türkiye", "istanbul"],
+  MX: ["mexico", "méxico", "guadalajara", "monterrey", "cancun", "cancún", "ciudad de méxico"], AR: ["argentina"], CO: ["colombia"], PT: ["portugal", "lisbon"], TR: ["turkey", "türkiye", "istanbul"],
 };
 // Currency per country when its card does not say (code fills calc amounts in this currency).
 const CURRENCY = { IN: "INR", AE: "AED", US: "USD", GB: "GBP", CA: "CAD", AU: "AUD", NZ: "NZD", NP: "NPR", BD: "BDT", LK: "LKR",
@@ -93,20 +95,22 @@ const CURRENCY = { IN: "INR", AE: "AED", US: "USD", GB: "GBP", CA: "CAD", AU: "A
 
 // Indian states / UTs and big cities -> state code (also lets isIndia() accept "Gujarat" as a country the model wrote).
 const IN_STATES = {
-  GJ: ["gujarat", "gujrat", "ગુજરાત", "surat", "vadodara", "baroda", "ahmedabad", "rajkot", "navsari", "bharuch", "valsad", "vapi", "anand", "bhavnagar", "jamnagar", "gandhinagar", "junagadh", "mehsana", "nadiad", "morbi"],
+  GJ: ["gujarat", "gujrat", "ગુજરાત", "રાજકોટ", "સુરત", "અમદાવાદ", "વડોદરા", "surat", "vadodara", "baroda", "ahmedabad", "rajkot", "navsari", "bharuch", "valsad", "vapi", "anand", "bhavnagar", "jamnagar", "gandhinagar", "junagadh", "mehsana", "nadiad", "morbi"],
   MH: ["maharashtra", "महाराष्ट्र", "mumbai", "pune", "nagpur", "nashik", "thane", "aurangabad", "kolhapur", "navi mumbai"],
   RJ: ["rajasthan", "jaipur", "udaipur", "jodhpur", "kota", "ajmer"], MP: ["madhya pradesh", "indore", "bhopal", "gwalior", "jabalpur"],
   DL: ["delhi", "new delhi", "दिल्ली", "ncr"], UP: ["uttar pradesh", "lucknow", "kanpur", "noida", "ghaziabad", "agra", "varanasi", "prayagraj", "meerut"],
   KA: ["karnataka", "bengaluru", "bangalore", "mysuru", "mysore", "mangaluru", "hubli"], TN: ["tamil nadu", "தமிழ்நாடு", "chennai", "coimbatore", "madurai", "trichy", "salem"],
   KL: ["kerala", "kochi", "cochin", "thiruvananthapuram", "trivandrum", "kozhikode", "thrissur"], TG: ["telangana", "hyderabad", "warangal"],
-  AP: ["andhra pradesh", "visakhapatnam", "vizag", "vijayawada", "guntur", "tirupati"], WB: ["west bengal", "kolkata", "calcutta", "howrah", "siliguri"],
+  AP: ["andhra pradesh", "visakhapatnam", "vizag", "vijayawada", "guntur", "tirupati"], WB: ["west bengal", "kolkata", "calcutta", "howrah", "siliguri", "কলকাতা", "পশ্চিমবঙ্গ"],
   PB: ["punjab", "ludhiana", "amritsar", "jalandhar", "mohali"], HR: ["haryana", "gurugram", "gurgaon", "faridabad", "panipat"],
   BR: ["bihar", "patna", "gaya"], OD: ["odisha", "orissa", "bhubaneswar", "cuttack"], AS: ["assam", "guwahati"], JH: ["jharkhand", "ranchi", "jamshedpur"],
   CG: ["chhattisgarh", "raipur", "bilaspur"], UK: ["uttarakhand", "dehradun", "haridwar", "rishikesh"], HP: ["himachal", "himachal pradesh", "shimla"],
   GA: ["goa", "panaji", "margao"], JK: ["jammu", "kashmir", "srinagar"], CH: ["chandigarh"],
 };
-const norm = (s) => String(s || "").toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N} .'-]+/gu, " ").replace(/\s+/g, " ").trim();
-const hasWord = (hay, w) => new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}])`, "u").test(hay);
+// Vowel signs (\p{M}) stay: without them "ভারত" became "ভরত" and never matched.
+const norm = (s) => String(s || "").toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{M}\p{N} .'-]+/gu, " ").replace(/\s+/g, " ").trim();
+// Non-Latin names match inside words: Indic and CJK attach suffixes / particles ("কলকাতার" = of Kolkata, "大阪の").
+const hasWord = (hay, w) => /[^\u0000-ɏ]/.test(w) ? hay.includes(w) : new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}])`, "u").test(hay);
 
 /** Cards on disk: { ISO2: card } plus each card's own name / aliases. */
 function countryCards() {

@@ -97,7 +97,14 @@ export const isIndia = (country) => !country || /^\s*(in|ind)\s*$/i.test(country
  * The pricing country of a card (ISO2): "IN" for India or no country yet (today's behaviour); a foreign country the
  * code cannot map still pays the default USD tier ("ZZ" -> tier B), never rupees.
  */
-export const codeOf = (card = {}) => (isIndia(card?.country) ? "IN" : countryCode(card.country, card.city) || "ZZ");
+// Eval 71ae627: a card with only the city ("New York", "Quezon City") priced in rupees; a Bengali-script card country
+// ("ভারত") priced in US$. An unmapped place written in an Indian script is India.
+const INDIC = /[ऀ-ൿ]/;
+export const codeOf = (card = {}) => {
+  if (!card?.country) return card?.city ? countryCode(null, card.city) || "IN" : "IN";
+  if (isIndia(card.country)) return "IN";
+  return countryCode(card.country, card.city) || (INDIC.test(`${card.country} ${card.city || ""}`) ? "IN" : "ZZ");
+};
 
 export function fillTokens(s, extra = {}) {
   // `extra` may be a map index (callers use .map(fillTokens)): only an object counts.
@@ -653,6 +660,15 @@ export function check(out, ctx) {
     && /\b(i('m| am)|main|me|this is)\b[^.!?।]{0,30}\b(an? )?(ai|a\.i\.|bot|chatbot|virtual assistant|assistant)\b|\b(ai|virtual) (advisor|assistant)\b|एआई|AI एडवाइज़र|AI એડવાઇઝર/i.test(text)) {
     issues.push("called yourself an AI / bot / assistant without being asked - you are Sitara from SiteBlitz; say what you are only if they ask");
   }
+  // Day counts in any language must be the offer's (eval 71ae627: "5 أيام عمل" for Launch in ae-sharjah-garage-ar, "5 días
+  // hábiles" in mx-guadalajara-taqueria-es, "10営業日" / "3営業日" in jp-osaka-izakaya-ja). Numbers <= 10 slip past the
+  // invented-number check, so they are checked here against the day tokens and the numbers they gave.
+  const dayRe = /(\d+)\s*(?:-\s*\d+\s*)?(working days?|business days?|days?|din|divas|dias|días|d[ií]as h[áa]biles|hari( kerja)?|jours?( ouvrables| ouvrés)?|werktage?n?|arbeitstage?n?|tage?n?|営業日|日間|يوم|أيام|ngày|วัน|araw|দিন|দিনের|நாட்கள்|రోజులు|ದಿನ|ദിവസ|ਦਿਨ|दिन|દિવસ)/gi;
+  const okDays = new Set([TOKENS.LAUNCH_DAYS, TOKENS.BUSINESS_DAYS, TOKENS.LAUNCH_PREVIEW_DAYS, TOKENS.REFUND_DAYS, ctx.tokens?.ORDER_DAYS]
+    .filter(Boolean).map(String));
+  for (const d of toAscii(`${ctx.userText || ""} ${ctx.convText || ""}`).match(/\d+/g) || []) okDays.add(d);
+  const wrongDays = [...toAscii(fillTokens(text, ctx.tokens || {})).matchAll(dayRe)].map((m) => m[1]).filter((n) => !okDays.has(n));
+  if (wrongDays.length) issues.push(`a day count that is not in the offer (${[...new Set(wrongDays)].join(", ")}) - use {LAUNCH_DAYS} / {BUSINESS_DAYS} / {LAUNCH_PREVIEW_DAYS} working days after we have everything`);
   // Internal words from the STATE must not reach the person ("aapke liye ek special price unlock kiya hai").
   if (/\bunlock|\bpushback|\btoken\b|\bmemory card\b|\bladder\b/i.test(text)) issues.push(`${SOFT}an internal word (unlock / pushback / token / memory card / ladder) - say it the way a person would`);
   // "bhai" / "ben" / "sir" / "madam" assume a gender or relation: only after they use it themselves (GJ card, eval student).
@@ -925,6 +941,8 @@ export async function reply(p) {
   // the model call, so the first reply needs no second pass (live re-test 2026-12-02 hit the 70 s cap with it).
   let code = !card.country && !card.city && !orderFacts(p.order) ? (countryCode(null, String(p.userText || "").slice(0, 300)) || "IN") : codeOf(card);
   let price = priceFor(code);
+  // The rupee check needs to know a foreign customer even when only the city (or this message) named the place.
+  if (india === undefined && code !== "IN") india = false;
   // The "about AED 1,100" hint is said once per chat.
   const localGiven = /(\babout |≈ ?)[A-Z]{3} [\d,]+/.test((p.history || []).filter((m) => m.role !== "user").map((m) => m.text).join(" "));
   const of = orderFacts(p.order);
@@ -1001,6 +1019,8 @@ export async function reply(p) {
     .test([...(p.history || []).filter((m) => m.role === "user").map((m) => m.text), p.userText].join(" "));
   const ctxFor = (out) => ({ userText: p.userText, userScript, card, india, historyText, tokens, sitaraSaid, specialAllowed: specialAllowed(out), hasOrder: !!of,
     previewSent: !!p.previewSent, userFem, code, currency: price.currency,
+    // The conversation only (no knowledge text): what the day-count check accepts besides the day tokens.
+    convText: `${(p.history || []).map((m) => m.text).join(" ")} ${of?.text || ""} ${p.event || ""}`,
     quoteAmounts: p.order?.state === "quote" ? new Set(Object.values(of?.tokens || {}).flatMap((v) => (toAscii(v).match(/\d+/g) || []).map(Number))) : null });
 
   let messages = build(card, calc);

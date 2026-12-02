@@ -436,3 +436,26 @@ describe("reply() set-up runs without errors (no model call)", () => {
     }
   });
 });
+
+describe("eval 71ae627 fixes: place from the city or a native script, day counts", () => {
+  it("prices by the city when the card has no country, and India for a native-script place", () => {
+    expect(brain.codeOf({ city: "New York" })).toBe("US");
+    expect(brain.codeOf({ city: "Quezon City" })).toBe("PH");
+    expect(brain.codeOf({ city: "Houston" })).toBe("US");
+    expect(brain.codeOf({ country: "ভারত", city: "কলকাতা" })).toBe("IN");
+    expect(brain.codeOf({ country: "পশ্চিমবঙ্গ" })).toBe("IN");
+    expect(brain.codeOf({ city: "Surat" })).toBe("IN");
+    expect(brain.codeOf({})).toBe("IN");
+  });
+
+  it("flags a day count that is not in the offer, in several languages", () => {
+    const base = { intents: ["timeline"], actions: [], asks_for: null, spoken: "" };
+    const ctx = { userText: "how long?", userScript: "latin", card: {}, india: false, historyText: "", tokens: {}, sitaraSaid: "", specialAllowed: false };
+    const bad = (t: string, c = ctx) => brain.check({ ...base, bubbles: [t] }, c).some((i: string) => i.includes("day count that is not in the offer"));
+    expect(bad("نجهز الموقع بالكامل خلال 5 أيام عمل بعد استلام كل التفاصيل.", { ...ctx, userScript: "arabic" })).toBe(true);
+    expect(bad("La página estaría lista en 5 días hábiles después de tener tu información.")).toBe(true);
+    expect(bad("必要な素材が揃ってから、通常10営業日ほどで完成します。", { ...ctx, userScript: "other" })).toBe(true);
+    expect(bad("Launch is ready in 2 working days and Business in 7 working days after we have everything.")).toBe(false);
+    expect(bad("You said 14 days works for you, fine.", { ...ctx, userText: "can it be done in 14 days?" })).toBe(false);
+  });
+});
