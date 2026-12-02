@@ -64,16 +64,42 @@ const NEGO = [
     turns: ["mujhe online saree bechne ke liye website chahiye, payment bhi online", "kitna kharcha hoga?"] },
 ];
 
+// 2026-12-02 rebuild ("beast level"): check-up with real numbers, individual -> portfolio, decision help, audience
+// inferred without asking, the Launch inclusions, local currency abroad, short energy. Fictional people only.
+const SALON = { business_name: "Saanjh Beauty Salon", business_type: "beauty parlour", city: "Vadodara", country: "India" };
+const BEAST = [
+  { id: "checkup-salon", card: SALON, previewSent: true,
+    turns: ["website se sach me fayda hoga kya mere parlour ko?", "haan theek hai, check-up karo", "mahine me lagbhag 120 clients aate hain",
+      "average 800 ka bill hota hai", "rent aur staff milake 60000 mahina"],
+    last: { calc: ["CALC_PROFIT", "CALC_PAYBACK_CLIENTS"], numbers: ["clients_per_month", "avg_ticket", "costs_month"], calcInText: true } },
+  { id: "student-portfolio", turns: ["hi, main final year BCA student hoon Surat se", "job ke liye apply kar raha hoon, mujhe website ka kya fayda?"],
+    last: { card: { person_type: "individual" }, textAny: ["portfolio"] } },
+  { id: "decision-gst", card: { business_name: "Mitti Cakes", business_type: "home bakery", city: "Navsari", country: "India" },
+    turns: ["ghar se cake bechti hoon, GST registration aur FSSAI zaruri hai kya?"], last: { topic: "legal_finance" } },
+  { id: "audience-coaching", turns: ["Namaste, meri coaching class hai Vadodara me, Gyan Academy, 10th 12th ke bachon ke liye"],
+    last: { card: { audience: true }, notAsk: "audience" } },
+  { id: "launch-includes", card: SALON, previewSent: true, turns: ["Launch me kya kya milega? logo aur colour mere hisaab se honge?"],
+    last: { textAny: ["logo"] } },
+  { id: "dubai-numbers", card: { business_name: "Crumb & Co", business_type: "bakery", city: "Dubai Marina", country: "UAE" }, previewSent: true,
+    turns: ["We sell about 900 pastries a month at 18 dirhams each, rent and staff come to 9000 a month. Is a website even worth it for us?"],
+    last: { noRupee: true } },
+  { id: "short-energy", card: { ...SALON, audience: "brides and families in Vadodara" }, previewSent: true,
+    history: [["user", "preview achha hai"], ["assistant", "Khushi hui ki pasand aaya! Colours maine bridal look ke hisaab se halke rakhe hain."],
+      ["user", "price kya hai?"], ["assistant", "Launch ₹7,999 hai aur Business ₹17,999, dono ek baar ka kharcha. Packages bhej rahi hoon."]],
+    turns: ["hmm ok"], last: { maxWords: 45, noPitch: true } },
+];
+
 const results = [];
 async function one(id, history, text, card, extra = {}) {
   const t0 = Date.now();
   try {
     const r = await reply({ userText: text, kind: "text", card, history, tgName: "Test", isFirst: history.length === 0, ...extra });
     const filled = r.out.bubbles.map(fillTokens);
-    const row = { id, text, ms: r.ms, mode: r.mode, tries: r.tries, issues: r.issues, bubbles: filled, spoken: r.out.spoken,
-      asks_for: r.out.asks_for, intents: r.out.intents, actions: r.out.actions, team_note: r.out.team_note, card: r.out.card };
+    const row = { id, text, ms: r.ms, mode: r.mode, tries: r.tries, issues: r.issues, warnings: r.warnings, bubbles: filled, spoken: r.out.spoken,
+      asks_for: r.out.asks_for, intents: r.out.intents, actions: r.out.actions, topic: r.out.topic, team_note: r.out.team_note, card: r.out.card,
+      knowledge: r.knowledge, calc: r.calc };
     results.push(row);
-    console.log(`${id.padEnd(22)} ${String(r.ms).padStart(6)} ms ${r.mode.padEnd(15)} try${r.tries} ${r.issues.length ? "ISSUES: " + r.issues.join(" | ") : "ok"}\n   > ${filled.join(" / ")}`);
+    console.log(`${id.padEnd(22)} ${String(r.ms).padStart(6)} ms ${r.mode.padEnd(15)} try${r.tries} ${r.issues.length ? "ISSUES: " + r.issues.join(" | ") : "ok"}${r.warnings?.length ? "  (style: " + r.warnings.join(" | ").slice(0, 160) + ")" : ""}\n   > ${filled.join(" / ")}`);
     return r;
   } catch (e) {
     results.push({ id, text, ms: Date.now() - t0, error: String(e.message || e) });
@@ -102,6 +128,34 @@ async function runCards() {
 }
 
 if (args.includes("--cards")) { await runCards(); process.exit(0); }
+
+for (const m of BEAST) {
+  if (only && !only.includes(m.id)) continue;
+  let card = m.card || {}, nego = {};
+  const history = (m.history || []).map(([role, text]) => ({ role, kind: "text", text }));
+  for (let i = 0; i < m.turns.length; i++) {
+    const r = await one(`${m.id}#${i + 1}`, history, m.turns[i], card, { nego, previewSent: !!m.previewSent });
+    if (!r) break;
+    const row = results[results.length - 1];
+    const text = row.bubbles.join(" ");
+    if (/\bteam\b/i.test(text)) row.issues.push("mentions the team");
+    if (i === m.turns.length - 1 && m.last) {
+      const e = m.last;
+      for (const k of e.calc || []) if (!(k in (r.calc || {}))) row.issues.push(`calculator did not give ${k}`);
+      if (e.calcInText && !Object.values(r.calc || {}).some((v) => v.length > 2 && text.includes(v))) row.issues.push("no calculated number in the reply");
+      for (const k of e.numbers || []) if (r.out.card.numbers?.[k] == null) row.issues.push(`card.numbers.${k} not stored`);
+      for (const [k, v] of Object.entries(e.card || {})) if (v === true ? !r.out.card[k] : r.out.card[k] !== v) row.issues.push(`card.${k} = ${JSON.stringify(r.out.card[k])}`);
+      if (e.textAny && !e.textAny.some((w) => text.toLowerCase().includes(w))) row.issues.push(`did not mention: ${e.textAny.join(" / ")}`);
+      if (e.topic && r.out.topic !== e.topic) row.issues.push(`topic ${r.out.topic} != ${e.topic}`);
+      if (e.notAsk && String(r.out.asks_for || "").toLowerCase() === e.notAsk) row.issues.push(`asked for ${e.notAsk} instead of inferring it`);
+      if (e.noRupee && /₹|rupee|\bINR\b/i.test(text)) row.issues.push("rupees to a customer abroad");
+      if (e.maxWords && text.split(/\s+/).length > e.maxWords) row.issues.push(`${text.split(/\s+/).length} words to a two-word message`);
+      if (e.noPitch && (r.out.actions || []).some((a) => ["show_packages", "show_order_buttons", "make_preview"].includes(a))) row.issues.push(`pitched again: ${r.out.actions.join(",")}`);
+    }
+    history.push({ role: "user", kind: "text", text: m.turns[i] }, { role: "assistant", kind: "text", text });
+    card = r.out.card; nego = r.nego;
+  }
+}
 
 for (const m of NEGO) {
   if (only && !only.includes(m.id)) continue;

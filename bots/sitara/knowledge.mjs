@@ -1,0 +1,301 @@
+// Sitara's knowledge: reads bots/sitara/knowledge/ and picks, per reply, only what fits this person and this message,
+// so the prompt stays inside the model's budget.
+//   sales-sop.md            selling style (its "core" section goes into every reply)
+//   decisions.md            decision areas (legal / money papers, digital dukaan, content, operations, marketing,
+//                           support, payments): one "## " section per area; only the area in play is injected
+//   audience-inference.md   how to infer a business's customers ("## " sections per trade); used until card.audience is set
+//   calc-spec.md            read by code only (calc.mjs weights), never injected
+//   countries/<ISO2>.json   one card per country (IN.json, AE.json ...); countries/_default.json for the rest
+//   countries/in-states/*.json  one card per Indian state (file stem, "code", "name", "aliases", "cities" are matched)
+// Every file may be missing: the loader then uses the built-in default below. Files are re-read when they change on disk.
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { join, dirname, basename } from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const DIR = join(dirname(fileURLToPath(import.meta.url)), "knowledge");
+// Read per call so tests (and a second knowledge set) can point elsewhere without a restart.
+const kdir = () => process.env.SITARA_KNOWLEDGE_DIR || DIR;
+// About 2,000 tokens of English text (4 chars a token): the rest of the prompt is ~7k tokens of a 16k window.
+export const BUDGET_CHARS = Number(process.env.SITARA_KNOWLEDGE_CHARS || 8000);
+
+// ---------- cached reads (a file written by another session is picked up on its next change) ----------
+const cache = new Map();
+function readCached(path, parse = (s) => s) {
+  let st;
+  try { st = statSync(path); } catch { cache.delete(path); return null; }
+  const hit = cache.get(path);
+  if (hit && hit.mtimeMs === st.mtimeMs && hit.size === st.size) return hit.value;
+  let value = null;
+  try { value = parse(readFileSync(path, "utf8")); } catch { value = null; }
+  cache.set(path, { mtimeMs: st.mtimeMs, size: st.size, value });
+  return value;
+}
+const readJson = (path) => readCached(path, (s) => JSON.parse(s.replace(/^﻿/, "")));
+const listDir = (dir) => { try { return readdirSync(dir).filter((f) => !f.startsWith(".")); } catch { return []; } };
+
+/** Markdown -> [{ title, body }] split on "## " headings (text before the first heading is the "intro" section). */
+export function sections(md) {
+  if (!md) return [];
+  const out = [];
+  let cur = { title: "intro", body: [] };
+  for (const line of String(md).split(/\r?\n/)) {
+    const h = line.match(/^#{2,3}\s+(.*)$/);
+    if (h && line.startsWith("## ")) { if (cur.body.join("").trim()) out.push({ ...cur, body: cur.body.join("\n").trim() }); cur = { title: h[1].trim(), body: [] }; }
+    else cur.body.push(line);
+  }
+  if (cur.body.join("").trim()) out.push({ ...cur, body: cur.body.join("\n").trim() });
+  return out;
+}
+
+/** Cut text to `max` chars at a line (or sentence) boundary. */
+export function clip(text, max) {
+  const s = String(text || "").trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  const at = Math.max(cut.lastIndexOf("\n"), cut.lastIndexOf(". "));
+  return (at > max * 0.5 ? cut.slice(0, at + 1) : cut).trim() + " …";
+}
+
+/** A JSON card as compact "key: value" lines (nested objects one level deep; long arrays shortened). */
+export function cardText(obj, skip = /^(sources?|links?|urls?|evidence|_.*|last_reviewed|reviewed|version)$/i) {
+  if (!obj || typeof obj !== "object") return "";
+  const val = (v) => Array.isArray(v) ? v.slice(0, 8).map((x) => (typeof x === "object" ? Object.values(x).join(" - ") : x)).join("; ")
+    : v && typeof v === "object" ? Object.entries(v).filter(([k]) => !skip.test(k)).map(([k, x]) => `${k}: ${typeof x === "object" ? JSON.stringify(x) : x}`).join("; ")
+      : String(v);
+  return Object.entries(obj).filter(([k, v]) => !skip.test(k) && v !== null && v !== "" && !(Array.isArray(v) && !v.length))
+    .map(([k, v]) => `${k.replace(/_/g, " ")}: ${val(v)}`).join("\n");
+}
+
+// ---------- countries ----------
+// Names, cities and codes people (and the model) write for a country -> ISO2. Country cards may add "name"/"aliases".
+const COUNTRY_NAMES = {
+  IN: ["india", "bharat", "hindustan", "भारत", "ભારત", "ind"],
+  AE: ["uae", "u.a.e", "united arab emirates", "emirates", "dubai", "abu dhabi", "sharjah", "ajman", "دبي", "الإمارات"],
+  US: ["usa", "u.s.a", "us", "united states", "america", "united states of america"],
+  GB: ["uk", "u.k", "united kingdom", "england", "britain", "great britain", "scotland", "wales", "london"],
+  CA: ["canada", "toronto", "vancouver"], AU: ["australia", "sydney", "melbourne"], NZ: ["new zealand", "auckland"],
+  NP: ["nepal", "kathmandu"], BD: ["bangladesh", "dhaka", "বাংলাদেশ"], LK: ["sri lanka", "colombo"], PK: ["pakistan", "karachi", "lahore"],
+  SA: ["saudi arabia", "ksa", "saudi", "riyadh", "jeddah", "السعودية"], QA: ["qatar", "doha"], OM: ["oman", "muscat"],
+  KW: ["kuwait"], BH: ["bahrain"], SG: ["singapore"], MY: ["malaysia", "kuala lumpur"], ID: ["indonesia", "jakarta", "bali"],
+  PH: ["philippines", "manila"], TH: ["thailand", "bangkok"], VN: ["vietnam", "viet nam"], JP: ["japan", "tokyo"],
+  KE: ["kenya", "nairobi"], NG: ["nigeria", "lagos"], ZA: ["south africa", "johannesburg", "cape town"], EG: ["egypt", "cairo"],
+  DE: ["germany", "deutschland", "berlin"], FR: ["france", "paris"], ES: ["spain", "españa", "madrid"], IT: ["italy", "italia"],
+  NL: ["netherlands", "holland", "amsterdam"], IE: ["ireland", "dublin"], BR: ["brazil", "brasil", "são paulo", "sao paulo"],
+  MX: ["mexico", "méxico"], AR: ["argentina"], CO: ["colombia"], PT: ["portugal", "lisbon"], TR: ["turkey", "türkiye", "istanbul"],
+};
+// Currency per country when its card does not say (code fills calc amounts in this currency).
+const CURRENCY = { IN: "INR", AE: "AED", US: "USD", GB: "GBP", CA: "CAD", AU: "AUD", NZ: "NZD", NP: "NPR", BD: "BDT", LK: "LKR",
+  PK: "PKR", SA: "SAR", QA: "QAR", OM: "OMR", KW: "KWD", BH: "BHD", SG: "SGD", MY: "MYR", ID: "IDR", PH: "PHP", TH: "THB",
+  VN: "VND", JP: "JPY", KE: "KES", NG: "NGN", ZA: "ZAR", EG: "EGP", DE: "EUR", FR: "EUR", ES: "EUR", IT: "EUR", NL: "EUR",
+  IE: "EUR", PT: "EUR", BR: "BRL", MX: "MXN", AR: "ARS", CO: "COP", TR: "TRY" };
+
+// Indian states / UTs and big cities -> state code (also lets isIndia() accept "Gujarat" as a country the model wrote).
+const IN_STATES = {
+  GJ: ["gujarat", "gujrat", "ગુજરાત", "surat", "vadodara", "baroda", "ahmedabad", "rajkot", "navsari", "bharuch", "valsad", "vapi", "anand", "bhavnagar", "jamnagar", "gandhinagar", "junagadh", "mehsana", "nadiad", "morbi"],
+  MH: ["maharashtra", "महाराष्ट्र", "mumbai", "pune", "nagpur", "nashik", "thane", "aurangabad", "kolhapur", "navi mumbai"],
+  RJ: ["rajasthan", "jaipur", "udaipur", "jodhpur", "kota", "ajmer"], MP: ["madhya pradesh", "indore", "bhopal", "gwalior", "jabalpur"],
+  DL: ["delhi", "new delhi", "दिल्ली", "ncr"], UP: ["uttar pradesh", "lucknow", "kanpur", "noida", "ghaziabad", "agra", "varanasi", "prayagraj", "meerut"],
+  KA: ["karnataka", "bengaluru", "bangalore", "mysuru", "mysore", "mangaluru", "hubli"], TN: ["tamil nadu", "தமிழ்நாடு", "chennai", "coimbatore", "madurai", "trichy", "salem"],
+  KL: ["kerala", "kochi", "cochin", "thiruvananthapuram", "trivandrum", "kozhikode", "thrissur"], TG: ["telangana", "hyderabad", "warangal"],
+  AP: ["andhra pradesh", "visakhapatnam", "vizag", "vijayawada", "guntur", "tirupati"], WB: ["west bengal", "kolkata", "calcutta", "howrah", "siliguri"],
+  PB: ["punjab", "ludhiana", "amritsar", "jalandhar", "mohali"], HR: ["haryana", "gurugram", "gurgaon", "faridabad", "panipat"],
+  BR: ["bihar", "patna", "gaya"], OD: ["odisha", "orissa", "bhubaneswar", "cuttack"], AS: ["assam", "guwahati"], JH: ["jharkhand", "ranchi", "jamshedpur"],
+  CG: ["chhattisgarh", "raipur", "bilaspur"], UK: ["uttarakhand", "dehradun", "haridwar", "rishikesh"], HP: ["himachal", "himachal pradesh", "shimla"],
+  GA: ["goa", "panaji", "margao"], JK: ["jammu", "kashmir", "srinagar"], CH: ["chandigarh"],
+};
+const norm = (s) => String(s || "").toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N} .'-]+/gu, " ").replace(/\s+/g, " ").trim();
+const hasWord = (hay, w) => new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}])`, "u").test(hay);
+
+/** Cards on disk: { ISO2: card } plus each card's own name / aliases. */
+function countryCards() {
+  const dir = join(kdir(), "countries");
+  const cards = {};
+  for (const f of listDir(dir)) {
+    if (!f.endsWith(".json")) continue;
+    const code = basename(f, ".json");
+    const c = readJson(join(dir, f));
+    if (c) cards[code === "_default" ? "_default" : code.toUpperCase()] = c;
+  }
+  return cards;
+}
+
+/** "Dubai", "UAE", "ae", "India", "Gujarat" -> ISO2 (null when unknown). */
+export function countryCode(country, city) {
+  const s = norm(country);
+  const cards = countryCards();
+  if (/^[a-z]{2}$/.test(s) && (CURRENCY[s.toUpperCase()] || cards[s.toUpperCase()])) return s.toUpperCase();
+  for (const hay of [s, norm(city)].filter(Boolean)) {
+    for (const [code, c] of Object.entries(cards)) {
+      const names = [c.name, c.country, ...(c.aliases || [])].filter(Boolean).map(norm);
+      if (code !== "_default" && names.some((n) => n && (hay === n || hasWord(hay, n)))) return code;
+    }
+    for (const [code, names] of Object.entries(COUNTRY_NAMES)) if (names.some((n) => hay === n || (n.length > 3 && hasWord(hay, n)))) return code;
+    if (Object.values(IN_STATES).some((names) => names.some((n) => hay === n || (n.length > 3 && hasWord(hay, n))))) return "IN";
+  }
+  return null;
+}
+
+/** Currency code for a card: the country card's own "currency" wins, then the built-in table, then INR for India/unknown. */
+export function currencyOf(card = {}) {
+  const code = countryCode(card.country, card.city);
+  const c = code ? countryCards()[code] : null;
+  const fromCard = typeof c?.currency === "string" ? c.currency : c?.currency?.code;
+  if (fromCard && /^[A-Z]{3}$/.test(fromCard)) return fromCard;
+  return code ? CURRENCY[code] || "USD" : "INR";
+}
+
+/** True when the place names an Indian state or city (the model has stored "Gujarat" as a country). */
+export const isIndianPlace = (s) => {
+  const h = norm(s);
+  return !!h && Object.values(IN_STATES).some((names) => names.some((n) => h === n || (n.length > 3 && hasWord(h, n))));
+};
+
+/** State card for an Indian card: matched on state, then city, then area. */
+export function stateCard(card = {}) {
+  const dir = join(kdir(), "countries", "in-states");
+  const files = listDir(dir).filter((f) => f.endsWith(".json"));
+  const hays = [card.state, card.city, card.area].map(norm).filter(Boolean);
+  if (!hays.length) return null;
+  let code = null;
+  for (const h of hays) {
+    code = Object.entries(IN_STATES).find(([, names]) => names.some((n) => h === n || (n.length > 3 && hasWord(h, n))))?.[0];
+    if (code) break;
+  }
+  for (const f of files) {
+    const c = readJson(join(dir, f));
+    if (!c) continue;
+    const stem = norm(basename(f, ".json")).replace(/[-_]/g, " ");
+    const names = [stem, c.code, c.name, c.state, ...(c.aliases || []), ...(c.cities || c.major_cities || [])].filter(Boolean).map((x) => norm(typeof x === "object" ? x.name : x));
+    if ((code && names.some((n) => n === code.toLowerCase())) || hays.some((h) => names.some((n) => n && (h === n || (n.length > 3 && hasWord(h, n)))))) {
+      return { file: `countries/in-states/${f}`, card: c };
+    }
+  }
+  return null;
+}
+
+// Built-in default place card while countries/_default.json does not exist (no facts, only how to behave).
+const DEFAULT_PLACE = "No research card for this place yet. Do not assume local habits, prices, laws or platforms; ask nothing about it either. Use only what they told you, keep advice general and honest, and never quote a local price or legal rule.";
+
+// ---------- decision areas ----------
+// Keywords per area, matched on the person's message and on section headings of decisions.md (any language seen so far).
+export const AREAS = {
+  legal_finance: /\b(gst|registration|register|regist|licen[cs]e|udyam|msme|shop ?act|gumasta|fssai|trade ?mark|pan card|company|llp|proprietor|partnership|legal|documents?|kaagaz|kagaz|kagzat|papers?|invoice|bill book|tax|itr|compliance|loan|mudra|bank account|current account|ca\b|accountant)|जीएसटी|रजिस्ट्रेशन|लाइसेंस|कागज|ટેક્સ|જીએસટી|ગુમાસ્તા|લાઇસન્સ|રજિસ્ટ્રેશન/i,
+  digital_dukaan: /\b(online|dukaan|dukan|amazon|flipkart|meesho|marketplace|google business|google (maps|listing|profile)|gbp|whatsapp business|instagram shop|swiggy|zomato|justdial|indiamart|etsy|shopify|digital)\b|ऑनलाइन|दुकान|ઓનલાઇન|દુકાન/i,
+  content: /\b(photos?|pictures?|content|description|caption|logo|reels?|videos?|menu|price ?list|catalog(ue)?|product details|copy)\b|फोटो|ફોટો/i,
+  operations: /\b(delivery|deliver|courier|shipping|ship|packaging|packing|returns?|cod|cash on delivery|shiprocket|delhivery|inventory|stock|staff|dispatch)\b|डिलीवरी|पैकिंग|ડિલિવરી|પેકિંગ/i,
+  marketing: /\b(marketing|ads?|advertis\w*|promot\w*|instagram|facebook|meta ads|google ads|seo|reviews?|followers|leads?|pamphlet|banner|grahak|customers? (kaise|kahan|laaye|badhaye)|more customers|offers?)\b|मार्केटिंग|ग्राहक|માર્કેટિંગ|ગ્રાહક/i,
+  support: /\b(support|customer care|complaints?|follow ?up|reply to (customers|reviews)|helpline|after sales)\b|शिकायत|ફરિયાદ/i,
+  payments: /\b(upi|payment gateway|razorpay|paytm|phonepe|gpay|qr code|card payment|stripe|paypal|online payment|cash ?free)\b|पेमेंट|પેમેન્ટ/i,
+};
+// Heading words that map a decisions.md section to an area when the heading does not name the area id itself.
+const AREA_HEADINGS = {
+  legal_finance: /legal|financ|money|paper|document|registration|tax|compliance/i,
+  digital_dukaan: /digital|dukaan|online presence|marketplace|channel|google business/i,
+  content: /content|photo|catalog|product/i,
+  operations: /operation|delivery|packag|return|logistic|fulfil/i,
+  marketing: /marketing|promotion|growth|ads/i,
+  support: /support|service|complaint/i,
+  payments: /payment|trust/i,
+};
+
+/** Decision areas in play: from this message first, then the area the conversation was last in (card.decision_area). */
+export function areasFor(userText, card = {}) {
+  const hits = Object.entries(AREAS).filter(([, re]) => re.test(String(userText || ""))).map(([a]) => a);
+  if (!hits.length && card.decision_area && AREAS[card.decision_area]) hits.push(card.decision_area);
+  return hits.slice(0, 2);
+}
+
+function pickSections(md, re, max) {
+  const secs = sections(md).filter((s) => re.test(s.title));
+  return secs.length ? clip(secs.map((s) => `${s.title}\n${s.body}`).join("\n\n"), max) : "";
+}
+
+// ---------- the per-reply block ----------
+/**
+ * Knowledge for one reply: { text, sources, chars }. `card` is the memory card before this reply, `userText` this
+ * message. Shares of the budget: SOP core 25 %, place (country + state) 35 %, decision area 25 %, audience 15 %;
+ * a share a part does not use is left for the others.
+ */
+export function knowledgeFor(card = {}, { userText = "", budget = BUDGET_CHARS } = {}) {
+  const parts = [];
+  const sources = [];
+  let left = budget;
+  const add = (title, body, max, src) => {
+    const t = clip(body, Math.min(max, left));
+    if (!t) return;
+    parts.push(`${title}\n${t}`);
+    left -= t.length + title.length + 2;
+    if (src) sources.push(src);
+  };
+
+  // 1. Selling style: the SOP's core section (or its opening) in every reply.
+  const sop = readCached(join(kdir(), "sales-sop.md"));
+  if (sop) {
+    const core = pickSections(sop, /core|always|principle|golden|rules|in short|summary/i, budget * 0.25) || clip(sop, budget * 0.25);
+    add("SELLING STYLE (SiteBlitz SOP, follow it)", core, budget * 0.25, "sales-sop.md");
+  }
+
+  // 2. The place: country card (+ Indian state card).
+  const code = countryCode(card.country, card.city);
+  const cards = countryCards();
+  const cc = code ? cards[code] : null;
+  if (cc) add(`PLACE: ${cc.name || code} (research on how owners there decide and buy; tendencies, not facts about this person)`, cardText(cc), budget * 0.2, `countries/${code}.json`);
+  else if (card.country || card.city) {
+    if (cards._default) add("PLACE (no card for this country yet: general guidance)", cardText(cards._default), budget * 0.2, "countries/_default.json");
+    else add("PLACE", DEFAULT_PLACE, 400, null);
+  }
+  if (code === "IN" || (!code && isIndianPlace(card.state || card.city))) {
+    const st = stateCard(card);
+    if (st) add(`STATE: ${st.card.name || st.card.state || basename(st.file, ".json")} (tendencies, not facts about this person)`, cardText(st.card), budget * 0.15, st.file);
+  }
+
+  // 3. The decision area in play.
+  const areas = areasFor(userText, card);
+  const decisions = readCached(join(kdir(), "decisions.md"));
+  if (decisions && areas.length) {
+    const secs = sections(decisions).filter((s) => areas.some((a) => s.title.toLowerCase().includes(a.replace("_", " ")) || s.title.toLowerCase().includes(a) || AREA_HEADINGS[a].test(s.title)));
+    if (secs.length) add(`DECISION GUIDE (${areas.join(", ")}): use it for THEIR case; numbers in it may be quoted as written`, secs.map((s) => `${s.title}\n${s.body}`).join("\n\n"), budget * 0.25, "decisions.md");
+  }
+
+  // 4. Audience inference, only while the card has no audience yet.
+  if (!card.audience) {
+    const aud = readCached(join(kdir(), "audience-inference.md"));
+    if (aud) {
+      const words = norm(`${card.business_type || ""} ${(card.services || []).join(" ")}`).split(" ").filter((w) => w.length > 3);
+      const secs = sections(aud);
+      const trade = secs.filter((s) => words.some((w) => s.title.toLowerCase().includes(w)));
+      const general = secs.filter((s) => /intro|how|general|rule|method/i.test(s.title)).slice(0, 1);
+      const body = [...general, ...trade].map((s) => `${s.title}\n${s.body}`).join("\n\n");
+      if (body) add("AUDIENCE INFERENCE (infer their customers yourself; ask at most once)", body, budget * 0.15, "audience-inference.md");
+    }
+  }
+
+  const text = parts.join("\n\n");
+  return { text, sources, chars: text.length, areas, country: code };
+}
+
+/** Marketing split weights from calc-spec.md, when it has a line like "split: Google 40, Instagram 30, WhatsApp 30". */
+export function calcWeights() {
+  const spec = readCached(join(kdir(), "calc-spec.md"));
+  if (!spec) return null;
+  const m = spec.match(/split[^:\n]*:\s*([^\n]+)/i);
+  if (!m) return null;
+  const w = {};
+  for (const part of m[1].split(/[,;]/)) {
+    const p = part.match(/([\p{L} ]+?)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*%?/u);
+    if (p) w[p[1].trim()] = Number(p[2]);
+  }
+  return Object.keys(w).length ? w : null;
+}
+
+export const knowledgeReady = () => existsSync(kdir());
+
+/** Local design taste for the preview (fields of the place cards about design / density / colours), or "". */
+export function designHint(card = {}) {
+  const code = countryCode(card.country, card.city) || (card.city || card.country ? null : "IN");
+  const pick = (c) => c && Object.entries(c).filter(([k]) => /design|density|taste|visual|colou?r|preview|layout/i.test(k))
+    .map(([k, v]) => `${k.replace(/_/g, " ")}: ${typeof v === "object" ? JSON.stringify(v) : v}`).join("\n");
+  const parts = [pick(code ? countryCards()[code] : null)];
+  if (code === "IN") parts.push(pick(stateCard(card)?.card));
+  return clip(parts.filter(Boolean).join("\n"), 900);
+}

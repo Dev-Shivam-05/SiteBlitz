@@ -257,8 +257,11 @@ function cardLines(person) {
   const who = [u.first_name, u.last_name].filter(Boolean).join(" ") + (u.username ? ` @${u.username}` : "");
   const rows = [
     ["Who", who], ["Name", c.name], ["Business", c.business_name], ["Type", c.business_type],
-    ["Where", [...new Set([c.area, c.city, c.country].filter(Boolean).join(", ").split(/,\s*/))].join(", ")], ["Services", (c.services || []).join(", ")],
-    ["Wants", c.wants], ["Worry", c.worry], ["Stage", c.stage], ["Phone", person.phone],
+    ["Where", [...new Set([c.area, c.city, c.state, c.country].filter(Boolean).join(", ").split(/,\s*/))].join(", ")], ["Services", (c.services || []).join(", ")],
+    ["Person", c.person_type === "individual" ? `individual${c.role ? `, ${c.role}` : ""}` : null], ["Audience", c.audience],
+    ["Wants", c.wants], ["Worry", c.worry], ["Stage", c.stage],
+    ["Numbers", c.numbers && Object.keys(c.numbers).length ? Object.entries(c.numbers).map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`).join(", ") : null],
+    ["Check-up", c.checkup && c.checkup !== "none" ? c.checkup : null], ["Phone", person.phone],
   ];
   return rows.filter(([, v]) => v).map(([k, v]) => `<b>${k}:</b> ${esc(v)}`).join("\n");
 }
@@ -327,7 +330,8 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
     return;
   }
   const out = res.out;
-  log("reply", chatId, { ms: res.ms, mode: res.mode, tries: res.tries, intents: out.intents, actions: out.actions, interest: out.card?.interest, nego: res.nego, warn: res.warnings?.length ? res.warnings : undefined });
+  log("reply", chatId, { ms: res.ms, mode: res.mode, tries: res.tries, intents: out.intents, actions: out.actions, topic: out.topic, interest: out.card?.interest, nego: res.nego,
+    knowledge: res.knowledge?.sources?.length ? res.knowledge.sources : undefined, calc: res.calc && Object.keys(res.calc).length ? Object.keys(res.calc) : undefined, warn: res.warnings?.length ? res.warnings : undefined });
   const card = { ...out.card, lang_key: key === "en" && person.card?.lang_key ? person.card.lang_key : key, voice: out.voice };
   store.setCard(chatId, card);
   const before = store.nego(chatId);

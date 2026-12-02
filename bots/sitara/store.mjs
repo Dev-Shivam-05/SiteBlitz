@@ -3,6 +3,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+import { mergeNumbers } from "./calc.mjs";
 
 export function openStore(file) {
   mkdirSync(dirname(file), { recursive: true });
@@ -130,4 +131,30 @@ export function openStore(file) {
       );
     },
   };
+}
+
+// ---------- the memory card ----------
+// Fields the code owns (never written by the model): language key and voice (sitara.mjs), whether the audience question
+// was asked (asked at most once), the decision area last discussed (knowledge.mjs picks its guide from it).
+export const CODE_FIELDS = ["lang_key", "voice", "audience_asked", "decision_area"];
+const isFilled = (v) => v !== null && v !== undefined && v !== "" && !(Array.isArray(v) && v.length === 0)
+  && !(typeof v === "object" && !Array.isArray(v) && !Object.keys(v).length);
+
+/**
+ * The card only grows: a null from the model never erases what the person said earlier. Business figures merge per
+ * figure (a new valid number wins), channels and facts merge as lists, code-owned fields are kept.
+ */
+export function mergeCard(old = {}, next = {}, fields = []) {
+  const merged = { ...(old || {}) };
+  for (const f of fields) {
+    const v = next?.[f];
+    if (f === "numbers") {
+      const n = mergeNumbers(old?.numbers, v);
+      if (Object.keys(n).length) merged.numbers = n;
+    } else if (f === "channels" && Array.isArray(v)) {
+      merged.channels = [...new Set([...(old?.channels || []), ...v].map((x) => String(x).trim()).filter(Boolean))].slice(-8);
+    } else if (isFilled(v)) merged[f] = v;
+  }
+  if (Array.isArray(merged.facts)) merged.facts = [...new Set(merged.facts.map((x) => String(x).trim()).filter(Boolean))].slice(-12);
+  return merged;
 }
