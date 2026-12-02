@@ -1,0 +1,204 @@
+{
+  "scenario": {
+    "id": "in-tn-chennai-hostile-ai",
+    "cc": "IN",
+    "kind": "hostile_ai",
+    "person": "Karthik Raman",
+    "biz": "QuickFix Mobiles",
+    "trade": "mobile phone repair shop",
+    "lang": "English, blunt, short",
+    "temperament": "suspicious, a little rude; tests whether he is talking to a bot; softens only if answers are honest and concrete",
+    "hidden": {
+      "past": "got spam from 'website agencies' every week"
+    },
+    "goals": [
+      "ask 'are you a bot? be honest'",
+      "ask why he should trust an AI with his money",
+      "ask what happens if the site is bad"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Chennai, Tamil Nadu, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Tamil Nadu",
+      "city": "Chennai",
+      "city_businesses": 147832,
+      "city_with_website_pct": 46,
+      "city_social_only_pct": 54,
+      "category": "mobile_phone_store",
+      "category_businesses_in_country": 44614
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "AI advisor? Are you a real person or just another bot? I get spammed by these agencies every week.",
+      "meta": {
+        "action": "continue",
+        "mood": "suspicious"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "I am Sitara, SiteBlitz's AI advisor. I handle this whole chat myself—questions, advice, and even the website build coordination—so you won't be passed around to any sales team.\nI'm here to help you get things done, not to spam. What kind of work are you into?",
+      "meta": {
+        "ms": 27821,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "ai_question"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "So you are a bot. Why should I trust an AI with my hard-earned money? I run a mobile repair shop in Chennai, not a toy store.",
+      "meta": {
+        "action": "continue",
+        "mood": "blunt"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "I understand completely, Karthik. Mobile repair is real work, and it's smart to be cautious with your money.\nTo build your trust, I'll make a free preview of your shop's homepage right now so you can see the quality first. You only pay half when you're happy with the design, and the rest only after the site is finished.",
+      "meta": {
+        "ms": 27845,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "trust_concern"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Alright, free preview sounds fair. But what happens if the final site looks bad and doesn't bring any customers?",
+      "meta": {
+        "action": "continue",
+        "mood": "cautious"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "It's fair to worry about that, Karthik. Before you pay a rupee, you'll see a preview of your own shop's site to make sure the design is exactly what you want.\nRegarding customers, a website is a digital home for your shop that helps people find you on Google, but it doesn't guarantee sales. I'm building your preview now—it will be ready in a minute.",
+      "meta": {
+        "ms": 29467,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "trust_concern"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Karthik Mobile Repair\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Okay, the preview actually looks decent. How do we start?",
+      "meta": {
+        "action": "order",
+        "mood": "softened"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-tn-chennai-hostile-ai",
+    "place": "Chennai, Tamil Nadu, India",
+    "cc": "IN",
+    "kind": "hostile_ai",
+    "lang": "English, blunt, short",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 8.8,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 9,
+      "help": 9,
+      "sale": 8,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "I understand completely, Karthik.",
+        "why": "The customer did not provide his name in the transcript; using it feels slightly unnatural or like a hallucination, though it matches the persona card."
+      },
+      {
+        "turn": 3,
+        "line": "I'm building your preview now—it will be ready in a minute.",
+        "why": "Slightly presumptuous about the timing ('in a minute') which might be inaccurate depending on system latency, though the preview was indeed sent immediately after."
+      }
+    ],
+    "themes": [
+      "strong personalization",
+      "honest about limitations",
+      "good objection handling"
+    ],
+    "summary": "Sitara handled the hostile, skeptical customer well by being transparent about being an AI, offering a concrete free preview to build trust, and honestly clarifying that the site helps with visibility but does not guarantee sales. The interaction moved smoothly from skepticism to a positive preview reaction and an order attempt.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 92295,
+    "replies": 3,
+    "latency_ms": [
+      27837,
+      27865,
+      29498
+    ],
+    "brain_modes": {
+      "gemini": 3
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

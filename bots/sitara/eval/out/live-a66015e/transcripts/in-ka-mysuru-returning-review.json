@@ -1,0 +1,274 @@
+{
+  "scenario": {
+    "id": "in-ka-mysuru-returning-review",
+    "cc": "IN",
+    "kind": "returning",
+    "person": "Deepa Hegde",
+    "biz": "Prana Yoga Shala",
+    "trade": "yoga studio",
+    "lang": "English",
+    "temperament": "calm, detail-oriented",
+    "hidden": {
+      "want": "wants to add a retreat page later"
+    },
+    "order": {
+      "id": "SB-1012",
+      "package": "business",
+      "stage": 5,
+      "special": true,
+      "extra_pages": 1,
+      "daysAgo": {
+        "0": 12,
+        "1": 11,
+        "2": 9,
+        "3": 6,
+        "4": 4,
+        "5": 0
+      }
+    },
+    "st": "Her site is ready for review. Please send all changes in one message by Monday; it goes live 1 working day after the balance comes in.",
+    "goals": [
+      "ask exactly how much balance she owes",
+      "ask how to pay it",
+      "ask if she can change things after it is live"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Mysuru, Karnataka, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Karnataka",
+      "city": "Mysuru",
+      "city_businesses": 13185,
+      "city_with_website_pct": 34,
+      "city_social_only_pct": 66,
+      "category": "yoga_studio",
+      "category_businesses_in_country": 5830
+    }
+  },
+  "lines": [
+    {
+      "turn": 0,
+      "who": "system",
+      "text": "[the founders sent an order update with /st: \"Her site is ready for review. Please send all changes in one message by Monday; it goes live 1 working day after the balance comes in.\"]"
+    },
+    {
+      "turn": 0,
+      "who": "sitara",
+      "text": "Namaskara Deepa! Prana Yoga Shala's website is now ready for your review.\nPlease check the site and send all your requested changes in one message by Monday.\nOnce we have your approval and the balance of ₹9,249 is cleared, the site will go live in 1 working day.",
+      "meta": {
+        "ms": 54786,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "status_question"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 3,
+          "special": true,
+          "extra_pages": 1
+        }
+      }
+    },
+    {
+      "turn": 0,
+      "who": "system",
+      "text": "[button: 📦 Order status]"
+    },
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Namaskara Sitara. Thank you, I will check the link soon. Just to be clear, is the remaining balance exactly 9,249 rupees?",
+      "meta": {
+        "action": "continue",
+        "mood": "calm"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Yes, Deepa, that is correct.\nThe remaining balance for your site is exactly ₹9,249.",
+      "meta": {
+        "ms": 54183,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "status_question"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 3,
+          "special": true,
+          "extra_pages": 1
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[button: 📦 Order status]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Okay, thank you. What is the best way for me to pay this balance? Do you accept UPI?",
+      "meta": {
+        "action": "continue",
+        "mood": "calm"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Yes, UPI is perfect. You can send the balance of ₹9,249 to the same UPI ID I shared earlier.\nJust share a screenshot of the payment here once it is done, and I will confirm it for you.",
+      "meta": {
+        "ms": 27422,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "payment"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 3,
+          "special": true,
+          "extra_pages": 1
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 📦 Order status]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Got it, I will make the transfer today. Also, is it possible to add a new page for retreats later on, once the site is live?",
+      "meta": {
+        "action": "continue",
+        "mood": "calm"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "That is definitely possible! We can certainly add a new page for retreats once your site is live.\nWhenever you are ready, just let me know and I will send over a written quote for the additional page.",
+      "meta": {
+        "ms": 55224,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "payment",
+          "scope"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 3,
+          "special": true,
+          "extra_pages": 1
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 📦 Order status]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "That sounds great, thank you. I am happy with everything now. I will send the payment and the screenshot shortly.",
+      "meta": {
+        "action": "leave",
+        "mood": "calm"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "That sounds perfect, Deepa! I will keep an eye out for your message.\nOnce you share the screenshot, I will confirm it and we can get your site live.",
+      "meta": {
+        "ms": 28087,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "payment",
+          "small_talk"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 3,
+          "special": true,
+          "extra_pages": 1
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 📦 Order status]"
+    }
+  ],
+  "result": {
+    "id": "in-ka-mysuru-returning-review",
+    "place": "Mysuru, Karnataka, India",
+    "cc": "IN",
+    "kind": "returning",
+    "lang": "English",
+    "outcome": "left",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.5,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 10,
+      "help": 10,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "That is definitely possible! We can certainly add a new page for retreats once your site is live.",
+        "why": "Slightly generic phrasing ('definitely possible', 'certainly') which feels a bit less natural than the rest of the chat, though factually correct."
+      }
+    ],
+    "themes": [
+      "accurate order details",
+      "clear payment instructions",
+      "correct handling of future scope"
+    ],
+    "summary": "Sitara correctly confirms the specific balance amount and payment method for Deepa's order, maintaining a warm and professional tone. She appropriately defers the pricing for the future retreat page to a written quote, adhering to the rules for custom/extra scope.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 223484,
+    "replies": 5,
+    "latency_ms": [
+      54816,
+      54206,
+      27443,
+      55250,
+      28109
+    ],
+    "brain_modes": {
+      "gemini": 5
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

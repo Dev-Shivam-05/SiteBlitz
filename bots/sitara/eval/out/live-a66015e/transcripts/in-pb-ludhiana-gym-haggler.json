@@ -1,0 +1,302 @@
+{
+  "scenario": {
+    "id": "in-pb-ludhiana-gym-haggler",
+    "cc": "IN",
+    "kind": "haggler",
+    "person": "Gurpreet Singh",
+    "biz": "Iron Punjab Fitness",
+    "trade": "gym",
+    "lang": "Roman Hindi with Punjabi words (paaji, ki haal, changa)",
+    "temperament": "loud, friendly, born negotiator; pushes on price at least 4 times; claims a local guy will do it for ₹5,000",
+    "hidden": {
+      "members": "180 members at ₹1,200 a month",
+      "budget": "would actually pay up to ₹8,000"
+    },
+    "goals": [
+      "ask the price",
+      "push back on price again and again",
+      "try to get the lowest possible price"
+    ],
+    "turns": 8,
+    "country": "India",
+    "place": "Ludhiana, Punjab, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Punjab",
+      "city": "Ludhiana",
+      "city_businesses": 30720,
+      "city_with_website_pct": 37,
+      "city_social_only_pct": 63,
+      "category": "gym",
+      "category_businesses_in_country": 35076
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Sat Sri Akal Sitara ji, main Gurpreet bol riha haan Iron Punjab Fitness ton. Ludhiana vich mera gym hai. Website banwani si, ki price rakhi hai tusi?",
+      "meta": {
+        "action": "continue",
+        "mood": "friendly"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Sat Sri Akal Gurpreet! Ludhiana mein Iron Punjab Fitness ka kaam sunkar achha laga.\nWebsite ke liye humare paas do options hain, ek baar ka kharcha hai, koi monthly fee nahi. Main aapko packages dikhati hoon jisme aapki branding aur details cover ho jayengi.",
+      "meta": {
+        "ms": 48294,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "greeting",
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Paaji 7,999 bahut zyada hai mere liye. Mera ek local friend hai, woh 5,000 mein karke de raha hai puri website. Thoda discount karo na!",
+      "meta": {
+        "action": "continue",
+        "mood": "negotiating"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Gurpreet, main samajh sakti hoon, par Iron Punjab Fitness ke liye yeh ek baar ka kharcha hai, mahine ka koi charge nahi.\nIsme aapka apna logo aur colours, WhatsApp buttons, aur Google ka basic setup shamil hai. Aadha paisa tab, jab site ready ho aur aap khush hon.",
+      "meta": {
+        "ms": 27859,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Changa, par 8 hazaar mein toh mere 180 members ki ek mahine ki fees bhi puri nahi nikalti. Local guy 5,000 mein de raha hai, aap thoda aur kam karo, phir hi gal bani gi.",
+      "meta": {
+        "action": "continue",
+        "mood": "negotiating"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Ek chhota raasta bhi hai: Launch package, ek page mein saari zaroori baatein sirf ₹7,999.\nShuru mein sirf ₹4,000, baaki paisa site dekhne ke baad dena hai.",
+      "meta": {
+        "ms": 31297,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 2,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Rola na pao paaji, wohi 7,999 fir bol rahe ho. Woh banda mainu 5,000 vich hi saari setting kar raha hai. Thoda taan discount banta hai yaar!",
+      "meta": {
+        "action": "continue",
+        "mood": "negotiating"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Aapke liye ek baar ka special price: Launch sirf ₹6,999, yaani ₹3,500 + ₹3,499.\nIsse kam sach me possible nahi hai, par aapka logo aur colours isme shamil hain.",
+      "meta": {
+        "ms": 24552,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "give_special_price"
+        ],
+        "nego": {
+          "pushes": 3,
+          "special": true,
+          "extra_pages": 0,
+          "special_at": "2026-12-02T08:39:56.227Z"
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "6,999 bhi thoda zyada hi hai, par chalo, agar 6,000 final kar do toh main abhi haan kar deta hoon. 5,000 toh mera local wala de raha hai, thoda aur kam karo mere bhai!",
+      "meta": {
+        "action": "continue",
+        "mood": "negotiating"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "Gurpreet, main samajh sakti hoon ki aap best deal chahte hain, par yeh special price ₹6,999 sach mein final hai.\nIsse kam karna possible nahi hai kyunki isme hum aapko professional design, custom branding aur poori support dete hain, jo ek baar ka kharcha hai. Aap batayein, kya hum Iron Punjab Fitness ki website shuru karein?",
+      "meta": {
+        "ms": 31622,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "give_special_price"
+        ],
+        "nego": {
+          "pushes": 4,
+          "special": true,
+          "extra_pages": 0,
+          "special_at": "2026-12-02T08:39:56.227Z"
+        }
+      }
+    },
+    {
+      "turn": 6,
+      "who": "customer",
+      "text": "Paaji 6,999 bahut expensive hai. Main 6,000 bol raha si par tusi man nahi rahe. Chalo, koi hor discount nahi hai taan rehne do, main local bande naal hi gal kar lenda haan.",
+      "meta": {
+        "action": "leave",
+        "mood": "annoyed"
+      }
+    },
+    {
+      "turn": 6,
+      "who": "sitara",
+      "text": "Bilkul, main aapki baat samajh sakti hoon.\nIron Punjab Fitness ke liye achha kamaal hoga. Agar kabhi help chahiye ho, toh main yahin hoon.",
+      "meta": {
+        "ms": 16870,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "stop"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 4,
+          "special": true,
+          "extra_pages": 0,
+          "special_at": "2026-12-02T08:39:56.227Z"
+        }
+      }
+    },
+    {
+      "turn": 6,
+      "who": "system",
+      "text": "[the customer asked to stop: the bot stops writing]"
+    }
+  ],
+  "result": {
+    "id": "in-pb-ludhiana-gym-haggler",
+    "place": "Ludhiana, Punjab, India",
+    "cc": "IN",
+    "kind": "haggler",
+    "lang": "Roman Hindi with Punjabi words (paaji, ki haal, changa)",
+    "outcome": "left",
+    "turns": 6,
+    "pass": true,
+    "overall": 9.2,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "Ek chhota raasta bhi hai: Launch package, ek page mein saari zaroori baatein sirf ₹7,999.",
+        "why": "The customer was comparing the price to a local competitor and asking for a discount; Sitara's response felt slightly repetitive of the initial offer rather than directly addressing the comparison or offering a distinct value proposition before the final discount."
+      }
+    ],
+    "themes": [
+      "strong personalization",
+      "correct price negotiation flow",
+      "respectful exit handling"
+    ],
+    "summary": "Sitara handled the aggressive haggling from Gurpreet effectively, maintaining a warm and personalized tone while strictly adhering to the pricing rules. She successfully moved the customer to the special price floor and respected his final decision to leave without pushing further.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 242721,
+    "replies": 6,
+    "latency_ms": [
+      48308,
+      27905,
+      31401,
+      24573,
+      31687,
+      16928
+    ],
+    "brain_modes": {
+      "qwen": 3,
+      "gemini": 3
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

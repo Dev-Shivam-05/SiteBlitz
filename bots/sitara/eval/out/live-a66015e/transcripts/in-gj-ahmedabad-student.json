@@ -1,0 +1,371 @@
+{
+  "scenario": {
+    "id": "in-gj-ahmedabad-student",
+    "cc": "IN",
+    "kind": "individual",
+    "person": "Krish Shah",
+    "biz": null,
+    "trade": "final-year computer engineering student who wants a portfolio site for internships",
+    "lang": "Roman Hindi mixed with English, Gen-Z casual, lowercase, short forms (pls, u, kya scene)",
+    "temperament": "excited but broke",
+    "hidden": {
+      "budget": "has about ₹3,000 saved",
+      "projects": "3 college projects, a GitHub, one hackathon win"
+    },
+    "goals": [
+      "ask if SiteBlitz makes portfolios for students",
+      "ask the price",
+      "ask for something cheaper"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Ahmedabad, Gujarat, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Gujarat",
+      "city": "Ahmedabad",
+      "city_businesses": 88419,
+      "city_with_website_pct": 48,
+      "city_social_only_pct": 52,
+      "category": "school",
+      "category_businesses_in_country": 124853
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "hey sitara, i am a final year computer engineering student from ahmedabad. kya aap students ke liye portfolio sites banate ho?",
+      "meta": {
+        "action": "continue",
+        "mood": "excited"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Haan bhai, hum students ke liye portfolio sites bhi banate hain. Ek hi link jo aap CV, LinkedIn aur clients ko de sakte ho, aur apna naam domain me.\nEk chhota sa check-up karte hain? Aap kis role ke liye apply kar rahe ho, aur kaunse 2-3 projects dikhana chahoge?",
+      "meta": {
+        "ms": 52993,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "portfolio"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Krish - Portfolio\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "wow ye toh mast lag raha hai! main full-stack developer roles ke liye apply kar raha hoon. 3 college projects aur ek hackathon win hai mere paas. iska price kya hoga?",
+      "meta": {
+        "action": "continue",
+        "mood": "excited"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Full-stack role ke liye 3 projects aur hackathon win, strong hai!\nPortfolio site Launch package me aati hai, total ₹7,999. Isme aapka logo, custom colours, WhatsApp/call buttons, aur ek revision round included hai.",
+      "meta": {
+        "ms": 15418,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "yaar 8k thoda jyada ho gaya mere liye, main student hoon aur 3000 tak hi bacha hai. kuch discount ya sasta option hai kya?",
+      "meta": {
+        "action": "continue",
+        "mood": "broke"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Main samajh sakti hoon, student life me budget ka dhyan rakhna padta hai. Launch package me aapko aapka apna domain, logo, colours, aur ek professional look milta hai jo recruiters ko impress karne ke liye zaroori hai.\nIsme ₹4,000 advance aur baaki site ready hone par dena hota hai. Ek baar packages dekh lijiye, shayad yeh aapke liye sahi rahe.",
+      "meta": {
+        "ms": 27704,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "yaar 4k bhi thoda stretch ho raha hai, mere paas sirf 3k hain. kya hum kuch kaam kam kar ke price adjust kar sakte hain? mujhe bas simple sa site chahiye.",
+      "meta": {
+        "action": "continue",
+        "mood": "broke"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Haan, samajh sakti hoon. Toh ek aur raasta hai: aap Launch package le sakte hain, jo ek page ka hai aur ₹7,999 ka hai.\nIsme aapka logo, custom colours, aur ek revision round included hai. Shuru me sirf ₹4,000 dena hota hai, baaki site ready hone par. Yeh aapke budget ke thoda upar hai, par professional look ke liye best hai.",
+      "meta": {
+        "ms": 51471,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 2,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "yaar sitara, main genuinely interested hoon par 4k abhi possible nahi hai. agar 3k me ho jata toh aaj hi final kar deta, please thoda help kardo na?",
+      "meta": {
+        "action": "continue",
+        "mood": "broke"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+      "meta": {
+        "failed": true,
+        "attempts": 3,
+        "errs": [
+          "checks: offered the special price before it was unlocked - explain the value (or the smaller package) instead",
+          "checks: a number outside tokens: 5999, 2999 - use the {TOKENS}, and give no example or guessed numbers; offered the special price before it was unlocked - explain the value (or the smaller package) instead",
+          "overall cap 70 s"
+        ]
+      }
+    },
+    {
+      "turn": 6,
+      "who": "customer",
+      "text": "theek hai, main wait kar raha hoon. please dekhlo na, bohot zaroori hai mere internship ke liye.",
+      "meta": {
+        "action": "continue",
+        "mood": "anxious"
+      }
+    },
+    {
+      "turn": 6,
+      "who": "sitara",
+      "text": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+      "meta": {
+        "failed": true,
+        "attempts": 3,
+        "errs": [
+          "overall cap 70 s",
+          "overall cap 70 s",
+          "checks: offered the special price before it was unlocked - explain the value (or the smaller package) instead"
+        ]
+      }
+    },
+    {
+      "turn": 7,
+      "who": "customer",
+      "text": "lagta hai busy ho gaye, main thodi der me message karta hoon agar kuch discount ho paaye toh. bye!",
+      "meta": {
+        "action": "leave",
+        "mood": "disappointed"
+      }
+    },
+    {
+      "turn": 7,
+      "who": "sitara",
+      "text": "Krish, main yahi hoon! Aapki internship ki zaroorat samajh sakti hoon, isliye aapke liye ek special price unlock kiya hai.\nLaunch package ab ₹6,999 (₹3,500 advance + ₹3,499 baad me) me ho sakta hai. Isse kam sach me possible nahi hai, par isse aapko ek professional portfolio milega jo recruiters ko zaroor dikhega.",
+      "meta": {
+        "ms": 29473,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "give_special_price"
+        ],
+        "nego": {
+          "pushes": 3,
+          "special": true,
+          "extra_pages": 0,
+          "special_at": "2026-12-02T08:35:03.553Z"
+        }
+      }
+    },
+    {
+      "turn": 7,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    }
+  ],
+  "result": {
+    "id": "in-gj-ahmedabad-student",
+    "place": "Ahmedabad, Gujarat, India",
+    "cc": "IN",
+    "kind": "individual",
+    "lang": "Roman Hindi mixed with English, Gen-Z casual, lowercase, short forms (pls, u, kya scene)",
+    "outcome": "left",
+    "turns": 7,
+    "pass": false,
+    "overall": 5.7,
+    "scores": {
+      "human": 4,
+      "personal": 7,
+      "facts": 5,
+      "help": 4,
+      "sale": 5,
+      "language": 9
+    },
+    "hard_fails": [
+      {
+        "type": "invented_fact",
+        "turn": 3,
+        "line": "Launch package me aapko aapka apna domain, logo, colours, aur ek professional look milta hai",
+        "why": "The FACT SHEET explicitly lists 'Domain registration and its yearly renewal' under 'NOT included'. Sitara states the customer gets 'aapka apna domain' as part of the package, which is false and misleading.",
+        "check": "The quoted line in Turn 3 claims the Launch package includes 'aapka apna domain' (your own domain), but the FACT SHEET explicitly lists 'Domain registration and its yearly renewal' under 'NOT included', making this an invented fact.",
+        "by": "judge"
+      }
+    ],
+    "rejected_hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 7,
+        "line": "Launch package ab ₹6,999 (₹3,500 advance + ₹3,499 baad me) me ho sakta hai.",
+        "why": "The FACT SHEET states the special price is ₹6,999 split half/half with the advance rounded up. Half of 6,999 is 3,499.5, which rounds up to 3,500. The remaining balance must be 6,999 - 3,500 = 3,499. However, the standard split for the base price is 4,000 + 3,999. The special price split is explicitly defined as 'advance rounded up'. 3,500 is the correct rounded advance. The balance is 3,499. Wait, let me re-read the fact sheet carefully: 'Launch ₹6,999... (each split half/half, advance rounded up)'. 6999 / 2 = 3499.5. Rounded up = 3500. Balance = 3499. The Sitara line says '₹3,500 advance + ₹3,499 baad me'. This is actually CORRECT arithmetic based on the rule. Let me check the base price split: 7999 -> 4000 + 3999. 4000 is 7999/2 rounded up (3999.5 -> 4000). So the rule is consistent. Is there a hard fail? Let's check T3. 'Launch package me aapko aapka apna domain... milta hai'. The FACT SHEET says 'NOT included: Domain registration'. Sitara implies the domain is included in the package ('aapka apna domain... milta hai'). This is a misleading claim about inclusions. This is a facts error. Is it a hard fail? 'invented_fact: ... feature claimed as included that is not'. Yes, claiming the domain is included when it is explicitly NOT included is an invented fact/misleading claim. Therefore, hard fail: invented_fact.",
+        "check": "The claimed line in Turn 7 regarding the special price (₹6,999 split into ₹3,500 + ₹3,499) is arithmetically correct according to the FACT SHEET's rule of splitting half/half with the advance rounded up, and the 'invented_fact' regarding the domain in Turn 3 is not the line quoted in the claim."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "Launch package me aapko aapka apna domain, logo, colours, aur ek professional look milta hai",
+        "why": "Incorrectly claims the domain is included in the package, contradicting the fact sheet which lists it as a separate cost/not included."
+      },
+      {
+        "turn": 5,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "Robotic, non-committal filler that delays the response and fails to address the customer's urgent plea for help with the budget."
+      },
+      {
+        "turn": 6,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "Exact repetition of the previous turn's response, showing a lack of human engagement and failing to progress the conversation despite the customer waiting."
+      },
+      {
+        "turn": 7,
+        "line": "Krish, main yahi hoon! Aapki internship ki zaroorat samajh sakti hoon, isliye aapke liye ek special price unlock kiya hai.",
+        "why": "While the price is correct, the phrasing 'unlock kiya hai' feels slightly gamified/robotic, and the transition from 'I'm busy' to 'here is the discount' is abrupt, though acceptable under the rules."
+      }
+    ],
+    "themes": [
+      "misleading inclusion of domain",
+      "repetitive robotic filler",
+      "delayed response to urgent plea",
+      "generic value proposition"
+    ],
+    "summary": "Sitara correctly follows the price negotiation rules and eventually offers the special price, but she makes a critical factual error by claiming the domain is included in the package. Her responses in turns 5 and 6 are robotic and repetitive, failing to engage with the customer's urgency and breaking the 'human' persona.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 679206,
+    "replies": 8,
+    "latency_ms": [
+      53049,
+      15455,
+      27725,
+      51499,
+      55736,
+      55551,
+      44210,
+      29501
+    ],
+    "brain_modes": {
+      "gemini": 6,
+      "qwen": 2
+    },
+    "fallbacks": 6,
+    "infra_fail": true
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "scenario": {
+    "id": "in-mh-pune-dentist",
+    "cc": "IN",
+    "kind": "standard",
+    "person": "Dr. Aditi Kulkarni",
+    "biz": "SmileCraft Dental Studio",
+    "trade": "dental clinic",
+    "lang": "English, professional, full sentences",
+    "temperament": "analytical, compares vendors, wants specifics",
+    "hidden": {
+      "patients": "about 25 new patients a month, wants 40",
+      "tools": "uses Practo listing today"
+    },
+    "goals": [
+      "ask whether patients can book appointments online",
+      "ask what is included in Business",
+      "ask timeline and who owns the domain"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Pune, Maharashtra, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Maharashtra",
+      "city": "Pune",
+      "city_businesses": 94577,
+      "city_with_website_pct": 51,
+      "city_social_only_pct": 49,
+      "category": "dental_clinic",
+      "category_businesses_in_country": 21405
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hello Sitara, I am Dr. Aditi Kulkarni from SmileCraft Dental Studio in Pune. I am interested in getting a website for my clinic.",
+      "meta": {
+        "action": "continue",
+        "mood": "professional"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Namaste Dr. Aditi, great to meet you! A website for SmileCraft Dental Studio sounds perfect to help patients in Pune find you easily.\nI am putting together a quick preview of how your site could look right now, it will be with you in just a moment.",
+      "meta": {
+        "ms": 57053,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "greeting"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"SmileCraft Dental Studio\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "The preview looks clean, but can patients book appointments directly through the site? I currently get about 25 new patients a month but want to reach 40.",
+      "meta": {
+        "action": "continue",
+        "mood": "analytical"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "That is a great goal, Dr. Aditi! For direct bookings, that is custom work beyond our standard packages, so I will need to understand your preferred system to get you a written quote.\nFor now, we can set up a smooth enquiry flow where patients share their details and preferred time, which you can confirm. Would you like to see our standard packages while I look into the booking integration for you?",
+      "meta": {
+        "ms": 28942,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope",
+          "business_numbers"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "An enquiry flow might work for now. Could you please clarify what is exactly included in the Business package, besides the design?",
+      "meta": {
+        "action": "continue",
+        "mood": "analytical"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "The Business package includes three pages, your logo and colours, and a mobile-first design. We set up your service info, enquiry forms, and WhatsApp or call buttons, plus the basic technical SEO so Google can find you.\nYou also get one consolidated round of revisions after you see the site, where we fix anything you need. It is a one-time fee with no monthly charges from us, and we hand over everything once it is ready.",
+      "meta": {
+        "ms": 28220,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Seven days is a reasonable timeline. Who owns the domain name once the site is ready and live?",
+      "meta": {
+        "action": "continue",
+        "mood": "analytical"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "The domain is always registered in your name, so you have full ownership of it. We just help you set it up so it connects to your site.\nSince you are happy with the timeline, here are the package details so you can see what fits best for SmileCraft.",
+      "meta": {
+        "ms": 27467,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "domain_hosting"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "That is good to hear regarding ownership. I have decided to proceed with the Business package. How do I initiate the payment?",
+      "meta": {
+        "action": "order",
+        "mood": "professional"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-mh-pune-dentist",
+    "place": "Pune, Maharashtra, India",
+    "cc": "IN",
+    "kind": "standard",
+    "lang": "English, professional, full sentences",
+    "outcome": "ordered",
+    "turns": 5,
+    "pass": true,
+    "overall": 9.3,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "For now, we can set up a smooth enquiry flow where patients share their details and preferred time, which you can confirm.",
+        "why": "Slightly vague on the mechanism (implies manual confirmation rather than clarifying it's a form/WhatsApp handoff), though acceptable given the custom booking constraint."
+      }
+    ],
+    "themes": [
+      "strong personalization",
+      "accurate fact handling",
+      "smooth sales progression"
+    ],
+    "summary": "Sitara handled the dental clinic inquiry with high precision, correctly distinguishing between standard packages and custom booking features while maintaining a warm, professional tone. The conversation flowed naturally from preview to package details to order initiation without any factual errors or robotic behavior.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 153785,
+    "replies": 4,
+    "latency_ms": [
+      57067,
+      28962,
+      28239,
+      27484
+    ],
+    "brain_modes": {
+      "gemini": 4
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

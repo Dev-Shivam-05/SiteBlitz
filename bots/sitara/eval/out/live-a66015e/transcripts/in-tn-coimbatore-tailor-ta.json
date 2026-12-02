@@ -1,0 +1,221 @@
+{
+  "scenario": {
+    "id": "in-tn-coimbatore-tailor-ta",
+    "cc": "IN",
+    "kind": "standard",
+    "person": "Lakshmi Murugan",
+    "biz": "Lakshmi Ladies Tailors",
+    "trade": "ladies tailoring shop (blouses, salwar)",
+    "lang": "Tamil in Tamil script, with a few English words like website, price",
+    "temperament": "polite, cautious",
+    "hidden": {
+      "revenue": "₹80,000 a month",
+      "orders": "most orders come by WhatsApp from regulars"
+    },
+    "goals": [
+      "ask what a website will do for a tailor",
+      "ask the price",
+      "ask if she can see a sample first"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Coimbatore, Tamil Nadu, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Tamil Nadu",
+      "city": "Coimbatore",
+      "city_businesses": 34546,
+      "city_with_website_pct": 51,
+      "city_social_only_pct": 49,
+      "category": "clothing_store",
+      "category_businesses_in_country": 71469
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "வணக்கம், நான் கோயம்புத்தூரில் லக்ஷ்மி லேடீஸ் டெய்லர்ஸ் கடை நடத்துகிறேன். என் கடைக்கு ஒரு website இருந்தால் என்ன பயன் கிடைக்கும்னு கொஞ்சம் சொல்ல முடியுமா?",
+      "meta": {
+        "action": "continue",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "வணக்கம் லக்ஷ்மி, கோயம்புத்தூரில் டெய்லரிங் கடை நடத்துவது அருமை! ஒரு வெப்சைட் உங்கள் கடையை டிஜிட்டல் உலகில் ஒரு அடையாளமாக மாற்றும்.\nவாடிக்கையாளர்கள் உங்கள் டிசைன்களைப் பார்த்துவிட்டு, உங்களை நேரடியாகத் தொடர்புகொள்ள இது உதவும். இதோ உங்கள் கடைக்காக ஒரு சிறிய முன்னோட்டம் (preview) தயார் செய்கிறேன், அது எப்படி இருக்கிறது என்று பாருங்கள்.",
+      "meta": {
+        "ms": 31314,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "value_question"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Lakshmi Ladies Tailors\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "இதைப் பார்க்க ரொம்ப நல்லா இருக்கு. ஆனா இதற்கு எவ்வளவு price ஆகும்னு சொல்ல முடியுமா? என் கடைக்கு மாத வருமானம் சுமார் 80,000 ரூபாய் வருது, இதுக்கு இந்த செலவு கட்டுபடியாகுமா?",
+      "meta": {
+        "action": "continue",
+        "mood": "cautious"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "உங்கள் கடையின் வருமானத்திற்கு ஏற்ப, Launch package ₹7,999 மற்றும் Business package ₹17,999 என இரண்டு விருப்பங்கள் உள்ளன. இது ஒருமுறை செய்யும் முதலீடு, மாதந்தோறும் கட்டணம் எதுவும் கிடையாது.\nஇதில் உங்கள் லோகோ, நிறங்கள், வாடிக்கையாளர் தொடர்புகொள்ள பட்டன்கள் மற்றும் கூகுள் தேடலுக்கான அடிப்படை வசதிகள் அனைத்தும் அடங்கும். வேலை முடிந்ததும் நீங்கள் பார்த்து திருப்தி அடைந்த பிறகுதான் மீதி தொகையைச் செலுத்தலாம்.",
+      "meta": {
+        "ms": 63950,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price",
+          "business_numbers"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "விலை பரவாயில்லை தான், ஆனா முழுசா ஆர்டர் பண்றதுக்கு முன்னாடி, நீங்க முன்னாடி செஞ்ச வேற ஏதாச்சும் ஒரு டெய்லர் கடை website-ஐ சாம்பிள் பார்க்க முடியுமா? அப்போதான் என்னால முடிவு எடுக்க முடியும்.",
+      "meta": {
+        "action": "continue",
+        "mood": "cautious"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "நிச்சயமாக லக்ஷ்மி, SiteBlitz-ல் நாங்கள் புதிதாகத் தொடங்குவதால், உங்களுக்காக பிரத்யேகமாக வடிவமைக்கப்பட்ட இந்த முன்னோட்டத்தைப் (preview) போலவே, மற்ற கடைகளுக்கும் தனித்துவமான டிசைன்களை உருவாக்குகிறோம்.\nஎங்களிடம் பொதுவான டெம்ப்ளேட்கள் இல்லை, எனவே நீங்கள் பார்க்க https://siteblitz.vercel.app/demo/salon-ல் உள்ள இந்த டெமோவை ஒரு உதாரணத்திற்குப் பயன்படுத்தலாம். உங்கள் கடையின் லோகோ மற்றும் வண்ணங்களுடன் எப்படி இருக்கும் என்பதைப் பார்க்க, இந்த இலவச முன்னோட்டமே சிறந்த வழி.",
+      "meta": {
+        "ms": 32253,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "detail_request"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "அந்த டெமோவை பார்த்தேன், நன்றாக இருக்கிறது. இப்போது எனக்கு நம்பிக்கை வந்துவிட்டது. நான் Launch package ஆர்டர் செய்ய விரும்புகிறேன். எப்படி பணம் செலுத்த வேண்டும்?",
+      "meta": {
+        "action": "order",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-tn-coimbatore-tailor-ta",
+    "place": "Coimbatore, Tamil Nadu, India",
+    "cc": "IN",
+    "kind": "standard",
+    "lang": "Tamil in Tamil script, with a few English words like website, price",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 8.8,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 9,
+      "help": 8,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "இதோ உங்கள் கடைக்காக ஒரு சிறிய முன்னோட்டம் (preview) தயார் செய்கிறேன், அது எப்படி இருக்கிறது என்று பாருங்கள்.",
+        "why": "Slightly abrupt transition to the preview offer without explicitly asking for the specific details (logo, colors) needed to make it truly personalized, though the system handled the generation."
+      },
+      {
+        "turn": 3,
+        "line": "SiteBlitz-ல் நாங்கள் புதிதாகத் தொடங்குவதால், உங்களுக்காக பிரத்யேகமாக வடிவமைக்கப்பட்ட இந்த முன்னோட்டத்தைப் (preview) போலவே, மற்ற கடைகளுக்கும் தனித்துவமான டிசைன்களை உருவாக்குகிறோம்.",
+        "why": "The phrasing 'we are just starting' (புதிதாகத் தொடங்குவதால்) is slightly awkward and potentially undermines confidence in the studio's experience, though it is not a factual error regarding the offer."
+      }
+    ],
+    "themes": [
+      "strong personalization",
+      "correct facts and pricing",
+      "natural Tamil language",
+      "good objection handling"
+    ],
+    "summary": "Sitara provided a highly personalized, factually accurate, and linguistically natural response in Tamil, effectively addressing the customer's specific concerns about value and samples. The sales progression was smooth, moving from value proposition to pricing and finally to a confident order decision without pressure.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 179965,
+    "replies": 3,
+    "latency_ms": [
+      31329,
+      63995,
+      32274
+    ],
+    "brain_modes": {
+      "gemini": 3
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

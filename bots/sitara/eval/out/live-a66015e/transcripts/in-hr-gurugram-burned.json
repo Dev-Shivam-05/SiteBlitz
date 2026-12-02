@@ -1,0 +1,212 @@
+{
+  "scenario": {
+    "id": "in-hr-gurugram-burned",
+    "cc": "IN",
+    "kind": "burned",
+    "person": "Pooja Malhotra",
+    "biz": "Nest & Nook Interiors",
+    "trade": "interior design studio",
+    "lang": "Roman Hindi with English, angry at first",
+    "temperament": "angry: a previous agency took ₹15,000 and vanished; needs proof of safety, calms down with concrete protection",
+    "hidden": {
+      "projects": "40 finished homes, great photos"
+    },
+    "goals": [
+      "vent about the last agency",
+      "ask how she can trust SiteBlitz",
+      "ask how payment works"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Gurugram, Haryana, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Haryana",
+      "city": "Gurugram",
+      "city_businesses": 51101,
+      "city_with_website_pct": 58,
+      "city_social_only_pct": 41,
+      "category": "interior_design",
+      "category_businesses_in_country": 22112
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Namaste. Mera ek interior design studio hai Gurugram mein. Last agency ko 15 hazaar diye the aur woh bhag gaye. Main kaise bharosa karun tum par?",
+      "meta": {
+        "action": "continue",
+        "mood": "angry"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Pehle jo hua, woh sunkar bahut bura laga. Aise mein doubt hona bilkul swabhavik hai.\nBharose ke liye, main aapko aapke studio ka ek free preview abhi bana kar dikhati hoon. Iske baad, hum kaam shuru karne se pehle sab kuch likhit mein tay karenge, aur aap aadha payment tabhi dena jab aap site ka design dekh lein.\nAapka studio kis tarah ke projects par kaam karta hai, residential ya commercial?",
+      "meta": {
+        "ms": 59322,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "trust_concern"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Hum primarily residential projects karte hain, 40 finished homes hain mere paas aur unki great photos bhi hain. Yeh batao payment ka kya system hai?",
+      "meta": {
+        "action": "continue",
+        "mood": "calm"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "40 projects ka portfolio toh bahut hi badhiya hai, Pooja! Residential kaam ke liye aapki photos hi sabse bada trust factor hain.\nPayment ka system simple hai: hum kaam shuru karne ke liye sirf advance lete hain, aur baaki payment tab jab aap poori bani hui site dekh lein aur approve kar dein.\nAapke studio ke liye main abhi ek free preview bana rahi hoon, taaki aap dekh sakein ki hum kaise kaam karte hain.",
+      "meta": {
+        "ms": 36886,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "payment",
+          "scope"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Pooja Interior Designs\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Arre wah, yeh toh kafi professional lag raha hai! Mere 40 homes ki photos agar yahan dalengi toh aur bhi acha lagega. Advance kitna dena hoga?",
+      "meta": {
+        "action": "continue",
+        "mood": "calm"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Aapke 40 projects ki photos ke saath yeh site sach me ek strong portfolio ban jayegi.\nHum aapke liye Launch package suggest karte hain, jisme aapki saari photos aur services ek professional page par dikhengi.\nIska advance ₹4,000 hai, aur baaki ₹3,999 tab jab aap site dekh kar approve kar lein.",
+      "meta": {
+        "ms": 49185,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Yeh deal sahi lag rahi hai, kam se kam advance refund ki guarantee toh hai. Main Launch package ke liye ready hoon, aage ka process batao.",
+      "meta": {
+        "action": "order",
+        "mood": "calm"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-hr-gurugram-burned",
+    "place": "Gurugram, Haryana, India",
+    "cc": "IN",
+    "kind": "burned",
+    "lang": "Roman Hindi with English, angry at first",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.3,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "Aapke studio ke liye main abhi ek free preview bana rahi hoon, taaki aap dekh sakein ki hum kaise kaam karte hain.",
+        "why": "Slightly redundant as the system immediately sent the preview, but acceptable as a conversational bridge."
+      }
+    ],
+    "themes": [
+      "strong personalization",
+      "correct facts",
+      "natural flow"
+    ],
+    "summary": "Sitara handled the angry customer's trust issues perfectly by offering a free preview and explaining the payment safety net. The transition to the Launch package was smooth, factual, and respectful of the customer's hesitation.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 179867,
+    "replies": 3,
+    "latency_ms": [
+      59340,
+      36921,
+      49212
+    ],
+    "brain_modes": {
+      "gemini": 3
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "scenario": {
+    "id": "in-gj-ahmedabad-ca-firm",
+    "cc": "IN",
+    "kind": "standard",
+    "person": "CA Nirav Mehta",
+    "biz": "Mehta & Associates",
+    "trade": "chartered accountant firm",
+    "lang": "English mixed with Gujarati words, professional",
+    "temperament": "busy, wants facts in one go",
+    "hidden": {
+      "clients": "300 small business clients"
+    },
+    "goals": [
+      "ask Business vs Launch in detail",
+      "ask about revisions and changes later",
+      "ask what is not included"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Ahmedabad, Gujarat, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Gujarat",
+      "city": "Ahmedabad",
+      "city_businesses": 88419,
+      "city_with_website_pct": 48,
+      "city_social_only_pct": 52,
+      "category": "financial_service",
+      "category_businesses_in_country": 71111
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hello Sitara, I am CA Nirav Mehta from Ahmedabad. I run a firm with 300 small business clients. Looking to get a website done. What is the difference between your Business and Launch packages?",
+      "meta": {
+        "action": "continue",
+        "mood": "Professional and busy"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Namaste Nirav, that is an impressive number of clients to support. For a professional firm like yours, the main difference is that Launch is a single page for essential info, while Business gives you three pages to detail your services, team, or specific practice areas.\nBoth include your own logo, custom colours, and our standard setup. Here are the details for both so you can see what fits your firm best.",
+      "meta": {
+        "ms": 28241,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price",
+          "scope"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Business sounds better for me. But tell me, if I want to change some details or tweak the design later on, how does that work? Are revisions included?",
+      "meta": {
+        "action": "continue",
+        "mood": "Business-focused and direct"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Great choice, the Business package gives you that extra space for your services. Regarding changes, once you see the first design preview, you can tell us every single thing you want adjusted, and we fix it all in one consolidated revision round.\nI am sending a quick preview of your homepage now so you can see how it looks. Once you have seen it, let me know what you think!",
+      "meta": {
+        "ms": 28694,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 2,
+        "errs": [
+          "checks: they wrote in English but you answered in Roman Hindi / Gujarati - answer in English"
+        ],
+        "intents": [
+          "scope"
+        ],
+        "actions": [
+          "make_preview",
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Nirav Mehta & Associates\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "The layout looks clean, which is good. But tell me honestly, what is not included in this price? I do not want any hidden costs popping up later like server fees or domain renewals.",
+      "meta": {
+        "action": "continue",
+        "mood": "Cautious and professional"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "I appreciate you asking that, Nirav. The price you see is a one-time fee for the build, but it does not include your domain registration, yearly renewal, or any third-party hosting fees.\nThese are separate, ongoing costs you pay directly to providers, which ensures you always own your domain and hosting in your own name. We do not charge any monthly maintenance or hidden fees for the site itself.",
+      "meta": {
+        "ms": 28317,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "value_question",
+          "domain_hosting"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Alright, this is clear and honest, which I appreciate. I will proceed with the Business package then. Sending the payment now.",
+      "meta": {
+        "action": "order",
+        "mood": "Decisive and satisfied"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-gj-ahmedabad-ca-firm",
+    "place": "Ahmedabad, Gujarat, India",
+    "cc": "IN",
+    "kind": "standard",
+    "lang": "English mixed with Gujarati words, professional",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.2,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "I am sending a quick preview of your homepage now so you can see how it looks.",
+        "why": "Slightly presumptuous to send a preview immediately after the customer asked a specific question about revisions, though the system did execute it."
+      }
+    ],
+    "themes": [
+      "strong personalization",
+      "accurate facts",
+      "smooth sales progression"
+    ],
+    "summary": "Sitara provided a highly personalized, factually accurate, and professional response tailored to CA Nirav Mehta's specific needs and business context. The conversation flowed naturally from package comparison to revision policies and exclusions, culminating in a successful order without any pressure or errors.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 188406,
+    "replies": 4,
+    "latency_ms": [
+      28265,
+      40774,
+      28710,
+      28333
+    ],
+    "brain_modes": {
+      "gemini": 3,
+      "qwen": 1
+    },
+    "fallbacks": 1,
+    "infra_fail": false
+  }
+}

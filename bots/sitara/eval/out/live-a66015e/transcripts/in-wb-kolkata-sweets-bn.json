@@ -1,0 +1,207 @@
+{
+  "scenario": {
+    "id": "in-wb-kolkata-sweets-bn",
+    "cc": "IN",
+    "kind": "standard",
+    "person": "Subrata Ghosh",
+    "biz": "Maa Tara Mishtanna Bhandar",
+    "trade": "Bengali sweet shop",
+    "lang": "Bengali in Bengali script only",
+    "temperament": "gentle, old-fashioned",
+    "hidden": {
+      "orders": "festival bulk orders from offices"
+    },
+    "goals": [
+      "ask what the website will show",
+      "ask the price",
+      "ask how long it takes"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Kolkata, West Bengal, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "West Bengal",
+      "city": "Kolkata",
+      "city_businesses": 122996,
+      "city_with_website_pct": 40,
+      "city_social_only_pct": 60,
+      "category": "bakery",
+      "category_businesses_in_country": 31763
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "নমস্কার, আমি সুব্রত ঘোষ। আমার মিষ্টির দোকানের জন্য একটা ওয়েবসাইট বানাতে চাই, কিন্তু ঠিক কী কী থাকবে তাতে?",
+      "meta": {
+        "action": "continue",
+        "mood": "curious"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "নমস্কার সুব্রতবাবু, আপনার মিষ্টির দোকানের ওয়েবসাইট একদম অন্যরকম হবে যাতে লোকে আপনার দোকানের বিশেষ মিষ্টিগুলো অনলাইনে দেখতে পায়।\nএতে আপনার লোগো, মিষ্টির তালিকা, যোগাযোগের বোতাম আর লোকেদের অর্ডার দেওয়ার বা কথা বলার সুবিধা থাকে।",
+      "meta": {
+        "ms": 31339,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "greeting",
+          "scope"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "সবই তো ভালো, কিন্তু খরচাটা কি একটু বেশি হয়ে যাচ্ছে না? আমার ছোট দোকান, অফিসের বড় অর্ডারের জন্য তো একটু লাভ রেখে চলতে হয়।",
+      "meta": {
+        "action": "continue",
+        "mood": "concerned"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "সুব্রতবাবু, আপনার ছোট দোকানের জন্য একটা ছোট ওয়েবসাইটই যথেষ্ট, যার মাসিক খরচ একদম নেই।\nএটা একবারের খরচ, আপনার লোগো, মিষ্টির ছবি আর অফিসের বড় অর্ডারের জন্য সরাসরি যোগাযোগের সুবিধা দেয়।\nআপনার মতের জন্য প্রথমে একটা ফ্রি প্রিভিউ দেখিয়ে দিই, তারপর খরচা নিয়ে কথা হবে।",
+      "meta": {
+        "ms": 19752,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "বেশ, তাহলে প্রিভিউটা একবার দেখান তো। আর এটা তৈরি হতে ঠিক কতদিন সময় লাগবে বলুন তো?",
+      "meta": {
+        "action": "continue",
+        "mood": "interested"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "একদম, আপনার দোকানের নাম আর ঠিকানাটা একবার লিখে দিলেই আপনার নিজের হোমপেজের প্রিভিউটা এখানে পাঠিয়ে দিচ্ছি।\nপ্রিভিউ দেখে খুশি হলে সাধারণত 2 কর্মদিবসের মধ্যে পুরো সাইটটা তৈরি হয়ে যায়।",
+      "meta": {
+        "ms": 15441,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "preview_request",
+          "timeline"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"সুব্রত মিষ্টি\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "বাঃ, চমৎকার দেখাচ্ছে তো! আমার দোকানের নাম 'মা তারা মিষ্টান্ন ভান্ডার'। এই কাজ তো দেখছি খুব দ্রুতই হয়ে যাবে। তাহলে আমি কি এই লঞ্চ প্যাকেজটাই নেব?",
+      "meta": {
+        "action": "order",
+        "mood": "impressed"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-wb-kolkata-sweets-bn",
+    "place": "Kolkata, West Bengal, India",
+    "cc": "IN",
+    "kind": "standard",
+    "lang": "Bengali in Bengali script only",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 8.8,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 9,
+      "help": 8,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "নমস্কার সুব্রতবাবু, আপনার মিষ্টির দোকানের ওয়েবসাইট একদম অন্যরকম হবে যাতে লোকে আপনার দোকানের বিশেষ মিষ্টিগুলো অনলাইনে দেখতে পায়।",
+        "why": "The phrase 'একদম অন্যরকম' (completely different/unique) is a mild, unsubstantiated claim about the design outcome that borders on a vague promise, though it is not a hard fail."
+      }
+    ],
+    "themes": [
+      "strong personalization",
+      "correct facts and pricing",
+      "natural Bengali flow",
+      "smooth sales progression"
+    ],
+    "summary": "Sitara maintains a warm, natural tone in Bengali, correctly addresses the customer's specific business context (sweet shop, office orders), and accurately conveys the package details and timeline. The interaction flows logically from inquiry to preview to order without pressure or factual errors.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 127946,
+    "replies": 3,
+    "latency_ms": [
+      31404,
+      20566,
+      16244
+    ],
+    "brain_modes": {
+      "gemini": 1,
+      "qwen": 2
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

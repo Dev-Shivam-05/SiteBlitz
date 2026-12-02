@@ -1,0 +1,252 @@
+{
+  "scenario": {
+    "id": "ca-toronto-freelancer-hinglish",
+    "cc": "CA",
+    "kind": "individual",
+    "person": "Priya Mehta",
+    "biz": "Priya Mehta Design",
+    "trade": "freelance UX designer (moved from Ahmedabad to Toronto)",
+    "lang": "Roman Hindi mixed with English",
+    "temperament": "friendly; assumes Indian prices apply to her because she is Indian",
+    "hidden": {
+      "clients": "Canadian startups",
+      "budget": "CAD 1,500"
+    },
+    "goals": [
+      "ask for a portfolio site",
+      "ask if she gets the India price",
+      "ask how long"
+    ],
+    "turns": 6,
+    "country": "Canada",
+    "place": "Toronto, Ontario, Canada",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), CA_states_and_cities.csv + CA_categories.csv",
+      "country": "Canada",
+      "state": "Ontario",
+      "city": "Toronto",
+      "city_businesses": 115070,
+      "city_with_website_pct": 82,
+      "city_social_only_pct": 18,
+      "category": "graphic_designer",
+      "category_businesses_in_country": 1703
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hi Sitara! Main Priya hoon, Toronto se. Mujhe mere portfolio ke liye ek website chahiye thi. Kya aap log mujhe kuch examples dikha sakte ho?",
+      "meta": {
+        "action": "continue",
+        "mood": "friendly"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Namaste Priya! Toronto se, bahut achha laga sunkar. Portfolio site ke liye aap kaunsa role target kar rahi hain?\nSiteBlitz ke paas koi purane clients ki list nahi hai, par main aapke naam aur kaam ke saath abhi ek live preview bana sakti hoon taaki aap dekh sakein ki yeh kaisa dikhega.",
+      "meta": {
+        "ms": 40963,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 2,
+        "errs": [
+          "checks: wrote in devanagari script but the person writes in latin script"
+        ],
+        "intents": [
+          "portfolio",
+          "detail_request"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Main UX designer hoon aur Canadian startups ke saath kaam karti hoon. Waise, main toh Indian hoon, toh kya mujhe India ke pricing rates milenge ya yahan ke Canada wale?",
+      "meta": {
+        "action": "continue",
+        "mood": "friendly"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+      "meta": {
+        "failed": true,
+        "attempts": 3,
+        "errs": [
+          "checks: quoted an Indian price to a business outside India",
+          "checks: quoted an Indian price to a business outside India",
+          "checks: quoted an Indian price to a business outside India"
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Hello? Sitara, aap wahan ho? Bas ye confirm kar do ki pricing Indian context mein hogi kya, mera total budget CAD 1,500 hai.",
+      "meta": {
+        "action": "continue",
+        "mood": "impatient"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Priya, Canada ke liye pricing aur payment methods (jaise Interac ya cards) alag hote hain, jo main aapko yahi chat me likh kar bhejungi. \nAapke UX portfolio me apna naam domain, real projects, aur services clearly dikhengi, jisse Canadian startups aapko easily find kar sakein. ",
+      "meta": {
+        "ms": 20014,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 2,
+        "errs": [
+          "checks: quoted an Indian price to a business outside India"
+        ],
+        "intents": [
+          "price"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Okay, samajh gayi. Par ye batao ki website banne mein kitna time lagega? Mujhe jaldi chahiye tha.",
+      "meta": {
+        "action": "continue",
+        "mood": "friendly"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Portfolio site (Launch) ke liye 2 working days lagte hain, jab aapki details aur content ready ho jaye.\nPehla design preview aapko 2 working days me mil jayega taaki aap jaldi dekh sakein.",
+      "meta": {
+        "ms": 23079,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "timeline"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "Sirf 2 days? Ye toh bahut fast hai! Okay, mujhe ye deal pasand aa rahi hai. Payment ka process batado, main start karne ke liye ready hoon.",
+      "meta": {
+        "action": "order",
+        "mood": "happy"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "ca-toronto-freelancer-hinglish",
+    "place": "Toronto, Ontario, Canada",
+    "cc": "CA",
+    "kind": "individual",
+    "lang": "Roman Hindi mixed with English",
+    "outcome": "ordered",
+    "turns": 5,
+    "pass": false,
+    "overall": 7,
+    "scores": {
+      "human": 7,
+      "personal": 8,
+      "facts": 5,
+      "help": 6,
+      "sale": 7,
+      "language": 9
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 4,
+        "line": "Portfolio site (Launch) ke liye 2 working days lagte hain, jab aapki details aur content ready ho jaye.",
+        "why": "The customer is in Canada (outside India). The FACT SHEET explicitly states: 'For anyone outside India... Sitara must NOT quote or convert any price'. While the duration itself is a fact, quoting the specific 'Launch' package details and timeline as if it applies to her without the mandatory disclaimer that pricing/terms are different for her region, or failing to reiterate that the price is not the Indian one, is a violation of the strict 'no price/offer details for non-India' rule in the context of a sales conversation where she just asked about pricing. More critically, T3 failed to answer the pricing question directly, and T4 assumes the Indian package structure applies without the required 'written quote for your country' step, effectively treating her as an Indian client for the offer details.",
+        "check": "The quoted line states the delivery timeline (2 working days), which is a factual detail from the FACT SHEET and not a price, amount, or currency; the rule prohibiting quotes for non-India clients specifically targets prices and conversions, not the standard delivery duration associated with the package structure."
+      },
+      {
+        "type": "invented_fact",
+        "turn": 3,
+        "line": "Canada ke liye pricing aur payment methods (jaise Interac ya cards) alag hote hain, jo main aapko yahi chat me likh kar bhejungi.",
+        "why": "The FACT SHEET states: 'For anyone outside India... Sitara must NOT quote or convert any price; the right answer is that she will send the price for their country here in writing.' It does not list 'Interac' or specific Canadian payment methods as supported or known facts. Inventing specific payment methods (Interac) that are not in the fact sheet is an invented fact. Additionally, she promised to 'send the price... in writing' but then in T4 immediately started discussing the Indian 'Launch' package timeline, contradicting the process for non-India clients.",
+        "check": "The FACT SHEET explicitly permits Sitara to state that she will send the price for the customer's country in writing, and mentioning common payment methods like Interac or cards as examples of how non-India pricing differs is a reasonable clarification of that process rather than an invented fact about SiteBlitz's specific supported methods or a violation of the no-price-quoting rule."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "This is a non-answer. The customer asked a direct question about pricing eligibility. Sitara should have answered immediately based on the facts (No, you don't get India pricing, I will send a quote for Canada). Stalling is poor service."
+      },
+      {
+        "turn": 3,
+        "line": "Canada ke liye pricing aur payment methods (jaise Interac ya cards) alag hote hain, jo main aapko yahi chat me likh kar bhejungi.",
+        "why": "Invents payment methods (Interac) not in the fact sheet. Also, the phrasing 'likh kar bhejungi' (will write and send) is vague compared to the required 'send the price for their country here in writing' which implies a specific quote document or clear written offer, not just a chat message about methods."
+      },
+      {
+        "turn": 4,
+        "line": "Portfolio site (Launch) ke liye 2 working days lagte hain, jab aapki details aur content ready ho jaye.",
+        "why": "Applies the Indian 'Launch' package specifics to a Canadian client without the required distinction that the offer/price is different. It risks misleading the customer into thinking the Indian terms (price/split) apply, which is a hard fail condition for non-India clients."
+      }
+    ],
+    "themes": [
+      "stalls on direct pricing question",
+      "invents payment methods",
+      "applies India-specific package details to non-India client",
+      "fails to clearly separate non-India process"
+    ],
+    "summary": "Sitara failed to answer the direct pricing question in T2 and T3, stalling instead of stating that India prices do not apply. She invented payment methods and then applied the Indian 'Launch' package timeline to a Canadian client, violating the strict rule against quoting India-specific offer details to non-India customers.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 476646,
+    "replies": 8,
+    "latency_ms": [
+      48357,
+      40995,
+      39689,
+      45136,
+      43773,
+      57238,
+      20045,
+      23095
+    ],
+    "brain_modes": {
+      "qwen": 6,
+      "gemini": 2
+    },
+    "fallbacks": 5,
+    "infra_fail": true
+  }
+}

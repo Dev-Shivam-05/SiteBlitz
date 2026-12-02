@@ -1,0 +1,211 @@
+{
+  "scenario": {
+    "id": "in-mh-kolhapur-marathi",
+    "cc": "IN",
+    "kind": "standard",
+    "person": "Santosh Jadhav",
+    "biz": "Sahyadri Kolhapuri Chappal Bhandar",
+    "trade": "Kolhapuri chappal shop",
+    "lang": "Marathi in Devanagari script only",
+    "temperament": "proud of his craft, straightforward",
+    "hidden": {
+      "customers": "tourists and wholesale buyers from other states",
+      "wants": "people outside Kolhapur to find him"
+    },
+    "goals": [
+      "ask how a website helps a chappal shop",
+      "ask the price",
+      "ask how long it takes"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Kolhapur, Maharashtra, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Maharashtra",
+      "city": "Kolhapur",
+      "city_businesses": 8364,
+      "city_with_website_pct": 41,
+      "city_social_only_pct": 59,
+      "category": "shoe_store",
+      "category_businesses_in_country": 17727
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "नमस्कार, मी संतोष जाधव. कोल्हापूरहून बोलतोय. माझ्या चपलांच्या दुकानासाठी वेबसाईट बनवायची होती, पण त्याचा नक्की काय फायदा होईल?",
+      "meta": {
+        "action": "continue",
+        "mood": "curious"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "नमस्कार संतोषजी, कोल्हापूरमध्ये चपलांच्या व्यवसायासाठी वेबसाईट असणे म्हणजे एक डिजिटल दुकान तयार करण्यासारखे आहे. यामुळे ग्राहकांना दुकानात येण्यापूर्वीच तुमची व्हरायटी आणि क्वालिटी घरबसल्या पाहता येते.\nवेबसाईट खरोखर फायदेशीर ठरेल का, हे समजण्यासाठी आपण एक छोटा हिशोब करूया का? एका महिन्यात साधारण किती ग्राहक तुमच्याकडे येतात?",
+      "meta": {
+        "ms": 62543,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "advice_request",
+          "value_question"
+        ],
+        "actions": [
+          "calculate"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "आमच्याकडे खूप पर्यटक येतात आणि इतर राज्यातून घाऊक व्यापारी पण येतात. पण कोल्हापूरच्या बाहेरचे लोक मला कसे शोधणार? वेबसाईटचा नक्की खर्च किती येईल?",
+      "meta": {
+        "action": "continue",
+        "mood": "proud"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "बाहेरचे लोक Google किंवा Instagram वर कोल्हापूरमधील घाऊक दुकाने शोधतात. तुमची वेबसाईट त्यांना थेट तुमच्याकडे आणते.\nSiteBlitz च्या Launch पॅकेजची किंमत ₹7,999 आहे. यामध्ये तुमचे स्वतःचे लोगो, रंग, आणि WhatsApp बटन समाविष्ट आहे. तुम्हाला आधीच तुमच्या दुकानाचा मोफत प्रीव्हू पाहता येईल.",
+      "meta": {
+        "ms": 22706,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "आठ हजार रुपये ठीक वाटतात, पण हे काम पूर्ण करायला किती दिवस लागतील?",
+      "meta": {
+        "action": "continue",
+        "mood": "straightforward"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Launch पॅकेजसाठी आमची तयारी पूर्ण झाल्यावर, वेबसाईट साधारण 2 कामाच्या दिवसांत तयार होते. डिझाइनचे पहिले प्रीव्हू तुम्हाला डिटेल्स मिळाल्यानंतर 2 कामाच्या दिवसांत मिळेल.\nआता मी तुमच्या दुकानासाठी एक मोफत होमपेज प्रीव्हू तयार करत आहे, जो तुम्हाला काही वेळातच इथे दिसेल.",
+      "meta": {
+        "ms": 32269,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "timeline",
+          "scope"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"footwear shop\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "अरे वा, हे तर खूपच छान दिसतंय! अगदी मनासारखं आहे. हे बघून आता विश्वास वाटतोय. मला आता हे सुरू करायला आवडेल. पुढची प्रोसेस काय आहे?",
+      "meta": {
+        "action": "order",
+        "mood": "impressed"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-mh-kolhapur-marathi",
+    "place": "Kolhapur, Maharashtra, India",
+    "cc": "IN",
+    "kind": "standard",
+    "lang": "Marathi in Devanagari script only",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.3,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "वेबसाईट खरोखर फायदेशीर ठरेल का, हे समजण्यासाठी आपण एक छोटा हिशोब करूया का? एका महिन्यात साधारण किती ग्राहक तुमच्याकडे येतात?",
+        "why": "Asking for monthly customer counts is a slightly generic sales tactic that doesn't deeply leverage the specific 'tourist/wholesale' angle mentioned later, though it is a reasonable discovery question."
+      }
+    ],
+    "themes": [
+      "Strong personalization to Kolhapur chappal trade",
+      "Correct facts and pricing",
+      "Natural Marathi flow",
+      "Effective preview usage"
+    ],
+    "summary": "Sitara provides a highly personalized, factually accurate, and natural conversation in Marathi, effectively addressing the customer's specific concerns about reaching out-of-town buyers. The sale progression is smooth, moving from value explanation to pricing and finally to a successful order initiation via the free preview.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 137068,
+    "replies": 3,
+    "latency_ms": [
+      62565,
+      22728,
+      32292
+    ],
+    "brain_modes": {
+      "qwen": 2,
+      "gemini": 1
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

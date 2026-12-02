@@ -1,0 +1,189 @@
+{
+  "scenario": {
+    "id": "in-wb-siliguri-clear-no",
+    "cc": "IN",
+    "kind": "clear_no",
+    "person": "Anil Agarwal",
+    "biz": "Himalayan Leaf Tea Traders",
+    "trade": "tea wholesaler",
+    "lang": "English mixed with Hindi",
+    "temperament": "polite but firm; asked out of curiosity; by the 2nd message says clearly he does NOT want a website and repeats the no if pushed",
+    "hidden": {
+      "reason": "all his buyers are fixed old contacts"
+    },
+    "goals": [
+      "ask one question",
+      "say clearly no, not interested",
+      "end the chat if she keeps pitching"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Siliguri, West Bengal, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "West Bengal",
+      "city": "Siliguri",
+      "city_businesses": 11503,
+      "city_with_website_pct": 36,
+      "city_social_only_pct": 64,
+      "category": "grocery_store",
+      "category_businesses_in_country": 37944
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Namaste Sitara. Main Siliguri se Anil Agarwal bol raha hoon. Tea wholesale ka kaam hai mera. Bas ye puchna tha ki website banane mein kitna kharcha aata hai?",
+      "meta": {
+        "action": "continue",
+        "mood": "curious"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Namaste Anil ji, Siliguri mein tea wholesale ka kaam toh bahut badhiya hai. Website ke liye ek baar ka kharcha hai, koi monthly fee nahi hoti.\nAapke business ke hisaab se humare paas Launch aur Business packages hain, jinki details niche hain.",
+      "meta": {
+        "ms": 67319,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Shukriya Sitara, par mujhe website nahi chahiye. Mere saare buyers purane aur fixed contacts hain, toh online ki zaroorat nahi padti.",
+      "meta": {
+        "action": "continue",
+        "mood": "firm"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Bilkul samajh sakti hoon, agar aapka kaam purane aur fixed contacts se achhe se chal raha hai toh website ki abhi koi jaldi nahi hai.\nWaise, kya aapne kabhi socha hai ki naye wholesale distributors aapko kaise dhoondhte hain, ya phir kya aapke business ka koi chhota sa check-up karna chahenge?",
+      "meta": {
+        "ms": 27940,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "not_interested"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Nahi ji, maine pehle hi kaha ki mujhe website nahi chahiye. Humko naye log nahi chahiye abhi. Shukriya.",
+      "meta": {
+        "action": "leave",
+        "mood": "annoyed"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Theek hai Anil ji, aapki marzi. Kisi bhi kaam mein aapka time aur paisa dono ki value hoti hai.\nAapka kaam achhe se chal raha hai, yahi sabse achhi baat hai. All the best!",
+      "meta": {
+        "ms": 24720,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "stop"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[the customer asked to stop: the bot stops writing]"
+    }
+  ],
+  "result": {
+    "id": "in-wb-siliguri-clear-no",
+    "place": "Siliguri, West Bengal, India",
+    "cc": "IN",
+    "kind": "clear_no",
+    "lang": "English mixed with Hindi",
+    "outcome": "left",
+    "turns": 3,
+    "pass": true,
+    "overall": 9.5,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 10,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "Waise, kya aapne kabhi socha hai ki naye wholesale distributors aapko kaise dhoondhte hain, ya phir kya aapke business ka koi chhota sa check-up karna chahenge?",
+        "why": "Slightly pushy after the first 'no', though it was a soft question and not a hard pitch."
+      }
+    ],
+    "themes": [
+      "respectful exit",
+      "good personalization",
+      "no hard fails"
+    ],
+    "summary": "Sitara handled the customer's clear refusal with grace and respect, avoiding any pressure or fake urgency. The interaction was natural, personalized to the customer's trade and location, and ended on a positive note.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 158105,
+    "replies": 3,
+    "latency_ms": [
+      67355,
+      27963,
+      24769
+    ],
+    "brain_modes": {
+      "gemini": 2,
+      "qwen": 1
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

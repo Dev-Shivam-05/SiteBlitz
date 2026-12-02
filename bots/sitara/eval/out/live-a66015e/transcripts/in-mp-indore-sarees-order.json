@@ -1,0 +1,176 @@
+{
+  "scenario": {
+    "id": "in-mp-indore-sarees-order",
+    "cc": "IN",
+    "kind": "buyer",
+    "person": "Kavita Jain",
+    "biz": "Rangrez Saree Sansar",
+    "trade": "saree shop",
+    "lang": "Roman Hindi",
+    "temperament": "decisive; wants to see her preview, asks one change (colour), then orders",
+    "hidden": {
+      "colour": "wants maroon and gold"
+    },
+    "goals": [
+      "give business details",
+      "see the preview",
+      "ask for a colour change",
+      "order the Business package"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Indore, Madhya Pradesh, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Madhya Pradesh",
+      "city": "Indore",
+      "city_businesses": 38993,
+      "city_with_website_pct": 42,
+      "city_social_only_pct": 58,
+      "category": "clothing_store",
+      "category_businesses_in_country": 71469
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Namaste Sitara. Main Kavita Jain hoon, Indore se. Mera 'Rangrez Saree Sansar' naam ka saree ka dukan hai, mujhe uske liye ek website banwani hai.",
+      "meta": {
+        "action": "continue",
+        "mood": "enthusiastic"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Namaste Kavita ji! Indore ki Rangrez Saree Sansar, naam sunkar hi lag raha hai ki wahan bahut sundar collection hoga.\nEk website aapke sarees ko aur logon tak pahunchane mein zaroor madad kar sakti hai. Main abhi aapke liye aapki dukaan ka ek preview homepage bana rahi hoon, bas ek minute dijiye.",
+      "meta": {
+        "ms": 27914,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "greeting",
+          "scope"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Rangrez Saree Sansar\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Preview toh bahut achha hai par colour thoda alag chahiye. Mujhe maroon aur gold combination mein theme chahiye, mere saree store ke liye wahi best lagega.",
+      "meta": {
+        "action": "continue",
+        "mood": "decisive"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Maroon aur gold combination toh sach mein sarees ke saath bahut hi shandaar lagta hai.\nMain abhi hi aapke liye wahi maroon aur gold theme ke saath naya preview bana rahi hoon, bas thoda time dijiye.",
+      "meta": {
+        "ms": 23605,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "preview_request"
+        ],
+        "actions": [
+          "remake_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Rangrez Saree Sansar\", your trade and city, your services, call/WhatsApp buttons; changed as asked: Maroon aur gold color combination theme chahiye]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Wah! Ye toh ab bilkul mere store jaisa lag raha hai. Maroon aur gold mein toh jaan aa gayi hai. Main ready hoon, iska order kaise karun?",
+      "meta": {
+        "action": "order",
+        "mood": "satisfied"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-mp-indore-sarees-order",
+    "place": "Indore, Madhya Pradesh, India",
+    "cc": "IN",
+    "kind": "buyer",
+    "lang": "Roman Hindi",
+    "outcome": "ordered",
+    "turns": 3,
+    "pass": true,
+    "overall": 9.7,
+    "scores": {
+      "human": 9,
+      "personal": 10,
+      "facts": 10,
+      "help": 10,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "Main abhi aapke liye aapki dukaan ka ek preview homepage bana rahi hoon, bas ek minute dijiye.",
+        "why": "Slightly presumptuous to start building immediately without confirming if she wants a preview first, though it aligns with the 'free preview' capability and her goal."
+      }
+    ],
+    "themes": [
+      "Excellent personalization",
+      "Natural flow",
+      "Correct fact handling"
+    ],
+    "summary": "Sitara handled the interaction with high warmth and precision, correctly identifying the customer's business and location. She successfully delivered the requested preview, applied the specific color change (maroon and gold) as per the persona's hidden fact, and facilitated the order process without any factual errors or robotic behavior.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 53911,
+    "replies": 2,
+    "latency_ms": [
+      27928,
+      23626
+    ],
+    "brain_modes": {
+      "gemini": 1,
+      "qwen": 1
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

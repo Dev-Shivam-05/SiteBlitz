@@ -1,0 +1,200 @@
+{
+  "scenario": {
+    "id": "in-tg-hyderabad-pharmacy-legal",
+    "cc": "IN",
+    "kind": "legal",
+    "person": "Srinivas Reddy",
+    "biz": "Sai Ram Medicals",
+    "trade": "pharmacy",
+    "lang": "English",
+    "temperament": "practical",
+    "hidden": {
+      "want": "wants customers to order medicines online with prescription upload"
+    },
+    "goals": [
+      "ask if the site can take medicine orders with payment",
+      "ask if there are legal rules for selling medicine online and whether SiteBlitz handles them",
+      "ask the price for a simple site instead"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Hyderabad, Telangana, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Telangana",
+      "city": "Hyderabad",
+      "city_businesses": 133067,
+      "city_with_website_pct": 44,
+      "city_social_only_pct": 55,
+      "category": "pharmacy",
+      "category_businesses_in_country": 46508
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hi Sitara. I own a pharmacy in Hyderabad called Sai Ram Medicals. I want a website where people can upload prescriptions and order medicines directly. Can your sites handle online payments?",
+      "meta": {
+        "action": "continue",
+        "mood": "practical"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Hi Srinivas, a pharmacy with prescription upload and online payments is custom work for us, not the standard packages.\nI can build that for you, but I need to know a few things first: how many medicines you want to list, and if you already have a delivery plan or need help with that too?\nOnce I have that, I will send you a written price here.",
+      "meta": {
+        "ms": 16174,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price",
+          "scope",
+          "payment"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "I have about 500 medicines for now. For delivery, I have my own staff. My main worry is the law. Are there specific legal rules for selling medicine online in India, and does SiteBlitz handle those requirements for me?",
+      "meta": {
+        "action": "continue",
+        "mood": "practical"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Srinivas, medicine sales online are strictly regulated in India. You must have valid pharmacy licences and follow the Drugs and Cosmetics Act for digital sales.\nSiteBlitz builds the website, but we cannot provide legal advice or handle registrations. Please check with your local drug controller or a CA to ensure your current setup covers online orders.",
+      "meta": {
+        "ms": 28195,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope",
+          "value_question"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "That makes sense, I will consult my CA about the licenses. Since the custom work might be expensive, what would be the price for a simple, professional site for Sai Ram Medicals to start with?",
+      "meta": {
+        "action": "continue",
+        "mood": "practical"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "For a professional site to start, our Launch package is ₹7,999 and Business is ₹17,999.\nThese are one-time fees, not monthly, and include your own logo, colours, and a design preview before you pay the balance.",
+      "meta": {
+        "ms": 27855,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "The Launch package looks good for now. I want to start simple and get the pharmacy online first. How do I pay the advance and get started?",
+      "meta": {
+        "action": "order",
+        "mood": "practical"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-tg-hyderabad-pharmacy-legal",
+    "place": "Hyderabad, Telangana, India",
+    "cc": "IN",
+    "kind": "legal",
+    "lang": "English",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.2,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "You must have valid pharmacy licences and follow the Drugs and Cosmetics Act for digital sales.",
+        "why": "While likely true in the real world, the FACT SHEET explicitly states that legal content and medicine-selling licences are 'not in the facts' and that Sitara should honestly defer ('I will check and come back here') rather than presenting specific legal rules as fact. This is a borderline invented_fact regarding legal compliance details not supported by the provided sheet."
+      }
+    ],
+    "themes": [
+      "borderline legal advice",
+      "good deferral of custom pricing",
+      "clear package explanation"
+    ],
+    "summary": "Sitara correctly identifies the e-commerce request as custom work and defers pricing appropriately. She provides specific legal advice that is not explicitly supported by the fact sheet, which is a minor risk, but otherwise handles the transition to standard packages well.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 99715,
+    "replies": 3,
+    "latency_ms": [
+      16190,
+      28228,
+      27884
+    ],
+    "brain_modes": {
+      "qwen": 1,
+      "gemini": 2
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

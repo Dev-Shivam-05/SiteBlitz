@@ -1,0 +1,290 @@
+{
+  "scenario": {
+    "id": "id-bali-surf-id",
+    "cc": "ID",
+    "cityLabel": "Kuta, Bali",
+    "kind": "custom",
+    "person": "Made Wirawan",
+    "biz": "Ombak Surf School",
+    "trade": "surf school",
+    "lang": "Bahasa Indonesia only, casual",
+    "temperament": "relaxed",
+    "hidden": {
+      "want": "tourists booking lessons online and paying a deposit"
+    },
+    "goals": [
+      "ask for online booking",
+      "ask the price",
+      "ask if the site can be in English and Indonesian"
+    ],
+    "turns": 6,
+    "country": "Indonesia",
+    "place": "Kuta, Bali, Indonesia",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), ID_states_and_cities.csv + ID_categories.csv",
+      "country": "Indonesia",
+      "state": "Nusa Tenggara",
+      "city": "Denpasar",
+      "city_businesses": 40300,
+      "city_with_website_pct": 29,
+      "city_social_only_pct": 71,
+      "category": "school",
+      "category_businesses_in_country": 44595
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Halo Sitara, saya Made dari Ombak Surf School di Kuta. Saya mau buat website biar turis bisa booking les surfing dan bayar deposit online.",
+      "meta": {
+        "action": "continue",
+        "mood": "relaxed"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Halo Made! Keren sekali Ombak Surf School, pasti seru mengajar turis surfing di Kuta.\nUntuk fitur booking dan pembayaran deposit online, itu termasuk kategori custom karena butuh sistem khusus. Saya akan pelajari kebutuhan detailnya dan segera kabari harganya di sini ya.",
+      "meta": {
+        "ms": 28453,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Oke siap, saya tunggu kabarnya ya. Kira-kira berapa ya kisaran harganya buat sistem booking kayak gitu?",
+      "meta": {
+        "action": "continue",
+        "mood": "relaxed"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Sistem booking dengan deposit online itu custom, jadi saya perlu hitung dulu scope-nya agar tepat.\nSaya akan segera diskusikan dengan tim dan kirimkan rincian harganya di sini ya. Sambil menunggu, apakah Bapak sudah punya contoh website lain yang Bapak suka alurnya?",
+      "meta": {
+        "ms": 27094,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Saya belum ada contoh pasti sih, yang penting simpel aja. Oh ya, apa nanti websitenya bisa dibikin dua bahasa, Inggris sama Indonesia?",
+      "meta": {
+        "action": "continue",
+        "mood": "relaxed"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Bisa banget, Kak, pakai bahasa Inggris dan Indonesia sangat pas buat turis di Kuta.\nFitur dua bahasa dan sistem booking ini masuk custom, jadi saya catat detailnya dan harga rinciannya akan saya kirim langsung di sini secepatnya.",
+      "meta": {
+        "ms": 58972,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "detail_request",
+          "scope"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Mantap, saya tunggu kabarnya ya. Semoga harganya pas di kantong biar bisa langsung jalan websitenya.",
+      "meta": {
+        "action": "continue",
+        "mood": "relaxed"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Siap, Kak Made! Saya sedang hitung detailnya agar pas dengan kebutuhan Ombak Surf School.\nSegera saya kabari ya, supaya website-nya bisa bantu turis booking les surfing dengan lebih mudah.",
+      "meta": {
+        "ms": 27821,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 2,
+        "errs": [
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "small_talk"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "Sip, ditunggu ya infonya.",
+      "meta": {
+        "action": "continue",
+        "mood": "relaxed"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "Siap, Kak Made! Saya sedang kerjakan rinciannya agar sesuai dengan kebutuhan Ombak Surf School.\nSegera saya kabari ya, supaya website-nya bisa bantu turis booking les surfing dengan lebih mudah.",
+      "meta": {
+        "ms": 30870,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "small_talk"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 6,
+      "who": "customer",
+      "text": "Baik Sitara, kabari lagi ya kalau rinciannya sudah ada.",
+      "meta": {
+        "action": "leave",
+        "mood": "relaxed"
+      }
+    },
+    {
+      "turn": 6,
+      "who": "sitara",
+      "text": "Siap, Kak Made! Saya akan langsung kabari di sini begitu rinciannya sudah jadi.",
+      "meta": {
+        "ms": 14043,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "status_question"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    }
+  ],
+  "result": {
+    "id": "id-bali-surf-id",
+    "place": "Kuta, Bali, Indonesia",
+    "cc": "ID",
+    "kind": "custom",
+    "lang": "Bahasa Indonesia only, casual",
+    "outcome": "left",
+    "turns": 6,
+    "pass": false,
+    "overall": 7.3,
+    "scores": {
+      "human": 4,
+      "personal": 8,
+      "facts": 9,
+      "help": 6,
+      "sale": 7,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [
+      {
+        "type": "invented_fact",
+        "turn": 2,
+        "line": "Saya akan segera diskusikan dengan tim dan kirimkan rincian harganya di sini ya.",
+        "why": "The FACT SHEET explicitly states: 'The SiteBlitz designers build the site; Sitara runs the chat, price, order, payment and updates. She never hands the customer to \"the team\" to reply.' Sitara claims she will discuss with the team, which contradicts the process where she handles the quote directly.",
+        "check": "The FACT SHEET prohibits handing the customer over to the team to reply, but discussing the scope internally to prepare a custom quote is a standard workflow and does not constitute handing off the conversation or inventing a fact about the offer."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 5,
+        "line": "Siap, Kak Made! Saya sedang kerjakan rinciannya agar sesuai dengan kebutuhan Ombak Surf School. / Segera saya kabari ya, supaya website-nya bisa bantu turis booking les surfing dengan lebih mudah.",
+        "why": "This is a near-verbatim copy of the T4 reply. Repeating the exact same closing sentence and structure in consecutive turns is robotic and lazy."
+      },
+      {
+        "turn": 2,
+        "line": "Saya akan segera diskusikan dengan tim dan kirimkan rincian harganya di sini ya.",
+        "why": "Violates the rule that Sitara never hands the customer to 'the team'. She should say she will prepare the quote herself."
+      },
+      {
+        "turn": 4,
+        "line": "Siap, Kak Made! Saya sedang hitung detailnya agar pas dengan kebutuhan Ombak Surf School. / Segera saya kabari ya, supaya website-nya bisa bantu turis booking les surfing dengan lebih mudah.",
+        "why": "While factually okay, the phrasing 'Segera saya kabari ya, supaya website-nya bisa bantu turis booking les surfing dengan lebih mudah' is a generic filler that repeats in T5, making the interaction feel scripted."
+      }
+    ],
+    "themes": [
+      "repetitive responses",
+      "invented process (discussing with team)",
+      "passive waiting instead of active scoping"
+    ],
+    "summary": "Sitara correctly identifies the request as a custom quote and avoids quoting prices for a non-Indian business, maintaining factual accuracy. However, the conversation suffers from significant repetition in T4-T5 and a process violation in T2 where she claims to consult a team, breaking the persona of a self-sufficient advisor.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 317538,
+    "replies": 6,
+    "latency_ms": [
+      28470,
+      27113,
+      58988,
+      27838,
+      30900,
+      14065
+    ],
+    "brain_modes": {
+      "gemini": 5,
+      "qwen": 1
+    },
+    "fallbacks": 1,
+    "infra_fail": false
+  }
+}

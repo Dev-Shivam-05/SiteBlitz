@@ -1,0 +1,221 @@
+{
+  "scenario": {
+    "id": "in-mh-nagpur-photographer",
+    "cc": "IN",
+    "kind": "individual",
+    "person": "Rohan Deshmukh",
+    "biz": "Rohan Deshmukh Photography",
+    "trade": "freelance wedding and pre-wedding photographer",
+    "lang": "Roman Hindi with English",
+    "temperament": "creative, cares about how galleries look",
+    "hidden": {
+      "pages": "wants home, 3 gallery pages (wedding, pre-wedding, events) and contact = 5 pages",
+      "income": "₹40-60k per wedding shoot"
+    },
+    "goals": [
+      "ask if a portfolio with galleries is possible",
+      "say he wants 5 pages and ask the total",
+      "ask how the payment is split"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Nagpur, Maharashtra, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Maharashtra",
+      "city": "Nagpur",
+      "city_businesses": 31200,
+      "city_with_website_pct": 44,
+      "city_social_only_pct": 56,
+      "category": "event_photography_service",
+      "category_businesses_in_country": 11089
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hi Sitara, main Rohan. Nagpur se hoon aur mujhe mere photography kaam ke liye ek website chahiye. Portfolio galleries achi dikhni chahiye, kya ye possible hai?",
+      "meta": {
+        "action": "continue",
+        "mood": "inquisitive"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Arre wah, photography! Nagpur mein kaam badhiya chal raha hoga.\nPortfolio galleries ke liye ek clean, professional look zaroor possible hai. Main abhi aapke liye ek preview bana rahi hoon, bas ek minute dijiye.",
+      "meta": {
+        "ms": 27389,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "portfolio"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Rohan Photography\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Wow, ye toh kaafi premium lag raha hai! Mujhe total 5 pages chahiye—home, contact, aur 3 alag galleries wedding, pre-wedding aur events ke liye. Iska total kharcha kitna hoga?",
+      "meta": {
+        "action": "continue",
+        "mood": "impressed"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Khushi hui ki aapko preview pasand aaya! 5 pages (home, contact, aur 3 galleries) ke liye Business package mein 2 extra pages add ho jayenge.\nIska total cost ₹22,999 hai, jisme se ₹11,500 + ₹11,499 shuru mein aur baaki site ready hone par deni hogi. Ismein aapka logo, colours, aur ek round revision shamil hai.",
+      "meta": {
+        "ms": 27847,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price",
+          "scope"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 2
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch ₹12,999 (pay ₹6,500 + ₹6,499), 1 page, ready in 2 working days after we have everything · Business ₹22,999 (pay ₹11,500 + ₹11,499), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Payment split toh samajh gaya, par 7 din mein ready ho jayega na? Mujhe thoda jaldi kaam khatam karna hai kyunki bookings aane wali hain.",
+      "meta": {
+        "action": "continue",
+        "mood": "cautious"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Haan ji, Business package mein ready hone mein 7 working days lagte hain, jisme 5 pages aur ek revision round shamil hai.\nAapko details aur photos time pe bhejne honge taaki hum bina kisi delay ke shuru kar sakein.",
+      "meta": {
+        "ms": 62031,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 2,
+        "errs": [
+          "checks: a number outside tokens: 15 - use the {TOKENS}, and give no example or guessed numbers"
+        ],
+        "intents": [
+          "timeline"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 2
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Theek hai, main saari photos ready rakhta hoon. Chalo order karte hain phir.",
+      "meta": {
+        "action": "order",
+        "mood": "ready"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-mh-nagpur-photographer",
+    "place": "Nagpur, Maharashtra, India",
+    "cc": "IN",
+    "kind": "individual",
+    "lang": "Roman Hindi with English",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.3,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "Arre wah, photography! Nagpur mein kaam badhiya chal raha hoga.",
+        "why": "Slightly generic opening, though acceptable in context."
+      }
+    ],
+    "themes": [
+      "Strong personalization",
+      "Accurate pricing and policy",
+      "Natural conversational flow"
+    ],
+    "summary": "Sitara provided a highly personalized and accurate response, correctly calculating the 5-page package price and explaining the timeline. The interaction was smooth, professional, and effectively moved the customer toward ordering.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 237735,
+    "replies": 4,
+    "latency_ms": [
+      27402,
+      27875,
+      47224,
+      62050
+    ],
+    "brain_modes": {
+      "gemini": 3,
+      "qwen": 1
+    },
+    "fallbacks": 1,
+    "infra_fail": false
+  }
+}

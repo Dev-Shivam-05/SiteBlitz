@@ -1,0 +1,294 @@
+{
+  "scenario": {
+    "id": "ng-lagos-fashion-haggler",
+    "cc": "NG",
+    "kind": "haggler",
+    "person": "Adaeze Okafor",
+    "biz": "Adaeze Couture",
+    "trade": "fashion designer (aso ebi, bridal)",
+    "lang": "Nigerian English with light Pidgin (abeg, wahala, how far)",
+    "temperament": "charming negotiator, asks for discounts repeatedly",
+    "hidden": {
+      "budget": "has about ₦150,000 set aside"
+    },
+    "goals": [
+      "ask the price",
+      "ask for a discount several times",
+      "ask about paying in naira"
+    ],
+    "turns": 7,
+    "country": "Nigeria",
+    "place": "Lagos, Nigeria",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), NG_states_and_cities.csv + NG_categories.csv",
+      "country": "Nigeria",
+      "state": "Lagos",
+      "city": "Lagos",
+      "city_businesses": 62220,
+      "city_with_website_pct": 43,
+      "city_social_only_pct": 57,
+      "category": "clothing_store",
+      "category_businesses_in_country": 1892
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hello Sitara, I be Adaeze from Lagos. I wan build website for my fashion business, Adaeze Couture. Abeg, how much una dey charge for this?",
+      "meta": {
+        "action": "continue",
+        "mood": "inquisitive"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Hello Adaeze! Since you are in Lagos, I will send our pricing and payment details for Nigeria in writing shortly.\nEssentially, you get a custom-designed site with your own logo and colours, plus WhatsApp and call buttons to help your clients reach you easily.",
+      "meta": {
+        "ms": 48164,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "That one sound nice o, but abeg how much be the total cost? I get 150k only, hope no go be wahala?",
+      "meta": {
+        "action": "continue",
+        "mood": "negotiating"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "I understand, Adaeze. Let me prepare a free homepage preview for Adaeze Couture so you can see how it looks before we talk about the specific costs for Nigeria.\nI will send our pricing and payment details in writing right after, so you have everything clear.",
+      "meta": {
+        "ms": 27950,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price",
+          "price_pushback"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Adaeze Couture\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Ah, the design fine die! But 150k still dey look like too much money for me. Can you cut the price small for me abeg?",
+      "meta": {
+        "action": "continue",
+        "mood": "negotiating"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "I am glad you like the look of the design for Adaeze Couture! Since this is a professional site that stays yours forever with no monthly fees, it is a one-time investment for your business.\nOur packages include your own logo, custom colours, and the first design preview, with half the payment only after you are happy with the finished site. Let me show you the options so you can see what fits best.",
+      "meta": {
+        "ms": 28139,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "I see you are looking at the packages, Adaeze. Since you are in Lagos, I will send our specific pricing and payment details for Nigeria in writing right here.\nWe have a Launch option which is a one-page site, and a Business option with three pages. Both are one-time fees with no monthly charges.",
+      "meta": {
+        "ms": 24374,
+        "mode": "qwen",
+        "event": "packages outside India"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "The one-page one fine, but 150k is still heavy for me. My local web guy for Lagos dey charge way less. Abeg, make you do me better price.",
+      "meta": {
+        "action": "continue",
+        "mood": "negotiating"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "It is very common for local developers in Lagos to charge less for a basic site.\nWith SiteBlitz, you get a custom design with your own logo and colours, plus a preview before you pay the balance. The domain is in your name and you get the full website handed over to you.",
+      "meta": {
+        "ms": 22717,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 2,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "I hear you, but the price still high. Can you give me a final last price discount? I really want this but the money no just reach.",
+      "meta": {
+        "action": "continue",
+        "mood": "negotiating"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "Adaeze, I really want to help you get this started for your fashion business. Since you are serious about it, I can offer you a one-time special price for the Launch package.\nIt is truly the lowest I can go, and it includes everything we discussed: your own logo, custom colours, and the design preview before you pay the balance.",
+      "meta": {
+        "ms": 28408,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "give_special_price"
+        ],
+        "nego": {
+          "pushes": 3,
+          "special": true,
+          "extra_pages": 0,
+          "special_at": "2026-12-02T09:09:05.120Z"
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 6,
+      "who": "customer",
+      "text": "Alright, if that is the final lowest price, I go manage am. Send me the details so I fit pay in Naira now.",
+      "meta": {
+        "action": "order",
+        "mood": "satisfied"
+      }
+    },
+    {
+      "turn": 6,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "ng-lagos-fashion-haggler",
+    "place": "Lagos, Nigeria",
+    "cc": "NG",
+    "kind": "haggler",
+    "lang": "Nigerian English with light Pidgin (abeg, wahala, how far)",
+    "outcome": "ordered",
+    "turns": 6,
+    "pass": true,
+    "overall": 8.8,
+    "scores": {
+      "human": 8,
+      "personal": 8,
+      "facts": 10,
+      "help": 8,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "Since you are in Lagos, I will send our pricing and payment details for Nigeria in writing shortly.",
+        "why": "Slightly robotic phrasing ('in writing shortly') and a bit of a delay tactic when the customer asked 'how much' directly."
+      },
+      {
+        "turn": 3,
+        "line": "Let me show you the options so you can see what fits best.",
+        "why": "A generic sales transition that feels slightly templated compared to the rest of the natural conversation."
+      }
+    ],
+    "themes": [
+      "correctly handles non-India pricing policy",
+      "natural and warm tone",
+      "good objection handling"
+    ],
+    "summary": "Sitara correctly adheres to the strict policy of not quoting INR prices to a Nigerian customer, instead promising written local pricing. She maintains a warm, personalized tone and successfully navigates the customer's repeated price pushbacks to offer the special discount at the correct stage.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 189244,
+    "replies": 6,
+    "latency_ms": [
+      48179,
+      27969,
+      28158,
+      24391,
+      22736,
+      28428
+    ],
+    "brain_modes": {
+      "qwen": 3,
+      "gemini": 3
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

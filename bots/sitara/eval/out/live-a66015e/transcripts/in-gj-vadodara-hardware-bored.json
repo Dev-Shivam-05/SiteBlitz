@@ -1,0 +1,231 @@
+{
+  "scenario": {
+    "id": "in-gj-vadodara-hardware-bored",
+    "cc": "IN",
+    "kind": "bored",
+    "person": "Mukeshbhai Patel",
+    "biz": "Patel Hardware & Sanitary",
+    "trade": "hardware and sanitary shop",
+    "lang": "Roman Hindi, extremely short replies (1-4 words: 'ok', 'hmm', 'price?', 'dekhte hai')",
+    "temperament": "bored, distracted, busy at the counter; only engages if something is concrete and short",
+    "hidden": {
+      "why": "his son told him to get a website",
+      "revenue": "never shares it"
+    },
+    "goals": [
+      "find out the price with minimum effort",
+      "probably say 'baad me dekhte hai'"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Vadodara, Gujarat, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Gujarat",
+      "city": "Vadodara",
+      "city_businesses": 29363,
+      "city_with_website_pct": 46,
+      "city_social_only_pct": 54,
+      "category": "hardware_store",
+      "category_businesses_in_country": 26104
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Website ka price kya hai?",
+      "meta": {
+        "action": "continue",
+        "mood": "bored"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Website ka total price ₹7,999 hai, aur yeh ek baar ka charge hai, koi monthly fee nahi.\nIsme aapka apna logo, custom colours, aur mobile-friendly design shamil hai.\nChahenge toh main aapke business ka ek free preview yahan chat me bana sakti hoon, kya aap apna business name aur city bata sakte hain?",
+      "meta": {
+        "ms": 13085,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Patel Hardware, Vadodara",
+      "meta": {
+        "action": "continue",
+        "mood": "busy"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Arre wah, Patel Hardware! Vadodara me hardware ka kaam achha hai.\nMain abhi aapke liye Patel Hardware ka ek free homepage preview bana rahi hoon, bas ek minute rukiye.",
+      "meta": {
+        "ms": 28913,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "preview_request"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Patel Hardware\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Beta ne bola tha.",
+      "meta": {
+        "action": "continue",
+        "mood": "distracted"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Achha, beta ne diya idea, toh aap bhi dekh rahe hain. Yeh preview aapke business ke naam se bana hai.\nKya aapko yeh design pasand aa raha hai?",
+      "meta": {
+        "ms": 11315,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "preview_request"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Hmm, thik hai. Baad me dekhte hai.",
+      "meta": {
+        "action": "leave",
+        "mood": "bored"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Koi baat nahi, aap aaram se soch lijiye.\nAgar kabhi bhi Patel Hardware ke liye website ya digital presence ki zaroorat pade, toh main yahin hoon.",
+      "meta": {
+        "ms": 27337,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "not_interested"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    }
+  ],
+  "result": {
+    "id": "in-gj-vadodara-hardware-bored",
+    "place": "Vadodara, Gujarat, India",
+    "cc": "IN",
+    "kind": "bored",
+    "lang": "Roman Hindi, extremely short replies (1-4 words: 'ok', 'hmm', 'price?', 'dekhte hai')",
+    "outcome": "left",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.3,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "Website ka total price ₹7,999 hai, aur yeh ek baar ka charge hai, koi monthly fee nahi.",
+        "why": "Slightly abrupt for a first interaction; could have been warmer or asked about the business type before quoting the base price, though it is factually correct."
+      }
+    ],
+    "themes": [
+      "efficient and concise",
+      "respectful of customer's time",
+      "correct facts and pricing"
+    ],
+    "summary": "Sitara handled the bored, short-reply customer perfectly by keeping responses brief, providing the requested price immediately, and offering a concrete free preview. She respected the customer's final 'baad me dekhte hai' without pushing, maintaining a professional and human tone throughout.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 136543,
+    "replies": 4,
+    "latency_ms": [
+      13105,
+      28931,
+      11343,
+      27396
+    ],
+    "brain_modes": {
+      "qwen": 2,
+      "gemini": 2
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

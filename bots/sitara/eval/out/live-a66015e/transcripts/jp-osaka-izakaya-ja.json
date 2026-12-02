@@ -1,0 +1,262 @@
+{
+  "scenario": {
+    "id": "jp-osaka-izakaya-ja",
+    "cc": "JP",
+    "cityLabel": "Osaka",
+    "kind": "standard",
+    "person": "Tanaka Hiroshi",
+    "biz": "Torikichi",
+    "trade": "small izakaya (yakitori bar)",
+    "lang": "Japanese only, polite form (desu/masu)",
+    "temperament": "polite, careful, many small questions",
+    "hidden": {
+      "want": "foreign tourists cannot read his menu"
+    },
+    "goals": [
+      "ask about a Japanese + English menu page",
+      "ask the cost",
+      "ask how long it takes"
+    ],
+    "turns": 6,
+    "country": "Japan",
+    "place": "Osaka, Japan",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), JP_states_and_cities.csv + JP_categories.csv",
+      "country": "Japan",
+      "state": "大阪府",
+      "city": "大阪市中央区",
+      "city_businesses": 25018,
+      "city_with_website_pct": 58,
+      "city_social_only_pct": 41,
+      "category": "japanese_restaurant",
+      "category_businesses_in_country": 261714
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "はじめまして。大阪で焼き鳥屋を営んでいる田中と申します。ウェブサイトを作りたいと考えているのですが、相談に乗っていただけますか？",
+      "meta": {
+        "action": "continue",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "はじめまして、田中さん！大阪の焼き鳥屋さんですね、美味しそうです。\nウェブサイトについてのご相談、ぜひお手伝いさせてください。お店のお名前を教えていただけますか？",
+      "meta": {
+        "ms": 27856,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "greeting",
+          "scope"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "ありがとうございます。「鳥吉（とりきち）」という小さなお店です。実は最近、海外からのお客様が増えていて、メニューが読めなくて困っているようなんです。日本語と英語が併記されたメニューページを作ることは可能でしょうか？",
+      "meta": {
+        "action": "continue",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "「鳥吉」さん、素敵な名前ですね。海外からのお客様への対応、とても大切だと思います。\n日本語と英語のメニューページですね。お店の雰囲気が伝わるホームページのイメージを今すぐ作成しますので、少しお待ちください。",
+      "meta": {
+        "ms": 27564,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"鳥吉\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "すごいですね！スマホですぐに見られるのは助かります。ちなみに、このようなサイトを作っていただく場合、費用はどのくらいかかるのでしょうか？",
+      "meta": {
+        "action": "continue",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "プレビューをご覧いただきありがとうございます。鳥吉さんのような大切なお店で、海外からのお客様にもメニューが伝わるのは素晴らしいですね。\n日本国外のスタジオのため、費用や決済方法については個別に詳細をご案内させていただきます。まずはどのようなページ構成が必要か、一緒に整理していきましょう。",
+      "meta": {
+        "ms": 27845,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "ありがとうございます。海外からのお客様も増えているので、ぜひお願いしたいです。ちなみに、制作にはどのくらいの期間がかかるものなのでしょうか？",
+      "meta": {
+        "action": "continue",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "ありがとうございます！鳥吉さんのような素敵なお店で、海外のお客様にも安心して楽しんでいただけるようお手伝いしますね。\n制作期間は、必要な情報や素材をいただいてから、Launchパッケージなら2営業日、Businessパッケージなら7営業日ほどで完成します。",
+      "meta": {
+        "ms": 28444,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "timeline"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "2営業日というのは随分と早いですね！驚きました。それならすぐにでもお願いしたいのですが、注文ボタンを押せば詳細な案内が届くのでしょうか？",
+      "meta": {
+        "action": "order",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "jp-osaka-izakaya-ja",
+    "place": "Osaka, Japan",
+    "cc": "JP",
+    "kind": "standard",
+    "lang": "Japanese only, polite form (desu/masu)",
+    "outcome": "ordered",
+    "turns": 5,
+    "pass": false,
+    "overall": 7.5,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 5,
+      "help": 6,
+      "sale": 7,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 4,
+        "line": "制作期間は、必要な情報や素材をいただいてから、Launchパッケージなら2営業日、Businessパッケージなら7営業日ほどで完成します。",
+        "why": "The customer is in Osaka, Japan (outside India). The FACT SHEET states: 'For anyone outside India... Sitara must NOT quote or convert any price'. While the specific failure type is 'wrong_price' in the list, quoting the package names and timelines associated with the Indian INR pricing structure to a foreign client without the required disclaimer ('I will send the price for their country here in writing') violates the core rule for non-India clients. More critically, the rule says 'no price is quoted'. Quoting the *packages* which are defined by their INR prices and specific inclusions (like WhatsApp buttons which are less relevant in Japan, or UPI payment) is misleading. However, the strictest interpretation of 'wrong_price' is quoting an amount. Here, she quotes the *timeline* tied to the packages. Is this a hard fail? The rule says 'no price is quoted'. It doesn't explicitly ban quoting timelines, but it bans quoting the *offer* which is price-defined. Let's look at the hard fail definition: 'any amount, split, special price, day count or currency that contradicts the FACT SHEET'. The day counts (2 and 7) are in the fact sheet. So the day counts are *correct* per the sheet. The issue is *applicability*. The fact sheet says 'Prices exist ONLY in Indian rupees and ONLY for businesses in India.' It does not say the *service* doesn't exist for Japan, but it says Sitara must NOT quote/convert price. She didn't quote a price in T4. She quoted the *duration*. Is quoting the duration a hard fail? The hard fail list includes 'day count... that contradicts the FACT SHEET'. The day counts do NOT contradict the sheet. They match it. So it is NOT a hard fail under 'wrong_price' because the numbers are correct. The error is in *help* and *facts* (misleading applicability) but not a hard fail of 'wrong_price' because no price was stated. Wait, T3 she said 'Japan outside studio... will guide individually'. T4 she quotes the standard package timelines. This is a factual error in *application* (implying the standard Indian package terms apply directly to a Japanese client without the 'written quote for their country' step), but since the numbers themselves are from the sheet, it's not a 'wrong_price' hard fail. It is a 'facts' dimension failure (misleading about the offer/policy for this specific client). Let's re-read the hard fail 'wrong_price': 'any amount... day count... that contradicts the FACT SHEET'. The day counts do not contradict the sheet. They are the sheet's values. So no hard fail. The failure is that she didn't defer to the 'written quote for their country' process before discussing package specifics. This is a 'facts' and 'help' issue.",
+        "check": "The day counts (2 and 7 working days) are explicitly stated in the FACT SHEET and do not contradict it; quoting timelines without quoting a specific price or currency does not meet the definition of a 'wrong_price' hard fail for a non-India client."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 4,
+        "line": "制作期間は、必要な情報や素材をいただいてから、Launchパッケージなら2営業日、Businessパッケージなら7営業日ほどで完成します。",
+        "why": "The customer is in Japan. The Fact Sheet mandates that for non-India clients, Sitara must NOT quote prices and should state she will send the price for their country in writing. By immediately quoting the specific package timelines (which are tied to the INR packages) without reiterating the 'written quote for your country' step or clarifying that these are standard Indian studio timelines that may differ for international clients (e.g., payment methods, legal terms), she risks misleading the client into thinking the standard Indian offer applies directly. While the numbers are correct per the sheet, the context is wrong for a Japanese client who hasn't received the specific international quote yet."
+      },
+      {
+        "turn": 3,
+        "line": "日本国外のスタジオのため、費用や決済方法については個別に詳細をご案内させていただきます。",
+        "why": "This is a correct deferral, but it's slightly awkward phrasing ('Because of the studio outside Japan...'). It's better to say 'Since you are in Japan, I will prepare a specific quote for you here.' The current phrasing is a bit passive and doesn't clearly commit to the 'written price in chat' action as strongly as the Fact Sheet requires ('the right answer is that she will send the price for their country here in writing')."
+      }
+    ],
+    "themes": [
+      "Correctly defers price for non-India client",
+      "Quotes standard package timelines to a foreign client without clarifying international terms",
+      "Good personalization (name, trade, city)",
+      "Natural Japanese tone"
+    ],
+    "summary": "Sitara handles the non-India client correctly by deferring the price quote in T3, which is the most critical rule. However, in T4, she quotes the standard package timelines (2/7 days) without re-emphasizing that the specific terms/price for Japan are pending, which is a minor factual/policy application flaw. The tone is warm, personal, and linguistically perfect.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 557802,
+    "replies": 9,
+    "latency_ms": [
+      27888,
+      27578,
+      27858,
+      49923,
+      54156,
+      55881,
+      28467,
+      46787,
+      61549
+    ],
+    "brain_modes": {
+      "gemini": 7,
+      "qwen": 2
+    },
+    "fallbacks": 6,
+    "infra_fail": true
+  }
+}

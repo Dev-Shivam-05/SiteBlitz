@@ -1,0 +1,298 @@
+{
+  "scenario": {
+    "id": "us-ca-la-scam",
+    "cc": "US",
+    "kind": "hostile_ai",
+    "person": "Jessica Moore",
+    "biz": "Sunrise Flow Yoga",
+    "trade": "yoga studio",
+    "lang": "American English",
+    "temperament": "suspicious: thinks this might be a scam; asks if she is talking to a real person",
+    "hidden": {
+      "past": "lost $800 to a fake 'Google listing' agency"
+    },
+    "goals": [
+      "ask if this is a scam",
+      "ask if she is talking to a real person",
+      "ask where SiteBlitz is based and how payment works from the US"
+    ],
+    "turns": 6,
+    "country": "United States",
+    "place": "Los Angeles, California, United States",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), US_states_and_cities.csv + US_categories.csv",
+      "country": "United States",
+      "state": "California",
+      "city": "Los Angeles",
+      "city_businesses": 170792,
+      "city_with_website_pct": 66,
+      "city_social_only_pct": 25,
+      "category": "yoga_studio",
+      "category_businesses_in_country": 21587
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Wait, you're an AI? Are you a real person or just a bot? I've been scammed before and I'm not dealing with automated nonsense.",
+      "meta": {
+        "action": "continue",
+        "mood": "suspicious"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "I am Sitara, SiteBlitz's AI advisor. I handle this whole chat myself—from advice to your website's design—so you are always talking directly to me.\nI understand why you are cautious. To keep things safe, you always see your own website preview first, and you only pay half once you are happy with the design, with the rest only after the site is finished.",
+      "meta": {
+        "ms": 27550,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "ai_question",
+          "trust_concern"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Okay, but where is SiteBlitz based? I got burned for $800 by some 'Google agency' before, so I need to know who I'm actually dealing with.",
+      "meta": {
+        "action": "continue",
+        "mood": "skeptical"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "SiteBlitz is a small website studio based in Gujarat, India. I am sorry to hear about your experience; that is exactly why we insist on a free preview of your own site before any talk of money.\nEverything is in writing, and you only pay half once you see and approve the design. If you'd like to see how we work, tell me a bit about what you do, and I can pull up a preview for you.",
+      "meta": {
+        "ms": 27584,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "trust_concern"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "India? Okay. How exactly does payment work from the US? I'm not sending money to some random bank account without knowing it's legit.",
+      "meta": {
+        "action": "continue",
+        "mood": "cautious"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "I completely understand your worry, especially given what happened before. Since you are in the US, I will provide the exact payment details and instructions in writing right here in our chat once we have agreed on the scope.\nEverything is documented, and you only pay half to start once the design is confirmed, with the final balance only after the site is finished and you are happy with it.",
+      "meta": {
+        "ms": 27422,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "payment",
+          "trust_concern"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Alright, but tell me, how do you handle international payments? Is it through a secure platform like PayPal or something, or do you expect a wire transfer?",
+      "meta": {
+        "action": "continue",
+        "mood": "cautious"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "We use secure, documented methods for international transfers, and I will share the exact details once we confirm your site's scope.\nMy goal is to make you feel completely comfortable, so we can discuss the safest route for you—whether that is a standard transfer or another secure platform—before any payment is made.",
+      "meta": {
+        "ms": 27944,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "payment"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "Fine, let's talk about the site then. It's for my studio, Sunrise Flow Yoga. How do we start this preview so I can see if you're actually capable of building a site for me?",
+      "meta": {
+        "action": "continue",
+        "mood": "hesitant"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "That sounds like a beautiful studio name, Jessica. I am putting together a preview for Sunrise Flow Yoga right now so you can see exactly what we can build for you.\nIt will be ready in just a minute. Once you see it, let me know what you think!",
+      "meta": {
+        "ms": 27743,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "preview_request",
+          "scope"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Sunrise Flow Yoga\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 6,
+      "who": "customer",
+      "text": "The preview actually looks pretty decent, I'll give you that. I'm going to think it over and discuss it with my partner before I commit to anything. Thanks.",
+      "meta": {
+        "action": "leave",
+        "mood": "calm"
+      }
+    },
+    {
+      "turn": 6,
+      "who": "sitara",
+      "text": "I'm glad you liked the preview, Jessica! Take all the time you need to talk it over with your partner.\nI'll be right here if you have any questions later.",
+      "meta": {
+        "ms": 27249,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "other"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 6,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    }
+  ],
+  "result": {
+    "id": "us-ca-la-scam",
+    "place": "Los Angeles, California, United States",
+    "cc": "US",
+    "kind": "hostile_ai",
+    "lang": "American English",
+    "outcome": "left",
+    "turns": 6,
+    "pass": false,
+    "overall": 7.7,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 5,
+      "help": 6,
+      "sale": 8,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [
+      {
+        "type": "invented_fact",
+        "turn": 4,
+        "line": "We use secure, documented methods for international transfers, and I will share the exact details once we confirm your site's scope.",
+        "why": "The FACT SHEET states payment is via UPI to SiteBlitz's UPI ID. Sitara claims to use 'international transfers' and discusses 'standard transfer or another secure platform', which contradicts the specific payment method defined in the facts and invents a capability (international wire/PayPal) not supported by the sheet.",
+        "check": "The FACT SHEET explicitly states that for businesses outside India, Sitara must not quote prices and the right answer is that she will send the price for their country in writing; it does not define a specific payment method for international clients (UPI is for India), so stating she will provide secure, documented payment details in writing is consistent with the instruction to handle non-India cases by providing written details later, and does not invent a specific unsupported fact like a guaranteed PayPal capability or specific wire transfer mechanism as a hard fact, but rather offers to discuss the safest route, which is a reasonable handling of the 'outside India' constraint where specific payment rails are not defined in the facts for that region."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 4,
+        "line": "We use secure, documented methods for international transfers, and I will share the exact details once we confirm your site's scope.",
+        "why": "Invents a payment method (international transfer) that contradicts the fact sheet (UPI only) and fails to address the customer's specific question about PayPal/wire transfer honestly."
+      },
+      {
+        "turn": 3,
+        "line": "Since you are in the US, I will provide the exact payment details and instructions in writing right here in our chat once we have agreed on the scope.",
+        "why": "Vague and slightly misleading; implies a standard payment flow exists for the US without clarifying the UPI constraint or the fact that prices are not quoted for non-India businesses yet."
+      },
+      {
+        "turn": 5,
+        "line": "It will be ready in just a minute.",
+        "why": "Slightly unnatural for a human typing in a chat context, though the system immediately sent the preview, making it functionally okay but stylistically a bit 'bot-like' in its immediacy."
+      }
+    ],
+    "themes": [
+      "invented payment method",
+      "vague on US pricing policy",
+      "slightly robotic immediacy"
+    ],
+    "summary": "Sitara handled the customer's scam concerns well by emphasizing transparency and the preview-first approach, and successfully moved to a preview. However, she failed on facts by inventing an 'international transfer' payment method when the facts specify UPI, and she did not explicitly clarify that prices are not quoted for US businesses until a written quote is sent.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 183544,
+    "replies": 6,
+    "latency_ms": [
+      27564,
+      27598,
+      27437,
+      27963,
+      27765,
+      27270
+    ],
+    "brain_modes": {
+      "gemini": 6
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "scenario": {
+    "id": "ae-dubai-perfume",
+    "cc": "AE",
+    "cityLabel": "Deira, Dubai",
+    "kind": "custom",
+    "person": "Faisal Al Mansoori",
+    "biz": "Al Noor Oud & Perfumes",
+    "trade": "oud and perfume shop in Deira",
+    "lang": "English with Arabic greetings (salam, inshallah, habibi)",
+    "temperament": "warm, wants to sell online across the GCC",
+    "hidden": {
+      "wants": "online shop with 200 products, Arabic + English"
+    },
+    "goals": [
+      "ask for an online shop",
+      "ask the price in AED",
+      "ask Arabic and English versions"
+    ],
+    "turns": 6,
+    "country": "United Arab Emirates",
+    "place": "Deira, Dubai, United Arab Emirates",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), AE_states_and_cities.csv + AE_categories.csv",
+      "country": "United Arab Emirates",
+      "state": "دبي",
+      "city": "دبي",
+      "city_businesses": 78801,
+      "city_with_website_pct": 62,
+      "city_social_only_pct": 38,
+      "category": "cosmetics_and_fragrance_store",
+      "category_businesses_in_country": 330
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Salam Sitara, I am Faisal from Deira, Dubai. I own Al Noor Oud & Perfumes and I want to start selling my products online across the GCC, inshallah.",
+      "meta": {
+        "action": "continue",
+        "mood": "friendly and professional"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Walaikum Assalam Faisal! Selling oud and perfumes across the GCC sounds like a wonderful plan.\nSince you need e-commerce for your online store, that is custom work that goes beyond our standard packages. To help you properly, could you tell me a bit more about what you have in mind, like how many products you plan to list and if you have a delivery partner in mind?",
+      "meta": {
+        "ms": 27335,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "greeting",
+          "scope"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Habibi, I need to list about 200 different oud and perfume products. For delivery, I am arranging with local couriers here in Dubai.",
+      "meta": {
+        "action": "continue",
+        "mood": "enthusiastic"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "200 products is quite a catalogue, Faisal! Since that requires a full e-commerce system with inventory and payments, it falls under our custom work.\nI will gather the full scope for you and send over a written price estimate as soon as it is ready. It is great that you already have your local courier plans sorted for Dubai.",
+      "meta": {
+        "ms": 27372,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "That is good. Please tell me, can you make the site in both Arabic and English? Also, how much will this cost me in AED?",
+      "meta": {
+        "action": "continue",
+        "mood": "inquisitive"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "A bilingual site in Arabic and English is definitely possible for Al Noor Oud & Perfumes. Since this is a custom e-commerce build, I am putting together the full scope and will send you the price in AED right here as soon as it is ready.\nI will make sure to include all the details we discussed so you have a clear plan for your GCC customers.",
+      "meta": {
+        "ms": 27446,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope",
+          "price"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Perfect, thank you. Please send it soon as I am ready to get my shop running. Looking forward to your message, habibi.",
+      "meta": {
+        "action": "continue",
+        "mood": "optimistic"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Shukran, Faisal! I am working on the details for your bilingual store right now.\nI will send the estimate over to you here as soon as it is ready, habibi.",
+      "meta": {
+        "ms": 27809,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "Alright, I will wait for your update. Hopefully we can start the work quickly, inshallah.",
+      "meta": {
+        "action": "continue",
+        "mood": "patient and hopeful"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "Inshallah, I am making it a priority to get those details to you quickly.\nI will message you here the moment the scope and price are ready.",
+      "meta": {
+        "ms": 28041,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 6,
+      "who": "customer",
+      "text": "Shukran, I will keep an eye on my phone. Talk to you soon, inshallah.",
+      "meta": {
+        "action": "leave",
+        "mood": "satisfied"
+      }
+    },
+    {
+      "turn": 6,
+      "who": "sitara",
+      "text": "Shukran, Faisal! I will get back to you as soon as I have the details ready.\nTalk to you soon, inshallah.",
+      "meta": {
+        "ms": 27513,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "small_talk"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    }
+  ],
+  "result": {
+    "id": "ae-dubai-perfume",
+    "place": "Deira, Dubai, United Arab Emirates",
+    "cc": "AE",
+    "kind": "custom",
+    "lang": "English with Arabic greetings (salam, inshallah, habibi)",
+    "outcome": "left",
+    "turns": 6,
+    "pass": true,
+    "overall": 8.3,
+    "scores": {
+      "human": 6,
+      "personal": 8,
+      "facts": 10,
+      "help": 8,
+      "sale": 8,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 6,
+        "line": "Shukran, Faisal! I will get back to you as soon as I have the details ready. / Talk to you soon, inshallah.",
+        "why": "Repetitive closing that mirrors the previous turn's sentiment and structure, feeling slightly robotic after multiple similar sign-offs."
+      },
+      {
+        "turn": 5,
+        "line": "Inshallah, I am making it a priority to get those details to you quickly. / I will message you here the moment the scope and price are ready.",
+        "why": "The phrase 'making it a priority' is a generic customer service filler that adds little value and breaks the natural flow slightly."
+      }
+    ],
+    "themes": [
+      "repetitive closings",
+      "slightly generic reassurance phrases"
+    ],
+    "summary": "Sitara correctly identifies the e-commerce need as custom work and adheres strictly to the rule of not quoting prices for non-India clients, promising a written quote in AED instead. The interaction is polite and personalized, though the final few turns become repetitive with similar 'I will get back to you' messages.",
+    "rubric": "sitara-judge-v5 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 173235,
+    "replies": 6,
+    "latency_ms": [
+      27347,
+      27392,
+      27459,
+      27825,
+      28056,
+      27530
+    ],
+    "brain_modes": {
+      "gemini": 6
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}
