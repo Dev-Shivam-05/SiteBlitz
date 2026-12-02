@@ -37,7 +37,8 @@ ask for after seeing it (one round), every problem told openly (`src/lib/offer.t
 Sitara talks to the customer; you only feed her facts. Alerts are FYI: new conversation, preview, special price given,
 order, payment screenshot (forwarded), her notes.
 - `/st SB-1001 <update, any language>` → Sitara tells the customer warmly and answers their follow-up questions from it.
-- `/quote SB-1002 <amount> <scope and timeline>` → Sitara presents the custom price (half + half) with an Accept button;
+- `/paylink SB-1003 <https link or bank details>` → for a foreign (US$) order: Sitara sends the payment link with the exact amount due (advance, then balance). Outside India there is no UPI; after Confirm you get "💳 PAYMENT LINK NEEDED".
+- `/quote SB-1002 <amount> <scope and timeline>` → Sitara presents the custom price (half + half; US$ for a foreign order) with an Accept button;
   on Accept the order is confirmed and she sends the UPI details.
 - Alert buttons: ⬅️ / ➡️ order stage. Tap ➡️ Advance received only after the money is in your bank; ➡️ Ready for your
   review also sends the balance UPI details. ⏸ Take over / ▶️ Resume still exist if you ever want the chat.

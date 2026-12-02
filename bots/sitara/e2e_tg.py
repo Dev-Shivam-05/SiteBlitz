@@ -373,6 +373,11 @@ def main():
                 c.shot("price")
                 txt = " ".join(t for r, t in db_msgs()[before:] if r == "assistant")
                 log("RUPEE FOUND" if "₹" in txt else ("US$ OK" if "US$" in txt else "no price"))
+            if a.part == "beast-shot":
+                # Screenshot of the newest state only (the preview that just arrived), no message sent.
+                c.prefix = "beast-ae-retest-"
+                pg.wait_for_timeout(5000)
+                c.shot("preview")
             if a.part in ("beast", "beast-st"):
                 # Founder status line via /st on the latest order -> Sitara relays it and answers a follow-up.
                 c.prefix = "beast-st-"
