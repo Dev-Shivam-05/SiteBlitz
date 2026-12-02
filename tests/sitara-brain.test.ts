@@ -416,3 +416,23 @@ describe("owner review 2026-12-02: no AI self-label, hint on its own amount, pri
       .some((i: string) => i.includes("software or a call centre"))).toBe(true);
   });
 });
+
+describe("reply() set-up runs without errors (no model call)", () => {
+  // Live 2026-12-02: a variable used before its definition in reply()'s set-up made every live reply fall back. The
+  // set-up runs here up to the model call, which is stopped on purpose (forced Gemini, no keys).
+  it.each([
+    [{}, "Hi, I run a bakery called Crumb & Co in Dubai Marina. How much would a website cost?"],
+    [{ country: "India", city: "Surat", business_name: "Saanjh Beauty Salon", business_type: "beauty parlour" }, "price kya hai?"],
+  ])("card %j", async (card, userText) => {
+    const prev = { brain: process.env.SITARA_BRAIN, keys: process.env.GEMINI_API_KEYS };
+    process.env.SITARA_BRAIN = "gemini"; process.env.GEMINI_API_KEYS = "";
+    try {
+      await expect(brain.reply({ userText, card, history: [] })).rejects.toThrow("forced");
+    } finally {
+      // Assigning undefined to process.env stores the string "undefined": delete instead.
+      for (const [k, v] of [["SITARA_BRAIN", prev.brain], ["GEMINI_API_KEYS", prev.keys]] as const) {
+        if (v === undefined) delete process.env[k]; else process.env[k] = v;
+      }
+    }
+  });
+});
