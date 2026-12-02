@@ -180,7 +180,7 @@ async function main() {
     }
     // Contact sheet: one row per sample, 3 album screens then 5 video frames.
     const rows = report.filter((x) => x.ok).map((x) => {
-      const s = SAMPLES.find((y) => y.id === x.id);
+      const s = [...SAMPLES, ...PERSONAS].find((y) => y.id === x.id);
       const imgs = [1, 2, 3].map((i) => b64(join(out, `${x.id}-t${i}.jpg`))).filter(Boolean);
       const frames = [1, 2, 3, 4, 5].map((i) => b64(join(out, `${x.id}-f${i}.jpg`))).filter(Boolean);
       return `<div class="row"><div class="lab"><b>${x.id}</b><span>${s.card.business_name}</span><span>${s.card.city}, ${s.card.country}</span><em>${x.plan.density}</em><span>rules would pick: ${x.plan.auto} (${x.plan.why})</span><span>${x.plan.family} · ${x.plan.currency} · ${x.plan.cta}</span><span>${x.copy_ms ? `e2e ${(x.ms / 1000).toFixed(1)} s (copy ${(x.copy_ms / 1000).toFixed(1)} + render ${((x.ms - x.copy_ms) / 1000).toFixed(1)})` : `render ${(x.ms / 1000).toFixed(1)} s`} · video ${x.video_s} s</span>${x.lang ? `<span>page language: ${x.lang}</span>` : ""}<span>market: ${x.plan.source}</span></div>

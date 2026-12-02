@@ -309,11 +309,12 @@ const EXTRAS = {
   services: [["Call-out visit", 40], ["Safety check", 70], ["Socket / switch fit", 30], ["Fault finding", 60]],
 };
 const EXTRAS_JP_FOOD = [["Gyoza (6)", 5], ["Karaage", 6], ["Rice / extra noodles", 2], ["Draft beer", 5]];
+const EXTRAS_JP_FOOD_JA = [["餃子（6個）", 5], ["唐揚げ", 6], ["ライス・替え玉", 2], ["生ビール", 5]];
 const EXTRAS_SWEETS = [["Gift box (500 g)", 45], ["Farsan (250 g)", 12], ["Dry-fruit sweets (500 g)", 75], ["Sugar-free range (500 g)", 60]];
 const LADDER_SWEETS = [45, 70, 110, 150]; // per kg (farsan ... dry-fruit sweets)
 const LADDER_RAMEN = [9, 10, 12, 13.5]; // a bowl of ramen is a narrow band (about 1,000-1,500 yen)
-const HIGH = /bridal|wedding|package|complete|full|install|rewir|panel|board|whitening|implant|braces|crown|root canal|annual|year|party|catering|custom|collection|couture|premium|deluxe|course|platter|box|hamper|personal|measure|bespoke|lace|kaju|dry.?fruit|tsukemen|set\b/;
-const LOW = /cut|trim|thread|consult|check|visit|day pass|single|basic|repair|clean|demo|class|small|kids|side|tea|snack|sample|starter|wash|farsan|namkeen|khaman|gathiya|fault|print/;
+const HIGH = /bridal|wedding|package|complete|full|install|rewir|panel|board|whitening|implant|braces|crown|root canal|annual|year|party|catering|custom|collection|couture|premium|deluxe|course|platter|box|hamper|personal|measure|bespoke|lace|kaju|dry.?fruit|tsukemen|set\b|セット|定食|つけ麺|コース|盛り合わせ/;
+const LOW = /cut|trim|thread|consult|check|visit|day pass|single|basic|repair|clean|demo|class|small|kids|side|tea|snack|sample|starter|wash|farsan|namkeen|khaman|gathiya|fault|print|餃子|ギョーザ|ライス|トッピング|サイド/;
 
 function nice(x, cur) {
   if (x <= 0) return 0;
@@ -544,7 +545,7 @@ function buildCtx(card, copy, m, density, family) {
   const city = String(card.city || "");
   const pics = photosFor(card, family, m.iso, copy);
   const level = LEVEL[m.cur] ?? 1;
-  const ramen = family === "food" && /ramen|noodle|soba|udon/i.test([card.business_type, card.business_name].join(" "));
+  const ramen = family === "food" && /ramen|noodle|soba|udon|ラーメン|らーめん|麺|そば|うどん/i.test([card.business_type, card.business_name].join(" "));
   const ladder = sweets ? LADDER_SWEETS : ramen ? LADDER_RAMEN : LADDER[family] || LADDER.services;
   // Premium pages sell the top of the market: their sample prices sit about three times higher.
   const lift = density === "premium" ? 3 : 1;
@@ -555,7 +556,7 @@ function buildCtx(card, copy, m, density, family) {
     const usd = ladder[rank.indexOf(i)] * level * lift;
     return { title: s.title, line: s.line, price: price(money(nice(usd, m.cur), m)) + (sweets ? " / kg" : ""), raw: usd };
   });
-  const extraSrc = sweets ? EXTRAS_SWEETS : m.iso === "JP" && family === "food" ? EXTRAS_JP_FOOD : EXTRAS[family] || EXTRAS.services;
+  const extraSrc = sweets ? EXTRAS_SWEETS : m.iso === "JP" && family === "food" ? (TL === "ja" ? EXTRAS_JP_FOOD_JA : EXTRAS_JP_FOOD) : EXTRAS[family] || EXTRAS.services;
   const extras = extraSrc.map(([t, usd]) => ({ title: t, price: money(nice(usd * level * lift, m.cur), m) }));
   const lang = m.lang && LABELS.about[m.lang] && (TL === "en" || TL === m.lang) ? m.lang : null;
   const L = (k) => {
@@ -603,7 +604,7 @@ function buildCtx(card, copy, m, density, family) {
     card, copy, m, density, family, sweets, pal, name, area, city,
     place: [area, city].filter(Boolean).join(", ") || String(card.country || ""),
     initial: name.replace(/^(the|shree|shri|sri|maison|elektro)\s+/i, "").charAt(0).toUpperCase() || "S",
-    pics, svc, extras, why: (copy.why || []).slice(0, 3), hours: hoursFor(family, m, sweets).map(([d, t]) => [day(d), t]), pay: (PAY[m.iso] || ["Cards", "Cash", "Transfer"]).map(payWord),
+    pics, svc, extras, why: (copy.why || []).slice(0, 3), hours: hoursFor(family, m, sweets).map(([d, t]) => [day(d), day(t)]), pay: (PAY[m.iso] || ["Cards", "Cash", "Transfer"]).map(payWord),
     L, cta, ctaKind, steps: Array.isArray(copy.steps) && copy.steps.length === 3 ? copy.steps : TL === "en" ? STEPS[family] || STEPS.services : [], seed: hash(name + city), lang,
   };
 }
@@ -1083,10 +1084,21 @@ export function previewPageHtml(card = {}, copy = {}, opts = {}) {
   const m = opts.market || marketFor(card);
   TL = UI[copy.lang] ? copy.lang : "en";
   T = UI[TL];
-  // opts.density (lab) > copy.density (previewCopy applies design-by-market.md with the whole card) > the same rules here.
-  const density = DENSITIES.includes(opts.density) ? opts.density : DENSITIES.includes(copy.density) ? copy.density : chooseDensity(card, m).density;
+  const density = DENSITIES.includes(opts.density) ? opts.density : densityOf(card, copy, m).density;
   const family = FAMILIES.includes(copy.family) ? copy.family : "services";
   return TEMPLATES[density](buildCtx(card, copy, m, density, family));
+}
+
+/**
+ * The family to render: a firm rule in code (the owner asked, positioning words, the trade: design-by-market.md 1-3) wins;
+ * then the model's pick (previewCopy reads the whole card, any language); then the market default.
+ * Live test 2026-12-02: the model returned "balanced" for an "abaya and evening wear boutique" (rule 2 says premium).
+ */
+export function densityOf(card = {}, copy = {}, m = marketFor(card)) {
+  const rule = chooseDensity(card, m);
+  if (!/^market/.test(rule.why)) return rule;
+  if (DENSITIES.includes(copy.density)) return { density: copy.density, why: "previewCopy" };
+  return rule;
 }
 
 /** The lead photograph for the video's title card (null when the trade has no fitting stand-in). */
@@ -1098,7 +1110,7 @@ export function heroPhoto(card = {}, copy = {}) {
 /** What the page will look like, for logs and the lab: density, market source, photo ids, CTA. */
 export function previewPlan(card = {}, copy = {}, opts = {}) {
   const m = opts.market || marketFor(card);
-  const auto = DENSITIES.includes(copy.density) ? { density: copy.density, why: "previewCopy" } : chooseDensity(card, m);
+  const auto = densityOf(card, copy, m);
   const density = DENSITIES.includes(opts.density) ? opts.density : auto.density;
   const family = FAMILIES.includes(copy.family) ? copy.family : "services";
   return { iso: m.iso, density, auto: auto.density, why: auto.why, family, cta: m.cta, currency: m.cur, lang: m.lang || "en", source: m.source, photos: photosFor(card, family, m.iso, copy).map((p) => p.id), accent: paletteFor(density, family, copy, m).accent };
