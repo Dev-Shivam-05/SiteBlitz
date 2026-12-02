@@ -686,6 +686,10 @@ export function check(out, ctx) {
     || /\b(khush|happy|pasand|satisf)\w*[^.!?।]{0,40}\b(tab|then|tabhi|only then)\b[^.!?।]{0,20}\badvance\b/i.test(text)) {
     issues.push("said the advance is paid only after they like the design - false: the advance (half) starts the work; the BALANCE is paid after they see the finished site");
   }
+  // A trust answer carries the refund safety too (lab live-trust 2026-12-02 gave preview / half / balance / demo, no refund).
+  if ((out.intents || []).includes("trust_concern") && !/\{REFUNDS_LINK\}|refund|wapas|vapas|लौट|વાપસ|reembols|rembours/i.test(text)) {
+    issues.push(`${SOFT}a trust answer without the refund safety - add: the advance comes back in full if they cancel before the build starts ({REFUNDS_LINK})`);
+  }
   // An amount they name is that package (live: "7999 price range me kya kya include" was answered with Business, 3 pages).
   const named = (pkg) => {
     const p = priceFor(ctx.code || "IN"), v = p[pkg];
