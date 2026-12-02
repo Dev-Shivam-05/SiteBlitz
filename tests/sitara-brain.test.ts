@@ -205,11 +205,15 @@ describe("brain checks", () => {
     expect(brain.check(out, { ...ctx, userFem: true }).some((i: string) => i.includes("assumed the customer"))).toBe(false);
   });
 
-  it("never promises a preview without the action, or a second one after it was sent", () => {
+  it("spots a preview promise, and a second one or a remake with nothing to change after it was sent", () => {
+    expect(brain.promisesPreview("Ek free homepage preview bana rahi hoon, ek minute.")).toBe(true);
+    expect(brain.promisesPreview("તમારું પાર્લરનું નામ શું છે? એક મિનિટમાં ફ્રી પ્રિવ્યૂ બનાવી દેશ.")).toBe(true);
+    expect(brain.promisesPreview("Preview pasand aaya?")).toBe(false);
     const say = { ...base, bubbles: ["Ek free homepage preview bana rahi hoon, ek minute."] };
-    expect(brain.check(say, ctx).some((i: string) => i.includes("make_preview action"))).toBe(true);
-    expect(brain.check({ ...say, actions: ["make_preview"] }, ctx).some((i: string) => i.includes("preview"))).toBe(false);
-    expect(brain.check({ ...say, actions: ["make_preview"] }, { ...ctx, previewSent: true }).some((i: string) => i.includes("already sent"))).toBe(true);
+    expect(brain.check(say, ctx).some((i: string) => i.includes("preview"))).toBe(false);
+    expect(brain.check(say, { ...ctx, previewSent: true }).some((i: string) => i.includes("already sent"))).toBe(true);
+    expect(brain.check({ ...base, bubbles: ["Theek hai."], actions: ["remake_preview"], card: {} }, { ...ctx, previewSent: true })
+      .some((i: string) => i.includes("without a change"))).toBe(true);
   });
 
   it("fills tokens safely when called through .map (index as second argument)", () => {

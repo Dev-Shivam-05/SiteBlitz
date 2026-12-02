@@ -388,6 +388,9 @@ const toAscii = (s) => [...String(s)].map((ch) => (ch in DIGITS ? String(DIGITS[
 
 const filled = (v) => v !== null && v !== undefined && v !== "" && !(Array.isArray(v) && v.length === 0);
 
+/** The reply says a preview is being made or sent ("bana rahi hoon", "sending a preview", Hindi / Gujarati script). */
+export const promisesPreview = (text) => /preview[^.!?।]{0,40}\b(bana rahi|banati|bana deti|bhej rahi|bhejti|bana ke bhej|sending|making|on its way|coming)|\b(bana rahi|bhej rahi|sending|making)\b[^.!?।]{0,30}preview|प्रीव्यू[^।.!?]{0,30}(बना रही|भेज रही)|પ્રિવ્યૂ[^।.!?]{0,30}(બનાવ|મોકલ)/i.test(String(text));
+
 /** Every problem the code can see in a reply. `ctx`: { userText, userScript, card (before), india, history }. */
 export function check(out, ctx) {
   const issues = [];
@@ -521,16 +524,15 @@ export function check(out, ctx) {
   }
   // A preview promised in words must be an action, or nothing arrives (lab 2026-12-02: "preview bana rahi hoon" with no
   // action, after the preview had already been sent).
+  // Style only: reply() adds make_preview itself when the card is ready, and a conditional promise ("naam bataiye, preview
+  // bana dungi") is fine (lab gu-script, 2026-12-02).
   const acts = out.actions || [];
-  const promisesPreview = /preview[^.!?।]{0,40}\b(bana rahi|banati|bana deti|bhej rahi|bhejti|bana ke bhej|sending|making|on its way|coming)|\b(bana rahi|bhej rahi|sending|making)\b[^.!?।]{0,30}preview|प्रीव्यू[^।.!?]{0,30}(बना रही|भेज रही)|પ્રિવ્યૂ[^।.!?]{0,30}(બનાવ|મોકલ)/i.test(text);
   const notesNew = out.card?.preview_notes && out.card.preview_notes !== ctx.card?.preview_notes;
   if (acts.includes("remake_preview") && !notesNew) {
-    issues.push("remake_preview without a change to make - only when they ask for a change, written in card.preview_notes");
+    issues.push(`${SOFT}remake_preview without a change to make - only when they ask for a change, written in card.preview_notes`);
   }
-  if (promisesPreview && ctx.previewSent && !(acts.includes("remake_preview") && notesNew)) {
-    issues.push("promised a preview, but their preview was already sent: talk about the one they have, or add remake_preview only if they asked for changes");
-  } else if (promisesPreview && !ctx.previewSent && !acts.includes("make_preview")) {
-    issues.push("said a preview is on its way but did not add the make_preview action (nothing would arrive) - add it, or do not promise it");
+  if (promisesPreview(text) && ctx.previewSent && !(acts.includes("remake_preview") && notesNew)) {
+    issues.push(`${SOFT}promised a preview, but their preview was already sent: talk about the one they have, or remake_preview only if they asked for changes`);
   }
   // The audience is inferred; asked about at most once in the whole chat.
   if (ask === "audience" && ctx.card?.audience_asked) issues.push("asked about their audience again - you already asked once: infer it yourself");
@@ -933,6 +935,8 @@ export async function reply(p) {
   if (res.out.intents?.includes("preview_request")) acts.add(p.previewSent ? "remake_preview" : "make_preview");
   if (acts.has("remake_preview") && !newNotes) acts.delete("remake_preview");
   if (acts.has("make_preview") && p.previewSent) acts.delete("make_preview");
+  // Said in words that the preview is coming and the card can make one: the code keeps that promise.
+  if (!p.previewSent && !acts.has("make_preview") && merged.business_name && merged.business_type && promisesPreview(res.out.bubbles.join(" "))) acts.add("make_preview");
   res.out.actions = [...acts];
   res.out.ready_for_preview = acts.has("make_preview");
   res.out.wants_order = acts.has("show_order_buttons");
