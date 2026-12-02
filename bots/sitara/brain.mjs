@@ -25,7 +25,7 @@ const THINK = process.env.SITARA_THINK === "1";
 const NUM_CTX = Number(process.env.SITARA_NUM_CTX || 12288);
 // Speed (owner-lab 2026-12-02, shared server: median 64 s, max 129 s, 2 timeouts): one reply, all its model calls and its
 // retry, must finish inside this budget. Each call gets what is left; a style-only retry is skipped when time is short.
-const REPLY_BUDGET_MS = Number(process.env.SITARA_REPLY_BUDGET_MS || 55_000);
+const REPLY_BUDGET_MS = Number(process.env.SITARA_REPLY_BUDGET_MS || 58_000);
 // A reply JSON (bubbles + spoken + card) is ~250-600 tokens; the cap stops a runaway generation from eating the budget.
 const NUM_PREDICT = Number(process.env.SITARA_NUM_PREDICT || 1100);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -940,7 +940,7 @@ function toGemini(messages) {
 }
 
 // ---------- model call ----------
-async function callModel(messages, { think, capMs, format = SCHEMA }) {
+async function callModel(messages, { think, capMs, format = SCHEMA, signal }) {
   const { url, key } = server();
   const res = await fetch(`${url}/api/chat`, {
     method: "POST",
@@ -950,7 +950,7 @@ async function callModel(messages, { think, capMs, format = SCHEMA }) {
       options: { temperature: 0.5, num_ctx: NUM_CTX, num_predict: NUM_PREDICT },
       messages,
     }),
-    signal: AbortSignal.timeout(capMs),
+    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(capMs)]) : AbortSignal.timeout(capMs),
   });
   const raw = await res.json();
   if (!res.ok) throw new Error(`model HTTP ${res.status}: ${JSON.stringify(raw).slice(0, 160)}`);
@@ -967,7 +967,8 @@ async function callModel(messages, { think, capMs, format = SCHEMA }) {
  * Thinking on with a cap; past the cap, the same request without thinking (spec D22 row 8).
  * Server down or erroring: the same request to Gemini, so a customer still gets a real answer.
  */
-let qwenSlowUntil = 0;
+// Gemini keys answered 429 (quota) recently: do not spend a reply's time on them.
+let geminiLimitedUntil = 0;
 async function ask(messages, format = SCHEMA, deadline = 0) {
   const t0 = Date.now();
   // Without a deadline (preview copy, status lines) the old caps apply; with one, no call outlives the reply budget.
@@ -981,6 +982,11 @@ async function ask(messages, format = SCHEMA, deadline = 0) {
     return { out, ms: Date.now() - t0, mode: "gemini" };
   };
   const viaQwen = async () => {
+    // With a reply budget: one request for the whole budget (an abort + re-send goes to the back of the server's queue).
+    if (deadline) {
+      const out = await callModel(messages, { think: THINK, capMs: Math.max(5000, left()), format });
+      return { out, ms: Date.now() - t0, mode: THINK ? "think" : "qwen" };
+    }
     try {
       const out = await callModel(messages, { think: THINK, capMs: THINK_CAP_MS, format });
       return { out, ms: Date.now() - t0, mode: THINK ? "think" : "qwen" };
@@ -996,23 +1002,31 @@ async function ask(messages, format = SCHEMA, deadline = 0) {
   if (mode === "gemini") return viaGemini(new Error("forced"));
   if (mode === "qwen" || !geminiReady()) return viaQwen();
   if (mode === "qwen-first") {
-    // Breaker (live e2e 2026-12-02): while the shared server is saturated every reply waited out qwen's 25 s cap and then
-    // Gemini, and one hit the 70 s overall cap. After a qwen failure, Gemini goes first for 3 minutes.
-    if (Date.now() < qwenSlowUntil) {
-      try { return await viaGemini(new Error("qwen breaker")); } catch { /* Gemini down too: try qwen below */ }
-    }
-    try {
-      // qwen gets at most THINK_CAP_MS and always leaves Gemini ~20 s of the budget.
-      const out = await callModel(messages, { think: THINK, capMs: deadline ? Math.max(5000, Math.min(THINK_CAP_MS, left() - 20_000)) : THINK_CAP_MS, format });
-      qwenSlowUntil = 0;
-      return { out, ms: Date.now() - t0, mode: THINK ? "think" : "qwen" };
-    } catch (e) {
-      qwenSlowUntil = Date.now() + 180_000;
-      try { return await viaGemini(e); } catch (g) {
-        if (left() < 6000) throw g;
-        const out = await callModel(messages, { think: false, capMs: cap(PLAIN_CAP_MS), format });
-        return { out, ms: Date.now() - t0, mode: "plain-after-cap" };
+    // ONE qwen request, never aborted at 25 s and re-sent (owner-lab 2026-12-02: abort + re-send lost the queue place on
+    // the shared server, so every reply then ran into the budget). Gemini starts BESIDE it after THINK_CAP_MS or at once
+    // on a qwen error, unless its keys were rate-limited (429) in the last 2 minutes; the first good answer wins.
+    const ctrl = new AbortController();
+    let done = false, qErr = null, timer;
+    const q = callModel(messages, { think: THINK, capMs: deadline ? Math.max(5000, left()) : THINK_CAP_MS + PLAIN_CAP_MS, format, signal: ctrl.signal })
+      .then((out) => ({ out, ms: Date.now() - t0, mode: THINK ? "think" : "qwen" }));
+    const startG = new Promise((r) => { timer = setTimeout(r, THINK_CAP_MS); q.catch((e) => { qErr = e; r(); }); });
+    const g = startG.then(async () => {
+      if (done) throw new Error("qwen answered");
+      if (Date.now() < geminiLimitedUntil) throw qErr || new Error("gemini rate-limited");
+      try { return await viaGemini(qErr || new Error("qwen slow")); } catch (e) {
+        if (/\b429\b/.test(String(e?.message))) geminiLimitedUntil = Date.now() + 120_000;
+        throw e;
       }
+    });
+    try {
+      const r = await Promise.any([q, g]);
+      return r;
+    } catch (agg) {
+      throw new Error((agg.errors || [agg]).map((e) => String(e?.message || e)).join(" | "));
+    } finally {
+      done = true;
+      clearTimeout(timer);
+      ctrl.abort();
     }
   }
   // Hedge: qwen starts at once; if it has not answered within HEDGE_MS (or fails), Gemini starts too and the first
