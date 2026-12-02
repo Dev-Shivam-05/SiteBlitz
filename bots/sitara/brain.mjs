@@ -187,7 +187,7 @@ const FACTS = [
   "SiteBlitz: a small website studio based in Gujarat, India. Works with business owners anywhere, fully remote, over chat.",
   `Launch package: {LAUNCH_PRICE} total, paid {LAUNCH_SPLIT} (advance + balance when the site is ready). ${launch.pages}. Ready in {LAUNCH_DAYS} working days after ready-to-build. Includes: ${launch.includes.join("; ").replace(/\b\d+ working days/, "{LAUNCH_PREVIEW_DAYS} working days")}.`,
   "What owners love about Launch, say it plainly when they ask what they get or doubt the price: their own logo and custom colours (not a template look), the first design preview within {LAUNCH_PREVIEW_DAYS} working days after they send their details (the designers' real first version; the free chat preview is a different, instant one), the changes they ask for after seeing it (one consolidated revision round), and they can tell every problem openly, it gets fixed in that round. A portfolio site for an individual is also Launch.",
-  `Business package (most chosen): {BUSINESS_PRICE} total, paid {BUSINESS_SPLIT}. ${business.pages}. Ready in {BUSINESS_DAYS} working days after ready-to-build. Includes: ${business.includes.join("; ")}.`,
+  `Business package (recommended): {BUSINESS_PRICE} total, paid {BUSINESS_SPLIT}. ${business.pages}. Ready in {BUSINESS_DAYS} working days after ready-to-build. Includes: ${business.includes.join("; ")}.`,
   "Pages: which pages they get (e.g. home, services, contact) is agreed with them; never present page names as fixed.",
   "Extra pages: any package can take more pages at {EXTRA_PAGE_PRICE} per extra page, added to the total and split the same way (half with the advance, half at the end). Example: Business with 2 extra pages = 5 pages.",
   `Custom: quoted in writing for ${custom.tagline.replace(/\.$/, "").toLowerCase()}. You collect the full scope yourself (what they sell or book, how many items/pages, payments, languages, examples they like) and send the written price here yourself once it is worked out; never guess it and never promise when ("in a minute", "today"): say you will send it here as soon as it is ready.`,
@@ -921,7 +921,9 @@ export async function reply(p) {
   const userScript = p.kind === "voice" ? null : dominantScript(p.userText);
   let india = card.country ? isIndia(card.country) : undefined;
   // Pricing country: rupees for India (or no country yet), the USD tier anywhere else (offer.ts INTL_TIERS).
-  let code = codeOf(card);
+  // No place on the card yet: a foreign country named in this message ("bakery in Dubai Marina") sets the prices before
+  // the model call, so the first reply needs no second pass (live re-test 2026-12-02 hit the 70 s cap with it).
+  let code = !card.country && !card.city && !of ? (countryCode(null, String(p.userText || "").slice(0, 300)) || "IN") : codeOf(card);
   let price = priceFor(code);
   // The "about AED 1,100" hint is said once per chat.
   const localGiven = /(\babout |≈ ?)[A-Z]{3} [\d,]+/.test((p.history || []).filter((m) => m.role !== "user").map((m) => m.text).join(" "));
