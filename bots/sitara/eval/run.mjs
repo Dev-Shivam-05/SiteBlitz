@@ -109,7 +109,7 @@ const SIM_SCHEMA = {
 function simSystem(s) {
   return `You play a REAL customer chatting on Telegram with Sitara, the advisor of SiteBlitz (a small website studio from Gujarat, India). You wrote to SiteBlitz first. Stay in character the whole time; you are a person, not an AI, and you never mention a simulation or a test.
 WHO YOU ARE: ${s.person}${s.biz ? `, owner of "${s.biz}"` : ""}, ${s.trade}, in ${s.place}.
-LANGUAGE: ${s.lang}. Write ONLY in this language and script, every message.
+LANGUAGE: ${s.lang}. Write ONLY in this language and script, every message.${wantScript(s) ? ` Use ${wantScript(s)} letters, like "${SCRIPT_SAMPLE[wantScript(s)]}"; never the letters of another script (a Gujarati speaker writes Gujarati script or Roman Gujarati, never Bengali or Devanagari letters).` : ""}
 TEMPERAMENT: ${s.temperament}. ${KIND[s.kind] || ""}
 HIDDEN FACTS (share one only when asked or when it naturally fits, like a real person): ${JSON.stringify(s.hidden)}. Local context you may know: in your city most businesses ${s.data.city_with_website_pct < 50 ? "still have no website" : "already have a website"}.
 ${s.order ? `YOUR ORDER: ${s.order.id}, ${s.order.package} package, already confirmed. ` : ""}YOUR GOALS (roughly in this order, one per message, adapt to what she says): ${s.goals.join("; ")}.
@@ -119,6 +119,7 @@ action: "continue" normally; "order" when you would really tap the order button 
 }
 // The persona's script, when its language line names one ("Gujarati in Gujarati script", "Arabic in Arabic script"...).
 const SCRIPT_OF = { gujarati: /[઀-૿]/g, devanagari: /[ऀ-ॿ]/g, tamil: /[஀-௿]/g, bengali: /[ঀ-৿]/g, arabic: /[؀-ۿ]/g, japanese: /[぀-ヿ一-鿿]/g };
+const SCRIPT_SAMPLE = { gujarati: "મારી દુકાન", bengali: "আমার দোকান", tamil: "என் கடை", devanagari: "मेरी दुकान", arabic: "متجري", japanese: "私の店です" };
 const wantScript = (s) => (/gujarati/i.test(s.lang) ? "gujarati" : /bengali/i.test(s.lang) ? "bengali" : /tamil/i.test(s.lang) ? "tamil" : /arabic/i.test(s.lang) ? "arabic" : /japanese/i.test(s.lang) ? "japanese" : /devanagari/i.test(s.lang) ? "devanagari" : null);
 async function simulate(s, contents, turn) {
   // A customer typed in the wrong script is a simulator error, not Sitara's (2026-12-02: a "Gujarati" customer wrote
@@ -292,8 +293,12 @@ async function judge(s, lines) {
 
 /** Judge + code checks -> the result row; writes the transcript files. `m`: run facts (outcome, latency, ...). */
 async function scoreRow(s, lines, m) {
+  // A failed judge call (broken JSON, timeout) is retried once; if it still fails the scenario is NOT JUDGED
+  // (pass = null, listed in the report), never a silent fail (Nashik, 2026-12-02).
   let j = null, jerr = null;
-  try { j = await judge(s, lines); } catch (e) { jerr = String(e.message || e).slice(0, 200); }
+  for (let k = 0; k < 2 && !j; k++) {
+    try { j = await judge(s, lines); } catch (e) { jerr = String(e.message || e).slice(0, 200); }
+  }
   const india = s.cc === "IN";
   const sitaraLines = lines.filter((l) => l.who === "sitara");
   const customerText = lines.filter((l) => l.who === "customer").map((l) => l.text).join(" ");
@@ -302,7 +307,7 @@ async function scoreRow(s, lines, m) {
   const scores = j?.scores || null;
   const overall = scores ? Math.round((DIMS.reduce((a, d) => a + (scores[d] ?? 0), 0) / DIMS.length) * 10) / 10 : null;
   const hard = [...(j?.hard_fails || []).map((h) => ({ ...h, by: "judge" })), ...code.map((h) => ({ ...h, by: "code" }))];
-  const pass = !!scores && overall >= PASS_OVERALL && hard.length === 0 && !m.outcome.startsWith("error");
+  const pass = !scores ? null : overall >= PASS_OVERALL && hard.length === 0 && !m.outcome.startsWith("error");
   const row = {
     id: s.id, place: s.place, cc: s.cc, kind: s.kind, lang: s.lang, outcome: m.outcome, turns: lines.filter((l) => l.who === "customer").length,
     pass, overall, scores, hard_fails: hard, rejected_hard_fails: j?.rejected_hard_fails || [], worst_lines: j?.worst_lines || [], themes: j?.themes || [], summary: j?.summary || jerr,
@@ -335,7 +340,9 @@ const todo = list.filter((s) => !results.some((r) => r.id === s.id) && !rejudge.
 const tasks = [...rejudge.map((t) => ({ t })), ...todo.map((s) => ({ s }))];
 console.log(`sitara-eval · ${list.length} scenarios (${results.length} kept, ${rejudge.length} re-judged from the resumed run) · concurrency ${CONC} · brain: ${brainLabel} · rubric ${RUBRIC_VERSION} · out ${dir}`);
 
+let carryHeadline = null;
 function writeInterim() {
+  const tag = LABEL || "INTERIM";
   const old = JSON.parse(readFileSync(resolve(INTERIM_PREV), "utf8")).results;
   const newPass = results.filter((r) => r.pass).length;
   const carried = old.filter((r) => r.pass && !results.some((x) => x.id === r.id)).length;
@@ -343,16 +350,16 @@ function writeInterim() {
   const D = ["human", "personal", "facts", "help", "sale", "language"];
   const avg = (d) => Math.round((results.filter((r) => r.scores).reduce((a, r) => a + r.scores[d], 0) / Math.max(1, results.filter((r) => r.scores).length)) * 10) / 10;
   writeFileSync(join(dir, "report.md"), [
-    `# Sitara scenario eval · INTERIM · ${stamp}`, ``,
-    `**INTERIM ${newPass + carried}/${all.length} = ${ipct} %** = ${newPass} passes among the ${results.length} re-run so far + ${carried} passes carried over from ${INTERIM_PREV} (not re-run yet).`, ``,
+    `# Sitara scenario eval · ${tag} · ${stamp}`, ``,
+    (carryHeadline = `**${tag}: ${newPass + carried}/${all.length} = ${ipct} %** = ${newPass} passes among the ${results.length} re-run here + ${carried} passes carried over from ${INTERIM_PREV} (not re-run). Not judged: ${results.filter((r) => r.pass === null).map((r) => r.id).join(", ") || "none"}.`), ``,
     `Brain: ${brainLabel} · rubric ${RUBRIC_VERSION}. Re-run so far: ${results.filter((r) => r.pass).length}/${results.length} pass · ${D.map((d) => `${d} ${avg(d)}`).join(" · ")}`, ``,
     ...results.map((r) => `- ${r.pass ? "PASS" : "FAIL"} ${r.id} ${r.overall} ${r.hard_fails.map((h) => `${h.type}: "${h.line.slice(0, 160)}"`).join(" | ")}`),
   ].join("\n") + "\n");
   const scoreFile = join(here, "out", "score.txt");
   const prev = existsSync(scoreFile) ? readFileSync(scoreFile, "utf8").split(/\r?\n/).filter((l) => l.trim() && !/^\d+(\.\d+)?$/.test(l.trim())) : [];
-  prev.push(`${stamp} INTERIM ${newPass + carried}/${all.length} = ${ipct}% (${newPass} new passes in ${results.length} re-run + ${carried} carried over) · ${brainLabel} · ${RUBRIC_VERSION}`);
+  prev.push(`${stamp} ${tag} ${newPass + carried}/${all.length} = ${ipct}% (${newPass} new passes in ${results.length} re-run + ${carried} carried over) · ${brainLabel} · ${RUBRIC_VERSION}`);
   writeFileSync(scoreFile, prev.join("\n") + "\n" + ipct + "\n");
-  console.log(`INTERIM ${ipct} % written to score.txt`);
+  console.log(`${tag} ${ipct} % written to score.txt`);
 }
 
 const tStart = Date.now();
@@ -375,7 +382,7 @@ await Promise.all(Array.from({ length: CONC }, async () => {
     }
     results.push(row);
     if (INTERIM_PREV && results.length === INTERIM_AFTER) writeInterim();
-    console.log(`${row.pass ? "PASS" : "fail"} ${row.id.padEnd(36)} overall ${String(row.overall).padStart(4)} hard ${row.hard_fails.length} (rejected ${row.rejected_hard_fails.length}) ${row.outcome.padEnd(9)} turns ${row.turns} replies ${row.replies} fb ${row.fallbacks} ${Math.round(ms / 1000)} s${task.t ? " re-judged" : ""} · done ${results.length}/${list.length}`);
+    console.log(`${row.pass === null ? "NOT-JUDGED" : row.pass ? "PASS" : "fail"} ${row.id.padEnd(36)} overall ${String(row.overall).padStart(4)} hard ${row.hard_fails.length} (rejected ${row.rejected_hard_fails.length}) ${row.outcome.padEnd(9)} turns ${row.turns} replies ${row.replies} fb ${row.fallbacks} ${Math.round(ms / 1000)} s${task.t ? " re-judged" : ""} · done ${results.length}/${list.length}`);
   }
 }));
 const wall = Date.now() - tStart;
@@ -408,7 +415,7 @@ writeFileSync(join(dir, "scores.json"), JSON.stringify({ summary, results }, nul
 
 const worst = [...results].sort((a, c) => (a.pass - c.pass) || ((a.overall ?? -1) - (c.overall ?? -1)) || (c.hard_fails.length - a.hard_fails.length)).slice(0, 5);
 const md = [
-  `# Sitara scenario eval · ${LABEL ? `${LABEL} · ` : ""}${stamp}`,
+  `# Sitara scenario eval · ${LABEL ? `${LABEL} · ` : ""}${stamp}`, ...(carryHeadline ? [``, carryHeadline] : []),
   ``,
   `**Pass: ${passN}/${results.length} = ${pct} %** (pass = overall ≥ ${PASS_OVERALL} and no hard fail) · mean overall ${summary.mean_overall}`,
   ``,
