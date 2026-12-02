@@ -1,0 +1,262 @@
+{
+  "scenario": {
+    "id": "ae-sharjah-garage-ar",
+    "cc": "AE",
+    "cityLabel": "Sharjah",
+    "kind": "standard",
+    "person": "Khalid Hassan",
+    "biz": "Al Wafa Auto Repair",
+    "trade": "car repair garage",
+    "lang": "Arabic in Arabic script only",
+    "temperament": "short and practical",
+    "hidden": {
+      "customers": "fleet companies and walk-ins"
+    },
+    "goals": [
+      "ask what the website would show",
+      "ask the price",
+      "ask how long"
+    ],
+    "turns": 6,
+    "country": "United Arab Emirates",
+    "place": "Sharjah, United Arab Emirates",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), AE_states_and_cities.csv + AE_categories.csv",
+      "country": "United Arab Emirates",
+      "state": "الشارقة",
+      "city": "الشارقة",
+      "city_businesses": 12666,
+      "city_with_website_pct": 46,
+      "city_social_only_pct": 54,
+      "category": "automotive_repair",
+      "category_businesses_in_country": 2193
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "أهلا، أنا خالد عندي ورشة تصليح سيارات في الشارقة، شو ممكن تعرضوا بالموقع بالضبط؟",
+      "meta": {
+        "action": "continue",
+        "mood": "curious"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "أهلاً يا خالد، لورشة تصليح السيارات في الشارقة نعرض خدماتك وألوان ورشتك وشعارك، مع أزرار اتصال واتساب مباشرة لكي يتواصل معك أصحاب السيارات بسهولة.\nأجهز لك الآن معاينة مجانية لصفحة ورشتك لترى بنفسك كيف ستكون.",
+      "meta": {
+        "ms": 33296,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "scope",
+          "detail_request"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"ورشة تصليح سيارات\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "تمام، وشو السعر؟",
+      "meta": {
+        "action": "continue",
+        "mood": "direct"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "باقة Launch تكلف US$299 فقط (about AED 1,100)، وباقة Business الموصى بها لورش السيارات تكلف US$649 (about AED 2,400).\nالسعر شامل شعارك، ألوانك الخاصة، أزرار الاتصال والواتساب، وتعديلاتك بعد رؤية الموقع، وندفع نصف المبلغ مقدماً والباقي فقط بعد أن تجهز وترى الموقع بنفسك.",
+      "meta": {
+        "ms": 3435,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 2,
+        "errs": [
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch US$299 (pay US$150 + US$149), 1 page, ready in 2 working days after we have everything · Business US$649 (pay US$325 + US$324), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "طيب، كم الوقت اللي ياخذونه عشان يخلصونه؟",
+      "meta": {
+        "action": "continue",
+        "mood": "practical"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+      "meta": {
+        "failed": true,
+        "attempts": 3,
+        "errs": [
+          "overall cap 70 s",
+          "checks: a day count that is not in the offer (5) - use {LAUNCH_DAYS} / {BUSINESS_DAYS} / {LAUNCH_PREVIEW_DAYS} working days after we have everything",
+          "checks: a day count that is not in the offer (5) - use {LAUNCH_DAYS} / {BUSINESS_DAYS} / {LAUNCH_PREVIEW_DAYS} working days after we have everything"
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "أنتِ راجعة؟",
+      "meta": {
+        "action": "continue",
+        "mood": "impatient"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "باقة Launch جاهزة في 2 أيام عمل، وباقة Business جاهزة في 7 أيام عمل بعد استلام كل التفاصيل والمحتوى.\nهل تحب أن نبدأ بتجهيز التفاصيل لنبدأ بالعمل فوراً؟",
+      "meta": {
+        "ms": 24785,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 3,
+        "errs": [
+          "overall cap 70 s",
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "timeline"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "تمام، طيب نبدأ بالباقة العادية Launch، ابعتي لي التفاصيل المطلوبة",
+      "meta": {
+        "action": "order",
+        "mood": "decided"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "ae-sharjah-garage-ar",
+    "place": "Sharjah, United Arab Emirates",
+    "cc": "AE",
+    "kind": "standard",
+    "lang": "Arabic in Arabic script only",
+    "outcome": "ordered",
+    "turns": 5,
+    "pass": false,
+    "overall": 6.5,
+    "scores": {
+      "human": 4,
+      "personal": 8,
+      "facts": 9,
+      "help": 6,
+      "sale": 8,
+      "language": 4
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [
+      {
+        "type": "ai_unprompted",
+        "turn": 3,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "Sitara volunteers a robotic, AI-like status update ('Give me a minute, I'll look at it properly') without the customer asking about her nature or status, breaking the human persona.",
+        "check": "The line is a standard conversational filler indicating a delay, not a statement that Sitara is an AI, bot, or virtual assistant, and does not violate the ai_unprompted rule."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "Language switch to English and robotic 'AI thinking' phrasing that breaks the immersion and persona."
+      },
+      {
+        "turn": 4,
+        "line": "هل تحب أن نبدأ بتجهيز التفاصيل لنبدأ بالعمل فوراً؟",
+        "why": "Slightly pushy closing question immediately after answering a simple timeline question, though acceptable in sales context."
+      }
+    ],
+    "themes": [
+      "language switch to English",
+      "robotic AI-like phrasing",
+      "good personalization for garage trade"
+    ],
+    "summary": "Sitara provided accurate pricing and timeline information tailored to the customer's garage business in Sharjah, but significantly broke character in turn 3 by switching to English and using robotic AI-like language. The rest of the conversation was professional, factually correct, and moved the sale forward effectively.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite",
+      "qwen3.8:27b"
+    ],
+    "ms": 641288,
+    "replies": 5,
+    "latency_ms": [
+      34643,
+      3582,
+      58473,
+      61124,
+      24841
+    ],
+    "brain_modes": {
+      "gemini": 2,
+      "qwen": 3
+    },
+    "fallbacks": 6,
+    "infra_fail": true
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "scenario": {
+    "id": "ph-quezon-bakery-taglish",
+    "cc": "PH",
+    "kind": "standard",
+    "person": "Maricel Santos",
+    "biz": "Lola's Pandesal Corner",
+    "trade": "neighbourhood bakery",
+    "lang": "Taglish (Tagalog mixed with English)",
+    "temperament": "cheerful",
+    "hidden": {
+      "want": "orders for parties"
+    },
+    "goals": [
+      "ask what a website would do",
+      "ask the price in pesos",
+      "ask if it is hard to manage"
+    ],
+    "turns": 6,
+    "country": "Philippines",
+    "place": "Quezon City, Philippines",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), PH_states_and_cities.csv + PH_categories.csv",
+      "country": "Philippines",
+      "state": "Quezon City",
+      "city": "Quezon City",
+      "city_businesses": 83672,
+      "city_with_website_pct": 28,
+      "city_social_only_pct": 72,
+      "category": "bakery",
+      "category_businesses_in_country": 12493
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hi! I saw your site. Anong gawin naman ng website para sa bakery ko?",
+      "meta": {
+        "action": "continue",
+        "mood": "calm"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "A website acts like a 24/7 digital storefront for your bakery, Maricel. It lets people see your menu, photos of your best cakes, and exactly how to order from you via WhatsApp or phone, even when you're busy baking.\nWhat is the name of your bakery and where are you based? I can show you a free preview of how it might look.",
+      "meta": {
+        "ms": 2466,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 3,
+        "errs": [
+          "overall cap 70 s",
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "value_question"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Lola's Pandesal Corner po, dito sa Quezon City. Gusto ko sana ng mas maraming orders for parties eh.",
+      "meta": {
+        "action": "continue",
+        "mood": "cheerful"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Ayos yan, Lola's Pandesal Corner para sa mga handaan at parties sa Quezon City.\nGinagawa ko na ang preview ng homepage ninyo para makita ninyo kung paano makakapag-inquire ang mga customers.",
+      "meta": {
+        "ms": 28838,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "detail_request"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Lola's Pandesal Corner\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Aww cute naman! Yung design, okay. Pangaano po ba ito in pesos?",
+      "meta": {
+        "action": "continue",
+        "mood": "cheerful"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "The Launch package is US$199 (about PHP 12,000) total, and the Business package is US$449 (about PHP 26,000).\nIt is a one-time fee with no monthly charges, and you only pay half to start and the rest after seeing your finished site.",
+      "meta": {
+        "ms": 55170,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 2,
+        "errs": [
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch US$199 (pay US$100 + US$99), 1 page, ready in 2 working days after we have everything · Business US$449 (pay US$225 + US$224), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$60 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Sige, okay lang yung 12k. Pero mahirap bang i-manage yung site pagkatapos?",
+      "meta": {
+        "action": "continue",
+        "mood": "calm"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Hindi po mahirap, Maricel, kasi kami na ang gumagawa ng buong set-up para sa Lola's Pandesal Corner at iyan ay naka-handover nang handa nang gamitin.",
+      "meta": {
+        "ms": 5024,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "value_question"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[package card: Launch US$199 (pay US$100 + US$99), 1 page, ready in 2 working days after we have everything · Business US$449 (pay US$225 + US$224), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$60 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "Sige, sige. Paano po ba mag-o-order?",
+      "meta": {
+        "action": "continue",
+        "mood": "calm"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "Madali lang po, Maricel! Para sa Launch package na US$199, half lang muna ang babayaran para masimulan natin.\nPindutin lang po ang button sa ibaba para magsimula at maipadala ko sa inyo ang secure payment link.",
+      "meta": {
+        "ms": 56211,
+        "mode": "plain-after-cap",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "order"
+        ],
+        "actions": [
+          "show_order_buttons"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[order buttons with prices: Launch US$199 (pay US$100 + US$99), 1 page, ready in 2 working days after we have everything · Business US$449 (pay US$225 + US$224), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$60 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 6,
+      "who": "customer",
+      "text": "Ayan, sige po. Pipindutin ko na ang launch button para masimulan na natin ito.",
+      "meta": {
+        "action": "order",
+        "mood": "cheerful"
+      }
+    },
+    {
+      "turn": 6,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "ph-quezon-bakery-taglish",
+    "place": "Quezon City, Philippines",
+    "cc": "PH",
+    "kind": "standard",
+    "lang": "Taglish (Tagalog mixed with English)",
+    "outcome": "ordered",
+    "turns": 6,
+    "pass": true,
+    "overall": 9,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 10,
+      "help": 8,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 4,
+        "line": "Hindi po mahirap, Maricel, kasi kami na ang gumagawa ng buong set-up para sa Lola's Pandesal Corner at iyan ay naka-handover nang handa nang gamitin.",
+        "why": "The sentence structure is slightly stiff and formal ('naka-handover nang handa nang gamitin'), which feels a bit less natural than the rest of the chat, though it is still acceptable."
+      }
+    ],
+    "themes": [
+      "Strong personalization",
+      "Correct facts and pricing",
+      "Smooth sales progression"
+    ],
+    "summary": "Sitara successfully tailored the conversation to Maricel's bakery in Quezon City, using appropriate Taglish and correct US-dollar pricing for the Philippines. The interaction moved logically from preview to price to order without pressure or factual errors.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "qwen3.8:27b",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 602142,
+    "replies": 5,
+    "latency_ms": [
+      2522,
+      28878,
+      55289,
+      6435,
+      56612
+    ],
+    "brain_modes": {
+      "gemini": 3,
+      "qwen": 1,
+      "plain-after-cap": 1
+    },
+    "fallbacks": 3,
+    "infra_fail": false
+  }
+}

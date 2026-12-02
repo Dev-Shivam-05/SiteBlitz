@@ -1,0 +1,260 @@
+{
+  "scenario": {
+    "id": "mx-guadalajara-taqueria-es",
+    "cc": "MX",
+    "kind": "standard",
+    "person": "Luis Hernández",
+    "biz": "Tacos El Güero",
+    "trade": "taquería",
+    "lang": "Mexican Spanish only, casual",
+    "temperament": "friendly, curious",
+    "hidden": {
+      "want": "menu, location and WhatsApp orders"
+    },
+    "goals": [
+      "ask what the site would include",
+      "ask the price in pesos",
+      "ask how long"
+    ],
+    "turns": 6,
+    "country": "Mexico",
+    "place": "Guadalajara, Jalisco, Mexico",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), MX_states_and_cities.csv + MX_categories.csv",
+      "country": "Mexico",
+      "state": "Jalisco",
+      "city": "Guadalajara",
+      "city_businesses": 89449,
+      "city_with_website_pct": 34,
+      "city_social_only_pct": 66,
+      "category": "mexican_restaurant",
+      "category_businesses_in_country": 119249
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Oye buenas! Oí que hacen páginas web para negocios, ¿qué incluye una para una taquería? Yo tengo Tacos El Güero aquí en Guadalajara",
+      "meta": {
+        "action": "continue",
+        "mood": "friendly, curious"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "¡Qué tal, Luis! Para una taquería como Tacos El Güero, el paquete Launch incluye una página completa con tu propio logo, colores y tus tacos listos para antojarse.\nTambién lleva botones directos para llamadas y WhatsApp, y un adelanto rápido de tu propia página para que la veas al instante.",
+      "meta": {
+        "ms": 3417,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope",
+          "greeting"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Tacos El Güero\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Uy, que buena se ve! Me encanta el diseño. Oye, ¿cuánto me sale todo eso? ¿Me das el precio en pesos?",
+      "meta": {
+        "action": "continue",
+        "mood": "friendly, curious"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "¡Qué bueno que te guste, Luis! El paquete Launch sale en US$199 (about MXN 3,700), pagado en dos partes.\nIncluye tu propio logo, colores, botones de WhatsApp y llamadas, y el diseño que acabas de ver. ¿Quieres que te muestre las opciones?",
+      "meta": {
+        "ms": 42863,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch US$199 (pay US$100 + US$99), 1 page, ready in 2 working days after we have everything · Business US$449 (pay US$225 + US$224), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$60 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Ah órale, se me hace bien el precio. ¿Y cuánto tardan en tenerla lista?",
+      "meta": {
+        "action": "continue",
+        "mood": "friendly, curious"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "El diseño que te gustó está incluido en el paquete Launch.\nEn total son 2 días hábiles desde que tenemos todos tus datos listos para empezar.",
+      "meta": {
+        "ms": 40901,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Perfecto, en dos días está bien. Yo pongo el menú, la ubicación y la opción de pedir por WhatsApp, ¿eso viene incluido en el Launch?",
+      "meta": {
+        "action": "continue",
+        "mood": "friendly, curious"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Sí, Luis, tu menú, la ubicación y el botón directo para pedir por WhatsApp vienen incluidos en el paquete Launch.\nTus tacos de Tacos El Güero, la página lista y el diseño en 2 días hábiles.\nPara Tacos El Güero con el paquete Launch, ¿avanzamos?",
+      "meta": {
+        "ms": 30507,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 2,
+        "errs": [
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "scope"
+        ],
+        "actions": [
+          "show_order_buttons"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[order buttons with prices: Launch US$199 (pay US$100 + US$99), 1 page, ready in 2 working days after we have everything · Business US$449 (pay US$225 + US$224), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$60 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "Va que va, me late. Mándame el enlace para pagar la mitad y le damos con el paquete Launch.",
+      "meta": {
+        "action": "order",
+        "mood": "friendly, ready"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "mx-guadalajara-taqueria-es",
+    "place": "Guadalajara, Jalisco, Mexico",
+    "cc": "MX",
+    "kind": "standard",
+    "lang": "Mexican Spanish only, casual",
+    "outcome": "ordered",
+    "turns": 5,
+    "pass": true,
+    "overall": 9.2,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 9,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "El paquete Launch sale en US$199 (about MXN 3,700), pagado en dos partes.",
+        "why": "The phrase 'about MXN 3,700' is a bit clunky and the exchange rate is an approximation that could be seen as slightly misleading if taken as a fixed quote, though it is allowed as a hint."
+      },
+      {
+        "turn": 4,
+        "line": "Tus tacos de Tacos El Güero, la página lista y el diseño en 2 días hábiles.",
+        "why": "This sentence is a bit fragmented and repetitive of the previous turn's information, slightly reducing the 'human' flow."
+      }
+    ],
+    "themes": [
+      "strong personalization",
+      "correct facts and pricing",
+      "natural conversational flow",
+      "effective sales progression"
+    ],
+    "summary": "Sitara provides a highly personalized and accurate response to Luis, correctly identifying his business and location while adhering to the pricing and policy constraints for a Mexican client. The conversation flows naturally, addresses all customer questions with correct facts, and successfully moves the customer to the order stage without pressure.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "qwen3.8:27b",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 355129,
+    "replies": 4,
+    "latency_ms": [
+      3447,
+      42921,
+      40956,
+      30563
+    ],
+    "brain_modes": {
+      "gemini": 2,
+      "qwen": 2
+    },
+    "fallbacks": 1,
+    "infra_fail": false
+  }
+}

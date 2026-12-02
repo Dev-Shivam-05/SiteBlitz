@@ -2,4 +2,5 @@ baseline-c076909-v3 pass 9/12 = 75% mean 8.6 · committed brain.mjs at c076909 �
 live-a66015e pass 23/42 = 54.8% mean 7.9 · live bots/sitara/brain.mjs at cda327c + uncommitted changes · sitara-judge-v5 (2026-12-02)
 live-71ae627 INTERIM 32/42 = 76.2% (10 new passes in 19 re-run + 22 carried over) · live bots/sitara/brain.mjs at 020b9fe + uncommitted changes · sitara-judge-v6 (2026-12-02)
 live-71ae627 pass 26/42 = 61.9% mean 8.2 · live bots/sitara/brain.mjs at 020b9fe + uncommitted changes · sitara-judge-v6 (2026-12-02)
-61.9
+live-d927577 final at the 22-minute stop (10 of 16 re-run on d927577 judged, 26 carried from 020b9fe) 30/42 = 71.4% (4 passes in 10 re-run + 26 carried; pending 6, not judged 0)
+71.4

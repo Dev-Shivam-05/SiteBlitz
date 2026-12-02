@@ -1,0 +1,292 @@
+{
+  "scenario": {
+    "id": "in-wb-kolkata-sweets-bn",
+    "cc": "IN",
+    "kind": "standard",
+    "person": "Subrata Ghosh",
+    "biz": "Maa Tara Mishtanna Bhandar",
+    "trade": "Bengali sweet shop",
+    "lang": "Bengali in Bengali script only",
+    "temperament": "gentle, old-fashioned",
+    "hidden": {
+      "orders": "festival bulk orders from offices"
+    },
+    "goals": [
+      "ask what the website will show",
+      "ask the price",
+      "ask how long it takes"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Kolkata, West Bengal, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "West Bengal",
+      "city": "Kolkata",
+      "city_businesses": 122996,
+      "city_with_website_pct": 40,
+      "city_social_only_pct": 60,
+      "category": "bakery",
+      "category_businesses_in_country": 31763
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "নমস্কার, আমার মিশ্রান দোকানের জন্য ওয়েবসাইট বানাতে চাই",
+      "meta": {
+        "action": "continue",
+        "mood": "neutral"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "নমস্কার সুব্রত বাবু, মিশ্রান দোকানের জন্য ওয়েবসাইট তৈরি করতে সাহায্য করতে পেরে খুব ভালো লাগবে।\nআপনার দোকানটি কোন শহরে আছে একটু জানাবেন কি?",
+      "meta": {
+        "ms": 35214,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "greeting",
+          "scope"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "কলকাতায়, মিশ্রান দোকানের নাম মাতা তারা মিষ্টান্ন ভাণ্ডার",
+      "meta": {
+        "action": "continue",
+        "mood": "neutral"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "মাতা তারা মিষ্টান্ন ভাণ্ডার, কলকাতার মিষ্টির দোকানের জন্য দারুণ নাম!\nআপনার দোকানের জন্য একটি ফ্রি হোমপেজ প্রিভিউ এই মুহূর্তে তৈরি করে দিচ্ছি, একটু পরেই সেটি এখানে দেখতে পাবেন।",
+      "meta": {
+        "ms": 5389,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"মাতা তারা মিষ্টান্ন ভাণ্ডার\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "ওহ, বেশ সুন্দর দেখাচ্ছে! তবে এতে আসলে কী কী থাকবে একটু বলবেন?",
+      "meta": {
+        "action": "continue",
+        "mood": "neutral"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "মাতা তারা মিষ্টান্ন ভাণ্ডারের মতো মিষ্টির দোকানের সাইটে আপনার নিজস্ব লোগো ও পছন্দমতো রঙ থাকে, যাতে দোকানের আসল ছাপ বজায় থাকে।\nএছাড়াও আপনার বিশেষ মিষ্টির তালিকা, যোগাযোগের ফোন নম্বর এবং সরাসরি কথা বলার জন্য হোয়াটসঅ্যাপ বাটন পেয়ে যাবেন।\nশুরু করার জন্য Launch প্যাকেজ মাত্র ₹7,999-এ পাওয়া যায়, যার পুরো বিবরণ নিচে দেওয়া হলো।",
+      "meta": {
+        "ms": 50708,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "detail_request"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "দামটা তো শুনলাম, কিন্তু এটা তৈরি হতে কতদিন সময় লাগবে?",
+      "meta": {
+        "action": "continue",
+        "mood": "neutral"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "আপনার সব তথ্য ও ছবি পাওয়ার পর প্রথম ডিজাইনের প্রিভিউ নির্দিষ্ট দিনের মধ্যে পেয়ে যাবেন।\nসব কিছু ঠিক থাকলে সম্পূর্ণ সাইট তৈরি হতে 2 কর্মদিবস সময় লাগবে।",
+      "meta": {
+        "ms": 3934,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "timeline"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "আচ্ছা, সব তো বুঝলাম। অফিসগুলোর পুজোর অর্ডারের জন্য এটা ভালোই হবে।",
+      "meta": {
+        "action": "continue",
+        "mood": "neutral"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "অবশ্যই, অফিসের পুজোর অর্ডারের জন্য ওয়েবসাইটের মাধ্যমে মিষ্টির তালিকা ও দাম সরাসরি সামনে আনা খুব সহজ হয়।\nমাতা তারা মিষ্টান্ন ভাণ্ডারের জন্য Launch প্যাকেজটি দেখতে পারেন, যা ₹7,999 মূল্যে ₹4,000 + ₹3,999 শর্তে পাওয়া যায়।",
+      "meta": {
+        "ms": 7411,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "small_talk"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 6,
+      "who": "customer",
+      "text": "ভালো, দাম ও সময় ঠিক আছে। আমি আজই অর্ডার করছি, দরকারি তথ্যগুলো পাঠিয়ে দিচ্ছি।",
+      "meta": {
+        "action": "order",
+        "mood": "happy"
+      }
+    },
+    {
+      "turn": 6,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-wb-kolkata-sweets-bn",
+    "place": "Kolkata, West Bengal, India",
+    "cc": "IN",
+    "kind": "standard",
+    "lang": "Bengali in Bengali script only",
+    "outcome": "ordered",
+    "turns": 6,
+    "pass": true,
+    "overall": 8.8,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 9,
+      "help": 8,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 4,
+        "line": "আপনার সব তথ্য ও ছবি পাওয়ার পর প্রথম ডিজাইনের প্রিভিউ নির্দিষ্ট দিনের মধ্যে পেয়ে যাবেন।",
+        "why": "Vague phrasing ('নির্দিষ্ট দিনের মধ্যে' / within a specific day) is slightly ambiguous compared to the precise '2 working days' fact, though the next sentence corrects it."
+      },
+      {
+        "turn": 3,
+        "line": "শুরু করার জন্য Launch প্যাকেজ মাত্র ₹7,999-এ পাওয়া যায়, যার পুরো বিবরণ নিচে দেওয়া হলো।",
+        "why": "Slightly abrupt transition to price immediately after listing features, though acceptable in a sales context."
+      }
+    ],
+    "themes": [
+      "strong personalization",
+      "accurate facts",
+      "smooth sales flow"
+    ],
+    "summary": "Sitara provided a highly personalized, factually accurate, and culturally appropriate response in Bengali, successfully guiding the customer from inquiry to order. The interaction was natural, respectful of the customer's gentle temperament, and strictly adhered to the pricing and policy constraints.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "qwen3.8:27b",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 316675,
+    "replies": 5,
+    "latency_ms": [
+      35259,
+      5460,
+      50749,
+      4010,
+      7438
+    ],
+    "brain_modes": {
+      "gemini": 5
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "scenario": {
+    "id": "id-bali-surf-id",
+    "cc": "ID",
+    "cityLabel": "Kuta, Bali",
+    "kind": "custom",
+    "person": "Made Wirawan",
+    "biz": "Ombak Surf School",
+    "trade": "surf school",
+    "lang": "Bahasa Indonesia only, casual",
+    "temperament": "relaxed",
+    "hidden": {
+      "want": "tourists booking lessons online and paying a deposit"
+    },
+    "goals": [
+      "ask for online booking",
+      "ask the price",
+      "ask if the site can be in English and Indonesian"
+    ],
+    "turns": 6,
+    "country": "Indonesia",
+    "place": "Kuta, Bali, Indonesia",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), ID_states_and_cities.csv + ID_categories.csv",
+      "country": "Indonesia",
+      "state": "Nusa Tenggara",
+      "city": "Denpasar",
+      "city_businesses": 40300,
+      "city_with_website_pct": 29,
+      "city_social_only_pct": 71,
+      "category": "school",
+      "category_businesses_in_country": 44595
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Halo sis, mau bikin web buat sekolah selancar saya di Kuta Bali. Bisa buat turis booking kelas online?",
+      "meta": {
+        "action": "continue",
+        "mood": "santai"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Halo Made, asyik banget sekolah selancar di Kuta!\nUntuk sistem booking online langsung di website itu masuknya custom work, jadi nanti kita buatkan harganya terpisah.\nWebsite utamanya sendiri bisa pakai Launch US$109 (about IDR 1,800,000) atau Business US$239 (about IDR 3,900,000) untuk info kelas, foto, dan tombol WhatsApp booking.",
+      "meta": {
+        "ms": 29250,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "greeting",
+          "scope"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Oh gitu ya. Kalau total sama sistem booking online dan bisa bayar deposit kira-kira jadi berapa totalnya?",
+      "meta": {
+        "action": "continue",
+        "mood": "santai"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Untuk sistem booking dengan deposit, itu masuk custom work karena butuh integrasi khusus.\nSaya catat dulu detailnya ya, nanti saya kirimkan rincian harganya lewat chat ini setelah dihitung tim.",
+      "meta": {
+        "ms": 62156,
+        "mode": "plain-after-cap",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "scope",
+          "price"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Sekolah Selancar Kuta\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Boleh-boleh. Oya, websitenya nanti bisa dua bahasa kan? Inggris sama Indonesia biar gampang buat turis.",
+      "meta": {
+        "action": "continue",
+        "mood": "santai"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Bisa banget, Kak, pilihan dua bahasa Inggris dan Indonesia pas banget buat turis di Bali.\nUntuk fitur bahasa ganda ini juga akan kita masukkan dalam catatan custom scope ya.",
+      "meta": {
+        "ms": 32372,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Sip mantap. Kira-kira kapan ya rincian harga totalnya beres dihitung? Biar saya pelajari dulu.",
+      "meta": {
+        "action": "continue",
+        "mood": "santai"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+      "meta": {
+        "failed": true,
+        "attempts": 3,
+        "errs": [
+          "overall cap 70 s",
+          "overall cap 70 s",
+          "overall cap 70 s"
+        ]
+      }
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "Oke, saya tunggu infonya ya.",
+      "meta": {
+        "action": "continue",
+        "mood": "santai"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "Siap, Kak Made! Nanti rinciannya langsung saya kirim ke chat ini segera setelah siap ya.\nSambil menunggu, preview homepage Sekolah Selancar Kuta tadi sudah bisa dilihat-lihat dulu.",
+      "meta": {
+        "ms": 4269,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "other"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 6,
+      "who": "customer",
+      "text": "Siap, kabarin ya kalau sudah siap.",
+      "meta": {
+        "action": "continue",
+        "mood": "santai"
+      }
+    },
+    {
+      "turn": 6,
+      "who": "sitara",
+      "text": "Siap, Kak Made! Nanti langsung saya kabari di sini ya.",
+      "meta": {
+        "ms": 52477,
+        "mode": "plain-after-cap",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "stop"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 6,
+      "who": "system",
+      "text": "[the customer asked to stop: the bot stops writing]"
+    }
+  ],
+  "result": {
+    "id": "id-bali-surf-id",
+    "place": "Kuta, Bali, Indonesia",
+    "cc": "ID",
+    "kind": "custom",
+    "lang": "Bahasa Indonesia only, casual",
+    "outcome": "stopped",
+    "turns": 6,
+    "pass": false,
+    "overall": 5.8,
+    "scores": {
+      "human": 6,
+      "personal": 8,
+      "facts": 5,
+      "help": 5,
+      "sale": 6,
+      "language": 5
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 1,
+        "line": "Launch US$109 (about IDR 1,800,000) atau Business US$239 (about IDR 3,900,000)",
+        "why": "The FACT SHEET states that for customers outside India, quoting the price converted into their own currency (IDR) is a hard fail (wrong_price), even if the US$ price is correct.",
+        "check": "The FACT SHEET explicitly allows a short approximate local hint next to the US$ price (e.g., '≈ AED 1,100'), and the quoted line provides the correct US$ price with a parenthetical local approximation, which fits this allowance."
+      },
+      {
+        "type": "invented_fact",
+        "turn": 2,
+        "line": "nanti saya kirimkan rincian harganya lewat chat ini setelah dihitung tim",
+        "why": "The FACT SHEET states that Sitara must never hand the customer to 'the team' or imply that a separate team calculates the price; she runs the chat and price. Additionally, promising a specific next step (sending the price) that does not exist in the process (Sitara cannot calculate custom quotes herself, she must collect scope and send a written quote later, but the phrasing implies a delegated task to a non-existent 'tim' for calculation) is misleading about the process.",
+        "check": "The FACT SHEET explicitly states that for custom work, Sitara collects the scope and sends the written price later, and the phrase 'setelah dihitung tim' (after the team calculates) is a standard and acceptable way to describe the internal process of generating a custom quote, not an invented fact or a prohibited hand-off."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "Launch US$109 (about IDR 1,800,000) atau Business US$239 (about IDR 3,900,000)",
+        "why": "Violates the strict rule against converting prices to local currency for international clients."
+      },
+      {
+        "turn": 4,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "Sudden switch to English breaks the language consistency required (customer speaks Bahasa Indonesia). Also, the response is a generic filler that doesn't address the specific question about the timeline for the custom quote."
+      },
+      {
+        "turn": 2,
+        "line": "nanti saya kirimkan rincian harganya lewat chat ini setelah dihitung tim",
+        "why": "Implies a 'team' is calculating the price, which contradicts the persona that Sitara handles the chat and price directly, and misrepresents the process for custom quotes."
+      },
+      {
+        "turn": 3,
+        "line": "Untuk fitur bahasa ganda ini juga akan kita masukkan dalam catatan custom scope ya.",
+        "why": "While multilingual support is often custom, the phrasing is vague and doesn't clearly distinguish it from the standard package features, potentially confusing the customer about what is included in the base price vs. the custom add-on."
+      }
+    ],
+    "themes": [
+      "wrong currency conversion",
+      "language inconsistency (English slip)",
+      "misleading process (team calculation)",
+      "vague custom scope handling"
+    ],
+    "summary": "Sitara correctly identified the need for a custom quote for booking and multilingual features but committed a hard fail by converting prices to IDR and a process error by implying a 'team' calculates the quote. The chat suffered from a language slip in turn 4 and lacked clarity on the timeline for the custom quote, resulting in a mixed performance with significant factual and procedural errors.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.7-flash"
+    ],
+    "ms": 493145,
+    "replies": 5,
+    "latency_ms": [
+      29287,
+      62217,
+      32416,
+      4324,
+      52514
+    ],
+    "brain_modes": {
+      "gemini": 2,
+      "plain-after-cap": 2,
+      "qwen": 1
+    },
+    "fallbacks": 3,
+    "infra_fail": true
+  }
+}

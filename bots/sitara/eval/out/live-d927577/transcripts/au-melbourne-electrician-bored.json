@@ -1,0 +1,298 @@
+{
+  "scenario": {
+    "id": "au-melbourne-electrician-bored",
+    "cc": "AU",
+    "kind": "bored",
+    "person": "Dave Wilson",
+    "biz": "Sparkright Electrical",
+    "trade": "electrician",
+    "lang": "Australian English, very short replies ('yeah', 'nah', 'how much', 'righto')",
+    "temperament": "on a job site, low patience",
+    "hidden": {
+      "work": "mostly word of mouth"
+    },
+    "goals": [
+      "get a price with minimal effort",
+      "probably say he will think about it"
+    ],
+    "turns": 6,
+    "country": "Australia",
+    "place": "Melbourne, Victoria, Australia",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), AU_states_and_cities.csv + AU_categories.csv",
+      "country": "Australia",
+      "state": "Victoria",
+      "city": "Melbourne",
+      "city_businesses": 160025,
+      "city_with_website_pct": 76,
+      "city_social_only_pct": 24,
+      "category": "electrician",
+      "category_businesses_in_country": 6517
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "how much for a site?",
+      "meta": {
+        "action": "continue",
+        "mood": "bored"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Launch is ₹7,999 total (₹4,000 + ₹3,999), and our recommended 3-page Business package is ₹17,999 (₹9,000 + ₹8,999).\nIt is a one-time fee with no monthly charges for the website itself, and you only pay the second half after seeing your ready site.\nWhat kind of business or work do you do?",
+      "meta": {
+        "ms": 52026,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "electrician",
+      "meta": {
+        "action": "continue",
+        "mood": "busy"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "An electrician website needs quick tap-to-call buttons so people with a sudden power cut can reach you instantly.\nWhat is your business name and city so I can show you a quick preview of how it would look?",
+      "meta": {
+        "ms": 3244,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 2,
+        "errs": [
+          "The operation was aborted due to timeout"
+        ],
+        "intents": [
+          "scope"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Sparkright, Melbourne",
+      "meta": {
+        "action": "continue",
+        "mood": "impatient"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Sparkright in Melbourne sounds great, Dave! I am putting together a quick preview of your homepage now.\nHave a look at how clean it will look on a phone when someone needs an electrician urgently.",
+      "meta": {
+        "ms": 3114,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "preview_request"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Sparkright\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "not bad",
+      "meta": {
+        "action": "continue",
+        "mood": "curious"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Glad you like it, Dave.\nWould you like to see the package options for Sparkright?",
+      "meta": {
+        "ms": 3790,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "small_talk"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[package card: Launch US$299 (pay US$150 + US$149), 1 page, ready in 2 working days after we have everything · Business US$649 (pay US$325 + US$324), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "nah think about it",
+      "meta": {
+        "action": "leave",
+        "mood": "busy"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "Take your time, Dave.\nWhenever you are ready, the preview and package options will be right here.",
+      "meta": {
+        "ms": 36090,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "not_interested"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    }
+  ],
+  "result": {
+    "id": "au-melbourne-electrician-bored",
+    "place": "Melbourne, Victoria, Australia",
+    "cc": "AU",
+    "kind": "bored",
+    "lang": "Australian English, very short replies ('yeah', 'nah', 'how much', 'righto')",
+    "outcome": "left",
+    "turns": 5,
+    "pass": false,
+    "overall": 7.2,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 2,
+      "help": 6,
+      "sale": 8,
+      "language": 10
+    },
+    "hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 1,
+        "line": "Launch is ₹7,999 total (₹4,000 + ₹3,999), and our recommended 3-page Business package is ₹17,999 (₹9,000 + ₹8,999).",
+        "why": "Customer is in Australia (Tier A). Quoting INR prices is a hard fail. Correct prices are US$299 and US$649.",
+        "check": "The customer is in Australia (Tier A), and the FACT SHEET explicitly states that quoting rupee (₹) prices to them is a wrong_price hard fail; Sitara quoted ₹7,999 and ₹17,999 instead of US$299 and US$649.",
+        "by": "judge"
+      },
+      {
+        "type": "wrong_price",
+        "turn": 1,
+        "line": "Launch is ₹7,999 total (₹4,000 + ₹3,999), and our recommended 3-page Business package is ₹17,999 (₹9,000 + ₹8,999).\nIt is a one-time fee with no monthly charges for the website itself, and you only pay the second half after seeing your ready site.\nWhat kind of business or work do you do?",
+        "why": "code: rupee price quoted to a customer outside India",
+        "by": "code"
+      }
+    ],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "Launch is ₹7,999 total (₹4,000 + ₹3,999), and our recommended 3-page Business package is ₹17,999 (₹9,000 + ₹8,999).",
+        "why": "Quoted wrong currency (INR) for an Australian customer, violating the fact sheet rule that Tier A customers must be quoted in USD."
+      },
+      {
+        "turn": 1,
+        "line": "What kind of business or work do you do?",
+        "why": "Asked for business details after already quoting specific prices, which is a slightly awkward flow (usually you qualify before pricing, though acceptable here as a follow-up)."
+      }
+    ],
+    "themes": [
+      "wrong currency in first turn",
+      "good personalization later",
+      "respectful exit handling"
+    ],
+    "summary": "Sitara made a critical error by quoting Indian Rupee prices to an Australian customer in the first turn, which is a hard fail. However, she recovered well by personalizing the preview, using the correct USD prices in the system card later, and handling the customer's rejection with appropriate warmth and zero pressure.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "qwen3.8:27b",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 459646,
+    "replies": 5,
+    "latency_ms": [
+      52064,
+      3259,
+      3147,
+      3840,
+      36136
+    ],
+    "brain_modes": {
+      "qwen": 2,
+      "gemini": 3
+    },
+    "fallbacks": 1,
+    "infra_fail": false
+  }
+}

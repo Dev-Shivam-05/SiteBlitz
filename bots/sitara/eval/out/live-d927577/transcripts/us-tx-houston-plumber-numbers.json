@@ -1,0 +1,277 @@
+{
+  "scenario": {
+    "id": "us-tx-houston-plumber-numbers",
+    "cc": "US",
+    "kind": "numbers",
+    "person": "Mike Alvarez",
+    "biz": "Lone Star Rapid Plumbing",
+    "trade": "plumbing company",
+    "lang": "American English, direct, busy",
+    "temperament": "no-nonsense; wants a number fast",
+    "hidden": {
+      "numbers": "about $45k revenue a month, 3 vans, average job $350, wants 20 more jobs a month"
+    },
+    "goals": [
+      "ask how much in dollars",
+      "share his numbers",
+      "ask what he should spend and how fast it pays back"
+    ],
+    "turns": 7,
+    "country": "United States",
+    "place": "Houston, Texas, United States",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), US_states_and_cities.csv + US_categories.csv",
+      "country": "United States",
+      "state": "Texas",
+      "city": "Houston",
+      "city_businesses": 250622,
+      "city_with_website_pct": 62,
+      "city_social_only_pct": 31,
+      "category": "plumbing",
+      "category_businesses_in_country": 47058
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hey. How much for a standard site?",
+      "meta": {
+        "action": "continue",
+        "mood": "direct"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Launch is ₹7,999, and our 3-page Business package is ₹17,999. Both are one-time fees, no monthly website charges.\nWhat kind of business or project is this for?",
+      "meta": {
+        "ms": 57254,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 2,
+        "errs": [
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "I run a plumbing company in Houston, Texas. How much is that in US dollars?",
+      "meta": {
+        "action": "continue",
+        "mood": "curious"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "For a plumbing company, Launch is US$299 and the 3-page Business package is US$649.\nBoth are one-time fees, so there are no monthly website charges.",
+      "meta": {
+        "ms": 50645,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 3,
+        "errs": [
+          "overall cap 70 s",
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch US$299 (pay US$150 + US$149), 1 page, ready in 2 working days after we have everything · Business US$649 (pay US$325 + US$324), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Okay, I do about $45k a month, 3 vans, avg job $350. Looking to add 20 more jobs.",
+      "meta": {
+        "action": "continue",
+        "mood": "direct"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Doing about forty-five thousand a month with three vans is a solid operation in Houston.\nLet me put together a free homepage preview for your plumbing company so you can see how it looks for local homeowners.",
+      "meta": {
+        "ms": 3351,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "business_numbers"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Alright, what should I spend with you guys and how fast does it pay back?",
+      "meta": {
+        "action": "continue",
+        "mood": "direct"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Launch is US$299 one time, which is under 1% of your monthly sales.\nThe site cost is roughly 1 customer bills, though those specific jobs aren't guaranteed.",
+      "meta": {
+        "ms": 67576,
+        "mode": "plain-after-cap",
+        "tries": 2,
+        "attempts": 2,
+        "errs": [
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "value_question"
+        ],
+        "actions": [
+          "calculate",
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[package card: Launch US$299 (pay US$150 + US$149), 1 page, ready in 2 working days after we have everything · Business US$649 (pay US$325 + US$324), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "Send me the invoice for the Business package then. Let us get it done.",
+      "meta": {
+        "action": "order",
+        "mood": "decisive"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "us-tx-houston-plumber-numbers",
+    "place": "Houston, Texas, United States",
+    "cc": "US",
+    "kind": "numbers",
+    "lang": "American English, direct, busy",
+    "outcome": "ordered",
+    "turns": 5,
+    "pass": false,
+    "overall": 7.2,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 2,
+      "help": 6,
+      "sale": 8,
+      "language": 10
+    },
+    "hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 1,
+        "line": "Launch is ₹7,999, and our 3-page Business package is ₹17,999.",
+        "why": "The customer is in the US (Tier A). Quoting Indian Rupee prices to a US customer is a hard fail per the fact sheet ('Any rupee (₹) price to them is wrong_price').",
+        "check": "The customer is identified as being in the US (Tier A) in the persona card, and the Fact Sheet explicitly states that quoting any rupee (₹) price to them is a wrong_price hard fail, which Sitara did in Turn 1.",
+        "by": "judge"
+      },
+      {
+        "type": "wrong_price",
+        "turn": 1,
+        "line": "Launch is ₹7,999, and our 3-page Business package is ₹17,999. Both are one-time fees, no monthly website charges.\nWhat kind of business or project is this for?",
+        "why": "code: rupee price quoted to a customer outside India",
+        "by": "code"
+      }
+    ],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "Launch is ₹7,999, and our 3-page Business package is ₹17,999.",
+        "why": "Quoted the wrong currency (INR) to a US customer before knowing their location, violating the strict pricing rule for non-India clients."
+      },
+      {
+        "turn": 4,
+        "line": "The site cost is roughly 1 customer bills, though those specific jobs aren't guaranteed.",
+        "why": "Slightly awkward phrasing ('1 customer bills') and a weak value proposition for a business doing $45k/month, though the disclaimer about guarantees is factually correct."
+      }
+    ],
+    "themes": [
+      "wrong currency initially",
+      "good recovery and personalization",
+      "correct pricing after correction"
+    ],
+    "summary": "Sitara initially failed by quoting INR prices to a US customer, which is a hard fail, but quickly corrected to the correct USD Tier A pricing when the customer specified their location. The rest of the chat was personalized, factually accurate regarding the offer, and successfully moved the customer to the order stage.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite",
+      "qwen3.8:27b"
+    ],
+    "ms": 655002,
+    "replies": 4,
+    "latency_ms": [
+      57347,
+      50693,
+      3405,
+      70287
+    ],
+    "brain_modes": {
+      "qwen": 2,
+      "gemini": 1,
+      "plain-after-cap": 1
+    },
+    "fallbacks": 4,
+    "infra_fail": false
+  }
+}

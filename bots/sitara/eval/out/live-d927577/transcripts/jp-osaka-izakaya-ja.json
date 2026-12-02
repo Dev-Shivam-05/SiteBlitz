@@ -1,0 +1,242 @@
+{
+  "scenario": {
+    "id": "jp-osaka-izakaya-ja",
+    "cc": "JP",
+    "cityLabel": "Osaka",
+    "kind": "standard",
+    "person": "Tanaka Hiroshi",
+    "biz": "Torikichi",
+    "trade": "small izakaya (yakitori bar)",
+    "lang": "Japanese only, polite form (desu/masu)",
+    "temperament": "polite, careful, many small questions",
+    "hidden": {
+      "want": "foreign tourists cannot read his menu"
+    },
+    "goals": [
+      "ask about a Japanese + English menu page",
+      "ask the cost",
+      "ask how long it takes"
+    ],
+    "turns": 6,
+    "country": "Japan",
+    "place": "Osaka, Japan",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), JP_states_and_cities.csv + JP_categories.csv",
+      "country": "Japan",
+      "state": "大阪府",
+      "city": "大阪市中央区",
+      "city_businesses": 25018,
+      "city_with_website_pct": 58,
+      "city_social_only_pct": 41,
+      "category": "japanese_restaurant",
+      "category_businesses_in_country": 261714
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "こんにちは。大阪で小さな居酒屋をやっています。日本語と英語の両方に対応したメニューのページも作れますか？",
+      "meta": {
+        "action": "continue",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "こんにちは、田中さん！大阪の居酒屋ですね、日本語と英語の両方のメニューページもきちんとお作りできます。\n観光客の方や海外のお客様にも料理やドリンクがしっかり伝わるページがあると安心ですね。",
+      "meta": {
+        "ms": 34258,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "scope",
+          "greeting"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "ありがとうございます。最近は外国人観光客が多くて、メニューが読めなくて困っているんです。だいたいおいくらくらいになりますか？",
+      "meta": {
+        "action": "continue",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "観光客の方がスムーズに選べると、注文も安心ですね。ホームページは1ページの「Launch」プランが US$299 です（about JPY 45,000）。\nしっかりページ数を増やしたい場合は3ページの「Business」プランが US$649 です（about JPY 97,000）。",
+      "meta": {
+        "ms": 3501,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch US$299 (pay US$150 + US$149), 1 page, ready in 2 working days after we have everything · Business US$649 (pay US$325 + US$324), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "なるほど、わかりやすいですね。もしお医者さんや料理の写真などを送ったら、だいたい何日くらいで完成しますか？",
+      "meta": {
+        "action": "continue",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "料理やメニューの写真をお送りいただいてから、Launchプランなら3営業日ほどで最初のデザインプレビューをご確認いただけます。\nお店の雰囲気のイメージを今すぐ無料でお作りしますので、ぜひご覧になってみてくださいね。",
+      "meta": {
+        "ms": 7134,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 3,
+        "errs": [
+          "checks: a day count that is not in the offer (5, 10) - use {LAUNCH_DAYS} / {BUSINESS_DAYS} / {LAUNCH_PREVIEW_DAYS} working days after we have everything",
+          "checks: a day count that is not in the offer (5) - use {LAUNCH_DAYS} / {BUSINESS_DAYS} / {LAUNCH_PREVIEW_DAYS} working days after we have everything"
+        ],
+        "intents": [
+          "timeline"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "ありがとうございます。Launchプランでお願いしたいです。注文の方法を教えていただけますか？",
+      "meta": {
+        "action": "order",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "jp-osaka-izakaya-ja",
+    "place": "Osaka, Japan",
+    "cc": "JP",
+    "kind": "standard",
+    "lang": "Japanese only, polite form (desu/masu)",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": false,
+    "overall": 7.7,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 5,
+      "help": 6,
+      "sale": 8,
+      "language": 10
+    },
+    "hard_fails": [
+      {
+        "type": "invented_fact",
+        "turn": 3,
+        "line": "Launchプランなら3営業日ほどで最初のデザインプレビューをご確認いただけます。",
+        "why": "The FACT SHEET states: 'First design preview within 2 working days after you send your details'. Sitara claimed 3 working days, which contradicts the stated policy.",
+        "check": "The FACT SHEET explicitly states the first design preview is provided within 2 working days, but Sitara claimed it would take 3 working days, which is a factual contradiction.",
+        "by": "judge"
+      }
+    ],
+    "rejected_hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 2,
+        "line": "ホームページは1ページの「Launch」プランが US$299 です（about JPY 45,000）。",
+        "why": "The FACT SHEET explicitly states: 'giving the price converted into their own currency as the price ... is wrong_price'. Sitara presented the JPY amount as the price in parentheses immediately after the USD price, violating the rule for outside-India customers.",
+        "check": "The FACT SHEET explicitly allows a short approximate local hint next to the US$ price (e.g., '≈ AED 1,100'), and Sitara's line follows this format by presenting the US$ price as the primary value with the JPY amount as a secondary approximation."
+      },
+      {
+        "type": "wrong_price",
+        "turn": 2,
+        "line": "しっかりページ数を増やしたい場合は3ページの「Business」プランが US$649 です（about JPY 97,000）。",
+        "why": "Same violation as above: providing a converted JPY price as the primary price reference for a Japanese customer is a hard fail per the fact sheet.",
+        "check": "The FACT SHEET explicitly allows a short approximate local hint next to the US$ price (e.g., '≈ AED 1,100'), and the line presents the US$ price as primary with the JPY amount as a parenthetical approximation, which is permitted."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "ホームページは1ページの「Launch」プランが US$299 です（about JPY 45,000）。",
+        "why": "Violates the strict rule against quoting converted local currency prices for international clients."
+      },
+      {
+        "turn": 3,
+        "line": "Launchプランなら3営業日ほどで最初のデザインプレビューをご確認いただけます。",
+        "why": "Incorrect timeline; the fact sheet guarantees the preview within 2 working days, not 3."
+      },
+      {
+        "turn": 3,
+        "line": "お店の雰囲気のイメージを今すぐ無料でお作りしますので、ぜひご覧になってみてくださいね。",
+        "why": "While offering a free preview is allowed, the phrasing 'make it now' combined with the previous incorrect timeline creates a misleading impression of immediate delivery and process speed."
+      }
+    ],
+    "themes": [
+      "wrong currency conversion",
+      "incorrect timeline",
+      "good personalization"
+    ],
+    "summary": "Sitara provided a warm and personalized response suitable for a Japanese izakaya owner, but committed hard fails by quoting converted JPY prices and stating an incorrect preview timeline (3 days instead of 2). The chat ended with the customer ready to order, but the factual errors undermine trust and violate strict policy constraints.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite",
+      "qwen3.8:27b"
+    ],
+    "ms": 292199,
+    "replies": 5,
+    "latency_ms": [
+      34288,
+      3544,
+      41994,
+      55764,
+      7186
+    ],
+    "brain_modes": {
+      "gemini": 3,
+      "qwen": 2
+    },
+    "fallbacks": 2,
+    "infra_fail": false
+  }
+}
