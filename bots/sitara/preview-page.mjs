@@ -312,7 +312,7 @@ const EXTRAS_SWEETS = [["Gift box (500 g)", 45], ["Farsan (250 g)", 12], ["Dry-f
 const LADDER_SWEETS = [45, 70, 110, 150]; // per kg (farsan ... dry-fruit sweets)
 const LADDER_RAMEN = [9, 10, 12, 13.5]; // a bowl of ramen is a narrow band (about 1,000-1,500 yen)
 const HIGH = /bridal|wedding|package|complete|full|install|rewir|panel|board|whitening|implant|braces|crown|root canal|annual|year|party|catering|custom|collection|couture|premium|deluxe|course|platter|box|hamper|personal|measure|bespoke|lace|kaju|dry.?fruit|tsukemen|set\b/;
-const LOW = /cut|trim|thread|consult|check|visit|day|single|basic|repair|clean|demo|class|small|kids|side|tea|snack|sample|starter|wash|farsan|namkeen|khaman|gathiya|fault|print/;
+const LOW = /cut|trim|thread|consult|check|visit|day pass|single|basic|repair|clean|demo|class|small|kids|side|tea|snack|sample|starter|wash|farsan|namkeen|khaman|gathiya|fault|print/;
 
 function nice(x, cur) {
   if (x <= 0) return 0;
