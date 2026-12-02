@@ -261,41 +261,42 @@ async def preview(msg):
     bar_vh = round(bar_h * sc["w"] / 390) if has_bar else 0
     video = os.path.join(out_dir, stem + ".mp4")
     norm = f"fps={fps},format=yuv420p,setsar=1"
-    hero_in = ["-framerate", str(fps), "-i", os.path.join(tmp, "h%03d.jpg")] if n_frames > 1 else ["-loop", "1", "-framerate", str(fps), "-t", str(hero_len), "-i", os.path.join(tmp, "h000.jpg")]
+    hero_in = ["-framerate", str(fps), "-i", os.path.join(tmp, "h%03d.jpg")] if n_frames > 1 else ["-i", os.path.join(tmp, "h000.jpg")]
+
+    def still(i, secs, pre="", fmt="format=yuv420p,"):
+        # Decode a still ONCE and repeat it in memory: `-loop 1` re-decoded the tall page PNG for every frame (~10 s).
+        return f"[{i}:v]{pre}{fmt}loop=loop=-1:size=1:start=0,settb=1/{fps},setpts=N,trim=duration={secs:.3f},fps={fps},setsar=1"
+
+    hero_chain = (f"[4:v]scale={sc['w']}:{sc['h']},{norm},trim=duration={hero_len},setpts=PTS-STARTPTS[hero]" if n_frames > 1
+                  else still(4, hero_len, f"scale={sc['w']}:{sc['h']},") + "[hero]")
     fc = [
-        # A: title card, a slow push in, faded up from black.
-        f"[0:v]trim=duration={title_secs},fade=t=in:st=0:d=0.35,{norm}[A]",
+        # A: title card, faded up from black.
+        still(0, title_secs) + ",fade=t=in:st=0:d=0.35[A]",
         # B: hero frames then the eased scroll, on the stage, under the bar and the bezel.
-        f"[4:v]scale={sc['w']}:{sc['h']},{norm},trim=duration={hero_len},setpts=PTS-STARTPTS[hero]",
-        f"[2:v]scale={sc['w']}:{scaled_h},crop={sc['w']}:{sc['h']}:0:'{scroll_expr(stops, t0, move, hold)}',{norm},trim=duration={scroll_secs},setpts=PTS-STARTPTS[scroll]",
+        hero_chain,
+        still(2, scroll_secs, f"scale={sc['w']}:{scaled_h},") + f",crop={sc['w']}:{sc['h']}:0:'{scroll_expr(stops, t0, move, hold)}'[scroll]",
         "[hero][scroll]concat=n=2:v=1:a=0[screen]",
-        f"[1:v]trim=duration={seg_b},{norm}[stage]",
+        still(1, seg_b) + "[stage]",
         f"[stage][screen]overlay={sc['x']}:{sc['y']}:shortest=1[s1]",
     ]
-    inputs = [
-        "-loop", "1", "-framerate", str(fps), "-t", str(title_secs + 0.5), "-i", title_png,
-        "-loop", "1", "-framerate", str(fps), "-t", str(seg_b + 0.5), "-i", stage_png,
-        "-loop", "1", "-framerate", str(fps), "-t", str(scroll_secs + 0.5), "-i", page_png,
-        "-loop", "1", "-framerate", str(fps), "-t", str(seg_b + 0.5), "-i", bezel_png,
-        *hero_in,
-        "-loop", "1", "-framerate", str(fps), "-t", str(end_secs + 0.5), "-i", end_png,
-    ]
+    inputs = ["-i", title_png, "-i", stage_png, "-i", page_png, "-i", bezel_png, *hero_in, "-i", end_png]
     if has_bar:
-        inputs += ["-loop", "1", "-framerate", str(fps), "-t", str(seg_b + 0.5), "-i", bar_png]
-        fc.append(f"[6:v]scale={sc['w']}:{bar_vh}[bar]")
+        inputs += ["-i", bar_png]
+        fc.append(still(6, seg_b, f"scale={sc['w']}:{bar_vh},", "") + "[bar]")
         fc.append(f"[s1][bar]overlay={sc['x']}:{sc['y'] + sc['h'] - bar_vh}:shortest=1[s2]")
     else:
         fc.append("[s1]null[s2]")
     fc += [
-        f"[s2][3:v]overlay=0:0:shortest=1,{norm},trim=duration={seg_b}[B]",
-        f"[5:v]trim=duration={end_secs},{norm}[C]",
+        still(3, seg_b, "", "format=rgba,") + "[bz]",
+        f"[s2][bz]overlay=0:0:shortest=1,{norm},trim=duration={seg_b}[B]",
+        still(5, end_secs) + "[C]",
         f"[A][B]xfade=transition=smoothup:duration={xf}:offset={title_secs - xf:.3f}[AB]",
         f"[AB][C]xfade=transition=fade:duration={xf}:offset={title_secs + seg_b - 2 * xf:.3f},format=yuv420p[o]",
     ]
     subprocess.run(
         [FFMPEG, "-nostdin", "-y", "-loglevel", "error", *inputs,
          "-filter_complex", ";".join(fc), "-map", "[o]", "-t", f"{total:.3f}", "-r", str(fps),
-         "-c:v", "libx264", "-preset", "superfast", "-crf", "21", "-threads", "4", "-movflags", "+faststart", video],
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-threads", "4", "-movflags", "+faststart", video],
         check=True, capture_output=True, stdin=subprocess.DEVNULL,
     )
     tm["video"] = time.time() - t_start
