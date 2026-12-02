@@ -45,6 +45,11 @@ the real site.
 | `assets/photos/beauty-palette-1.webp` | An eyeshadow palette with brushes | geehairimages | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Eye_Makeup_Palette_and_Brush_Kit.jpg |
 | `assets/photos/beauty-brushes-2.webp` | Makeup brushes in a glass jar by a window | Sodanie Chea from Norwalk, Ca, United States | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Day_225-_Makeup_Brush_Holder_(7952463962).jpg |
 | `assets/photos/beauty-nails-1.webp` | A lilac manicure | Ajls1111 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Acrylic_nail_art_with_crystal.jpg |
+| `assets/photos/retail-asooke-1.webp` | Folds of purple hand-woven aso-oke cloth | Rhodapenmarck | CC0 | https://commons.wikimedia.org/wiki/File:D%C3%A9tail_de_tissu_Aso_oke,_Nigeria,_collection_priv%C3%A9e_de_Ariane_Mawaffo.jpg |
+| `assets/photos/retail-asooke-2.webp` | A length of woven aso-oke cloth | Yoruba artist Gift of funds from Leni and David Moore, Jr. | CC0 | https://commons.wikimedia.org/wiki/File:Aso_Oke_Alaari_(Alari)_with_Jawu_(perforated)_design.jpg |
+| `assets/photos/retail-asooke-3.webp` | Two outfits in West African print on mannequins | Wolf D. | Public domain | https://commons.wikimedia.org/wiki/File:African_Lace_VLM_83.jpg |
+| `assets/photos/education-classroom-3.webp` | A small classroom with a whiteboard and desks | Z7504 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kun_Shan_University%27s_classroom_(1).jpg |
+| `assets/photos/education-classroom-4.webp` | A bright lecture room with rows of seats | FabioMr | Public domain | https://commons.wikimedia.org/wiki/File:NCE_(6).jpg |
 
 Rejected on 2026-12-01: a sweets counter and a gym (readable shop signs), a phone-repair stall (people shown as staff).
 
@@ -52,3 +57,4 @@ Added 2026-12-02 for the density-family previews (`assets/photos/index.json` hol
 Rejected on 2026-12-02 after a look at each candidate: sweets counters with readable labels ("Spl cow milk peda"), a watermarked laddoo photo, wedding dresses on people, people-heavy market and dance scenes for the Nigeria set, a soldier wiring a wall, gym photos with readable brand logos or recognisable faces.
 
 Fonts in `assets/fonts/` (Fraunces, Instrument Serif, Bricolage Grotesque, Manrope): SIL Open Font License 1.1, Latin subsets built by `assets/fonts/build_fonts.py`.
+Round 2 (2026-12-02): the Nigeria set no longer borrows Western boutique interiors (aso-oke cloth and West African outfits instead); two classroom frames added for coaching.

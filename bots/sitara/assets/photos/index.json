@@ -665,5 +665,110 @@
   "licence": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Acrylic_nail_art_with_crystal.jpg",
   "subject": "A lilac manicure"
+ },
+ {
+  "id": "retail-asooke-1",
+  "file": "assets/photos/retail-asooke-1.webp",
+  "family": "retail",
+  "tags": [
+   "ankara",
+   "fabric",
+   "textile",
+   "africa",
+   "nigeria",
+   "asooke"
+  ],
+  "role": "hero",
+  "focus": "50% 45%",
+  "tone": "dark",
+  "w": 1170,
+  "h": 1600,
+  "bytes": 222368,
+  "author": "Rhodapenmarck",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:D%C3%A9tail_de_tissu_Aso_oke,_Nigeria,_collection_priv%C3%A9e_de_Ariane_Mawaffo.jpg",
+  "subject": "Folds of purple hand-woven aso-oke cloth"
+ },
+ {
+  "id": "retail-asooke-2",
+  "file": "assets/photos/retail-asooke-2.webp",
+  "family": "retail",
+  "tags": [
+   "ankara",
+   "fabric",
+   "textile",
+   "africa",
+   "nigeria",
+   "asooke"
+  ],
+  "role": "detail",
+  "focus": "50% 50%",
+  "tone": "mid",
+  "w": 1280,
+  "h": 866,
+  "bytes": 257646,
+  "author": "Yoruba artist Gift of funds from Leni and David Moore, Jr.",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aso_Oke_Alaari_(Alari)_with_Jawu_(perforated)_design.jpg",
+  "subject": "A length of woven aso-oke cloth"
+ },
+ {
+  "id": "retail-asooke-3",
+  "file": "assets/photos/retail-asooke-3.webp",
+  "family": "retail",
+  "tags": [
+   "ankara",
+   "fashion",
+   "africa",
+   "nigeria"
+  ],
+  "role": "detail",
+  "focus": "50% 40%",
+  "tone": "mid",
+  "w": 1123,
+  "h": 1600,
+  "bytes": 338982,
+  "author": "Wolf D.",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:African_Lace_VLM_83.jpg",
+  "subject": "Two outfits in West African print on mannequins"
+ },
+ {
+  "id": "education-classroom-3",
+  "file": "assets/photos/education-classroom-3.webp",
+  "family": "education",
+  "tags": [
+   "classroom",
+   "coaching"
+  ],
+  "role": "detail",
+  "focus": "50% 60%",
+  "tone": "light",
+  "w": 1200,
+  "h": 1600,
+  "bytes": 49168,
+  "author": "Z7504",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kun_Shan_University%27s_classroom_(1).jpg",
+  "subject": "A small classroom with a whiteboard and desks"
+ },
+ {
+  "id": "education-classroom-4",
+  "file": "assets/photos/education-classroom-4.webp",
+  "family": "education",
+  "tags": [
+   "classroom",
+   "coaching"
+  ],
+  "role": "hero",
+  "focus": "50% 55%",
+  "tone": "light",
+  "w": 1600,
+  "h": 1037,
+  "bytes": 72664,
+  "author": "FabioMr",
+  "licence": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:NCE_(6).jpg",
+  "subject": "A bright lecture room with rows of seats"
  }
 ]

@@ -10,6 +10,7 @@ import { PACKAGES, EXCLUSIONS, READY_TO_BUILD } from "../../src/lib/offer.ts";
 import { computeAll, NUMBER_FIELDS, suspects, segmentOf } from "./calc.mjs";
 import { knowledgeFor, currencyOf, calcWeights, isIndianPlace, designHint, AREAS } from "./knowledge.mjs";
 import { mergeCard } from "./store.mjs";
+import { pageLanguage } from "./preview-page.mjs";
 
 export const MODEL = process.env.SITARA_MODEL || "qwen3.8:27b";
 const THINK_CAP_MS = Number(process.env.SITARA_THINK_CAP_MS || 25_000);
@@ -983,26 +984,36 @@ export async function previewCopy(card) {
       icon: { type: "string" },
       // knowledge/design-by-market.md density family, for the renderer (cards.mjs) once it supports it.
       density: { type: "string", enum: ["minimal", "balanced", "dense", "premium"] },
+      steps: { type: "array", items: { type: "string" }, minItems: 3, maxItems: 3 },
+      faq: { type: "array", items: { type: "object", properties: { q: { type: "string" }, a: { type: "string" } }, required: ["q", "a"] }, minItems: 3, maxItems: 3 },
     },
-    required: ["family", "headline", "sub", "local_line", "about", "services", "why", "cta", "accent", "icon", "density"],
+    required: ["family", "headline", "sub", "local_line", "about", "services", "why", "cta", "accent", "icon", "density", "steps", "faq"],
   };
-  const lang = card.lang_key === "gu" ? "Gujarati in Gujarati script" : card.lang_key === "hi" || card.lang_key === "hiR" ? "Hindi in Devanagari"
-    : card.voice && !/^en/.test(card.voice) ? `the language of locale ${card.voice}, native script` : "English";
+  // The page reads in the customers' language (design-by-market.md): the country card's first language (Japan ->
+  // Japanese, Germany -> German, Brazil -> Portuguese), else the language they chat in; India and the Gulf stay English
+  // with a local line in Hindi / Gujarati / Arabic. cards.mjs reads copy.lang for its own UI words.
+  const page = pageLanguage(card || {});
+  const lang = page.code !== "en" ? `${page.name} (native script)` : page.local === "Arabic" ? "Arabic (Arabic script)"
+    : card.lang_key === "gu" ? "Gujarati in Gujarati script" : card.lang_key === "hi" || card.lang_key === "hiR" ? "Hindi in Devanagari"
+    : card.voice && !/^en/.test(card.voice) ? `the language of locale ${card.voice}, native script` : page.local || "English";
+  const pageLang = page.code === "en" ? "English" : `${page.name}, native script, natural local wording (not translated English)${page.code === "ja" ? ", polite です/ます style" : ""}`;
   const messages = [
-    { role: "system", content: `You write the homepage of one small local business, shown to its owner as a preview. Page language English, except local_line. Make it feel made for THIS business: use its name, area, city, services, the owner's own words and card.facts. Follow card.preview_notes if present (it is what the owner asked to change; it wins over everything else).
+    { role: "system", content: `You write the homepage of one small local business, shown to its owner as a preview. Page language: ${pageLang}. Every text field is in that language except local_line. Make it feel made for THIS business: use its name, area, city, services, the owner's own words and card.facts. Follow card.preview_notes if present (it is what the owner asked to change; it wins over everything else).
 family: the closest page family for the trade.
 headline: at most 7 words, specific to the trade and the place, no cliches ("Welcome to", "Your one-stop").
 sub: at most 14 words. local_line: one warm line of at most 8 words in ${lang} that a customer of this business would love to read (no prices, no claims).
 about: 2 sentences, warm, specific, no invented awards, years, reviews, numbers, staff, or claims.
 services: 4, typical for this trade, the card's services first; title max 4 words, line max 10 words.
 why: 3 short reasons to choose them (max 6 words each) that are true of any honest business of this kind (e.g. "Book on WhatsApp in a minute"); never ratings, years, awards or numbers.
+steps: 3 short steps (max 7 words each) for how a customer books or orders, using the contact their customers already use (WhatsApp, LINE, phone or booking); no delivery, trial, discount or anything the owner did not say.
+faq: 3 questions a customer of this trade really asks, each answer one short sentence that promises nothing the owner did not say (point to asking on chat or by phone when unsure).
 cta: 2-4 words. accent: a colour that suits the trade${taste ? " and the local taste below" : ""}. icon: one emoji for the trade. density (first match wins): the owner asked for a look (simple / luxury / all details) -> that; positioning words (luxury, bridal studio, premium, signature, fine dining, boutique) -> premium; clinic, dentist, coaching, school, CA / legal, wholesale / manufacturer, restaurant with a long menu -> dense; one service, one product or a portfolio -> minimal; else the LOCAL TASTE density; else balanced. JSON only.${taste ? `
 LOCAL TASTE (research on what owners and customers there like; follow it for tone and accent):
 ${taste}` : ""}` },
     { role: "user", content: JSON.stringify(pageCard) },
   ];
   const { out } = await ask(messages, format);
-  return out;
+  return { ...out, lang: page.code };
 }
 
 /** A warm status-update line in the person's language for an order stage. */

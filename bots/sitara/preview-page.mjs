@@ -256,7 +256,8 @@ const STRICT = new Set(["services", "retail", "food", "health"]);
 /** Ordered stand-ins for this business: [hero, ...details] (may be empty). */
 // A photograph that needs one of these tags (else it is never dealt), or that may lead only when its subject IS the trade.
 const JP = ["japan", "ramen", "sushi"];
-const NEEDS = { "retail-abaya-1": ["abaya", "gulf"], "retail-abaya-2": ["abaya", "gulf"], "food-ramen-1": JP, "food-teishoku-1": JP, "food-sushi-1": JP,
+const AVOID = { "retail-boutique-1": ["ankara"], "retail-boutique-2": ["ankara"], "retail-boutique-3": ["ankara"] };
+const NEEDS = { "retail-asooke-1": ["ankara"], "retail-asooke-2": ["ankara"], "retail-asooke-3": ["ankara"], "retail-abaya-1": ["abaya", "gulf"], "retail-abaya-2": ["abaya", "gulf"], "food-ramen-1": JP, "food-teishoku-1": JP, "food-sushi-1": JP,
   "food-jp-room-1": JP, "food-jp-counter-1": JP, "food-mithai-1": ["mithai"], "food-mithai-2": ["mithai"], "food-mithai-3": ["mithai"], "food-mithai-4": ["mithai"],
   thali: ["thali"], "retail-ankara-1": ["ankara"], "retail-ankara-2": ["ankara"] };
 const HERO_IF = { mehndi: ["bridal", "mehndi"], "beauty-nails-1": ["nails"], "beauty-palette-1": ["makeup"], "beauty-brushes-1": ["makeup"], "beauty-brushes-2": ["makeup", "salon"] };
@@ -275,7 +276,7 @@ export function photosFor(card, family, iso, copy = {}) {
   if (family === "beauty") typeTags.add("salon");
   const all = new Set([...typeTags, ...svcTags, ...land]);
   const scored = photos()
-    .filter((p) => p.family === family && (!NEEDS[p.id] || NEEDS[p.id].some((x) => all.has(x))))
+    .filter((p) => p.family === family && (!NEEDS[p.id] || NEEDS[p.id].some((x) => all.has(x))) && !(AVOID[p.id] || []).some((x) => all.has(x)))
     .map((p) => ({ p, s: p.tags.reduce((n, x) => n + (typeTags.has(x) ? 3 : 0) + (land.has(x) ? 2 : 0) + (svcTags.has(x) && !typeTags.has(x) ? 1 : 0), 1) }))
     .filter(({ s }) => s >= 4 || (!STRICT.has(family) && s >= 2))
     .sort((a, b) => b.s - a.s);
@@ -437,6 +438,103 @@ const I = {
 // ---------------------------------------------------------------------------------------------------------------------
 // Context shared by the four templates.
 // ---------------------------------------------------------------------------------------------------------------------
+// ---------------------------------------------------------------------------------------------------------------------
+// Page language. The page reads in the customers' language (design-by-market.md, "Language and direction"): the country
+// card's first language, else the language the person chats in; India and the Gulf stay English with a local line.
+// previewCopy writes the copy in it; the short UI words below come from code (ja, de, pt, es, fr; English otherwise).
+// ---------------------------------------------------------------------------------------------------------------------
+const LANG_CODES = [["ja", /japanese|日本語/i], ["de", /german|deutsch/i], ["pt", /portuguese|português/i], ["es", /spanish|español/i], ["fr", /french|français/i],
+  ["ar", /arabic/i], ["ko", /korean/i], ["zh", /chinese|mandarin|cantonese/i], ["th", /\bthai\b/i], ["vi", /vietnamese/i], ["id", /indonesian|bahasa indonesia/i],
+  ["ms", /malay/i], ["it", /italian/i], ["nl", /dutch/i], ["tr", /turkish/i], ["tl", /tagalog|filipino/i], ["en", /english/i]];
+export const LANG_NAMES = { en: "English", ja: "Japanese", de: "German", pt: "Brazilian Portuguese", es: "Spanish", fr: "French", ar: "Arabic", ko: "Korean",
+  zh: "Chinese", th: "Thai", vi: "Vietnamese", id: "Indonesian", ms: "Malay", it: "Italian", nl: "Dutch", tr: "Turkish", tl: "Filipino" };
+const ENGLISH_PAGE = new Set(["IN", "AE", "SA", "QA", "KW", "BH", "OM", "NG", "GH", "KE", "ZA", "PK", "BD", "NP", "LK", "SG", "MY", "PH", "US", "GB", "CA", "AU", "NZ", "IE"]);
+
+/** { code, name, local } for the page: code = page language, local = what copy.local_line should be written in (null = page language). */
+export function pageLanguage(card = {}) {
+  const iso = isoOf(card.country, card.city) || (IN_PLACES.test(`${card.city} ${card.area}`) ? "IN" : null);
+  const chat = /^(gu)$/.test(card.lang_key) ? "gu" : /^(hi|hiR)$/.test(card.lang_key) ? "hi" : String(card.voice || "").slice(0, 2).toLowerCase() || null;
+  if (iso && ENGLISH_PAGE.has(iso)) {
+    const local = iso === "IN" ? (chat === "gu" ? "Gujarati in Gujarati script" : chat && chat !== "en" ? "Hindi in Devanagari" : "Hindi in Devanagari")
+      : ["AE", "SA", "QA", "KW", "BH", "OM"].includes(iso) ? "Arabic" : null;
+    return { code: "en", name: "English", local, iso };
+  }
+  const card0 = iso ? readJson(join(KDIR, "countries", `${iso}.json`)) : null;
+  const first = String(card0?.languages?.[0] || "");
+  let code = LANG_CODES.find(([, re]) => re.test(first))?.[0] || FALLBACK[iso]?.lang || null;
+  if ((!code || code === "en") && chat && chat !== "en" && LANG_NAMES[chat]) code = chat;
+  code = code || "en";
+  return { code, name: LANG_NAMES[code] || "English", local: null, iso };
+}
+
+const DAYS = {
+  ja: { "Mon – Sat": "月〜土", "Mon – Fri": "月〜金", Sunday: "日曜", Saturday: "土曜", "Every day": "毎日", Lunch: "ランチ", Dinner: "ディナー", Closed: "定休日", Wednesday: "水曜日" },
+  de: { "Mon – Sat": "Mo – Sa", "Mon – Fri": "Mo – Fr", Sunday: "Sonntag", Saturday: "Samstag", "Every day": "Täglich", Lunch: "Mittag", Dinner: "Abend", Closed: "Ruhetag", Wednesday: "Mittwoch" },
+  pt: { "Mon – Sat": "Seg – Sáb", "Mon – Fri": "Seg – Sex", Sunday: "Domingo", Saturday: "Sábado", "Every day": "Todos os dias", Lunch: "Almoço", Dinner: "Jantar", Closed: "Fechado", Wednesday: "Quarta-feira" },
+  es: { "Mon – Sat": "Lun – Sáb", "Mon – Fri": "Lun – Vie", Sunday: "Domingo", Saturday: "Sábado", "Every day": "Todos los días", Lunch: "Comida", Dinner: "Cena", Closed: "Cerrado", Wednesday: "Miércoles" },
+  fr: { "Mon – Sat": "Lun – Sam", "Mon – Fri": "Lun – Ven", Sunday: "Dimanche", Saturday: "Samedi", "Every day": "Tous les jours", Lunch: "Midi", Dinner: "Soir", Closed: "Fermé", Wednesday: "Mercredi" },
+};
+const PAYW = {
+  ja: { Cash: "現金", Cards: "カード", "IC / QR": "IC・QR" }, de: { "EC card": "EC-Karte", Cash: "Bar", Invoice: "Rechnung", Cards: "Karte", Transfer: "Überweisung" },
+  pt: { Cards: "Cartão", Cash: "Dinheiro", Transfer: "Transferência" }, es: { Cards: "Tarjeta", Cash: "Efectivo", Transfer: "Transferencia" }, fr: { Cards: "Carte", Cash: "Espèces", Transfer: "Virement" },
+};
+const UI = {
+  en: { from: "from", fromSuffix: "", samplePrices: "Sample prices. Your own list goes here.", sampleHours: "Sample hours.", sampleHoursPay: "Sample hours and payment methods.",
+    samplePhoto: "sample photo", popular: "Popular", footer: "${esc(T.footer)}", call: "Call", directions: "Directions", message: "Message",
+    phone: "Phone", book: "Book", orCall: "or call us", orMessage: "or send a message", whatWeDo: "What we do", whatWeServe: "What we serve", onTheMenu: "On the menu",
+    whatYoullFind: "What you'll find", whatWeCanDo: "What we can do for you", threeSteps: "Booked in three steps", findUsIn: (x) => `Find us in ${x}`, findUs: "Find us",
+    inX: (x) => `In ${x}`, talkToday: "Talk to us today", comeSee: "Come and see us", visitUs: "Visit us", theKind: { retail: "collection", food: "menu", other: "services" },
+    tiles: { hours: "Hours", access: "Access", reserve: "Reserve", book: "Book", takeout: "Takeout", shop: "Shop", payment: "Payment" },
+    table: { payment: "Payment", area: "Area", booking: "Booking" },
+    cta: { whatsapp: "WhatsApp us", line: "Reserve on LINE", book: "Book online", call: "Call us", form: "Send an enquiry" } },
+  ja: { from: "", fromSuffix: "〜", samplePrices: "価格はサンプルです。実際のメニューに差し替えます。", sampleHours: "営業時間はサンプルです。", sampleHoursPay: "営業時間・お支払い方法はサンプルです。",
+    samplePhoto: "サンプル写真", popular: "人気", footer: "写真・価格・営業時間・ボタンはサンプルです。", call: "電話", directions: "地図", message: "メッセージ",
+    phone: "電話", book: "予約", orCall: "お電話でもどうぞ", orMessage: "メッセージでもどうぞ", whatWeDo: "サービス", whatWeServe: "お品書き", onTheMenu: "メニュー",
+    whatYoullFind: "取り扱い商品", whatWeCanDo: "サービス内容", threeSteps: "ご予約は3ステップ", findUsIn: (x) => `${x}へのアクセス`, findUs: "アクセス",
+    inX: (x) => x, talkToday: "お気軽にご連絡ください", comeSee: "ご来店をお待ちしています", visitUs: "ご来店", theKind: { retail: "商品", food: "お品書き", other: "サービス" },
+    tiles: { hours: "営業時間", access: "アクセス", reserve: "予約", book: "予約", takeout: "テイクアウト", shop: "ショップ", payment: "お支払い" },
+    table: { payment: "お支払い", area: "所在地", booking: "ご予約" },
+    cta: { whatsapp: "WhatsAppで連絡", line: "LINEで予約", book: "ネット予約", call: "電話で予約", form: "お問い合わせ" } },
+  de: { from: "ab", fromSuffix: "", samplePrices: "Beispielpreise. Hier steht später Ihre eigene Liste.", sampleHours: "Beispiel-Öffnungszeiten.", sampleHoursPay: "Beispiel-Öffnungszeiten und Zahlungsarten.",
+    samplePhoto: "Beispielfoto", popular: "Beliebt", footer: "Fotos, Preise, Zeiten und Buttons sind Beispiele.", call: "Anrufen", directions: "Route", message: "Nachricht",
+    phone: "Telefon", book: "Termin", orCall: "oder rufen Sie an", orMessage: "oder schreiben Sie uns", whatWeDo: "Unsere Leistungen", whatWeServe: "Unsere Karte", onTheMenu: "Auf der Karte",
+    whatYoullFind: "Unser Sortiment", whatWeCanDo: "Das erledigen wir für Sie", threeSteps: "In drei Schritten zum Termin", findUsIn: (x) => `So finden Sie uns in ${x}`, findUs: "So finden Sie uns",
+    inX: (x) => `In ${x}`, talkToday: "Sprechen Sie uns an", comeSee: "Besuchen Sie uns", visitUs: "Besuchen Sie uns", theKind: { retail: "Kollektion", food: "Karte", other: "Leistungen" },
+    tiles: { hours: "Zeiten", access: "Anfahrt", reserve: "Reservieren", book: "Termin", takeout: "Abholen", shop: "Shop", payment: "Zahlung" },
+    table: { payment: "Zahlung", area: "Ort", booking: "Termin" },
+    cta: { whatsapp: "Per WhatsApp", line: "Per LINE reservieren", book: "Termin vereinbaren", call: "Jetzt anrufen", form: "Anfrage senden" } },
+  pt: { from: "a partir de", fromSuffix: "", samplePrices: "Preços de exemplo. Sua lista real entra aqui.", sampleHours: "Horário de exemplo.", sampleHoursPay: "Horário e formas de pagamento de exemplo.",
+    samplePhoto: "foto de exemplo", popular: "Mais pedido", footer: "Fotos, preços, horários e botões são exemplos.", call: "Ligar", directions: "Rota", message: "Mensagem",
+    phone: "Telefone", book: "Agendar", orCall: "ou ligue para nós", orMessage: "ou mande uma mensagem", whatWeDo: "O que fazemos", whatWeServe: "Nosso cardápio", onTheMenu: "No cardápio",
+    whatYoullFind: "O que você encontra", whatWeCanDo: "O que fazemos por você", threeSteps: "Em três passos", findUsIn: (x) => `Venha nos ver em ${x}`, findUs: "Como chegar",
+    inX: (x) => `Em ${x}`, talkToday: "Fale com a gente", comeSee: "Venha nos visitar", visitUs: "Visite-nos", theKind: { retail: "coleção", food: "cardápio", other: "serviços" },
+    tiles: { hours: "Horário", access: "Como chegar", reserve: "Reservar", book: "Agendar", takeout: "Retirada", shop: "Loja", payment: "Pagamento" },
+    table: { payment: "Pagamento", area: "Bairro", booking: "Agendamento" },
+    cta: { whatsapp: "Chamar no WhatsApp", line: "Reservar pelo LINE", book: "Agendar online", call: "Ligue agora", form: "Enviar pedido" } },
+  es: { from: "desde", fromSuffix: "", samplePrices: "Precios de ejemplo. Aquí va tu lista real.", sampleHours: "Horario de ejemplo.", sampleHoursPay: "Horario y formas de pago de ejemplo.",
+    samplePhoto: "foto de ejemplo", popular: "Lo más pedido", footer: "Fotos, precios, horarios y botones son de ejemplo.", call: "Llamar", directions: "Cómo llegar", message: "Mensaje",
+    phone: "Teléfono", book: "Reservar", orCall: "o llámanos", orMessage: "o escríbenos", whatWeDo: "Lo que hacemos", whatWeServe: "Nuestra carta", onTheMenu: "En la carta",
+    whatYoullFind: "Lo que encontrarás", whatWeCanDo: "Lo que hacemos por ti", threeSteps: "En tres pasos", findUsIn: (x) => `Encuéntranos en ${x}`, findUs: "Cómo llegar",
+    inX: (x) => `En ${x}`, talkToday: "Escríbenos hoy", comeSee: "Ven a vernos", visitUs: "Visítanos", theKind: { retail: "colección", food: "carta", other: "servicios" },
+    tiles: { hours: "Horario", access: "Cómo llegar", reserve: "Reservar", book: "Reservar", takeout: "Para llevar", shop: "Tienda", payment: "Pago" },
+    table: { payment: "Pago", area: "Zona", booking: "Reservas" },
+    cta: { whatsapp: "Escríbenos por WhatsApp", line: "Reservar por LINE", book: "Reservar en línea", call: "Llámanos", form: "Enviar consulta" } },
+  fr: { from: "dès", fromSuffix: "", samplePrices: "Prix d'exemple. Votre liste réelle viendra ici.", sampleHours: "Horaires d'exemple.", sampleHoursPay: "Horaires et moyens de paiement d'exemple.",
+    samplePhoto: "photo d'exemple", popular: "Le plus demandé", footer: "Photos, prix, horaires et boutons sont des exemples.", call: "Appeler", directions: "Itinéraire", message: "Message",
+    phone: "Téléphone", book: "Réserver", orCall: "ou appelez-nous", orMessage: "ou écrivez-nous", whatWeDo: "Nos services", whatWeServe: "Notre carte", onTheMenu: "À la carte",
+    whatYoullFind: "Notre sélection", whatWeCanDo: "Ce que nous faisons pour vous", threeSteps: "En trois étapes", findUsIn: (x) => `Nous trouver à ${x}`, findUs: "Nous trouver",
+    inX: (x) => `À ${x}`, talkToday: "Parlons-en", comeSee: "Venez nous voir", visitUs: "Nous rendre visite", theKind: { retail: "collection", food: "carte", other: "prestations" },
+    tiles: { hours: "Horaires", access: "Accès", reserve: "Réserver", book: "Rendez-vous", takeout: "À emporter", shop: "Boutique", payment: "Paiement" },
+    table: { payment: "Paiement", area: "Quartier", booking: "Réservation" },
+    cta: { whatsapp: "Écrire sur WhatsApp", line: "Réserver sur LINE", book: "Prendre rendez-vous", call: "Appelez-nous", form: "Envoyer une demande" } },
+};
+// The page being rendered (rendering is synchronous, one page at a time).
+let T = UI.en;
+let TL = "en";
+const day = (d) => (DAYS[TL] && DAYS[TL][d]) || d;
+const payWord = (p) => (PAYW[TL] && PAYW[TL][p]) || p;
+const price = (s) => (TL === "ja" ? `${s}${T.fromSuffix}` : s);
+
 function hash(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 
 function buildCtx(card, copy, m, density, family) {
@@ -455,11 +553,11 @@ function buildCtx(card, copy, m, density, family) {
   const rank = list.map((s, i) => [i, weight(s, i)]).sort((a, b) => a[1] - b[1]).map(([i]) => i);
   const svc = list.map((s, i) => {
     const usd = ladder[rank.indexOf(i)] * level * lift;
-    return { title: s.title, line: s.line, price: money(nice(usd, m.cur), m) + (sweets ? " / kg" : ""), raw: usd };
+    return { title: s.title, line: s.line, price: price(money(nice(usd, m.cur), m)) + (sweets ? " / kg" : ""), raw: usd };
   });
   const extraSrc = sweets ? EXTRAS_SWEETS : m.iso === "JP" && family === "food" ? EXTRAS_JP_FOOD : EXTRAS[family] || EXTRAS.services;
   const extras = extraSrc.map(([t, usd]) => ({ title: t, price: money(nice(usd * level * lift, m.cur), m) }));
-  const lang = m.lang && LABELS.about[m.lang] ? m.lang : null;
+  const lang = m.lang && LABELS.about[m.lang] && (TL === "en" || TL === m.lang) ? m.lang : null;
   const L = (k) => {
     const row = LABELS[k];
     const en = (k === "services" && (family === "food" || family === "retail") ? row[family] : null) || row.en;
@@ -470,11 +568,11 @@ function buildCtx(card, copy, m, density, family) {
   const otherChannel = Object.entries(CHANNEL).some(([kind, re]) => kind !== ctaKind && re.test(copy.cta || "") && !(ctaKind === "book" && kind === "book"));
   if (otherChannel) copy = { ...copy, cta: "" };
   const cta = {
-    whatsapp: { icon: I.wa, label: copy.cta || "WhatsApp us", short: "WhatsApp", second: "Call" },
-    line: { icon: I.chat, label: "Reserve on LINE", short: "LINE", second: "Call" },
-    book: { icon: I.cal, label: copy.cta || "Book online", short: "Book", second: "Call" },
-    call: { icon: I.phone, label: copy.cta || "Call us", short: "Call", second: "Message" },
-    form: { icon: I.chat, label: copy.cta || "Send an enquiry", short: "Enquire", second: "Call" },
+    whatsapp: { icon: I.wa, label: copy.cta || T.cta.whatsapp, short: "WhatsApp", second: T.call },
+    line: { icon: I.chat, label: T.cta.line, short: "LINE", second: T.call },
+    book: { icon: I.cal, label: copy.cta || T.cta.book, short: T.book, second: T.call },
+    call: { icon: I.phone, label: copy.cta || T.cta.call, short: T.call, second: T.message },
+    form: { icon: I.chat, label: copy.cta || T.cta.form, short: T.message, second: T.call },
     kakao: { icon: I.chat, label: `Message on ${m.app || "KakaoTalk"}`, short: m.app || "KakaoTalk", second: "Call" },
     zalo: { icon: I.chat, label: "Message on Zalo", short: "Zalo", second: "Call" },
     messenger: { icon: I.chat, label: "Message us on Messenger", short: "Messenger", second: "Call" },
@@ -500,23 +598,25 @@ function buildCtx(card, copy, m, density, family) {
   };
   const pal = paletteFor(density, family, copy, m);
   return {
-    faq: FAQ[family] || FAQ.services,
+    // The model writes steps and FAQ in the page language (previewCopy); the English set is the fallback for English pages.
+    faq: Array.isArray(copy.faq) && copy.faq.length ? copy.faq.slice(0, 3).map((f) => [f.q, f.a]) : TL === "en" ? FAQ[family] || FAQ.services : [],
     card, copy, m, density, family, sweets, pal, name, area, city,
     place: [area, city].filter(Boolean).join(", ") || String(card.country || ""),
     initial: name.replace(/^(the|shree|shri|sri|maison|elektro)\s+/i, "").charAt(0).toUpperCase() || "S",
-    pics, svc, extras, why: (copy.why || []).slice(0, 3), hours: hoursFor(family, m, sweets), pay: PAY[m.iso] || ["Cards", "Cash", "Transfer"],
-    L, cta, ctaKind, steps: STEPS[family] || STEPS.services, seed: hash(name + city), lang,
+    pics, svc, extras, why: (copy.why || []).slice(0, 3), hours: hoursFor(family, m, sweets).map(([d, t]) => [day(d), t]), pay: (PAY[m.iso] || ["Cards", "Cash", "Transfer"]).map(payWord),
+    L, cta, ctaKind, steps: Array.isArray(copy.steps) && copy.steps.length === 3 ? copy.steps : TL === "en" ? STEPS[family] || STEPS.services : [], seed: hash(name + city), lang,
   };
 }
 
 // Shared bits ----------------------------------------------------------------------------------------------------------
 const label = (c, k, cls = "kick") => {
   const l = c.L(k);
+  if (TL !== "en" && TL !== "ja" && LABELS[k][TL]) return `<div class="${cls}"><span>${esc(LABELS[k][TL])}</span></div>`;
   return `<div class="${cls}"><span>${esc(l.en)}</span>${l.loc ? `<span class="loc" dir="${l.dir}">${esc(l.loc)}</span>` : ""}</div>`;
 };
 const ribbon = (c) => `<div class="ribbon">Preview for ${esc(c.name)} · designed by SiteBlitz</div>`;
-const chip = `<span class="sample">sample photo</span>`;
-const img = (p, cls = "", extra = "") => p ? `<figure class="ph ${cls}" ${extra}><img src="${p.src}" alt="" style="object-position:${p.focus}">${chip}</figure>` : "";
+const chip = () => `<span class="sample">${esc(T.samplePhoto)}</span>`;
+const img = (p, cls = "", extra = "") => p ? `<figure class="ph ${cls}" ${extra}><img src="${p.src}" alt="" style="object-position:${p.focus}">${chip()}</figure>` : "";
 
 /** A drawn street map (no real streets, no coordinates): roads, a park, water, the pin with the business name. */
 function mapSvg(c, { h = 200, dark = c.pal.dark } = {}) {
@@ -572,10 +672,11 @@ function baseCss(c, fonts) {
   [data-in="fade"]{animation-name:fade}
   [data-in="settle"]{animation:settle 1.9s cubic-bezier(.2,.7,.2,1) both}
   [data-in="grow"]{animation-name:grow;transform-origin:left}
+  :lang(ja) h1,:lang(ja) h2,:lang(ja) p,:lang(ja) b{word-break:auto-phrase;line-break:strict}
   `;
 }
 
-const doc = (c, css, body) => `<!doctype html><html lang="en" data-density="${c.density}" data-family="${c.family}"><head><meta charset="utf-8"><style>${css}</style></head><body>${body}</body></html>`;
+const doc = (c, css, body) => `<!doctype html><html lang="${TL}" data-density="${c.density}" data-family="${c.family}"><head><meta charset="utf-8"><style>${css}</style></head><body>${body}</body></html>`;
 
 // The bottom action bar every phone site carries. The worker hides it on the page and lays it over the phone screen
 // (it stays put while the page scrolls in the video, and sits on each album screen).
@@ -583,7 +684,7 @@ function actbar(c, style) {
   const p = c.pal;
   const primary = `<span class="ab1">${c.cta.icon}<b>${esc(c.cta.short)}</b></span>`;
   const second = `<span class="ab2">${c.ctaKind === "call" ? I.chat : I.phone}<b>${esc(c.cta.second)}</b></span>`;
-  const dir = `<span class="ab2">${I.pin}<b>Directions</b></span>`;
+  const dir = `<span class="ab2">${I.pin}<b>${esc(T.directions)}</b></span>`;
   return `<div data-actbar class="actbar ${style}">${second}${dir}${primary}</div>
   <style>.actbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px;padding:10px 12px 14px;background:${p.dark ? mix(p.bg, "#000000", 0.2) + "f2" : p.bg + "f2"};backdrop-filter:blur(10px);border-top:1px solid ${p.line}}
   .actbar span{display:flex;align-items:center;justify-content:center;gap:7px;height:46px;border-radius:${style === "sharp" ? "6px" : style === "pill" ? "999px" : "12px"};font:700 14px/1 "DM Sans",${SCRIPTS}}
@@ -642,29 +743,29 @@ function minimal(c) {
   `;
   const body = `${ribbon(c)}
   <div class="nav"><div class="logo">${esc(c.name)}</div><div class="menu"><i></i></div></div>
-  ${hero ? `<figure class="ph hero-ph"><img data-in="settle" src="${hero.src}" alt="" style="object-position:${hero.focus}">${chip}</figure>` : `<div class="typehero" data-in="fade"><b>${esc(c.initial)}</b></div>`}
+  ${hero ? `<figure class="ph hero-ph"><img data-in="settle" src="${hero.src}" alt="" style="object-position:${hero.focus}">${chip()}</figure>` : `<div class="typehero" data-in="fade"><b>${esc(c.initial)}</b></div>`}
   <div class="htext">
     ${c.place ? `<div class="where" data-in style="--d:.15">${I.pin}${esc(c.place)}</div>` : ""}
     <h1 data-in style="--d:.25">${esc(k.headline)}</h1>
     ${k.local_line ? `<div class="local" data-in style="--d:.4">${esc(k.local_line)}</div>` : ""}
     <p class="sub" data-in style="--d:.5">${esc(k.sub)}</p>
     <div class="btn" data-in style="--d:.65">${c.cta.icon}${esc(c.cta.label)}</div>
-    <span class="alt" data-in="fade" style="--d:.8">or ${c.ctaKind === "call" ? "send a message" : "call us"}</span>
+    <span class="alt" data-in="fade" style="--d:.8">${esc(c.ctaKind === "call" ? T.orMessage : T.orCall)}</span>
   </div>
-  <section class="rule">${label(c, "services")}<h2>${esc(c.sweets ? "Sweets and farsan" : c.family === "food" ? "What we serve" : "What we do")}</h2>
-    ${c.svc.map((s) => `<div class="row"><b>${esc(s.title)}</b><em><small>from</small>${esc(s.price)}</em><span>${esc(s.line)}</span></div>`).join("")}
-    <div class="samplenote">Sample prices. Your own list goes here.</div></section>
+  <section class="rule">${label(c, "services")}<h2>${esc(c.sweets && TL === "en" ? "Sweets and farsan" : c.family === "food" ? T.whatWeServe : T.whatWeDo)}</h2>
+    ${c.svc.map((s) => `<div class="row"><b>${esc(s.title)}</b><em>${T.from ? `<small>${esc(T.from)}</small>` : ""}${esc(s.price)}</em><span>${esc(s.line)}</span></div>`).join("")}
+    <div class="samplenote">${esc(T.samplePrices)}</div></section>
   ${d1 ? img(d1, "wide") : ""}
   ${c.why.length ? `<section>${label(c, "why")}<ol class="why">${c.why.map((w, i) => `<li><i>0${i + 1}</i>${esc(w)}</li>`).join("")}</ol></section>` : ""}
   <section class="rule about">${label(c, "about")}<p>${esc(k.about)}</p></section>
   ${d2 ? img(d2, "wide") : ""}
-  <section>${label(c, "visit")}<h2>${c.area ? `Find us in ${esc(c.area)}` : `Find us${c.city ? " in " + esc(c.city) : ""}`}</h2>
+  <section>${label(c, "visit")}<h2>${esc(c.area ? T.findUsIn(c.area) : c.city ? T.findUsIn(c.city) : T.findUs)}</h2>
     ${mapBlock(c, 190)}
     <div class="addr">${I.pin}${esc(c.place || c.name)}</div>
     <div class="hours">${c.hours.map(([d, t]) => `<div><span>${esc(d)}</span><b>${esc(t)}</b></div>`).join("")}</div>
-    <div class="samplenote">Sample hours.</div></section>
-  <div class="closing"><h2>${esc(k.cta && k.cta.length < 26 ? k.cta : "Come and see us")}</h2>${k.local_line ? `<div class="local">${esc(k.local_line)}</div>` : ""}<div class="btn">${c.cta.icon}${esc(c.cta.label)}</div></div>
-  <footer><b>${esc(c.name)}</b>${c.place ? " · " + esc(c.place) : ""}<br>Preview for ${esc(c.name)} · designed by SiteBlitz<br>Photos, prices, hours and buttons are samples.</footer>
+    <div class="samplenote">${esc(T.sampleHours)}</div></section>
+  <div class="closing"><h2>${esc(k.cta && k.cta.length < 26 ? k.cta : T.comeSee)}</h2>${k.local_line ? `<div class="local">${esc(k.local_line)}</div>` : ""}<div class="btn">${c.cta.icon}${esc(c.cta.label)}</div></div>
+  <footer><b>${esc(c.name)}</b>${c.place ? " · " + esc(c.place) : ""}<br>Preview for ${esc(c.name)} · designed by SiteBlitz<br>${esc(T.footer)}</footer>
   ${actbar(c, "pill")}`;
   return doc(c, css, body);
 }
@@ -734,8 +835,8 @@ function balanced(c) {
   const whyIcons = [I.check, I.clock, I.star];
   const body = `${ribbon(c)}
   <div class="top"><span>${I.clock}${esc(c.hours[0][0])} · ${esc(c.hours[0][1])}</span>${c.city ? `<span>${I.pin}${esc(c.city)}</span>` : ""}</div>
-  <div class="nav"><span class="mono">${esc(c.initial)}</span><b>${esc(c.name)}</b><span class="call">${I.phone}Call</span></div>
-  <div class="hero">${hero ? `<figure class="ph"><img data-in="settle" src="${hero.src}" alt="" style="object-position:${hero.focus}">${chip}</figure>` : `<div class="typebg"><b>${esc(c.initial)}</b></div>`}</div>
+  <div class="nav"><span class="mono">${esc(c.initial)}</span><b>${esc(c.name)}</b><span class="call">${I.phone}${esc(T.call)}</span></div>
+  <div class="hero">${hero ? `<figure class="ph"><img data-in="settle" src="${hero.src}" alt="" style="object-position:${hero.focus}">${chip()}</figure>` : `<div class="typebg"><b>${esc(c.initial)}</b></div>`}</div>
   <div class="hcard" data-in style="--d:.1">
     ${c.place ? `<div class="where">${I.pin}${esc(c.place)}</div>` : ""}
     <h1 data-in style="--d:.25">${esc(k.headline)}</h1>
@@ -744,21 +845,21 @@ function balanced(c) {
     <div class="btns" data-in style="--d:.6"><span class="b1">${c.cta.icon}${esc(c.cta.label)}</span><span class="b2">${c.ctaKind === "call" ? I.chat : I.phone}${esc(c.cta.second)}</span></div>
   </div>
   ${c.why.length ? `<div class="trust">${c.why.map((w, i) => `<div><i>${whyIcons[i % 3]}</i>${esc(w)}</div>`).join("")}</div>` : ""}
-  <section>${label(c, "services")}<h2>${esc(c.family === "food" ? "On the menu" : c.family === "retail" ? "What you'll find" : "What we can do for you")}</h2>
-    <div class="cards">${c.svc.map((s, i) => `<div class="sc"><span class="n">0${i + 1}</span><b>${esc(s.title)}</b><span>${esc(s.line)}</span><em><small>from</small>${esc(s.price)}</em></div>`).join("")}</div>
-    <div class="samplenote">Sample prices. Your own list goes here.</div></section>
+  <section>${label(c, "services")}<h2>${esc(c.family === "food" ? T.onTheMenu : c.family === "retail" ? T.whatYoullFind : T.whatWeCanDo)}</h2>
+    <div class="cards">${c.svc.map((s, i) => `<div class="sc"><span class="n">0${i + 1}</span><b>${esc(s.title)}</b><span>${esc(s.line)}</span><em>${T.from ? `<small>${esc(T.from)}</small>` : ""}${esc(s.price)}</em></div>`).join("")}</div>
+    <div class="samplenote">${esc(T.samplePrices)}</div></section>
   ${d1 && d2 ? `<div class="pair">${img(d1)}${img(d2)}</div>` : d1 ? `<div class="pair" style="grid-template-columns:1fr">${img(d1)}</div>` : ""}
-  <section>${label(c, "steps")}<h2>Booked in three steps</h2>
-    <ol class="steps">${c.steps.map((s, i) => `<li><i>${i + 1}</i><b>${esc(s)}</b></li>`).join("")}</ol></section>
-  <section class="visit">${label(c, "visit")}<h2>${c.area ? `In ${esc(c.area)}${c.city ? ", " + esc(c.city) : ""}` : `Find us${c.city ? " in " + esc(c.city) : ""}`}</h2>
+  ${c.steps.length ? `<section>${label(c, "steps")}<h2>${esc(T.threeSteps)}</h2>
+    <ol class="steps">${c.steps.map((s, i) => `<li><i>${i + 1}</i><b>${esc(s)}</b></li>`).join("")}</ol></section>` : ""}
+  <section class="visit">${label(c, "visit")}<h2>${esc(c.area ? T.inX(c.area + (c.city ? ", " + c.city : "")) : c.city ? T.findUsIn(c.city) : T.findUs)}</h2>
     ${mapBlock(c, 180)}
     <div class="addr">${I.pin}${esc(c.place || c.name)}</div>
     <div class="hrs">${c.hours.map(([d, t]) => `<div><span>${esc(d)}</span><b>${esc(t)}</b></div>`).join("")}</div>
-    <div class="samplenote">Sample hours.</div></section>
+    <div class="samplenote">${esc(T.sampleHours)}</div></section>
   <section class="about">${label(c, "about")}<p>${esc(k.about)}</p></section>
   ${d3 ? `<div class="pair" style="grid-template-columns:1fr;margin-bottom:30px">${img(d3)}</div>` : ""}
-  <div class="band"><h2>${esc(k.cta && k.cta.length < 24 ? k.cta : "Talk to us today")}</h2><p>${esc(k.sub)}</p><div class="btns" style="grid-template-columns:1fr"><span class="b1">${c.cta.icon}${esc(c.cta.label)}</span></div></div>
-  <footer><b>${esc(c.name)}</b>${c.place ? " · " + esc(c.place) : ""}<br>Preview for ${esc(c.name)} · designed by SiteBlitz<br>Photos, prices, hours and buttons are samples.</footer>
+  <div class="band"><h2>${esc(k.cta && k.cta.length < 24 ? k.cta : T.talkToday)}</h2><p>${esc(k.sub)}</p><div class="btns" style="grid-template-columns:1fr"><span class="b1">${c.cta.icon}${esc(c.cta.label)}</span></div></div>
+  <footer><b>${esc(c.name)}</b>${c.place ? " · " + esc(c.place) : ""}<br>Preview for ${esc(c.name)} · designed by SiteBlitz<br>${esc(T.footer)}</footer>
   ${actbar(c, "rounded")}`;
   return doc(c, css, body);
 }
@@ -845,8 +946,8 @@ function dense(c) {
   .mapbox{border-radius:0}
   `;
   const tileSet = [
-    [I.list, c.L("services").en, c.L("services").loc], [I.clock, "Hours", c.L("hours").loc], [I.pin, "Access", c.L("visit").loc],
-    [I.cal, c.family === "food" ? "Reserve" : "Book", c.L("contact").loc ? c.L("contact").loc.split("・")[0] : null], [I.bag, c.family === "food" ? "Takeout" : "Shop", c.lang === "ja" ? (c.family === "food" ? "テイクアウト" : "ショップ") : null], [I.card, "Payment", c.lang === "ja" ? "お支払い" : null],
+    [I.list, TL === "en" ? c.L("services").en : T.onTheMenu, TL === "en" ? c.L("services").loc : null], [I.clock, T.tiles.hours, TL === "en" ? c.L("hours").loc : null], [I.pin, T.tiles.access, TL === "en" ? c.L("visit").loc : null],
+    [I.cal, c.family === "food" ? T.tiles.reserve : T.tiles.book, TL === "en" && c.L("contact").loc ? c.L("contact").loc.split("・")[0] : null], [I.bag, c.family === "food" ? T.tiles.takeout : T.tiles.shop, TL === "en" && c.lang === "ja" ? (c.family === "food" ? "テイクアウト" : "ショップ") : null], [I.card, T.tiles.payment, TL === "en" && c.lang === "ja" ? "お支払い" : null],
   ];
   const H = (k2, big) => { const l = c.L(k2); return `<div class="hd"><b>${esc(big || l.en)}</b>${l.loc ? `<span dir="${l.dir}">${esc(l.loc)}</span>` : ""}</div>`; };
   const menuPics = [d1, d2, d3, d4].filter(Boolean);
@@ -854,37 +955,37 @@ function dense(c) {
   const body = `${ribbon(c)}
   <div class="bar"><span>${esc(c.hours.map(([d, t]) => `${d} ${t}`).slice(0, 2).join(" / "))}</span>${c.city ? `<span>${esc(c.city)}</span>` : ""}</div>
   <div class="nav"><span class="mono">${esc(c.initial)}</span><b>${esc(c.name)}</b><div class="r"><span>${I.phone}TEL</span><span>${c.cta.icon}${esc(c.cta.short.toUpperCase())}</span></div></div>
-  <div class="hero">${hero ? `<figure class="ph"><img data-in="settle" src="${hero.src}" alt="" style="object-position:${hero.focus}">${chip}</figure>` : `<div class="typebg"></div>`}</div>
+  <div class="hero">${hero ? `<figure class="ph"><img data-in="settle" src="${hero.src}" alt="" style="object-position:${hero.focus}">${chip()}</figure>` : `<div class="typebg"></div>`}</div>
   <div class="tbox" data-in style="--d:.1">
     ${c.place ? `<div class="where">${I.pin}${esc(c.place)}</div>` : ""}
     <h1 data-in style="--d:.2">${esc(k.headline)}</h1>
     ${k.local_line ? `<div class="local" data-in style="--d:.3">${esc(k.local_line)}</div>` : ""}
     <p class="sub" data-in style="--d:.4">${esc(k.sub)}</p>
     <div class="chips" data-in style="--d:.45">${c.svc.slice(0, 3).map((s) => `<span>${esc(s.title)} <b>${esc(s.price)}</b></span>`).join("")}</div>
-    <div class="btns" data-in style="--d:.5"><span class="b1">${c.cta.icon}${esc(c.cta.label)}</span><span class="b2">${I.phone}Call</span></div>
+    <div class="btns" data-in style="--d:.5"><span class="b1">${c.cta.icon}${esc(c.cta.label)}</span><span class="b2">${I.phone}${esc(T.call)}</span></div>
   </div>
   <div class="tiles">${tileSet.map(([ic, en, loc], i) => `<div data-in style="--d:${(0.6 + i * 0.06).toFixed(2)}">${ic}${esc(en)}${loc ? `<small>${esc(loc)}</small>` : ""}</div>`).join("")}</div>
   ${top ? `<section>${H("pick", "Recommended")}
-    <div class="pick">${img(d1 || hero)}<div class="t"><span class="badge">${esc(c.L("pick").loc || "Popular")}</span><b>${esc(top.title)}</b><p>${esc(top.line)}</p><em>${esc(top.price)}</em></div></div></section>` : ""}
+    <div class="pick">${img(d1 || hero)}<div class="t"><span class="badge">${esc(TL === "en" ? c.L("pick").loc || T.popular : T.popular)}</span><b>${esc(top.title)}</b><p>${esc(top.line)}</p><em>${esc(top.price)}</em></div></div></section>` : ""}
   <section>${H("services", c.family === "food" ? "Menu" : "Price list")}
     <div class="menu">${c.svc.slice(1).map((s, i) => `<div class="mi"><i>${String(i + 2).padStart(2, "0")}</i><div><b>${esc(s.title)}</b><span>${esc(s.line)}</span><em>${esc(s.price)}</em></div></div>`).join("")}</div>
     <div class="list">${c.extras.map((e) => `<div><span>${esc(e.title)}</span><em>${esc(e.price)}</em></div>`).join("")}</div>
-    <div class="samplenote">Sample prices${c.m.iso === "JP" ? " (tax incl.)" : ""}. Your own menu goes here.</div></section>
+    <div class="samplenote">${esc(TL === "en" && c.m.iso === "JP" ? "Sample prices (tax incl.). Your own menu goes here." : T.samplePrices)}</div></section>
   ${c.why.length ? `<section>${H("why", "Our promise")}<div class="why">${c.why.map((w, i) => `<div><i>0${i + 1}</i>${esc(w)}</div>`).join("")}</div></section>` : ""}
   ${menuPics.length >= 2 ? `<section style="padding-top:4px"><div class="gal">${img(menuPics[0])}${img(menuPics[1])}${img(menuPics[2] || hero)}</div></section>` : ""}
   <section>${H("info", "Info")}
     <table>
-      ${c.hours.map(([d, t]) => `<tr><th>${esc(d)}${c.lang === "ja" ? `<small>${esc({ Lunch: "ランチ", Dinner: "ディナー", Closed: "定休日" }[d] || "")}</small>` : ""}</th><td>${esc(t)}</td></tr>`).join("")}
-      <tr><th>Payment${c.lang === "ja" ? "<small>お支払い</small>" : ""}</th><td>${esc(c.pay.join(" · "))}</td></tr>
-      <tr><th>Area${c.lang === "ja" ? "<small>所在地</small>" : ""}</th><td>${esc(c.place || "-")}</td></tr>
-      <tr><th>Booking${c.lang === "ja" ? "<small>ご予約</small>" : ""}</th><td>${esc(c.cta.short)} · Phone</td></tr>
+      ${c.hours.map(([d, t]) => `<tr><th>${esc(d)}${TL === "en" && c.lang === "ja" ? `<small>${esc({ Lunch: "ランチ", Dinner: "ディナー", Closed: "定休日" }[d] || "")}</small>` : ""}</th><td>${esc(t)}</td></tr>`).join("")}
+      <tr><th>${esc(T.table.payment)}${TL === "en" && c.lang === "ja" ? "<small>お支払い</small>" : ""}</th><td>${esc(c.pay.join(" · "))}</td></tr>
+      <tr><th>${esc(T.table.area)}${TL === "en" && c.lang === "ja" ? "<small>所在地</small>" : ""}</th><td>${esc(c.place || "-")}</td></tr>
+      <tr><th>${esc(T.table.booking)}${TL === "en" && c.lang === "ja" ? "<small>ご予約</small>" : ""}</th><td>${esc(c.cta.short)} · ${esc(T.phone)}</td></tr>
     </table>
-    <div class="samplenote">Sample hours and payment methods.</div></section>
+    <div class="samplenote">${esc(T.sampleHoursPay)}</div></section>
   <section style="padding-top:0">${H("visit", "Access")}${mapBlock(c, 170)}</section>
-  <section class="faq" style="padding-top:0">${H("faq", "FAQ")}${c.faq.map(([q, a]) => `<div><b>${esc(q)}</b><p>${esc(a)}</p></div>`).join("")}</section>
+  ${c.faq.length ? `<section class="faq" style="padding-top:0">${H("faq", "FAQ")}${c.faq.map(([q, a]) => `<div><b>${esc(q)}</b><p>${esc(a)}</p></div>`).join("")}</section>` : ""}
   <section class="about" style="padding-top:0">${H("about", "About")}<p>${esc(k.about)}</p></section>
-  <div class="res">${H("contact", c.family === "food" ? "Reserve" : "Contact")}<p>${esc(k.sub)}</p><div class="btns"><span class="b1">${c.cta.icon}${esc(c.cta.label)}</span><span class="b2">${I.phone}Call</span></div></div>
-  <footer><b>${esc(c.name)}</b>${c.place ? " · " + esc(c.place) : ""}<br>Preview for ${esc(c.name)} · designed by SiteBlitz · Photos, prices, hours and buttons are samples.</footer>
+  <div class="res">${H("contact", c.family === "food" ? "Reserve" : "Contact")}<p>${esc(k.sub)}</p><div class="btns"><span class="b1">${c.cta.icon}${esc(c.cta.label)}</span><span class="b2">${I.phone}${esc(T.call)}</span></div></div>
+  <footer><b>${esc(c.name)}</b>${c.place ? " · " + esc(c.place) : ""}<br>Preview for ${esc(c.name)} · designed by SiteBlitz · ${esc(T.footer)}</footer>
   ${actbar(c, "sharp")}`;
   return doc(c, css, body);
 }
@@ -946,7 +1047,7 @@ function premium(c) {
   const h1 = words.length > 2 ? `${esc(words.slice(0, -2).join(" "))} <em style="font-style:italic;color:${p.accent}">${esc(words.slice(-2).join(" "))}</em>` : esc(k.headline);
   const body = `${ribbon(c)}
   <div class="nav"><span class="m"><i></i></span><b>${esc(c.name)}</b><span class="w">${c.cta.icon}</span></div>
-  <div class="hero">${hero ? `<figure class="ph"><img data-in="settle" src="${hero.src}" alt="" style="object-position:${hero.focus}">${chip}</figure>` : `<div class="typebg"><b>${esc(c.initial)}</b></div>`}
+  <div class="hero">${hero ? `<figure class="ph"><img data-in="settle" src="${hero.src}" alt="" style="object-position:${hero.focus}">${chip()}</figure>` : `<div class="typebg"><b>${esc(c.initial)}</b></div>`}
     <div class="htext">
       ${c.place ? `<div class="where" data-in="fade" style="--d:.2">${esc(c.place)}</div>` : ""}
       <div class="line" data-in="grow" style="--d:.3"></div>
@@ -956,18 +1057,18 @@ function premium(c) {
     </div></div>
   <div class="stmt">${esc(k.about)}</div>
   ${d1 && d2 ? `<div class="duo">${img(d1)}${img(d2)}</div>` : ""}
-  <section>${label(c, "services")}<h2>The <em>${esc(c.family === "retail" ? "collection" : c.family === "food" ? "menu" : "services")}</em></h2>
-    <div class="svc">${c.svc.map((s) => `<div><b>${esc(s.title)}</b><em>FROM ${esc(s.price)}</em><span>${esc(s.line)}</span></div>`).join("")}</div>
-    <div class="samplenote" style="text-align:center">Sample prices.</div></section>
+  <section>${label(c, "services")}<h2>${TL === "en" ? "The " : ""}<em>${esc(T.theKind[c.family === "retail" ? "retail" : c.family === "food" ? "food" : "other"])}</em></h2>
+    <div class="svc">${c.svc.map((s) => `<div><b>${esc(s.title)}</b><em>${esc((T.from ? T.from.toUpperCase() + " " : "") + s.price)}</em><span>${esc(s.line)}</span></div>`).join("")}</div>
+    <div class="samplenote" style="text-align:center">${esc(T.samplePrices)}</div></section>
   ${d3 ? img(d3, "full") : ""}
   ${c.why.length ? `<section>${label(c, "why")}<div class="why">${c.why.map((w) => `<div>${esc(w)}</div>`).join("")}</div></section>` : ""}
-  <section class="visit">${label(c, "visit")}<h2>${c.area ? `<em>${esc(c.area)}</em>` : esc(c.city || "Visit us")}</h2>
+  <section class="visit">${label(c, "visit")}<h2>${c.area ? `<em>${esc(c.area)}</em>` : esc(c.city || T.visitUs)}</h2>
     ${mapBlock(c, 190)}
     <div class="addr">${esc(c.place || c.name)}</div>
     <div class="hrs">${c.hours.map(([d, t]) => `<div>${esc(d)} · <b>${esc(t)}</b></div>`).join("")}</div>
-    <div class="samplenote">Sample hours.</div></section>
-  <div class="close">${label(c, "contact")}<h2>${esc(k.cta && k.cta.length < 26 ? k.cta : "Visit us")}</h2>${k.local_line ? `<div class="local" style="font:400 21px/1.4 'Instrument Serif',${SCRIPTS};color:${p.accent}">${esc(k.local_line)}</div>` : ""}<span class="b1">${c.cta.icon}${esc(c.cta.label)}</span></div>
-  <footer><b>${esc(c.name)}</b><br>${esc(c.place)}<br>Preview for ${esc(c.name)} · designed by SiteBlitz · Photos, prices, hours and buttons are samples.</footer>
+    <div class="samplenote">${esc(T.sampleHours)}</div></section>
+  <div class="close">${label(c, "contact")}<h2>${esc(k.cta && k.cta.length < 26 ? k.cta : T.visitUs)}</h2>${k.local_line ? `<div class="local" style="font:400 21px/1.4 'Instrument Serif',${SCRIPTS};color:${p.accent}">${esc(k.local_line)}</div>` : ""}<span class="b1">${c.cta.icon}${esc(c.cta.label)}</span></div>
+  <footer><b>${esc(c.name)}</b><br>${esc(c.place)}<br>Preview for ${esc(c.name)} · designed by SiteBlitz · ${esc(T.footer)}</footer>
   ${actbar(c, "sharp")}`;
   return doc(c, css, body);
 }
@@ -980,6 +1081,8 @@ const TEMPLATES = { minimal, balanced, dense, premium };
  */
 export function previewPageHtml(card = {}, copy = {}, opts = {}) {
   const m = opts.market || marketFor(card);
+  TL = UI[copy.lang] ? copy.lang : "en";
+  T = UI[TL];
   // opts.density (lab) > copy.density (previewCopy applies design-by-market.md with the whole card) > the same rules here.
   const density = DENSITIES.includes(opts.density) ? opts.density : DENSITIES.includes(copy.density) ? copy.density : chooseDensity(card, m).density;
   const family = FAMILIES.includes(copy.family) ? copy.family : "services";

@@ -36,6 +36,10 @@ const STAGE_TEXT = {
   hi: { title: ["आपकी वेबसाइट,", "ऐसी दिखेगी।"], card: "आपकी वेबसाइट का प्रीव्यू", end: ["पसंद आया?", "नीचे “ऑर्डर” दबाइए, या लिखिए क्या बदलना है।"], tag: "photos, prices = sample" },
   gu: { title: ["તમારી વેબસાઇટ,", "આવી દેખાશે."], card: "તમારી વેબસાઇટનો પ્રિવ્યૂ", end: ["ગમ્યું?", "નીચે “ઓર્ડર” દબાવો, અથવા લખો શું બદલવું છે."], tag: "photos, prices = sample" },
   en: { title: ["Your website,", "already started."], card: "Your website preview", end: ["Like it?", "Tap “Order” below, or tell me what to change."], tag: "photos, prices = sample" },
+  ja: { title: ["あなたのウェブサイト、", "もう始まっています。"], card: "ウェブサイトのプレビュー", end: ["いかがですか？", "下のボタンでご注文、または変えたい所を教えてください。"], tag: "写真・価格はサンプル" },
+  de: { title: ["Ihre Website,", "schon begonnen."], card: "Vorschau Ihrer Website", end: ["Gefällt es Ihnen?", "Tippen Sie unten auf „Order“ oder sagen Sie mir, was ich ändern soll."], tag: "Fotos, Preise = Beispiele" },
+  pt: { title: ["Seu site,", "já começou."], card: "Prévia do seu site", end: ["Gostou?", "Toque em “Order” abaixo ou me diga o que mudar."], tag: "fotos e preços = exemplo" },
+  es: { title: ["Tu web,", "ya empezó."], card: "Vista previa de tu web", end: ["¿Te gusta?", "Toca “Order” abajo o dime qué cambiar."], tag: "fotos y precios = ejemplo" },
 };
 // Phone geometry on the 1080 x 1920 stage: the scrolling page fills the screen hole exactly (564 x 1204).
 export const PHONE = { x: 180, y: 330, w: 720, h: 1500, border: 18 };
@@ -50,7 +54,8 @@ export function previewStageHtml(card, copy, key = "en") {
   const accent = plan.accent || "#ccff00";
   const name = esc(card.business_name || "Your business");
   const place = esc([card.area, card.city].filter(Boolean).join(", ") || card.country || "");
-  const t = STAGE_TEXT[key] || STAGE_TEXT.en;
+  // The owner reads the stage in their chat language; a Japanese / German / Portuguese page owner gets theirs.
+  const t = (key === "en" || !STAGE_TEXT[key]) && STAGE_TEXT[copy?.lang] ? STAGE_TEXT[copy.lang] : STAGE_TEXT[key] || STAGE_TEXT.en;
   const fonts = [
     face("Fraunces", join(here, "assets", "fonts", "fraunces.woff2"), "400 700"),
     face("Fraunces", join(here, "assets", "fonts", "fraunces-italic.woff2"), "400 600", "italic"),
@@ -60,7 +65,8 @@ export function previewStageHtml(card, copy, key = "en") {
   const scripts = `"Nirmala UI","Yu Gothic UI","Dubai","Segoe UI",system-ui,sans-serif`;
   const hero = heroPhoto(card, copy);
   const long = (card.business_name || "").length;
-  const nameSize = long > 30 ? 84 : long > 22 ? 100 : long > 14 ? 118 : 138;
+  // Title card = the Telegram thumbnail: the name as big as its column allows.
+  const nameSize = long > 26 ? 78 : long > 18 ? 92 : long > 12 ? 108 : 132;
   return `<!doctype html><html data-mode="stage"><head><meta charset="utf-8"><style>${fonts}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0a0c;color:#f5f5f0;font-family:"DM Sans",${scripts}}
@@ -75,11 +81,15 @@ export function previewStageHtml(card, copy, key = "en") {
   .shadow{position:absolute;left:${PHONE.x}px;top:${PHONE.y}px;width:${PHONE.w}px;height:${PHONE.h}px;border-radius:88px;box-shadow:0 70px 160px #000e,0 0 0 1px #ffffff14,0 0 120px ${accent}30}
   .foot{position:absolute;left:84px;right:84px;bottom:28px;display:flex;justify-content:space-between;align-items:center;font-size:27px;color:#c9c9c0}
   .foot b{color:#f5f5f0}.tag{font-size:22px;padding:10px 18px;border:1px solid #ffffff2a;border-radius:999px}
-  .title{display:flex;flex-direction:column;justify-content:${hero ? "flex-end" : "center"};padding:0 96px ${hero ? 250 : 0}px}
-  .title .bg{position:absolute;inset:0 0 34% 0;background-size:cover;background-position:${hero?.focus || "50% 50%"}}
-  .title .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a0a0c00 35%,#0a0a0c 100%)}
-  .title .bg i{position:absolute;right:40px;top:40px;font:600 20px/1 "DM Sans",sans-serif;font-style:normal;color:#fff;background:#0006;padding:8px 12px;border-radius:999px}
-  .title>*:not(.bg){position:relative}
+  .title{display:block}
+  .title .bg{position:absolute;inset:0;background-size:cover;background-position:${hero?.focus || "50% 50%"}}
+  .title .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a0a0cf2 0%,#0a0a0cd9 46%,#0a0a0c66 100%)}
+  .title .bg i{position:absolute;left:80px;top:60px;font:600 20px/1 "DM Sans",sans-serif;font-style:normal;color:#fff;background:#0006;padding:8px 12px;border-radius:999px;z-index:2}
+  .title .tx{position:absolute;left:80px;top:300px;width:470px}
+  .title .gl{position:absolute;right:64px;top:250px;width:450px;height:975px;border-radius:52px;overflow:hidden;background:#fff;border:12px solid #111214;box-shadow:0 40px 120px #000c,0 0 0 2px #3a3a42,0 0 90px ${accent}55}
+  .title .gl img{display:block;width:100%}
+  .title .k{margin-top:0}
+  .title .p{font-size:34px}
   .title .k{font:700 28px/1.2 "DM Sans",${scripts};letter-spacing:.22em;text-transform:uppercase;color:${accent}}
   .title .bar{width:120px;height:6px;background:${accent};margin:40px 0}
   .title h1{font:600 ${nameSize}px/.98 "Fraunces",${scripts};letter-spacing:-.03em;font-variation-settings:"opsz" 144}
@@ -98,7 +108,7 @@ export function previewStageHtml(card, copy, key = "en") {
     <div class="shadow"></div>
     <div class="foot"><div>designed by <b>SiteBlitz</b></div><div class="tag">${esc(t.tag)}</div></div>
   </div>
-  <div class="view title">${hero ? `<div class="bg" style="background-image:url(${hero.src})"><i>sample photo</i></div>` : ""}<div class="k">${esc(t.card)}</div><div class="bar"></div><h1>${name}</h1>${place ? `<div class="p">${place}</div>` : ""}
+  <div class="view title">${hero ? `<div class="bg" style="background-image:url(${hero.src})"><i>sample photo</i></div>` : ""}<div class="tx"><div class="k">${esc(t.card)}</div><div class="bar"></div><h1>${name}</h1>${place ? `<div class="p">${place}</div>` : ""}</div><div class="gl"><img data-glimpse alt=""></div>
     <div class="sb"><span>designed by <b>SiteBlitz</b></span><span>${esc(t.tag)}</span></div></div>
   <div class="view end"><div class="n">${name}</div><h2>${esc(t.end[0])}</h2><p>${esc(t.end[1])}</p>
     <div class="sb">Preview for ${name} · designed by <b>SiteBlitz</b></div></div>

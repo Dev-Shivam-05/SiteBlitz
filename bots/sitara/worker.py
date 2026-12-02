@@ -184,6 +184,15 @@ async def preview(msg):
         await page.screenshot(path=page_png, type="png", full_page=True)
     finally:
         await page.close()
+    import base64
+    import io
+
+    with Image.open(page_png) as full:
+        first = full.convert("RGB").crop((0, 0, full.width, min(full.height, 1688)))
+        first.thumbnail((452, 980))
+        buf = io.BytesIO()
+        first.save(buf, "JPEG", quality=88)
+    glimpse = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
     tm["page"] = time.time() - t_start
 
     # 2. Hero entrance frames at the exact screen size (dpr = screen width / 390).
@@ -214,6 +223,7 @@ async def preview(msg):
         await page.set_content(msg["stage_html"], wait_until="load")
         await page.evaluate("document.fonts.ready.then(() => 1)")
         await page.screenshot(path=stage_png, type="png")
+        await page.evaluate("u => { const g = document.querySelector('[data-glimpse]'); if (g) { g.src = u; return g.decode().catch(() => 0); } }", glimpse)
         for mode, out in (("title", title_png), ("end", end_png)):
             await page.evaluate(f"document.documentElement.dataset.mode = '{mode}'")
             await page.screenshot(path=out, type="png")
@@ -271,7 +281,7 @@ async def preview(msg):
                   else still(4, hero_len, f"scale={sc['w']}:{sc['h']},") + "[hero]")
     fc = [
         # A: title card, faded up from black.
-        still(0, title_secs) + ",fade=t=in:st=0:d=0.35[A]",
+        still(0, title_secs) + "[A]",
         # B: hero frames then the eased scroll, on the stage, under the bar and the bezel.
         hero_chain,
         still(2, scroll_secs, f"scale={sc['w']}:{scaled_h},") + f",crop={sc['w']}:{sc['h']}:0:'{scroll_expr(stops, t0, move, hold)}'[scroll]",

@@ -3,6 +3,8 @@
 //   node bots/sitara/preview-lab.mjs                    all samples
 //   node bots/sitara/preview-lab.mjs --only jp,ae       some samples (ids below)
 //   node bots/sitara/preview-lab.mjs --density dense    force one density on every sample (to compare)
+//   node bots/sitara/preview-lab.mjs --live             END TO END: the real previewCopy (model) for PERSONAS, then the
+//                                                       exact render call sitara.mjs makes; times copy + render
 // Output: bots/sitara/data/preview-lab/<timestamp>/ (gitignored): <id>-s1..3.jpg, <id>.mp4, frames, sheet.png, report.json.
 // Copy is fixed here (what previewCopy returns for such a card), so the lab judges the design, not the model.
 // One worker = one headless Chrome for the whole batch; it is closed at the end.
@@ -101,6 +103,19 @@ export const SAMPLES = [
   },
 ];
 
+// Cards as Sitara's memory holds them after a short chat (her card fields only; the copy comes from the real model).
+export const PERSONAS = [
+  { id: "live-osaka-ramen", key: "en", note: "chats in Japanese",
+    card: { name: "健一", business_name: "麺屋 風", business_type: "ラーメン屋", area: "天満", city: "大阪", country: "Japan", voice: "ja-JP",
+      services: ["豚骨ラーメン", "醤油ラーメン", "餃子", "ランチセット"], facts: ["LINEで予約を受けたい", "小さなカウンターの店"], stage: "interested" } },
+  { id: "live-rajkot-sweets", key: "gu", note: "chats in Gujarati / Gujlish",
+    card: { name: "Bharatbhai", business_name: "Madhuram Mithai Ghar", business_type: "sweet shop (mithai and farsan)", area: "Kalawad Road", city: "Rajkot", country: "India", lang_key: "gu", voice: "gu-IN",
+      services: ["kaju katli", "farsan", "Diwali boxes"], facts: ["customers order on WhatsApp", "wants festival box orders online"], stage: "interested" } },
+  { id: "live-dubai-boutique", key: "en", note: "chats in English",
+    card: { name: "Layal", business_name: "Maison Layal", business_type: "abaya and evening wear boutique", area: "Jumeirah", city: "Dubai", country: "UAE", voice: "en-AE",
+      services: ["abayas", "evening dresses", "made to measure"], facts: ["clients book private fittings on WhatsApp"], stage: "interested" } },
+];
+
 function startWorker() {
   const worker = spawn("py", ["-3", "-I", join(here, "worker.py")], { stdio: ["pipe", "pipe", "inherit"] });
   worker.stdout.setEncoding("utf8");
@@ -119,18 +134,36 @@ const b64 = (f) => (existsSync(f) ? `data:image/jpeg;base64,${readFileSync(f).to
 async function main() {
   const only = (arg("only") || "").split(",").filter(Boolean);
   const force = arg("density");
-  const list = SAMPLES.filter((s) => (only.length ? only.some((o) => s.id.startsWith(o)) : true));
+  const live = process.argv.includes("--live");
+  let previewCopy = null;
+  if (live) {
+    // Same .env as the bot; it must be loaded before brain.mjs reads process.env (CLAUDE.md, D24).
+    const envFile = join(here, ".env");
+    if (existsSync(envFile)) for (const line of readFileSync(envFile, "utf8").split(/\r?\n/)) {
+      const m = line.match(/^([A-Z0-9_]+)=(.*)$/);
+      if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
+    }
+    ({ previewCopy } = await import("./brain.mjs"));
+  }
+  const list = (live ? PERSONAS : SAMPLES).filter((s) => (only.length ? only.some((o) => s.id.startsWith(o)) : true));
   const stamp = new Date().toISOString().replace(/[:T]/g, "-").slice(0, 16);
-  const out = join(here, "data", "preview-lab", stamp + (force ? `-${force}` : ""));
+  const out = join(here, "data", "preview-lab", stamp + (force ? `-${force}` : "") + (process.argv.includes("--live") ? "-live" : ""));
   mkdirSync(out, { recursive: true });
   const { work, close } = startWorker();
   const report = [];
   try {
     for (const s of list) {
       // The grid shows every density family (the sample's `want`); --auto lets the market rules choose instead.
-      const opts = force ? { density: force } : process.argv.includes("--auto") ? {} : { density: s.want };
-      const plan = previewPlan(s.card, s.copy, opts);
+      const opts = force ? { density: force } : process.argv.includes("--auto") || live ? {} : { density: s.want };
       const t0 = Date.now();
+      let copyMs = 0;
+      if (live) {
+        // Exactly sitara.mjs sendPreview: copy from the model, then the same three HTML builders and the worker job.
+        s.copy = await previewCopy(s.card);
+        copyMs = Date.now() - t0;
+        writeFileSync(join(out, `${s.id}-copy.json`), JSON.stringify(s.copy, null, 2));
+      }
+      const plan = previewPlan(s.card, s.copy, opts);
       const r = await work("preview", {
         page_html: previewPageHtml(s.card, s.copy, opts), stage_html: previewStageHtml(s.card, s.copy, s.key), bezel_html: previewBezelHtml(),
         screen: SCREEN, out_dir: out, stem: s.id,
@@ -142,20 +175,21 @@ async function main() {
       at.forEach((t, i) => ffmpeg(["-ss", String(t), "-i", r.video, "-frames:v", "1", "-vf", "scale=300:-2", "-q:v", "4", join(out, `${s.id}-f${i + 1}.jpg`)]));
       r.slices.forEach((f, i) => ffmpeg(["-i", f, "-vf", "scale=300:-2", "-q:v", "4", join(out, `${s.id}-t${i + 1}.jpg`)]));
       console.log(`${s.id.padEnd(12)} ${plan.density.padEnd(9)} ${plan.iso} ${plan.currency} cta=${plan.cta} photos=${plan.photos.join(",") || "-"} ${(ms / 1000).toFixed(1)} s (worker ${JSON.stringify(r.timings)}) video ${r.seconds} s`);
-      report.push({ id: s.id, ok: true, plan, ms, worker_ms: r.ms, timings: r.timings, video_s: r.seconds, stops: r.stops, page_h: r.height, slices: r.slices.length });
+      if (live) console.log(`  e2e: copy ${(copyMs / 1000).toFixed(1)} s (model) + render ${((ms - copyMs) / 1000).toFixed(1)} s = ${(ms / 1000).toFixed(1)} s · lang ${s.copy.lang} · ${s.copy.density} · "${s.copy.headline}"`);
+      report.push({ id: s.id, ok: true, plan, ms, copy_ms: copyMs, headline: s.copy.headline, lang: s.copy.lang, worker_ms: r.ms, timings: r.timings, video_s: r.seconds, stops: r.stops, page_h: r.height, slices: r.slices.length });
     }
     // Contact sheet: one row per sample, 3 album screens then 5 video frames.
     const rows = report.filter((x) => x.ok).map((x) => {
       const s = SAMPLES.find((y) => y.id === x.id);
       const imgs = [1, 2, 3].map((i) => b64(join(out, `${x.id}-t${i}.jpg`))).filter(Boolean);
       const frames = [1, 2, 3, 4, 5].map((i) => b64(join(out, `${x.id}-f${i}.jpg`))).filter(Boolean);
-      return `<div class="row"><div class="lab"><b>${x.id}</b><span>${s.card.business_name}</span><span>${s.card.city}, ${s.card.country}</span><em>${x.plan.density}</em><span>rules would pick: ${x.plan.auto} (${x.plan.why})</span><span>${x.plan.family} · ${x.plan.currency} · ${x.plan.cta}</span><span>render ${(x.ms / 1000).toFixed(1)} s · video ${x.video_s} s</span><span>market: ${x.plan.source}</span></div>
+      return `<div class="row"><div class="lab"><b>${x.id}</b><span>${s.card.business_name}</span><span>${s.card.city}, ${s.card.country}</span><em>${x.plan.density}</em><span>rules would pick: ${x.plan.auto} (${x.plan.why})</span><span>${x.plan.family} · ${x.plan.currency} · ${x.plan.cta}</span><span>${x.copy_ms ? `e2e ${(x.ms / 1000).toFixed(1)} s (copy ${(x.copy_ms / 1000).toFixed(1)} + render ${((x.ms - x.copy_ms) / 1000).toFixed(1)})` : `render ${(x.ms / 1000).toFixed(1)} s`} · video ${x.video_s} s</span>${x.lang ? `<span>page language: ${x.lang}</span>` : ""}<span>market: ${x.plan.source}</span></div>
         <div class="g">${imgs.map((u) => `<img src="${u}">`).join("")}<i></i>${frames.map((u) => `<img class="v" src="${u}">`).join("")}</div></div>`;
     });
     const html = `<!doctype html><html><head><meta charset="utf-8"><style>*{margin:0;padding:0;box-sizing:border-box}body{width:2900px;background:#141416;color:#eee;font:16px/1.4 "Segoe UI",sans-serif;padding:30px}
       h1{font-size:30px;margin-bottom:24px}.row{display:flex;gap:20px;margin-bottom:26px;align-items:flex-start}.lab{width:220px;flex:none;display:flex;flex-direction:column;gap:4px}.lab b{font-size:22px}.lab em{font-style:normal;background:#ccff00;color:#000;font-weight:700;align-self:flex-start;padding:2px 8px;border-radius:4px;margin:4px 0}
       .g{display:flex;gap:10px;align-items:flex-start}.g img{width:300px;border-radius:10px;display:block}.g i{width:14px}.g img.v{width:240px}</style></head><body>
-      <h1>Sitara preview lab · ${stamp}${force ? " · forced " + force : ""}</h1>${rows.join("")}</body></html>`;
+      <h1>Sitara preview lab · ${stamp}${force ? " · forced " + force : ""}${live ? " · END TO END (real previewCopy + sitara.mjs render path)" : ""}</h1>${rows.join("")}</body></html>`;
     writeFileSync(join(out, "sheet.html"), html);
     const sheet = await work("render", { html, out: join(out, "sheet.png"), width: 2900, height: 800, full: true });
     console.log("sheet", sheet.ok ? join(out, "sheet.png") : sheet.error);
