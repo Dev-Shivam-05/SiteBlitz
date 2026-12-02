@@ -9,7 +9,9 @@ import { fileURLToPath } from "node:url";
 import { PACKAGES } from "../../src/lib/offer.ts";
 import { openStore } from "./store.mjs";
 import { reply as brainReply, previewCopy, statusLine, fillTokens, dominantScript, TOKENS, transcribeGemini, geminiReady, speakGemini, termsFor, splitOf, codeOf, moneyOf } from "./brain.mjs";
-import { priceFor, usd } from "./pricing.mjs";
+import { priceFor, usd, tiers } from "./pricing.mjs";
+import { knowledgeSummary } from "./knowledge.mjs";
+import { FAMILIES, DENSITIES } from "./preview-page.mjs";
 import { previewPageHtml, previewStageHtml, previewBezelHtml, SCREEN, orderHtml, statusHtml, STAGES } from "./cards.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -934,6 +936,9 @@ async function main() {
   work("warm", {}, 300_000).then((r) => log("worker warm", r.ok ? `${r.ms} ms` : r.error));
   const me = await tg("getMe");
   log(`Sitara up as @${me?.username}; admins ${[...ADMINS].join(",")}`);
+  // Proof of what this run loaded (2026-12-02 rebuild): knowledge on disk, price tiers, preview families.
+  log("loaded", { knowledge: knowledgeSummary(), tiers: tiers().map((t) => `${t.tier} US$${t.launch}/${t.business} (special ${t.specialLaunch}/${t.specialBusiness}, page ${t.extraPage})`),
+    india: `${TOKENS.LAUNCH_PRICE}/${TOKENS.BUSINESS_PRICE}`, families: FAMILIES, densities: DENSITIES, selfAlerts: process.env.SITARA_SELF_ALERTS === "1" });
   await tg("setMyCommands", { commands: [
     { command: "start", description: "Start / restart" },
     { command: "status", description: "My order status" },

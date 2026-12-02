@@ -346,6 +346,16 @@ export function calcWeights() {
 
 export const knowledgeReady = () => existsSync(kdir());
 
+/** What is on disk, for the start-up log line: files, country cards, Indian state cards. */
+export function knowledgeSummary() {
+  const dir = kdir();
+  return {
+    files: listDir(dir).filter((f) => f.endsWith(".md")),
+    countries: listDir(join(dir, "countries")).filter((f) => f.endsWith(".json")).length,
+    states: listDir(join(dir, "countries", "in-states")).filter((f) => f.endsWith(".json")).length,
+  };
+}
+
 /** Local design taste for the preview (fields of the place cards about design / density / colours), or "". */
 export function designHint(card = {}) {
   const code = countryCode(card.country, card.city) || (card.city || card.country ? null : "IN");
