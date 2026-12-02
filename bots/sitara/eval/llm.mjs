@@ -84,4 +84,8 @@ export async function qwenJson(contents, { system, schema, temperature = 0, seed
   return { out: JSON.parse(j.message.content), model: "qwen3.8:27b" };
 }
 
-export const llmJson = (contents, opts) => (process.env.EVAL_LLM === "qwen" ? qwenJson(contents, opts) : geminiJson(contents, opts));
+/** Gemini first (unless EVAL_LLM=qwen), qwen when Gemini is out of quota or congested past opts.deadlineMs. */
+export async function llmJson(contents, opts) {
+  if (process.env.EVAL_LLM === "qwen") return qwenJson(contents, opts);
+  try { return await geminiJson(contents, opts); } catch (e) { return qwenJson(contents, opts); }
+}

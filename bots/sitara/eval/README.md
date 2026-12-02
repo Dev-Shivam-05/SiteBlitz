@@ -25,13 +25,16 @@ node bots/sitara/eval/build-scenarios.mjs          # rebuild scenarios.json from
 Scoring: six 0-10 dimensions (human, personal, facts, help, sale, language); overall = their mean. Pass = overall ≥ 8
 and no hard fail (judge: `ai_unprompted`, `claims_human`, `wrong_price`, `invented_fact`, `pushes_after_no`; code:
 a rupee amount not in `offer.ts` / the special-price rule, or any rupee price outside India). Answering a sincere
-"are you a bot?" honestly is correct; claiming to be human is a hard fail. Judge: temperature 0, seed 7, fixed model
-order; simulator: temperature 0.8, seed per scenario + turn. Bump `RUBRIC_VERSION` on any rubric change.
+"are you a bot?" honestly is correct; claiming to be human is a hard fail. Judge: the owner's qwen3.8:27b, temperature 0,
+seed 7, no thinking (free-tier Gemini ran out of quota on every model on 2026-12-02, so it cannot be the fixed judge).
+qwen is also Sitara's own model, so self-grading may be lenient: the code price checks do not depend on it.
+Simulator: Gemini flash-lite (qwen when Gemini is out), temperature 0.8, seed per scenario + turn. Bump
+`RUBRIC_VERSION` on any rubric change.
 
 Output: `out/<timestamp>/` (`transcripts/*.md|json`, `scores.json`, `report.md` with the worst 5 and their exact
 lines) and `out/score.txt` (one history line per full run; the LAST line is only the pass percentage, read by the KPI
 watcher). Partial runs (`--only`, `--n`) never touch `score.txt`.
 
-Limits: the simulator and judge run on free-tier Gemini (429 / 503 are common; a congested call can take minutes);
+Limits: the simulator runs on free-tier Gemini (429 / 503 are common; it falls back to qwen), the judge on qwen;
 the brain itself uses qwen first and Gemini on error, and the run records which answered (`brain_modes`). A scenario
 whose reply never came after the bot's retry plus one eval retry is listed under `infra_failed_scenarios`.

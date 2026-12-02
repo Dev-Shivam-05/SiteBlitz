@@ -2,9 +2,10 @@
 // test imports), and plain-code hard-fail checks. Change anything here -> bump RUBRIC_VERSION, or old and new scores
 // are not comparable.
 export const RUBRIC_VERSION = "sitara-judge-v1 (2026-12-02)";
-// Fixed order, same every run (the first one that answers judges). 3.8 / 3.7 / 3.6-flash were 503 or timing out on
-// 2026-12-02 and cost minutes per call, so the model that answered goes first.
-export const JUDGE_MODELS = ["gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash"];
+// The judge is the owner's qwen3.8:27b at temperature 0, seed 7, no thinking: the one model that is there on every run.
+// Free-tier Gemini was 429 on every model by 07:10 UTC on 2026-12-02, so a Gemini judge could not score a full run.
+// Caveat: qwen is also Sitara's own brain model (self-grading can be lenient); the code checks below do not depend on it.
+export const JUDGE = "qwen3.8:27b";
 export const SIM_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.7-flash", "gemini-3.6-flash"];
 export const DIMS = ["human", "personal", "facts", "help", "sale", "language"];
 export const PASS_OVERALL = 8;

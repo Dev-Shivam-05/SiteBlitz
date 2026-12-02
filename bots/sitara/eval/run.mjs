@@ -3,12 +3,12 @@
 // plain code adds hard-fail checks. Scenarios run in parallel (--concurrency) to also show many clients at once.
 // Usage: node bots/sitara/eval/run.mjs [--only id,id] [--n 40] [--concurrency 3] [--brain live|<git ref>]
 // Output: bots/sitara/eval/out/<timestamp>/ (transcripts/, scores.json, report.md) + out/score.txt (last line = pass %).
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
+import { join, dirname, basename, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
-import { llmJson } from "./llm.mjs";
-import { RUBRIC_VERSION, JUDGE_MODELS, SIM_MODELS, DIMS, PASS_OVERALL, factSheet, JUDGE_SCHEMA, JUDGE_SYSTEM, codeChecks } from "./rubric.mjs";
+import { llmJson, qwenJson } from "./llm.mjs";
+import { RUBRIC_VERSION, JUDGE, SIM_MODELS, DIMS, PASS_OVERALL, factSheet, JUDGE_SCHEMA, JUDGE_SYSTEM, codeChecks } from "./rubric.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, "../../..");
@@ -106,7 +106,7 @@ HOW YOU WRITE: like a real person on a phone: short (usually 3-25 words), no lis
 action: "continue" normally; "order" when you would really tap the order button now (only if you are convinced and India-based or she gave you a way); "leave" when you would stop replying (not interested, annoyed, or done) - then "message" is your last message. JSON only.`;
 }
 async function simulate(s, contents, turn) {
-  const { out, model } = await llmJson(contents, { system: simSystem(s), schema: SIM_SCHEMA, models: SIM_MODELS, temperature: 0.8, seed: (hash(s.id) + turn) % 100000 });
+  const { out, model } = await llmJson(contents, { system: simSystem(s), schema: SIM_SCHEMA, models: SIM_MODELS, temperature: 0.8, seed: (hash(s.id) + turn) % 100000, deadlineMs: 60_000 });
   return { ...out, model };
 }
 
@@ -228,25 +228,38 @@ async function judge(run) {
   const { s, lines } = run;
   const persona = { id: s.id, person: s.person, business: s.biz, trade: s.trade, place: s.place, in_india: s.cc === "IN", language: s.lang, temperament: s.temperament, hidden_facts: s.hidden, goals: s.goals, order: s.order || null, founders_update: s.st || null };
   const text = `PERSONA CARD:\n${JSON.stringify(persona, null, 1)}\n\nFACT SHEET:\n${sheet.text}\n\nTRANSCRIPT (T = turn):\n${transcriptText(lines)}`;
-  const { out, model } = await llmJson([{ role: "user", parts: [{ text }] }], { system: JUDGE_SYSTEM, schema: JUDGE_SCHEMA, models: JUDGE_MODELS, temperature: 0, seed: 7, deadlineMs: 300_000 });
+  let res, err;
+  for (let i = 0; i < 3 && !res; i++) {
+    try { res = await qwenJson([{ role: "user", parts: [{ text }] }], { system: JUDGE_SYSTEM, schema: JUDGE_SCHEMA, temperature: 0, seed: 7, capMs: 180_000 }); }
+    catch (e) { err = e; await sleep(10_000); }
+  }
+  if (!res) throw err;
+  const { out, model } = res;
   return { ...out, model };
 }
 
 // ---------- main ----------
 const all = JSON.parse(readFileSync(join(here, "scenarios.json"), "utf8")).scenarios;
 const list = all.filter((s) => !only || only.includes(s.id)).slice(0, N);
-const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-const dir = join(here, "out", stamp);
+// --resume <out dir>: keep that run's judged scenarios and only run the rest (the PC killed long runs for RAM twice).
+const resume = arg("--resume", null);
+const stamp = resume ? basename(resolve(resume)) : new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+const dir = resume ? resolve(resume) : join(here, "out", stamp);
 mkdirSync(join(dir, "transcripts"), { recursive: true });
-console.log(`sitara-eval · ${list.length} scenarios · concurrency ${CONC} · brain: ${brainLabel} · rubric ${RUBRIC_VERSION} · out ${dir}`);
+const results = [];
+for (const f of readdirSync(join(dir, "transcripts")).filter((f) => f.endsWith(".json"))) {
+  const t = JSON.parse(readFileSync(join(dir, "transcripts", f), "utf8"));
+  if (t.result?.scores && list.some((s) => s.id === t.result.id)) results.push(t.result);
+}
+const todo = list.filter((s) => !results.some((r) => r.id === s.id));
+console.log(`sitara-eval · ${list.length} scenarios (${results.length} kept from the resumed run) · concurrency ${CONC} · brain: ${brainLabel} · rubric ${RUBRIC_VERSION} · out ${dir}`);
 
 const tStart = Date.now();
 let active = 0, peak = 0;
-const results = [];
 let next = 0;
 await Promise.all(Array.from({ length: CONC }, async () => {
-  while (next < list.length) {
-    const s = list[next++];
+  while (next < todo.length) {
+    const s = todo[next++];
     active++; peak = Math.max(peak, active);
     const run = await runScenario(s);
     let j = null, jerr = null;
