@@ -513,3 +513,27 @@ describe("final eval d927577: no currency before the place is known; preview day
     finally { for (const [k, v] of [["SITARA_BRAIN", prev.brain], ["GEMINI_API_KEYS", prev.keys]] as const) { if (v === undefined) delete process.env[k]; else process.env[k] = v; } }
   });
 });
+
+describe("order card payment line (FACTS-SYNC: the website states no international payment method)", () => {
+  it("a rupee order card says UPI; a US$ order card names no UPI and no other method", async () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const cards: any = await import("../bots/sitara/cards.mjs"); // plain JS: inferred params are too strict
+    const { PACKAGES } = await import("../src/lib/offer");
+    const card = { business_name: "Test Bakery" };
+    const inrTerms = brain.termsFor("launch", {}, "IN");
+    expect(inrTerms.currency).toBe("INR");
+    const inr = cards.orderHtml({ orderId: "SB-1001", card, pkg: PACKAGES[0], terms: inrTerms });
+    expect(inr).toContain("Pay only by UPI to the SiteBlitz UPI ID");
+    // no terms at all (the lab's call) is a rupee card too
+    expect(cards.orderHtml({ orderId: "SB-1002", card, pkg: PACKAGES[1] })).toContain("Pay only by UPI");
+
+    const usdTerms = brain.termsFor("launch", {}, "US");
+    expect(usdTerms.currency).toBe("USD");
+    const usd = cards.orderHtml({ orderId: "SB-1003", card, pkg: PACKAGES[0], terms: usdTerms });
+    expect(usd).toContain("US$");
+    expect(usd).not.toMatch(/UPI/);
+    expect(usd).not.toMatch(/paypal|credit card|bank transfer/i); // the site states none, so the card names none
+    expect(usd).toContain("Pay only through the payment details SiteBlitz sends in this chat");
+    expect(usd).toContain("the advance comes back in full");
+  });
+});

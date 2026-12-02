@@ -161,8 +161,19 @@ export function orderHtml({ orderId, card, pkg, customerName, terms }) {
   <h1>${name}</h1><div class="id">${esc(orderId)}</div>
   <div class="tbl">${lines.map(([a, b]) => `<div class="row"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}</div>
   <div class="inc"><b>Included:</b> ${esc((pkg.includes || []).join(" · "))}</div>
-  <div class="safe">Pay only by UPI to the SiteBlitz UPI ID sent in this chat, never to anyone else. Change your mind before the build starts and the advance comes back in full.</div>
+  <div class="safe">${esc(safeLine(terms))}</div>
   </body></html>`;
+}
+
+/** The safety box on the order card. UPI is India only (rupee orders). The website states no payment method for
+ *  international clients (docs/FACTS-SYNC.md, owner to decide), so a non-INR card names no method at all: it only says
+ *  to pay through what is sent in this chat. */
+export function safeLine(terms) {
+  const refund = "Change your mind before the build starts and the advance comes back in full.";
+  const inr = !terms?.currency || terms.currency === "INR";
+  return inr
+    ? `Pay only by UPI to the SiteBlitz UPI ID sent in this chat, never to anyone else. ${refund}`
+    : `Pay only through the payment details SiteBlitz sends in this chat, never to anyone else. ${refund}`;
 }
 
 export const STAGES = [

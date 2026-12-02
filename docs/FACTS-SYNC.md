@@ -38,18 +38,20 @@ Line numbers are as of branch `feat/sscar-facts`.
 | 20 | GST | not GST-registered, no GST added, no GST invoice | "no GST added" | brain.mjs:224; Home.tsx, pricing, FAQ (typed ~10 places) | equal |
 | 21 | Google | basics set up + Search Console; no ranking promise | same | brain.mjs:226; site.ts:76-77 | equal |
 | 22 | Ownership / monthly fee | one-time fee; domain + hosting separate, in writing | same | brain.mjs:218; site.ts:80-85 | equal |
-| 23 | Payment method | India: UPI only; abroad: card / PayPal link | not stated on the site | brain.mjs:216-217 | equal (site silent, no conflict) |
+| 23 | Payment method, India | UPI only (chat + order card) | not stated on the site | brain.mjs:217; cards.mjs:171 (`safeLine`) | equal (site silent, no conflict) |
 | 24 | Free preview | instant preview of their homepage in the chat, no weekly cap | free homepage concept, 3 a week | brain.mjs (FACTS "Free preview"); offer.ts:96 | equal (two different things; both true) |
 | 25 | Contact | Sitara lives in the chat; gives no phone | WhatsApp +91 82000 42940 | site.ts:14 | equal (n/a) |
 | 26 | Refund if no design direction is liked | not stated; rule says never promise "only if you are satisfied" | refunds: "If we can't land a direction you like after the included revision round, you may cancel and receive a full refund of the advance" | refunds/page.tsx:21-24; brain.mjs (rules) | **open: owner decides** whether this refund clause stays on the site (then Sitara states it) or goes |
 | 27 | When the advance is paid | the advance starts the work; the designers' "Design direction" stage comes after it (order stages) | pricing: "₹4,000 after you approve the design direction, scope and agreement" | pricing/page.tsx:178; cards.mjs:168-177 | **open: owner decides** the wording (true only if "design direction" means the free preview/concept before payment) |
+| 28 | International payment method | chat text: "secure payment link / PayPal invoice (card or PayPal)"; order card: was "Pay only by UPI" on US$ orders too, now names no method ("Pay only through the payment details SiteBlitz sends in this chat") | not stated (terms only say prices are "in INR or USD") | brain.mjs:216; sitara.mjs:492, 537-539; cards.mjs:171 (`safeLine`); terms/page.tsx:27 | **card fixed**; method itself: **not stated - owner to decide** (then the site states it and Sitara's chat text matches) |
 
-**Summary:** 27 facts checked. 9 differed or were typed on both sides (rows 6-12, 26, 27): **7 fixed**, **2 open** for the
-owner (money policy, so not changed by code). 2 links that cannot be shared (rows 13-14) are now guarded by the test.
+**Summary:** 28 facts checked. 10 differed or were typed on both sides (rows 6-12, 26-28): **8 fixed** (row 28: the order
+card), **3 open** for the owner (rows 26, 27: money policy; row 28: which international payment method to state). 2
+links that cannot be shared (rows 13-14) are now guarded by the test.
 
 ## Not Sitara vs website, noticed on the way (left as they are)
-- `bots/sitara/cards.mjs:164`: the order card says "Pay only by UPI" on every order, US$ orders included (everything else
-  says "never UPI" outside India). A Sitara-internal bug; fix it in a Sitara session.
+- (Fixed 2026-12-02, row 28) `bots/sitara/cards.mjs`: the order card said "Pay only by UPI" on US$ orders too; now only
+  rupee orders name UPI. Test: `tests/sitara-brain.test.ts` "order card payment line".
 - `/website-in-48-hours` treats "48 hours" and "2 working days" as the same thing (SEO landing page; wording only).
 - "No GST added" is typed in about 10 UI places; a constant would be tidier but they all agree today.
 
@@ -64,8 +66,8 @@ check rejects numbers that are not tokens).
 
 ## Verification run (2026-12-02)
 - `npm run build`: exit 0. `npm run typecheck`: clean.
-- vitest: facts-sync 9/9, offer 15/15, seo 83/83, sitara-brain 58/58, sitara-pricing 11/11. Full suite: 20 files pass
-  (417 tests, 35 skipped), 1 fails to start (`tests/outreach-db.test.ts`: `spawn EFTYPE`, Windows Application Control blocks the cached mongod;
+- vitest: facts-sync 9/9, offer 15/15, seo 83/83, sitara-brain 59/59 (incl. the order-card payment line), sitara-pricing 11/11. Full suite: 20 files pass
+  (418 tests, 35 skipped), 1 fails to start (`tests/outreach-db.test.ts`: `spawn EFTYPE`, Windows Application Control blocks the cached mongod;
   unrelated, as noted in CLAUDE.md).
 - Rendered (`next start -p 3100`): /work JSON-LD ItemList position 1 = SS Rentals; llms.txt work line lists it; sitemap
   /work lastmod 2026-12-02; refunds shows "7 working days" / "30 days" / "revision round"; terms shows "2 working days
