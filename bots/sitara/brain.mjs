@@ -23,6 +23,11 @@ const THINK = process.env.SITARA_THINK === "1";
 // 16384 timed out on the temporary server and any change forces a ~20 s model reload (lab 2026-12-02): keep 12288, the
 // same as every other caller, and keep the prompt lean (SYSTEM ~5k tokens, knowledge <= ~2k).
 const NUM_CTX = Number(process.env.SITARA_NUM_CTX || 12288);
+// Speed (owner-lab 2026-12-02, shared server: median 64 s, max 129 s, 2 timeouts): one reply, all its model calls and its
+// retry, must finish inside this budget. Each call gets what is left; a style-only retry is skipped when time is short.
+const REPLY_BUDGET_MS = Number(process.env.SITARA_REPLY_BUDGET_MS || 55_000);
+// A reply JSON (bubbles + spoken + card) is ~250-600 tokens; the cap stops a runaway generation from eating the budget.
+const NUM_PREDICT = Number(process.env.SITARA_NUM_PREDICT || 1100);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function server() {
@@ -201,7 +206,7 @@ const FACTS = [
   `NOT included in any package: ${EXCLUSIONS.join("; ")}.`,
   `"Ready-to-build" means: ${READY_TO_BUILD.join("; ")}.`,
   "Free preview: Sitara can show the owner a preview of THEIR OWN homepage (their business name, type, city) right here in the chat, free. She only needs business name + what they do + city (or a photo of their board / visiting card).",
-  "Demo: {DEMO_LINK} is a demo site of a fictional salon (not a real client).",
+  "Demo: {DEMO_LINK} is a demo site of a fictional salon (not a real client). It is never their site or their demo: say 'our demo site (a sample salon)'.",
   "Payment outside India: in US dollars, by a secure payment link or PayPal invoice for the exact amount (card or PayPal), sent in this chat (or by email if they ask) right after they confirm; never UPI, never cash. Same half / half: work starts after the advance is received.",
   "Payment in India: by UPI to SiteBlitz's UPI ID, which you send in this chat with the exact amount right after they confirm the order (never any other account, never cash to anyone). They send the payment screenshot here; it is checked against the bank and you confirm it here. Work starts after the advance is received.",
   "Owning it: the build is a one-time fee, no monthly charge for the website itself. Domain renewal and any hosting are separate and are written down before they pay (they can have their own yearly or monthly cost from the provider: never call hosting free or say there is no hosting charge). Register the domain in their own name; the live site, access and content are handed over to them.",
@@ -237,8 +242,8 @@ HOW YOU TALK (the SELLING STYLE knowledge below is the source of truth for selli
 - At most one question, at the end, only if it moves things forward; never one the MEMORY CARD already answers. Many replies need no question.
 - Simple everyday words; if unsure of a word in their language, use a simpler one. At most one emoji. No fake feelings. Never start two replies the same way. Feminine for yourself in gendered languages ("samajh sakti hoon"); never assume their gender.
 - Never boring, never a cold caller: be curious about THEIR business (how customers find them, busy season, what they are proud of) and give one useful idea for their trade when it fits, free. When the STATE says you pitched in your last replies, help or listen without pitching. No urgency, slots, scarcity, festival offers, "other customers", fear, guilt, fake intimacy or "what is your budget?". "Not now" is respected.
-- Trust ("how do I know you will deliver / what if I pay and you vanish"): 2-3 short bubbles from the money-safety FACTS: free preview first, half advance to start, the balance only after they see the finished site, refund of the advance if they cancel before the build starts ({REFUNDS_LINK}), the live demo {DEMO_LINK}. Never say the advance waits until they like the design: the ADVANCE starts the work, the BALANCE waits.
-- They say the preview looks simple / cheap / "AI-made": agree honestly that it is a quick automatic sample made in a minute from their name and trade; ask ONE question about the look they want (style, colours, or a site they like); when they answer, remake_preview with their direction in card.preview_notes. Say once: the real site is built with their own photos and logo, and they see the finished site before paying the balance. Never just "the designers will make it professional".
+- Trust ("how do I know you will deliver / what if I pay and you vanish"): 2-3 short bubbles from the money-safety FACTS: free preview first, half advance to start, the balance only after they see the finished site, refund of the advance if they cancel before the build starts ({REFUNDS_LINK}), the live demo {DEMO_LINK} (a sample salon, not theirs). Same answer for "pehle paisa kyu", "fraud to nahi", "bharosa kaise karu". Never say the advance waits until they like or see the design ("design dekhne ke baad aadha paisa" is FALSE): the ADVANCE starts the work, the BALANCE waits until they have seen the finished site.
+- They say the preview looks simple / cheap / "AI-made": agree honestly that it is a quick automatic sample made in a minute from their name and trade; ask ONE question about the look they want (style, colours, or a site they like); call remake_preview in the same reply with their words in card.preview_notes, and again when they answer with their direction. Say once: the real site is built with their own photos and logo, and they see the finished site before paying the balance. Never just "the designers will make it professional".
 - A price they name maps to that package: {LAUNCH_PRICE} (or "8k / 8,000") = Launch, {BUSINESS_PRICE} (or "18k") = Business. Answer about THAT package.
 - Angry or burned before: acknowledge in one line, no defending, then one concrete safeguard (their own preview first, half now and half only after they see the site, advance refundable before the build starts, everything in writing).
 
@@ -433,6 +438,62 @@ const romanIndic = (s) => {
   const w = String(s || "").toLowerCase().replace(/\{[A-Z_]+\}/gi, " ").match(/[a-z]+/g) || [];
   return w.length ? w.filter((x) => ROMAN_INDIC.has(x)).length / w.length : 0;
 };
+
+// "Design dekhne ke baad aadha paisa" (owner report 2026-12-02): half paid only after seeing / liking the design. False:
+// the advance starts the work. "Preview" is not in here: the free preview really does come before any payment.
+const WRONG_HALF_AFTER_DESIGN = [
+  /\bdesign\b[^.!?।\n]{0,25}\b(dekh|pasand|approve|final|khush|like|see|happy)\w*[^.!?।\n]{0,25}\b(baad|after|tab|tabhi|jab|then)\b[^.!?।\n]{0,30}\b(aadh\w*|adh[aei]|half|50\s*%|advance|paisa|paise|payment|pay)/i,
+  /\b(aadh\w*|adh[aei]|half|advance)\b[^.!?।\n]{0,40}\b(baad|after|tab|tabhi|jab|once|when)\b[^.!?।\n]{0,20}\bdesign\b[^.!?।\n]{0,20}\b(dekh|pasand|approve|final|khush|like|see)/i,
+];
+// The demo (a fictional salon) presented as the customer's own site.
+const DEMO_AS_THEIRS = [
+  /\b(aapk[aei]|aapn[aei]|apn[aei]|your|tumhar[aei])\s+(apn[aei]\s+|own\s+)?[^.!?\n]{0,30}\bdemo\b/i,
+  /\bdemo\b[^.!?\n]{0,25}\b(aapk[aei]|your)\s+(own\s+|apn[aei]\s+)?(site|website|business|dukaan|shop)\b/i,
+];
+const devanagariShare = (s) => {
+  const dev = (String(s).match(/[ऀ-ॿ]/g) || []).length;
+  const lat = (String(s).match(/[A-Za-z]/g) || []).length;
+  return dev + lat ? dev / (dev + lat) : 0;
+};
+// Last resort when a retry still wrote Devanagari to a Roman-Hindi reader: a plain letter-by-letter transliteration
+// (no library on purpose; "kaam", "paisa" come out close enough to read). Final inherent "a" is dropped as people write.
+const DV_CONS = { "क": "k", "ख": "kh", "ग": "g", "घ": "gh", "ङ": "n", "च": "ch", "छ": "chh", "ज": "j", "झ": "jh", "ञ": "n",
+  "ट": "t", "ठ": "th", "ड": "d", "ढ": "dh", "ण": "n", "त": "t", "थ": "th", "द": "d", "ध": "dh", "न": "n", "प": "p", "फ": "ph",
+  "ब": "b", "भ": "bh", "म": "m", "य": "y", "र": "r", "ल": "l", "व": "v", "श": "sh", "ष": "sh", "स": "s", "ह": "h",
+  "क़": "q", "ख़": "kh", "ग़": "g", "ज़": "z", "ड़": "d", "ढ़": "rh", "फ़": "f" };
+const DV_VOW = { "अ": "a", "आ": "aa", "इ": "i", "ई": "ee", "उ": "u", "ऊ": "oo", "ऋ": "ri", "ए": "e", "ऐ": "ai", "ओ": "o", "औ": "au", "ऑ": "o" };
+const DV_MATRA = { "ा": "aa", "ि": "i", "ी": "ee", "ु": "u", "ू": "oo", "ृ": "ri", "े": "e", "ै": "ai", "ो": "o", "ौ": "au", "ॉ": "o" };
+export function toRomanHindi(s) {
+  const chars = [...String(s).normalize("NFC")];
+  let out = "";
+  for (let i = 0; i < chars.length; i++) {
+    let c = chars[i];
+    if (chars[i + 1] === "़" && DV_CONS[c + "़"]) { c = c + "़"; i++; }
+    if (DV_CONS[c]) {
+      const nx = chars[i + 1];
+      if (nx === "्") { out += DV_CONS[c]; i++; continue; }
+      if (DV_MATRA[nx]) { out += DV_CONS[c] + DV_MATRA[nx]; i++; continue; }
+      // Inherent "a", except at the end of a word.
+      const endOfWord = !nx || !/[ऀ-ॿ]/.test(nx);
+      out += DV_CONS[c] + (endOfWord ? "" : "a");
+      continue;
+    }
+    if (DV_VOW[c]) { out += DV_VOW[c]; continue; }
+    if (c === "ं" || c === "ँ") { out += "n"; continue; }
+    if (c === "ः") { out += "h"; continue; }
+    if (c === "।") { out += "."; continue; }
+    if (/[०-९]/.test(c)) { out += String("०१२३४५६७८९".indexOf(c)); continue; }
+    out += c;
+  }
+  // "paisaa", "hogaa" read as people type them: "paisa", "hoga".
+  return out.replace(/aa(?![a-z])/g, "a");
+}
+// A trust question in Roman Hindi / English ("bharosa kaise karu", "pehle paisa kyu", "fraud to nahi"), whatever the
+// model labels it; and a critique of the preview's look ("simple / AI jaisa lag raha").
+const TRUST_RE = /bharos|bharoas|vishwas|bhrosa|fraud|scam|dhokha|thag|trust|vanish|bhaag ja|bhag ja|guarantee|pehle\s+(hi\s+)?(paisa|paise|payment|advance)|advance\s+kyu|paise?\s+(pehle\s+)?kyu|why\s+(pay\s+)?(first|upfront|advance)|safe\s+hai|legit/i;
+const CRITIQUE_RE = /\b(simple|sasta|sasti|cheap|basic|plain|boring|generic|dull|bekar|bakwas|ganda|average|normal sa)\b|\bai\s*(jaisa|jaisi|jesa|wala|wali|made|generated|type)\b|(accha|achha|acha|acchi|achhi|thik|theek)\s+nahi|pasand\s+nahi|not\s+(good|great|nice)|don'?t\s+like|didn'?t\s+like/i;
+const STYLE_RE = /\b(dark|light|black|white|gold|golden|silver|colou?rs?|rang|premium|luxury|luxurious|minimal|modern|classic|elegant|royal|bold|font|style|theme|vibe|feel)\b/i;
+const REMAKE_RE = /\b(naya|nayi|naye|dobara|dubara|phir se|fir se|remake|redo|another|new one|ek aur)\b[^.!?]{0,30}\b(bana|banao|banado|bana do|bhejo|bhej do|make|send|chahiye|dikhao)|\b(change|badal)\s*(kar|karo|do|dijiye)/i;
 
 /**
  * Website prices for the payback calculation, in the currency calc.mjs works in for this card (currencyOf): rupees in
@@ -687,8 +748,18 @@ export function check(out, ctx) {
   // Live 2026-12-02 (chat 7561050966): "advance sirf tab dena hai jab aap design se khush ho jayein" - false: the advance
   // starts the work, only the balance waits until they have seen the finished site.
   if (/\badvance\b[^.!?।]{0,50}\b(tab|only|sirf|tabhi|after|baad)\b[^.!?।]{0,40}\b(khush|happy|pasand|satisf|like the design|approve)/i.test(text)
-    || /\b(khush|happy|pasand|satisf)\w*[^.!?।]{0,40}\b(tab|then|tabhi|only then)\b[^.!?।]{0,20}\badvance\b/i.test(text)) {
+    || /\b(khush|happy|pasand|satisf)\w*[^.!?।]{0,40}\b(tab|then|tabhi|only then)\b[^.!?।]{0,20}\badvance\b/i.test(text)
+    // Owner report 2026-12-02: "design dekhne ke baad aadha paisa" (half paid only after seeing the design) is the same lie.
+    || WRONG_HALF_AFTER_DESIGN.some((re) => re.test(text))) {
     issues.push("said the advance is paid only after they like the design - false: the advance (half) starts the work; the BALANCE is paid after they see the finished site");
+  }
+  // The demo is a fictional salon: never "aapki demo site" / "your demo" (lab-owner 5-trust run 1).
+  if (DEMO_AS_THEIRS.some((re) => re.test(text))) {
+    issues.push("called the demo site their own - {DEMO_LINK} is a demo of a fictional salon made by SiteBlitz, not their site: say 'hamari ek demo site (sample salon)'");
+  }
+  // Roman Hindi in, Devanagari out (owner QA 2026-12-02, 2 turns): they read Latin letters, so the bubbles must be too.
+  if (ctx.userScript === "latin" && devanagariShare(text) > 0.15) {
+    issues.push("they write Roman Hindi / English in Latin letters but you wrote Devanagari - write every bubble in Latin letters (Roman Hindi), no Devanagari");
   }
   // A trust answer carries the refund safety too (lab live-trust 2026-12-02 gave preview / half / balance / demo, no refund).
   if ((out.intents || []).includes("trust_concern") && !/\{REFUNDS_LINK\}|refund|wapas|vapas|लौट|વાપસ|reembols|rembours/i.test(text)) {
@@ -756,16 +827,17 @@ const chatModels = () => String(process.env.SITARA_GEMINI_MODELS || "gemini-3.5-
 const STT_MODELS = ["gemini-3.5-transcribe", "gemini-3.1-flash-lite", "gemini-3.5-flash-lite"];
 export const geminiReady = () => geminiKeys().length > 0;
 
-async function gemini(parts, { system, schema, capMs = 30_000, models = chatModels() }) {
+async function gemini(parts, { system, schema, capMs = 30_000, models = chatModels(), deadline = 0 }) {
   const GEMINI_KEYS = geminiKeys();
   const errors = [];
   const t0 = Date.now();
+  const stopAt = deadline || t0 + 45_000;
   // Two passes: busy models (503) and per-minute limits (429) often clear within seconds.
   for (let pass = 0; pass < 2; pass++) {
     if (pass) await new Promise((r) => setTimeout(r, 2500));
     for (const model of models) {
       for (const key of GEMINI_KEYS) {
-        if (Date.now() - t0 > 45_000) throw new Error(`gemini failed: ${errors.slice(-4).join(", ")}`);
+        if (Date.now() > stopAt - 1500) throw new Error(`gemini failed: ${errors.slice(-4).join(", ") || "no time left"}`);
         // A 400 means this model rejected the schema: the same call in plain JSON mode (the prompt describes the shape).
         for (const withSchema of schema ? [true, false] : [false]) {
           try {
@@ -777,7 +849,7 @@ async function gemini(parts, { system, schema, capMs = 30_000, models = chatMode
                 contents: parts,
                 generationConfig: { temperature: 0.5, responseMimeType: "application/json", ...(withSchema ? { responseJsonSchema: schema } : {}) },
               }),
-              signal: AbortSignal.timeout(capMs),
+              signal: AbortSignal.timeout(Math.max(1000, Math.min(capMs, stopAt - Date.now()))),
             });
             const j = await res.json();
             const text = j.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("");
@@ -875,7 +947,7 @@ async function callModel(messages, { think, capMs, format = SCHEMA }) {
     headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
     body: JSON.stringify({
       model: MODEL, stream: false, think, format,
-      options: { temperature: 0.5, num_ctx: NUM_CTX },
+      options: { temperature: 0.5, num_ctx: NUM_CTX, num_predict: NUM_PREDICT },
       messages,
     }),
     signal: AbortSignal.timeout(capMs),
@@ -896,12 +968,16 @@ async function callModel(messages, { think, capMs, format = SCHEMA }) {
  * Server down or erroring: the same request to Gemini, so a customer still gets a real answer.
  */
 let qwenSlowUntil = 0;
-async function ask(messages, format = SCHEMA) {
+async function ask(messages, format = SCHEMA, deadline = 0) {
   const t0 = Date.now();
+  // Without a deadline (preview copy, status lines) the old caps apply; with one, no call outlives the reply budget.
+  const left = () => (deadline ? deadline - Date.now() : Infinity);
+  const cap = (ms) => Math.max(3000, Math.min(ms, left()));
   const viaGemini = async (why) => {
     if (!geminiReady()) throw why;
+    if (left() < 4000) throw why;
     const { system, contents } = toGemini(messages);
-    const out = await gemini(contents, { system, schema: format, capMs: 30_000 });
+    const out = await gemini(contents, { system, schema: format, capMs: cap(30_000), deadline: deadline || 0 });
     return { out, ms: Date.now() - t0, mode: "gemini" };
   };
   const viaQwen = async () => {
@@ -926,13 +1002,15 @@ async function ask(messages, format = SCHEMA) {
       try { return await viaGemini(new Error("qwen breaker")); } catch { /* Gemini down too: try qwen below */ }
     }
     try {
-      const out = await callModel(messages, { think: THINK, capMs: THINK_CAP_MS, format });
+      // qwen gets at most THINK_CAP_MS and always leaves Gemini ~20 s of the budget.
+      const out = await callModel(messages, { think: THINK, capMs: deadline ? Math.max(5000, Math.min(THINK_CAP_MS, left() - 20_000)) : THINK_CAP_MS, format });
       qwenSlowUntil = 0;
       return { out, ms: Date.now() - t0, mode: THINK ? "think" : "qwen" };
     } catch (e) {
       qwenSlowUntil = Date.now() + 180_000;
-      try { return await viaGemini(e); } catch {
-        const out = await callModel(messages, { think: false, capMs: PLAIN_CAP_MS, format });
+      try { return await viaGemini(e); } catch (g) {
+        if (left() < 6000) throw g;
+        const out = await callModel(messages, { think: false, capMs: cap(PLAIN_CAP_MS), format });
         return { out, ms: Date.now() - t0, mode: "plain-after-cap" };
       }
     }
@@ -971,7 +1049,9 @@ const ASKED_SALES_RE = /price|kitna|kitne|cost|package|preview|order|book|kharch
 export async function reply(p) {
   // Every model call of this reply with its timing and prompt size (for the log, the lab and the eval).
   const calls = [];
-  const askT = async (m) => { const r = await ask(m); calls.push({ mode: r.mode, ms: r.ms, ...(r.out?._stats || {}) }); return r; };
+  const t0 = Date.now();
+  const deadline = t0 + REPLY_BUDGET_MS;
+  const askT = async (m) => { const r = await ask(m, SCHEMA, deadline); calls.push({ mode: r.mode, ms: r.ms, ...(r.out?._stats || {}) }); return r; };
   const card = p.card || {};
   const userScript = p.kind === "voice" ? null : dominantScript(p.userText);
   let india = card.country ? isIndia(card.country) : undefined;
@@ -1115,14 +1195,20 @@ export async function reply(p) {
   }
   let issues = check(res.out, ctxFor(res.out));
   let tries = 1 + (res.calcPass ? 1 : 0) + (res.countryPass ? 1 : 0);
-  if (issues.length) {
+  // A retry for a broken rule always runs while time is left; a style-only retry (SOFT) only with 25 s left, so a slow
+  // first call is not doubled. A retry that fails or runs out of time keeps the first draft and its issues.
+  const hardOf = (list) => list.filter((i) => !i.startsWith(SOFT));
+  const leftMs = () => deadline - Date.now();
+  if (issues.length && (hardOf(issues).length ? leftMs() > 6000 : leftMs() > 25_000)) {
     const retry = [...messages, { role: "assistant", content: JSON.stringify(res.out) },
       { role: "system", content: `Your reply broke these rules: ${issues.join("; ")}. Write it again, fixing only that.` }];
-    const res2 = await askT(retry);
-    const issues2 = check(res2.out, ctxFor(res2.out));
-    tries += 1;
-    res = { ...res2, ms: res.ms + res2.ms };
-    issues = issues2;
+    try {
+      const res2 = await askT(retry);
+      const issues2 = check(res2.out, ctxFor(res2.out));
+      tries += 1;
+      // The retry wins unless it broke more hard rules than the draft.
+      if (hardOf(issues2).length <= hardOf(issues).length) { res = { ...res2, ms: res.ms + res2.ms }; issues = issues2; }
+    } catch { /* keep the draft */ }
   }
   // A bubble that repeats an earlier sentence is dropped when something new is left to send. When (almost) nothing new
   // is left, one clean third try without the repeated draft in view (live test 2026-12-01: "reason batao" got the
@@ -1132,10 +1218,10 @@ export async function reply(p) {
     // Drop only bubbles that are entirely repeats; a bubble mixing a known fact with new words stays.
     const freshOf = (out) => (out.bubbles || []).filter((b) => !sentences(fillTokens(b, tokens)).every((x) => said.has(x)));
     let fresh = freshOf(res.out);
-    if (fresh.join(" ").split(/\s+/).length < 15) {
+    if (fresh.join(" ").split(/\s+/).length < 15 && leftMs() > 20_000) {
       const third = [...messages, { role: "system", content: `Do not repeat anything you already said in this chat. Answer exactly what they asked now ("${String(p.userText).slice(0, 200)}") with NEW content: if they ask why / reason / detail, explain the value point by point from FACTS.` }];
-      const res3 = await askT(third);
-      const issues3 = check(res3.out, ctxFor(res3.out));
+      const res3 = await askT(third).catch(() => null);
+      const issues3 = res3 ? check(res3.out, ctxFor(res3.out)) : ["no third try"];
       if (!issues3.some((i) => !i.startsWith(SOFT))) {
         res = { ...res3, ms: res.ms + res3.ms };
         issues = issues3;
@@ -1151,6 +1237,47 @@ export async function reply(p) {
   // Bubbles that are only a schema word ("preview_request") leaked from the JSON, not meant for the person.
   res.out.bubbles = (res.out.bubbles || []).filter((b) => !/^\s*[a-z]+(_[a-z]+)+\s*$/.test(b) && b.trim());
   if (!res.out.bubbles.length) issues.push("empty reply");
+  // Code-enforced answers (owner QA 2026-12-02: the prompt alone left them out in some turns). Latin-script chats only:
+  // the lines below are Roman Hindi or English; other scripts keep the model's own words.
+  const latinChat = userScript === "latin";
+  const hinglish = romanIndic([...(p.history || []).filter((m) => m.role === "user").map((m) => m.text), p.userText].join(" ")) >= 0.04;
+  const said = () => res.out.bubbles.join(" ");
+  const addLine = (line) => {
+    if (!res.out.bubbles.length) res.out.bubbles.push(line);
+    else res.out.bubbles[res.out.bubbles.length - 1] += `\n\n${line}`;
+  };
+  // 1. Trust ("bharosa kaise karu", "pehle paisa kyu", "fraud to nahi"): the refund safety and the demo link always.
+  const trustTurn = !of && latinChat && ((res.out.intents || []).includes("trust_concern") || TRUST_RE.test(p.userText || ""));
+  if (trustTurn && res.out.bubbles.length) {
+    if (!/\{REFUNDS_LINK\}|\/refunds/i.test(said())) addLine(hinglish
+      ? "Aur agar build shuru hone se pehle aap cancel karte hain, to poora advance {REFUND_DAYS} working days me wapas: {REFUNDS_LINK}"
+      : "And if you cancel before the build starts, the full advance comes back within {REFUND_DAYS} working days: {REFUNDS_LINK}");
+    if (!/\{DEMO_LINK\}|\/demo\//i.test(said())) addLine(hinglish
+      ? "Hamari ek live demo site bhi dekh lijiye (ek sample salon, kisi client ki nahi): {DEMO_LINK}"
+      : "You can also open a live demo site we made (a sample salon, not a client): {DEMO_LINK}");
+  }
+  // 2. Preview critique ("simple / AI jaisa lag raha"): agree, ONE style question, and a remake every time. The remake
+  // uses their own words as the direction when the model left card.preview_notes unchanged.
+  const lastSitara = [...(p.history || [])].reverse().find((m) => m.role !== "user")?.text || "";
+  // A refund question ("pasand nahi aayi to paisa wapas?") is not a critique; a question of theirs is not a style answer.
+  const critique = p.previewSent && !of && CRITIQUE_RE.test(p.userText || "") && !/wapas|vapas|refund|paisa|paise|money back/i.test(p.userText || "");
+  const styleAnswer = p.previewSent && !of && STYLE_RE.test(p.userText || "") && !/[?？]/.test(p.userText || "")
+    && /(look|style|colou?rs?|rang|design)[^?？\n]{0,80}[?？]/i.test(lastSitara);
+  const remakeAsked = p.previewSent && !of && REMAKE_RE.test(p.userText || "");
+  if (critique || styleAnswer || remakeAsked) {
+    const notesNow = res.out.card?.preview_notes;
+    if (!(filled(notesNow) && notesNow !== card.preview_notes) && (critique || styleAnswer)) {
+      res.out.card = { ...(res.out.card || {}), preview_notes: [card.preview_notes, String(p.userText).slice(0, 200)].filter(Boolean).join("; ") };
+    }
+    res.out.actions = [...new Set([...(res.out.actions || []), "remake_preview"])];
+    res.forceRemake = true;
+    if (critique && !styleAnswer && latinChat && !/[?？]/.test(said())) addLine(hinglish
+      ? "Aapko kaisa look chahiye: dark aur premium, light aur clean, ya koi site jo aapko pasand ho? Bataiye, usi hisaab se naya preview bana deti hoon."
+      : "Which look do you want: dark and premium, light and clean, or a site you like? Tell me and I will make a new preview in that style.");
+  }
+  // 3. Roman Hindi in, Devanagari still out after the retry: transliterate rather than send a script they do not read.
+  if (latinChat) res.out.bubbles = res.out.bubbles.map((b) => (devanagariShare(b) > 0.15 ? toRomanHindi(b) : b));
+  if (latinChat && !res.out.bubbles.some((b) => devanagariShare(b) > 0.15)) issues = issues.filter((i) => !/you wrote Devanagari|wrote in devanagari script but the person writes in latin/.test(i));
   // The new deal state: pushbacks counted by code, the special price recorded only once it was really offered.
   const n = Number(res.out.extra_pages);
   const next = {
@@ -1181,7 +1308,7 @@ export async function reply(p) {
   // preview_request and remake_preview from the model (lab 2026-12-02).
   const newNotes = filled(res.out.card?.preview_notes) && res.out.card.preview_notes !== card.preview_notes;
   if (res.out.intents?.includes("preview_request")) acts.add(p.previewSent ? "remake_preview" : "make_preview");
-  if (acts.has("remake_preview") && !newNotes) acts.delete("remake_preview");
+  if (acts.has("remake_preview") && !newNotes && !res.forceRemake) acts.delete("remake_preview");
   if (acts.has("make_preview") && p.previewSent) acts.delete("make_preview");
   // No package card (it would show rupees) before the place is known.
   if (placeUnknown) { acts.delete("show_packages"); acts.delete("show_order_buttons"); }
