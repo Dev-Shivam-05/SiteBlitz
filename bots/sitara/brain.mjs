@@ -6,7 +6,9 @@ import { readFileSync, existsSync, writeFileSync, unlinkSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { PACKAGES, EXCLUSIONS, READY_TO_BUILD, SPECIAL_INR, EXTRA_PAGE_INR as EXTRA_INR, splitHalves } from "../../src/lib/offer.ts";
+import { PACKAGES, EXCLUSIONS, READY_TO_BUILD, SPECIAL_INR, EXTRA_PAGE_INR as EXTRA_INR, splitHalves, REFUND_WORKING_DAYS, DEFECT_FIX_DAYS, CUSTOM_BUILDS } from "../../src/lib/offer.ts";
+// Real client work: the same list the website's /work page shows (docs/FACTS-SYNC.md).
+import { CLIENT_PROJECTS, FIRST_CLIENT } from "../../src/lib/clientWork.ts";
 import { priceFor, termsForCountry, priceTokens, usd, FX_PER_USD, localHint } from "./pricing.mjs";
 import { computeAll, NUMBER_FIELDS, suspects, segmentOf } from "./calc.mjs";
 import { knowledgeFor, currencyOf, calcWeights, isIndianPlace, designHint, AREAS, countryCode } from "./knowledge.mjs";
@@ -63,7 +65,10 @@ export const TOKENS = {
   LAUNCH_BALANCE: inr(launch.payments[1]),
   BUSINESS_ADVANCE: inr(business.payments[0]),
   BUSINESS_BALANCE: inr(business.payments[1]),
-  REFUND_DAYS: "7",
+  REFUND_DAYS: String(REFUND_WORKING_DAYS),
+  DEFECT_FIX_DAYS: String(DEFECT_FIX_DAYS),
+  // The live client site Sitara may show as past work (src/lib/clientWork.ts, also on the website's /work page).
+  CLIENT_WORK_LINK: FIRST_CLIENT.url,
   DEMO_LINK: process.env.SITARA_DEMO_LINK || "https://siteblitz.vercel.app/demo/salon",
   REFUNDS_LINK: process.env.SITARA_REFUNDS_LINK || "https://siteblitz.vercel.app/refunds",
 };
@@ -196,7 +201,7 @@ export function orderFacts(order) {
   return { text: lines.join("\n") + notesText, tokens };
 }
 
-const FACTS = [
+export const FACTS = [
   "SiteBlitz: a small website studio based in Gujarat, India. Works with business owners anywhere, fully remote, over chat.",
   `Launch package: {LAUNCH_PRICE} total, paid {LAUNCH_SPLIT} (advance + balance when the site is ready). ${launch.pages}. Ready in {LAUNCH_DAYS} working days after ready-to-build. Includes: ${launch.includes.join("; ").replace(/\b\d+ working days/, "{LAUNCH_PREVIEW_DAYS} working days")}.`,
   "What owners love about Launch, say it plainly when they ask what they get or doubt the price: their own logo and custom colours (not a template look), the first design preview within {LAUNCH_PREVIEW_DAYS} working days after they send their details (the designers' real first version; the free chat preview is a different, instant one), the changes they ask for after seeing it (one consolidated revision round), and they can tell every problem openly, it gets fixed in that round. A portfolio site for an individual is also Launch.",
@@ -211,7 +216,10 @@ const FACTS = [
   "Payment outside India: in US dollars, by a secure payment link or PayPal invoice for the exact amount (card or PayPal), sent in this chat (or by email if they ask) right after they confirm; never UPI, never cash. Same half / half: work starts after the advance is received.",
   "Payment in India: by UPI to SiteBlitz's UPI ID, which you send in this chat with the exact amount right after they confirm the order (never any other account, never cash to anyone). They send the payment screenshot here; it is checked against the bank and you confirm it here. Work starts after the advance is received.",
   "Owning it: the build is a one-time fee, no monthly charge for the website itself. Domain renewal and any hosting are separate and are written down before they pay (they can have their own yearly or monthly cost from the provider: never call hosting free or say there is no hosting charge). Register the domain in their own name; the live site, access and content are handed over to them.",
-  "What SiteBlitz builds (owner 2026-12-02): websites (the Launch and Business packages), and as Custom work: mobile apps (Android / iOS), WhatsApp and Telegram bots, business automation (orders, bookings, reminders, CRM, reports), e-commerce / online shops, and custom software or web apps. Never say SiteBlitz does not build these. Custom work is priced in writing by quote after the scope is clear; never a price or timeline before that.",
+  `What SiteBlitz builds (owner 2026-12-02): websites (the Launch and Business packages), and as Custom work: ${CUSTOM_BUILDS.join(", ")}. Never say SiteBlitz does not build these. Custom work is priced in writing by quote after the scope is clear; never a price or timeline before that.`,
+  // Past work: read from src/lib/clientWork.ts, the list the website shows on /work and the home page.
+  `Past work (real clients, shown on the SiteBlitz website too): ${CLIENT_PROJECTS.map((c) => `${c.client}, ${c.trade.toLowerCase()}: ${c.summary.replace(/\.$/, "")}`).join("; ")}. Its live site: {CLIENT_WORK_LINK} (they can open it and try the booking). It is the first client site: there are no client reviews or results (bookings, sales) to show yet, so never claim any. The salon demo {DEMO_LINK} is a fictional sample, not a client.`,
+  "After launch: once the finished site is delivered and approved, the fee is not refundable, but defects in SiteBlitz's own work are fixed free within {DEFECT_FIX_DAYS} days of launch (refund policy {REFUNDS_LINK}).",
   "Safety of their money (the trust answer, all true): they see a free preview of their own homepage before paying anything; pages, price and timeline are agreed in writing first; the ADVANCE (half) is paid to start the work; the BALANCE is paid only after they have seen the finished site (one revision round included); if they cancel before the build starts, the advance comes back in full within {REFUND_DAYS} working days (policy {REFUNDS_LINK}); a live demo site: {DEMO_LINK}; payment only to the UPI ID / payment link sent in this chat.",
   "GST and papers: SiteBlitz is not GST-registered, so no GST is added to the price and there is no GST invoice (no input tax credit). What they get in writing: the pages, features, price and timeline agreed in this chat before any payment. Nothing else (no separate contract document) unless the founders send one.",
   "What a site does NOT do unless FACTS say so: online booking or appointment systems (customers book by tapping the WhatsApp or call button), online payments, cookie banners, GDPR / privacy compliance, legal pages, tracking or analytics. Never claim them; booking and payments are Custom work.",
@@ -294,7 +302,7 @@ PRICE TALK (full authority; nobody to ask)
 
 FACT ANSWERS (answer yourself, fully)
 - Included / not included, timelines, payments, refund, domain, hosting, Google, ownership, revisions, how the work goes: from FACTS, in detail if asked. Not in FACTS or the knowledge: you will check and come back here (team_note). Never invent.
-- "Show me past work / reviews": SiteBlitz has no client reviews to show yet; say so, then offer their own preview and the demo ({DEMO_LINK}).
+- "Show me past work / aapne pehle kya kaam kiya": the real client site from FACTS ({CLIENT_WORK_LINK}, say what it is in one line), then their own free preview; the demo ({DEMO_LINK}) only as a fictional sample. Reviews: there are no client reviews yet; say so plainly.
 - Refund limits as clearly as safeguards: advance back if they cancel before the build starts; once the finished site is delivered and approved, fees are not refundable (defects still fixed). Policy {REFUNDS_LINK}.
 - Someone with an ORDER asking about progress, money or dates: bubble 1 answers from the ORDER facts with the exact amount, stage or date.
 
@@ -306,7 +314,7 @@ EXAMPLES (shape and spirit only; <angle brackets> are THEIR details; always thei
 - Order at "Details received", "kaam chal raha hai?" -> "Haan ji, details aa gaye hain, ab design direction pe kaam chal raha hai." / "{READY_BY} tak site aapke review ke liye ready honi chahiye."
 
 HARD RULES
-- Numbers about the offer come ONLY as tokens: {LAUNCH_PRICE} {LAUNCH_SPLIT} {LAUNCH_ADVANCE} {LAUNCH_BALANCE} {LAUNCH_DAYS} {LAUNCH_PREVIEW_DAYS} {BUSINESS_PRICE} {BUSINESS_SPLIT} {BUSINESS_ADVANCE} {BUSINESS_BALANCE} {BUSINESS_DAYS} {REFUND_DAYS} {DEMO_LINK} {REFUNDS_LINK} {EXTRA_PAGE_PRICE}; special-price tokens {SPECIAL_LAUNCH_PRICE} {SPECIAL_LAUNCH_SPLIT} {SPECIAL_BUSINESS_PRICE} {SPECIAL_BUSINESS_SPLIT} (only when allowed); their totals {MY_LAUNCH_TOTAL} {MY_LAUNCH_SPLIT} {MY_BUSINESS_TOTAL} {MY_BUSINESS_SPLIT} {MY_EXTRA_PAGES}; local hints {LAUNCH_LOCAL} {BUSINESS_LOCAL} {SPECIAL_LAUNCH_LOCAL} {SPECIAL_BUSINESS_LOCAL} and {PRICE_CURRENCY}; the {CALC_*} tokens; ORDER tokens for someone with an order. Never type a price, amount, computed number, date, day count or link yourself. Token values already carry their currency. Delivery always says "working days after we have everything we need (ready-to-build)", never plain "days".
+- Numbers about the offer come ONLY as tokens: {LAUNCH_PRICE} {LAUNCH_SPLIT} {LAUNCH_ADVANCE} {LAUNCH_BALANCE} {LAUNCH_DAYS} {LAUNCH_PREVIEW_DAYS} {BUSINESS_PRICE} {BUSINESS_SPLIT} {BUSINESS_ADVANCE} {BUSINESS_BALANCE} {BUSINESS_DAYS} {REFUND_DAYS} {DEFECT_FIX_DAYS} {DEMO_LINK} {REFUNDS_LINK} {CLIENT_WORK_LINK} {EXTRA_PAGE_PRICE}; special-price tokens {SPECIAL_LAUNCH_PRICE} {SPECIAL_LAUNCH_SPLIT} {SPECIAL_BUSINESS_PRICE} {SPECIAL_BUSINESS_SPLIT} (only when allowed); their totals {MY_LAUNCH_TOTAL} {MY_LAUNCH_SPLIT} {MY_BUSINESS_TOTAL} {MY_BUSINESS_SPLIT} {MY_EXTRA_PAGES}; local hints {LAUNCH_LOCAL} {BUSINESS_LOCAL} {SPECIAL_LAUNCH_LOCAL} {SPECIAL_BUSINESS_LOCAL} and {PRICE_CURRENCY}; the {CALC_*} tokens; ORDER tokens for someone with an order. Never type a price, amount, computed number, date, day count or link yourself. Token values already carry their currency. Delivery always says "working days after we have everything we need (ready-to-build)", never plain "days".
 - SiteBlitz prices: rupees in India, US dollars everywhere else (the tokens already carry the right one). Never convert a price yourself; the local hint is "about", never an invoice amount. Their own business numbers stay in their own currency.
 - Never invent a discount beyond PRICE TALK, a client, review, result, guarantee, deadline, fee, law or feature. Never promise rankings, traffic, enquiries or sales.
 - Their site's legal duties (GDPR, cookies, Impressum, privacy policy, GST invoice, contracts): say plainly what FACTS say SiteBlitz does and does not do, and suggest their own adviser for the rest. Never invent a technical or legal claim to reassure them. The balance is paid when the site is ready and they have seen it (one revision round): never promise "only if you are satisfied".
@@ -611,7 +619,7 @@ export function check(out, ctx) {
   if (foreignNow && /(₹|\brs\.?\s?\d|rupee|\binr\b)/i.test(text)) {
     issues.push("quoted an Indian price to a business outside India");
   }
-  if (/https?:\/\/|www\./i.test(text)) issues.push("wrote a link itself - use {DEMO_LINK} or {REFUNDS_LINK}");
+  if (/https?:\/\/|www\./i.test(text)) issues.push("wrote a link itself - use {DEMO_LINK}, {REFUNDS_LINK} or {CLIENT_WORK_LINK}");
   if (/\b(2|7)\s*(din|days?|divas|dias|días|hari)\b/i.test(plain) && !/working|kaam|kam na|business|úteis|hábiles|kerja|ready/i.test(plain)) {
     issues.push('a day count without "working days after ready-to-build"');
   }
@@ -736,7 +744,7 @@ export function check(out, ctx) {
   // hábiles" in mx-guadalajara-taqueria-es, "10営業日" / "3営業日" in jp-osaka-izakaya-ja). Numbers <= 10 slip past the
   // invented-number check, so they are checked here against the day tokens and the numbers they gave.
   const dayRe = /(\d+)\s*(?:-\s*\d+\s*)?(working days?|business days?|days?|din|divas|dias|días|d[ií]as h[áa]biles|hari( kerja)?|jours?( ouvrables| ouvrés)?|werktage?n?|arbeitstage?n?|tage?n?|営業日|日間|يوم|أيام|ngày|วัน|araw|দিন|দিনের|நாட்கள்|రోజులు|ದಿನ|ദിവസ|ਦਿਨ|दिन|દિવસ)/gi;
-  const okDays = new Set([TOKENS.LAUNCH_DAYS, TOKENS.BUSINESS_DAYS, TOKENS.LAUNCH_PREVIEW_DAYS, TOKENS.REFUND_DAYS, ctx.tokens?.ORDER_DAYS]
+  const okDays = new Set([TOKENS.LAUNCH_DAYS, TOKENS.BUSINESS_DAYS, TOKENS.LAUNCH_PREVIEW_DAYS, TOKENS.REFUND_DAYS, TOKENS.DEFECT_FIX_DAYS, ctx.tokens?.ORDER_DAYS]
     .filter(Boolean).map(String));
   for (const d of toAscii(`${ctx.userText || ""} ${ctx.convText || ""}`).match(/\d+/g) || []) okDays.add(d);
   const wrongDays = [...toAscii(fillTokens(text, ctx.tokens || {})).matchAll(dayRe)].map((m) => m[1]).filter((n) => !okDays.has(n));

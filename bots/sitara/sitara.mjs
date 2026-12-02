@@ -398,13 +398,16 @@ const rs = (n) => `₹${n.toLocaleString("en-IN")}`;
 /** An amount in the currency of a price or an order (US$ for the international tiers). */
 const money = (n, currency) => moneyOf(n, currency);
 const usdOrder = (o) => o?.terms?.currency === "USD";
+/** The page count digit of each fixed package, read from offer.ts PACKAGES[].pages ("1 page" -> "1"). */
+const PAGES_OF = Object.fromEntries(PACKAGES.filter((p) => p.priceInr).map((p) => [p.id, p.pages.match(/\d+/)[0]]));
 /** Package buttons with the prices THIS person pays (special price / extra pages included), in their currency. */
 function packageButtons(key, nego = {}, code = "IN") {
   const l = termsFor("launch", nego, code), bz = termsFor("business", nego, code);
   const plus = nego.extra_pages ? ` + ${nego.extra_pages}` : "";
   return kb([
-    [{ text: `Launch · ${money(l.total, l.currency)} · 1${plus} page`, callback_data: "pkg:launch" }],
-    [{ text: `⭐ Business · ${money(bz.total, bz.currency)} · 3${plus} pages`, callback_data: "pkg:business" }],
+    // Page counts come from offer.ts ("1 page", "3 pages"), the same values the website's pricing table shows.
+    [{ text: `Launch · ${money(l.total, l.currency)} · ${PAGES_OF.launch}${plus} page`, callback_data: "pkg:launch" }],
+    [{ text: `⭐ Business · ${money(bz.total, bz.currency)} · ${PAGES_OF.business}${plus} pages`, callback_data: "pkg:business" }],
     [{ text: key === "en" ? "Custom · written quote" : "Custom · quote", callback_data: "pkg:custom" }],
   ]);
 }
