@@ -24,6 +24,10 @@ const N = Number(arg("--n", 999));
 const CONC = Math.max(1, Math.min(6, Number(arg("--concurrency", 2))));
 const BRAIN = arg("--brain", "live");
 const LABEL = arg("--label", null); // e.g. "baseline (partial, 12 scenarios)": shown in the report title
+// --interim-prev <old scores.json> --interim-after K: once K scenarios are done, score.txt gets an INTERIM number =
+// (passes in this run + old passes not re-run yet) / all scenarios, and report.md says INTERIM until the run ends.
+const INTERIM_PREV = arg("--interim-prev", null);
+const INTERIM_AFTER = Number(arg("--interim-after", 0));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Only the Gemini keys from the bot's .env (no Telegram token, no UPI details in transcripts).
@@ -51,7 +55,8 @@ async function loadBrain(ref) {
   return { b: await import(pathToFileURL(join(dir, "brain.mjs"))), o: await import(pathToFileURL(join(dir, "offer.mts"))), label: `committed brain.mjs at ${sha}` };
 }
 const { b, o, label: brainLabel } = await loadBrain(BRAIN);
-const sheet = factSheet(o.PACKAGES, o.EXCLUSIONS, o.READY_TO_BUILD, b);
+// One fact sheet per customer: India gets the rupee offer, everyone else the US$ tier of their country (rubric v6).
+const sheetFor = (s) => factSheet(o, b, s.cc);
 const rs = (n) => `₹${n.toLocaleString("en-IN")}`;
 
 // ---------- one Sitara turn, the way sitara.mjs converse() runs it ----------
@@ -136,9 +141,13 @@ function setupReturning(s) {
   ];
   return { order, card, history, nego: { pushes: s.order.special ? 3 : 0, special: !!s.order.special, extra_pages: s.order.extra_pages || 0 } };
 }
-function packageCard(nego) {
-  const tl = b.termsFor("launch", nego), tb = b.termsFor("business", nego);
-  return `[package card: ${nego.special ? "Your one-time special price · " : ""}Launch ${rs(tl.total)} (pay ${rs(tl.advance)} + ${rs(tl.balance)}), ${o.PACKAGES[0].pages}, ready in ${b.TOKENS.LAUNCH_DAYS} working days after we have everything · Business ${rs(tb.total)} (pay ${rs(tb.advance)} + ${rs(tb.balance)}), ${o.PACKAGES[1].pages}, ready in ${b.TOKENS.BUSINESS_DAYS} working days · Custom: written quote · Extra page ${rs(b.EXTRA_PAGE_INR || 2500)} · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]`;
+// Same card as sitara.mjs showPackages(): rupees in India, the US$ tier elsewhere (brains with codeOf, 2026-12-02 on).
+function packageCard(nego, code = "IN") {
+  const tl = b.termsFor("launch", nego, code), tb = b.termsFor("business", nego, code);
+  const isUsd = tl.currency === "USD";
+  const m = (n) => (isUsd ? `US$${n.toLocaleString("en-US")}` : rs(n));
+  const extraPage = isUsd ? o.intlTierFor(code).extraPageUsd : (b.EXTRA_PAGE_INR || 2500);
+  return `[package card: ${nego.special ? "Your one-time special price · " : ""}Launch ${m(tl.total)} (pay ${m(tl.advance)} + ${m(tl.balance)}), ${o.PACKAGES[0].pages}, ready in ${b.TOKENS.LAUNCH_DAYS} working days after we have everything · Business ${m(tb.total)} (pay ${m(tb.advance)} + ${m(tb.balance)}), ${o.PACKAGES[1].pages}, ready in ${b.TOKENS.BUSINESS_DAYS} working days · Custom: written quote · Extra page ${m(extraPage)} · ${isUsd ? "Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). " : ""}advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]`;
 }
 
 async function runScenario(s) {
@@ -175,8 +184,11 @@ async function runScenario(s) {
     const acts = new Set(out.actions || []);
     const ready = card.business_name && card.business_type;
     const willPreview = ready && ((acts.has("make_preview") && !previewSent) || acts.has("remake_preview"));
+    // New brains price every country (codeOf + USD tiers); the old one showed prices in India only.
+    const intl = typeof b.codeOf === "function";
+    const code = intl ? b.codeOf(card) : "IN";
     if (order) sys("[button: 📦 Order status]");
-    else if (out.wants_order) { if (india) sys(packageCard(nego).replace("[package card:", "[order buttons with prices:")); }
+    else if (out.wants_order) { if (india || intl) sys(packageCard(nego, code).replace("[package card:", "[order buttons with prices:")); }
     else if (!willPreview && ready && previewSent) sys("[button: 🛒 Order this website]");
     if (willPreview) {
       previewSent = true;
@@ -184,7 +196,7 @@ async function runScenario(s) {
       sys(t);
       history.push({ role: "assistant", kind: "photo", text: `[sent the homepage preview (3 phone screens + a scrolling video) for ${card.business_name}]` });
     } else if (acts.has("show_packages") && !out.wants_order && !order) {
-      if (india) sys(packageCard(nego));
+      if (india || intl) sys(packageCard(nego, code));
       else {
         // sitara.mjs showPackages(): outside India it asks the brain again with this event instead of a price card.
         const again = await sitara({ userText: "(tapped Packages)", kind: "text", card, history, tgName, isFirst: false, order, previewSent, nego, event: "They tapped 'Packages'. They are outside India: no price yet; you will send their country's price here in writing." }, stats);
@@ -253,7 +265,7 @@ async function qwenRetry(text, system, schema) {
 async function judge(s, lines) {
   const persona = { id: s.id, person: s.person, business: s.biz, trade: s.trade, place: s.place, in_india: s.cc === "IN", language: s.lang, temperament: s.temperament, hidden_facts: s.hidden, goals: s.goals, order: s.order || null, founders_update: s.st || null };
   const of = orderFactsText(s);
-  const text = `PERSONA CARD:\n${JSON.stringify(persona, null, 1)}\n\nFACT SHEET:\n${sheet.text}${of ? `\n\nTHIS CUSTOMER'S ORDER FACTS (true, from the system):\n${of}` : ""}\n\nTRANSCRIPT (T = turn):\n${transcriptText(lines)}`;
+  const text = `PERSONA CARD:\n${JSON.stringify(persona, null, 1)}\n\nFACT SHEET:\n${sheetFor(s).text}${of ? `\n\nTHIS CUSTOMER'S ORDER FACTS (true, from the system):\n${of}` : ""}\n\nTRANSCRIPT (T = turn):\n${transcriptText(lines)}`;
   const { out, model } = await qwenRetry(text, JUDGE_SYSTEM, JUDGE_SCHEMA);
   // Each claimed hard fail gets a second, narrower look; only confirmed ones count (rubric v4).
   const kept = [], rejected = [];
@@ -271,7 +283,8 @@ async function scoreRow(s, lines, m) {
   const india = s.cc === "IN";
   const sitaraLines = lines.filter((l) => l.who === "sitara");
   const customerText = lines.filter((l) => l.who === "customer").map((l) => l.text).join(" ");
-  const code = codeChecks({ sitaraLines, customerText, india, allowed: sheet.allowed });
+  const sh = sheetFor(s);
+  const code = codeChecks({ sitaraLines, customerText, india, allowed: sh.allowed, allowedUsd: sh.allowedUsd });
   const scores = j?.scores || null;
   const overall = scores ? Math.round((DIMS.reduce((a, d) => a + (scores[d] ?? 0), 0) / DIMS.length) * 10) / 10 : null;
   const hard = [...(j?.hard_fails || []).map((h) => ({ ...h, by: "judge" })), ...code.map((h) => ({ ...h, by: "code" }))];
@@ -289,7 +302,8 @@ async function scoreRow(s, lines, m) {
 
 // ---------- main ----------
 const all = JSON.parse(readFileSync(join(here, "scenarios.json"), "utf8")).scenarios;
-const list = all.filter((s) => !only || only.includes(s.id)).slice(0, N);
+// --only keeps its own order (the Director wanted the failed scenarios first).
+const list = (only ? only.map((id) => all.find((s) => s.id === id)).filter(Boolean) : all).slice(0, N);
 // --resume <out dir>: keep that run's judged scenarios and only run the rest (the PC killed long runs for RAM twice).
 const resume = arg("--resume", null);
 const stamp = resume ? basename(resolve(resume)) : new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
@@ -306,6 +320,26 @@ for (const f of readdirSync(join(dir, "transcripts")).filter((f) => f.endsWith("
 const todo = list.filter((s) => !results.some((r) => r.id === s.id) && !rejudge.some((t) => t.scenario.id === s.id));
 const tasks = [...rejudge.map((t) => ({ t })), ...todo.map((s) => ({ s }))];
 console.log(`sitara-eval · ${list.length} scenarios (${results.length} kept, ${rejudge.length} re-judged from the resumed run) · concurrency ${CONC} · brain: ${brainLabel} · rubric ${RUBRIC_VERSION} · out ${dir}`);
+
+function writeInterim() {
+  const old = JSON.parse(readFileSync(resolve(INTERIM_PREV), "utf8")).results;
+  const newPass = results.filter((r) => r.pass).length;
+  const carried = old.filter((r) => r.pass && !results.some((x) => x.id === r.id)).length;
+  const ipct = Math.round((1000 * (newPass + carried)) / all.length) / 10;
+  const D = ["human", "personal", "facts", "help", "sale", "language"];
+  const avg = (d) => Math.round((results.filter((r) => r.scores).reduce((a, r) => a + r.scores[d], 0) / Math.max(1, results.filter((r) => r.scores).length)) * 10) / 10;
+  writeFileSync(join(dir, "report.md"), [
+    `# Sitara scenario eval · INTERIM · ${stamp}`, ``,
+    `**INTERIM ${newPass + carried}/${all.length} = ${ipct} %** = ${newPass} passes among the ${results.length} re-run so far + ${carried} passes carried over from ${INTERIM_PREV} (not re-run yet).`, ``,
+    `Brain: ${brainLabel} · rubric ${RUBRIC_VERSION}. Re-run so far: ${results.filter((r) => r.pass).length}/${results.length} pass · ${D.map((d) => `${d} ${avg(d)}`).join(" · ")}`, ``,
+    ...results.map((r) => `- ${r.pass ? "PASS" : "FAIL"} ${r.id} ${r.overall} ${r.hard_fails.map((h) => `${h.type}: "${h.line.slice(0, 160)}"`).join(" | ")}`),
+  ].join("\n") + "\n");
+  const scoreFile = join(here, "out", "score.txt");
+  const prev = existsSync(scoreFile) ? readFileSync(scoreFile, "utf8").split(/\r?\n/).filter((l) => l.trim() && !/^\d+(\.\d+)?$/.test(l.trim())) : [];
+  prev.push(`${stamp} INTERIM ${newPass + carried}/${all.length} = ${ipct}% (${newPass} new passes in ${results.length} re-run + ${carried} carried over) · ${brainLabel} · ${RUBRIC_VERSION}`);
+  writeFileSync(scoreFile, prev.join("\n") + "\n" + ipct + "\n");
+  console.log(`INTERIM ${ipct} % written to score.txt`);
+}
 
 const tStart = Date.now();
 let active = 0, peak = 0;
@@ -326,6 +360,7 @@ await Promise.all(Array.from({ length: CONC }, async () => {
       row = await scoreRow(task.s, run.lines, { outcome: run.outcome, latency: run.stats.latency, modes: run.stats.modes, fallbacks: run.stats.fallbacks, infraFail: run.stats.infra > 0 || run.outcome.startsWith("error"), simModels: run.simModels, ms: run.ms });
     }
     results.push(row);
+    if (INTERIM_PREV && results.length === INTERIM_AFTER) writeInterim();
     console.log(`${row.pass ? "PASS" : "fail"} ${row.id.padEnd(36)} overall ${String(row.overall).padStart(4)} hard ${row.hard_fails.length} (rejected ${row.rejected_hard_fails.length}) ${row.outcome.padEnd(9)} turns ${row.turns} replies ${row.replies} fb ${row.fallbacks} ${Math.round(ms / 1000)} s${task.t ? " re-judged" : ""} · done ${results.length}/${list.length}`);
   }
 }));
@@ -393,8 +428,8 @@ writeFileSync(join(dir, "report.md"), md + "\n");
 // score.txt: one history line per run, and the LAST line is only the pass percentage (the KPI watcher reads it).
 const scoreFile = join(here, "out", "score.txt");
 const prev = existsSync(scoreFile) ? readFileSync(scoreFile, "utf8").split(/\r?\n/).filter((l) => l.trim() && !/^\d+(\.\d+)?$/.test(l.trim())) : [];
-const partial = only || N < all.length ? " (partial run)" : "";
-// A partial run (--only / --n) never moves the KPI.
+// A partial run (fewer scenarios than scenarios.json, by --only / --n) never moves the KPI; --only with all of them does.
+const partial = list.length < all.length ? " (partial run)" : "";
 if (!partial) {
   prev.push(`${stamp} pass ${passN}/${results.length} = ${pct}% mean ${summary.mean_overall} · ${brainLabel} · ${RUBRIC_VERSION}`);
   writeFileSync(scoreFile, prev.join("\n") + "\n" + pct + "\n");
