@@ -13,6 +13,10 @@ import { RUBRIC_VERSION, JUDGE, SIM_MODELS, DIMS, PASS_OVERALL, factSheet, JUDGE
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, "../../..");
 const args = process.argv.slice(2);
+if (args.includes("--help") || args.includes("-h")) {
+  console.log("node bots/sitara/eval/run.mjs [--only id,id] [--n 40] [--concurrency 1-3] [--brain live|<git ref>] [--resume <out dir>]");
+  process.exit(0);
+}
 const arg = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
 const only = arg("--only", null)?.split(",");
 const N = Number(arg("--n", 999));
@@ -365,7 +369,7 @@ const md = [
   ``,
   `| Dimension | Mean |`, `|---|---|`, ...DIMS.map((d) => `| ${d} | ${dimMeans[d]} |`),
   ``,
-  `Hard fails: ${Object.entries(hardCount).map(([k, v]) => `${k} ${v}`).join(" · ") || "none"}`,
+  `Hard fails: ${Object.entries(hardCount).map(([k, v]) => `${k} ${v}`).join(" · ") || "none"} · judge hard fails rejected on re-check: ${results.reduce((a, r) => a + (r.rejected_hard_fails?.length || 0), 0)}`,
   ``,
   `Themes the judge named most: ${Object.entries(themeCount).sort((a, c) => c[1] - a[1]).slice(0, 10).map(([k, v]) => `${k} (${v})`).join(" · ")}`,
   ``,
