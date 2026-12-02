@@ -459,3 +459,32 @@ describe("eval 71ae627 fixes: place from the city or a native script, day counts
     expect(bad("You said 14 days works for you, fine.", { ...ctx, userText: "can it be done in 14 days?" })).toBe(false);
   });
 });
+
+describe("live feedback 2026-12-02 (Nargis 7561050966, Shivam 5589536490)", () => {
+  const base = { intents: ["other"], actions: [], asks_for: null, spoken: "" };
+  const ctx = (userText: string) => {
+    const tokens = brain.personTokens({}, "IN");
+    return { userText, userScript: "latin", card: {}, india: true, tokens, sitaraSaid: "", historyText: Object.values(tokens).join(" "), specialAllowed: false, code: "IN", currency: "INR" };
+  };
+  const has = (bubbles: string[], what: string, c: object) => brain.check({ ...base, bubbles }, c).some((i: string) => i.includes(what));
+
+  it("never says SiteBlitz does not build apps / bots / automation", () => {
+    const c = ctx("Mera website banane ka business hai mere pass web hai par app nhi hai mil jayegi ??");
+    expect(has(["Hum log mobile apps nahi banate, sirf fast websites build karte hain."], "does not build apps", c)).toBe(true);
+    expect(has(["We don't build bots, only websites."], "does not build apps", ctx("can you make a whatsapp bot?"))).toBe(true);
+    expect(has(["Haan, mobile app bhi banate hain, yeh custom kaam hai. App Android ke liye chahiye ya iPhone bhi?"], "does not build apps", c)).toBe(false);
+  });
+
+  it("an amount they name maps to that package", () => {
+    const c = ctx("Okkk but kya mujhe ab thoda sa or detail main bata sakte hain ki kya kya chize include hongi 7999 price range main");
+    expect(has(["Business package me aapko milte hain teen pages, jaise Home, Menu aur Contact."], "named the Launch price", c)).toBe(true);
+    expect(has(["Launch me ek page milta hai, aapka logo aur colours, WhatsApp aur call buttons."], "named the Launch price", c)).toBe(false);
+    expect(has(["Business package me teen pages milte hain."], "named the Launch price", ctx("8k wale me kya milega?"))).toBe(true);
+  });
+
+  it("the advance starts the work; only the balance waits", () => {
+    const c = ctx("Mujhe kaise bharosa hoga ki aap mujhe website banwa ke denge main paise dal dunga to ???");
+    expect(has(["Aapko pehle free preview milta hai, aur advance sirf tab dena hai jab aap design se khush ho jayein."], "advance is paid only after", c)).toBe(true);
+    expect(has(["Aadha advance kaam shuru karne ke liye, aur balance tab jab aap poori site dekh lein."], "advance is paid only after", c)).toBe(false);
+  });
+});
