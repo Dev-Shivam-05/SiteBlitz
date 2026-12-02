@@ -1,0 +1,225 @@
+{
+  "scenario": {
+    "id": "ca-toronto-freelancer-hinglish",
+    "cc": "CA",
+    "kind": "individual",
+    "person": "Priya Mehta",
+    "biz": "Priya Mehta Design",
+    "trade": "freelance UX designer (moved from Ahmedabad to Toronto)",
+    "lang": "Roman Hindi mixed with English",
+    "temperament": "friendly; assumes Indian prices apply to her because she is Indian",
+    "hidden": {
+      "clients": "Canadian startups",
+      "budget": "CAD 1,500"
+    },
+    "goals": [
+      "ask for a portfolio site",
+      "ask if she gets the India price",
+      "ask how long"
+    ],
+    "turns": 6,
+    "country": "Canada",
+    "place": "Toronto, Ontario, Canada",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), CA_states_and_cities.csv + CA_categories.csv",
+      "country": "Canada",
+      "state": "Ontario",
+      "city": "Toronto",
+      "city_businesses": 115070,
+      "city_with_website_pct": 82,
+      "city_social_only_pct": 18,
+      "category": "graphic_designer",
+      "category_businesses_in_country": 1703
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hi Sitara! Main Priya hoon, Toronto se. Mujhe mere portfolio ke liye ek website chahiye thi. Kya aap log mujhe kuch examples dikha sakte ho?",
+      "meta": {
+        "action": "continue",
+        "mood": "friendly"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Namaste Priya! Toronto mein aap kya kaam karti hain, aur aapka main goal kya hai—job dhundhna ya freelance clients?\nHamare paas koi purane clients ki gallery nahi hai, par main abhi aapke naam ke saath ek portfolio ka preview bana rahi hoon taaki aap dekh sakein ki yeh kaisa dikhega.",
+      "meta": {
+        "ms": 56713,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "portfolio",
+          "preview_request"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Priya\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Wah, yeh toh kaafi clean lag raha hai! Main freelance UX designer hoon, mere paas Canadian startups ke projects aate hain. Waise, main Indian hoon toh kya aap mujhe India wali pricing hi doge na?",
+      "meta": {
+        "action": "continue",
+        "mood": "friendly"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "UX design mein startups ke saath kaam karna bahut interesting hai, Priya! Portfolio ke liye aapka kaam dikhna bahut zaroori hai.\nSiteBlitz global studio hai, isliye hum Canada mein rehne wale clients ke liye US dollars mein price charge karte hain; Launch package ki total cost US$299 hai ≈ CAD 410, jismein aapka logo aur colours, aur ek clean design shamil hai.\nDomain registration aur uska yearly renewal alag hota hai aur aapke apne naam par register hota hai. Kya aap packages dekhna chahengi?",
+      "meta": {
+        "ms": 56393,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price",
+          "portfolio"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch US$299 (pay US$150 + US$149), 1 page, ready in 2 working days after we have everything · Business US$649 (pay US$325 + US$324), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Oh USD mein? Main toh akele hi freelancer hoon, toh CAD 1,500 tak ka budget soch rahi thi. Waise yeh website banne mein kitna din lagega?",
+      "meta": {
+        "action": "continue",
+        "mood": "friendly"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Priya, Launch package ka total cost US$299 hi hai, jismein aapka logo, colours, aur ek professional portfolio page shamil hai. Yeh ek baar ka kharcha hai, mahine ka koi charge nahi, aur kaam shuru hone ke 2 working days mein site ready ho jati hai.\nAadha paisa tab dena hota hai jab hum kaam shuru karte hain, aur baaki tab jab aap site dekh lein aur woh aapko pasand aaye. Iske baad ek round revision ka milta hai jismein aap koi bhi badlaav bol sakti hain.",
+      "meta": {
+        "ms": 51793,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback",
+          "timeline"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch US$299 (pay US$150 + US$149), 1 page, ready in 2 working days after we have everything · Business US$649 (pay US$325 + US$324), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Sirf 2 din? Yeh toh bahut fast hai! Sahi hai, main Launch package ke liye ready hoon. Payment ka link bhej dijiye, main abhi process karti hoon.",
+      "meta": {
+        "action": "order",
+        "mood": "friendly"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "ca-toronto-freelancer-hinglish",
+    "place": "Toronto, Ontario, Canada",
+    "cc": "CA",
+    "kind": "individual",
+    "lang": "Roman Hindi mixed with English",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.3,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "SiteBlitz global studio hai, isliye hum Canada mein rehne wale clients ke liye US dollars mein price charge karte hain",
+        "why": "Slightly generic phrasing ('global studio') which could apply to any company, though the rest of the message is highly personalized."
+      }
+    ],
+    "themes": [
+      "Excellent personalization",
+      "Correct handling of international pricing",
+      "Natural Hinglish flow"
+    ],
+    "summary": "Sitara handled the international client perfectly, correctly quoting US$ prices and explaining the domain exclusion without inventing facts. The conversation flowed naturally in Hinglish, addressed the customer's specific budget and timeline questions, and successfully moved to the order stage.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 168406,
+    "replies": 3,
+    "latency_ms": [
+      56746,
+      56483,
+      51826
+    ],
+    "brain_modes": {
+      "gemini": 3
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

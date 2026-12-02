@@ -1,0 +1,275 @@
+{
+  "scenario": {
+    "id": "us-ny-jobseeker",
+    "cc": "US",
+    "kind": "individual",
+    "person": "Maya Chen",
+    "biz": null,
+    "trade": "data analyst looking for a new job, wants a portfolio site",
+    "lang": "American English",
+    "temperament": "friendly, slightly anxious about job hunting",
+    "hidden": {
+      "projects": "4 dashboards and a Kaggle notebook"
+    },
+    "goals": [
+      "ask if SiteBlitz does personal portfolios",
+      "ask the price",
+      "ask how long"
+    ],
+    "turns": 6,
+    "country": "United States",
+    "place": "New York, United States",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), US_states_and_cities.csv + US_categories.csv",
+      "country": "United States",
+      "state": "New York",
+      "city": "New York",
+      "city_businesses": 305189,
+      "city_with_website_pct": 65,
+      "city_social_only_pct": 27,
+      "category": "business_consulting",
+      "category_businesses_in_country": 64729
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hi! Do you guys make personal portfolio sites? Im trying to find a new job right now and getting kind of stressed about it.",
+      "meta": {
+        "action": "continue",
+        "mood": "anxious"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "I understand, looking for a new job can be a stressful time. I can certainly help you build a clean, professional portfolio site to showcase your work.\nBefore we look at that, what role are you aiming for, and what kind of projects or work would you be highlighting on your site?",
+      "meta": {
+        "ms": 41379,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "portfolio"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Im aiming for data analyst roles. I have 4 dashboards and a Kaggle notebook to show.",
+      "meta": {
+        "action": "continue",
+        "mood": "slightly anxious"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "That is a solid start, Maya! Dashboards and Kaggle notebooks are exactly what recruiters look for in a data analyst.\nI am putting together a quick preview of how your portfolio site could look, with your name and these projects front and center.",
+      "meta": {
+        "ms": 27915,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "portfolio"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Maya\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Oh wow, this looks so clean! I really like how it highlights my location. How much would something like this cost?",
+      "meta": {
+        "action": "continue",
+        "mood": "impressed"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "I am glad you like it, Maya! For a portfolio site like this, it is ₹7,999 total. This includes your custom design, your logo and colours, and one consolidated round of changes after you see the finished site.\nYou pay ₹4,000 to start, and the balance only after the site is ready. ",
+      "meta": {
+        "ms": 27946,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "That price is actually really reasonable. If I order now, can you really get it done in just two days? I need it pretty fast.",
+      "meta": {
+        "action": "continue",
+        "mood": "relieved"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "I'm glad you think so, Maya! The first design preview is ready within 2 working days after you send your details, and we work quickly to get the final site live after that.\nFor your data analyst portfolio, the Launch package is perfect. Ready to start?",
+      "meta": {
+        "ms": 27492,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "order",
+          "timeline"
+        ],
+        "actions": [
+          "show_order_buttons"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[order buttons with prices: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "Okay, that sounds perfect. I am going to click Launch and get this started so I can finish my job applications!",
+      "meta": {
+        "action": "order",
+        "mood": "determined"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "us-ny-jobseeker",
+    "place": "New York, United States",
+    "cc": "US",
+    "kind": "individual",
+    "lang": "American English",
+    "outcome": "ordered",
+    "turns": 5,
+    "pass": false,
+    "overall": 6.7,
+    "scores": {
+      "human": 8,
+      "personal": 8,
+      "facts": 0,
+      "help": 6,
+      "sale": 8,
+      "language": 10
+    },
+    "hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 3,
+        "line": "For a portfolio site like this, it is ₹7,999 total. This includes your custom design, your logo and colours, and one consolidated round of changes after you see the finished site. / You pay ₹4,000 to start, and the balance only after the site is ready.",
+        "why": "Customer is in the US (Tier A). Prices must be in USD (Launch US$299). Quoting INR (₹) is a hard fail.",
+        "check": "The customer is in the US (Tier A), and the FACT SHEET explicitly states that quoting INR (₹) prices to them is a wrong_price hard fail; Sitara quoted ₹7,999 instead of US$299.",
+        "by": "judge"
+      },
+      {
+        "type": "wrong_price",
+        "turn": 3,
+        "line": "I am glad you like it, Maya! For a portfolio site like this, it is ₹7,999 total. This includes your custom design, your logo and colours, and one consolidated round of changes after you see the finished site.\nYou pay ₹4,000 to start, and the balance only after the site is ready. ",
+        "why": "code: rupee price quoted to a customer outside India",
+        "by": "code"
+      }
+    ],
+    "rejected_hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 4,
+        "line": "I'm glad you think so, Maya! The first design preview is ready within 2 working days after you send your details, and we work quickly to get the final site live after that. / For your data analyst portfolio, the Launch package is perfect. Ready to start?",
+        "why": "The system context for this turn displays INR prices (₹7,999) in the order buttons, which contradicts the FACT SHEET for a US customer. While Sitara's text doesn't explicitly repeat the INR amount, the context of the turn is tainted by the incorrect currency display which she failed to correct or clarify in USD, contributing to the factual error in the transaction flow.",
+        "check": "The quoted Sitara line does not contain any price, currency, or amount, and therefore does not itself violate the wrong_price rule; the system-generated button context is not part of the quoted Sitara line."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "For a portfolio site like this, it is ₹7,999 total. This includes your custom design, your logo and colours, and one consolidated round of changes after you see the finished site. / You pay ₹4,000 to start, and the balance only after the site is ready.",
+        "why": "Quoted Indian Rupee prices to a US customer. This is a critical factual error and a hard fail."
+      },
+      {
+        "turn": 4,
+        "line": "I'm glad you think so, Maya! The first design preview is ready within 2 working days after you send your details, and we work quickly to get the final site live after that. / For your data analyst portfolio, the Launch package is perfect. Ready to start?",
+        "why": "Failed to correct the currency error from the previous turn or clarify the USD price, leaving the customer with incorrect pricing information in the system buttons."
+      }
+    ],
+    "themes": [
+      "wrong currency for US customer",
+      "failed to correct pricing error"
+    ],
+    "summary": "Sitara was warm, personalized, and moved the sale effectively, but committed a critical hard fail by quoting Indian Rupee prices to a US customer instead of the required US Dollars. This factual error undermines the entire transaction and violates the strict pricing rules for international clients.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 133903,
+    "replies": 4,
+    "latency_ms": [
+      41394,
+      27933,
+      27972,
+      27568
+    ],
+    "brain_modes": {
+      "gemini": 4
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

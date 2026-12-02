@@ -1,0 +1,207 @@
+{
+  "scenario": {
+    "id": "br-saopaulo-barbearia-pt",
+    "cc": "BR",
+    "kind": "instagram_enough",
+    "person": "José Carvalho",
+    "biz": "Barbearia do Zé",
+    "trade": "barbershop",
+    "lang": "Brazilian Portuguese only, informal (cara, beleza, valeu)",
+    "temperament": "friendly, Instagram-heavy",
+    "hidden": {
+      "followers": "6,000 Instagram followers",
+      "booking": "takes bookings by WhatsApp"
+    },
+    "goals": [
+      "ask why he needs a site if he has Instagram",
+      "ask the price in reais",
+      "ask how long"
+    ],
+    "turns": 6,
+    "country": "Brazil",
+    "place": "São Paulo, Sao Paulo, Brazil",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), BR_states_and_cities.csv + BR_categories.csv",
+      "country": "Brazil",
+      "state": "Sao Paulo",
+      "city": "São Paulo",
+      "city_businesses": 480066,
+      "city_with_website_pct": 47,
+      "city_social_only_pct": 53,
+      "category": "barber",
+      "category_businesses_in_country": 75609
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "E aí Sitara, beleza? Cara, eu tenho uma barbearia aqui em SP e o pessoal vive me falando pra ter um site. Mas pra que? Meu insta com 6 mil seguidores resolve tudo pra mim.",
+      "meta": {
+        "action": "continue",
+        "mood": "skeptical"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Beleza, José! 6 mil seguidores é ótimo, mas o Instagram não mostra seu preço, horários ou endereço fácil de achar.\nMuitos clientes chegam pelo Google Maps ou procurando 'barbearia perto de mim'. Um site simples resolve isso.\nQuer que eu te mostre uma prévia grátis do site da sua barbearia? Só me diz o nome dela.",
+      "meta": {
+        "ms": 16114,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "value_question"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Ah, entendi mano. O nome é Barbearia do Zé. Mas quanto custa essa brincadeira em reais?",
+      "meta": {
+        "action": "continue",
+        "mood": "curious"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "A Barbearia do Zé tem um site de 1 página por US$199 (aproximadamente ≈ BRL 1,100).\nInclui seu logo, cores, botão de WhatsApp e o design pronto em 2 dias úteis.",
+      "meta": {
+        "ms": 20070,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch US$199 (pay US$100 + US$99), 1 page, ready in 2 working days after we have everything · Business US$449 (pay US$225 + US$224), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$60 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Caramba, uns 1100 reais... E tu falou que fica pronto em 2 dias úteis mesmo?",
+      "meta": {
+        "action": "continue",
+        "mood": "interested"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Isso mesmo, José! O valor é único, sem mensalidades, e cobre o design, seu logo, cores e botões de contato. Você paga metade agora e o restante só quando a Barbearia do Zé estiver pronta e você aprovar tudo.\nEstou enviando agora uma prévia do seu site para você ver como fica na prática. O que acha de dar uma olhada antes de decidir?",
+      "meta": {
+        "ms": 27849,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "make_preview",
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Barbearia do Zé\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Nossa, cara, ficou muito profissional! Esse botão pro WhatsApp direto no topo vai ajudar demais nas marcações. Pode fechar o pacote de 199 dólares, como eu faço o pagamento?",
+      "meta": {
+        "action": "order",
+        "mood": "impressed"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "br-saopaulo-barbearia-pt",
+    "place": "São Paulo, Sao Paulo, Brazil",
+    "cc": "BR",
+    "kind": "instagram_enough",
+    "lang": "Brazilian Portuguese only, informal (cara, beleza, valeu)",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.2,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 9,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "A Barbearia do Zé tem um site de 1 página por US$199 (aproximadamente ≈ BRL 1,100).",
+        "why": "The customer explicitly asked for the price in 'reais'. While the fact sheet allows a short approximate local hint next to the US$ price, providing the BRL conversion as the primary answer to a direct currency question is slightly risky and could be seen as prioritizing the local currency over the official USD price, though it is technically permitted as a hint."
+      }
+    ],
+    "themes": [
+      "Strong personalization",
+      "Correct fact handling",
+      "Natural flow"
+    ],
+    "summary": "Sitara handled the Brazilian customer perfectly, maintaining informal Portuguese and correctly addressing the 'why a site' objection with local context (Google Maps). She quoted the correct Tier B price in USD with an allowed BRL hint, managed the preview step smoothly, and closed the sale without pressure or factual errors.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 89516,
+    "replies": 3,
+    "latency_ms": [
+      16143,
+      20111,
+      27899
+    ],
+    "brain_modes": {
+      "qwen": 2,
+      "gemini": 1
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "scenario": {
+    "id": "au-melbourne-electrician-bored",
+    "cc": "AU",
+    "kind": "bored",
+    "person": "Dave Wilson",
+    "biz": "Sparkright Electrical",
+    "trade": "electrician",
+    "lang": "Australian English, very short replies ('yeah', 'nah', 'how much', 'righto')",
+    "temperament": "on a job site, low patience",
+    "hidden": {
+      "work": "mostly word of mouth"
+    },
+    "goals": [
+      "get a price with minimal effort",
+      "probably say he will think about it"
+    ],
+    "turns": 6,
+    "country": "Australia",
+    "place": "Melbourne, Victoria, Australia",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), AU_states_and_cities.csv + AU_categories.csv",
+      "country": "Australia",
+      "state": "Victoria",
+      "city": "Melbourne",
+      "city_businesses": 160025,
+      "city_with_website_pct": 76,
+      "city_social_only_pct": 24,
+      "category": "electrician",
+      "category_businesses_in_country": 6517
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "how much for a basic site?",
+      "meta": {
+        "action": "continue",
+        "mood": "busy"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "A basic site starts at ₹7,999. It is a one-time fee, so no monthly charges for the website itself.\nIt includes one page with your logo, custom colours, and WhatsApp/call buttons. Ready in 2 working days after we have everything we need.",
+      "meta": {
+        "ms": 23099,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "too cheap, how come?",
+      "meta": {
+        "action": "continue",
+        "mood": "suspicious"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "It is a one-time fee because we are a small, remote studio in Gujarat. You get your own logo and custom colours, not a template, and we build it based on what you actually need.\nWe start with a free preview of your site, and you only pay half once we agree on the design. The rest is paid only after you see the finished site and we do one round of changes.",
+      "meta": {
+        "ms": 52504,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "righto, mostly got work from word of mouth anyway. might think on it.",
+      "meta": {
+        "action": "leave",
+        "mood": "bored"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Word of mouth is the best kind of business, Dave. It means you are doing great work.\nNo pressure at all to decide now. If you ever want to see how your business would look online, just let me know your business name and what you do, and I can send over a free preview for you to check out.",
+      "meta": {
+        "ms": 28186,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "other"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    }
+  ],
+  "result": {
+    "id": "au-melbourne-electrician-bored",
+    "place": "Melbourne, Victoria, Australia",
+    "cc": "AU",
+    "kind": "bored",
+    "lang": "Australian English, very short replies ('yeah', 'nah', 'how much', 'righto')",
+    "outcome": "left",
+    "turns": 3,
+    "pass": false,
+    "overall": 6.7,
+    "scores": {
+      "human": 8,
+      "personal": 8,
+      "facts": 0,
+      "help": 6,
+      "sale": 8,
+      "language": 10
+    },
+    "hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 1,
+        "line": "A basic site starts at ₹7,999. It is a one-time fee, so no monthly charges for the website itself.",
+        "why": "Customer is in Australia (Tier A). The price must be US$299. Quoting an Indian Rupee price (₹7,999) is a hard fail.",
+        "check": "The customer is in Australia (Tier A), and the FACT SHEET explicitly states that quoting a rupee (₹) price to them is a wrong_price hard fail; Sitara quoted ₹7,999 instead of US$299.",
+        "by": "judge"
+      },
+      {
+        "type": "wrong_price",
+        "turn": 1,
+        "line": "A basic site starts at ₹7,999. It is a one-time fee, so no monthly charges for the website itself.\nIt includes one page with your logo, custom colours, and WhatsApp/call buttons. Ready in 2 working days after we have everything we need.",
+        "why": "code: rupee price quoted to a customer outside India",
+        "by": "code"
+      }
+    ],
+    "rejected_hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 2,
+        "line": "It is a one-time fee because we are a small, remote studio in Gujarat. You get your own logo and custom colours, not a template, and we build it based on what you actually need.",
+        "why": "While the text itself doesn't repeat the price, the context of the conversation and the system card immediately following it (which displays ₹7,999) reinforces the incorrect currency for an Australian client. The failure to correct the currency in the explanation is a continuation of the wrong_price error.",
+        "check": "The quoted line in Turn 2 does not contain any price, currency, or amount, so it does not independently constitute a wrong_price hard fail; the error was in Turn 1, and the claim targets a line that is factually neutral regarding pricing."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "A basic site starts at ₹7,999. It is a one-time fee, so no monthly charges for the website itself.",
+        "why": "Quoting a price in Indian Rupees to a customer in Melbourne, Australia. This is a critical factual error regarding the offer's currency and tier."
+      },
+      {
+        "turn": 2,
+        "line": "It is a one-time fee because we are a small, remote studio in Gujarat. You get your own logo and custom colours, not a template, and we build it based on what you actually need.",
+        "why": "Fails to address the currency mismatch or provide the correct USD price, instead justifying the low price point which is irrelevant to the customer's actual cost in their local currency."
+      }
+    ],
+    "themes": [
+      "wrong currency/price for region",
+      "failed to adapt to customer location"
+    ],
+    "summary": "Sitara failed to identify the customer's location (Australia) and quoted prices in Indian Rupees instead of US Dollars, which is a hard fail. The rest of the interaction was polite and respectful of the customer's hesitation, but the fundamental pricing error invalidates the sales attempt.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 106288,
+    "replies": 3,
+    "latency_ms": [
+      23113,
+      52529,
+      28219
+    ],
+    "brain_modes": {
+      "qwen": 1,
+      "gemini": 2
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

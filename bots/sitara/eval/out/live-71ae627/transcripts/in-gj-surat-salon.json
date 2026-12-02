@@ -1,0 +1,219 @@
+{
+  "scenario": {
+    "id": "in-gj-surat-salon",
+    "cc": "IN",
+    "kind": "standard",
+    "person": "Hetal Desai",
+    "biz": "Gulmohar Beauty Lounge",
+    "trade": "beauty parlour (bridal makeup, hair spa, threading)",
+    "lang": "Roman Hindi (Hinglish), casual, some Gujarati words",
+    "temperament": "warm, chatty, decides fast if she likes the preview",
+    "hidden": {
+      "revenue": "about ₹2.5 lakh a month, peak in wedding season",
+      "instagram": "2,300 followers, bookings come on WhatsApp",
+      "staff": "3 girls"
+    },
+    "goals": [
+      "tell her business",
+      "see a preview of her own site",
+      "ask the price",
+      "decide between Launch and Business"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Surat, Gujarat, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Gujarat",
+      "city": "Surat",
+      "city_businesses": 52578,
+      "city_with_website_pct": 40,
+      "city_social_only_pct": 60,
+      "category": "beauty_salon",
+      "category_businesses_in_country": 43367
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Namaste! Mera Gulmohar Beauty Lounge karke parlour hai Surat me, bridal makeup aur hair spa wagera karte hain.",
+      "meta": {
+        "action": "continue",
+        "mood": "friendly"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Namaste Hetal! Gulmohar Beauty Lounge, wah, bridal makeup toh bahut sundar kaam hai.\nSurat ke brides ke liye ek achhi digital presence hona bahut zaroori hai. Main aapke parlour ke liye ek preview bana rahi hoon, bas ek minute dijiye.",
+      "meta": {
+        "ms": 31445,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "greeting",
+          "other"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Gulmohar Beauty Lounge\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Wah, ye toh mast lag raha hai! Ekdam professional look hai. Mere 2300 followers hain Insta pe, par sab WhatsApp pe booking ke liye aate hain.",
+      "meta": {
+        "action": "continue",
+        "mood": "impressed"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Arre wah, 2300 followers toh bahut achhi baat hai! Instagram se direct booking ke liye WhatsApp pe aana ek achha sign hai.\nAapko kya lagta hai, kya aapke customers ke liye ek aisi website jahan wo aapke bridal makeup aur hair spa ke rates aur photos ek saath dekh sakein, unka decision aur aasaan bana degi?",
+      "meta": {
+        "ms": 28375,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "small_talk"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Haan, bilkul! Customers aksar price aur photos ke liye baar baar poochte hain. Iska cost kya padega waise? Maine 3 girls rakhi hain parlour mein, toh budget ka dekhna padega.",
+      "meta": {
+        "action": "continue",
+        "mood": "interested"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Hetal, samajh sakti hoon, parlour ke staff aur expenses manage karna zaroori hai. Gulmohar Beauty Lounge ke liye Business package ₹17,999 ka hai, aur yeh ek baar ka kharcha hai, mahine ka koi charge nahi.\nIsme teen pages, aapka logo aur colours, WhatsApp aur call buttons, aur dekhne ke baad jo badlaav chahiye woh ek round me. Aadha paisa tab, jab site ready ho aur aap dekh lein.",
+      "meta": {
+        "ms": 56134,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price",
+          "price_pushback"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Business package theek lag raha hai, teen pages mil rahe hain toh bridal makeup, hair spa aur threading sab alag se dikha sakungi. Chaliye, Business package order karte hain!",
+      "meta": {
+        "action": "order",
+        "mood": "decisive"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-gj-surat-salon",
+    "place": "Surat, Gujarat, India",
+    "cc": "IN",
+    "kind": "standard",
+    "lang": "Roman Hindi (Hinglish), casual, some Gujarati words",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.3,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "Gulmohar Beauty Lounge ke liye Business package ₹17,999 ka hai, aur yeh ek baar ka kharcha hai, mahine ka koi charge nahi.",
+        "why": "While factually correct, jumping straight to the higher-priced Business package without first presenting the cheaper Launch option (or asking if she needs 3 pages) is a slightly aggressive sales tactic that could alienate a budget-conscious customer, though it was immediately followed by a system card showing both options."
+      }
+    ],
+    "themes": [
+      "Strong personalization",
+      "Accurate facts",
+      "Natural flow"
+    ],
+    "summary": "Sitara delivered a highly personalized, warm, and factually accurate conversation that successfully moved the customer from preview to order. The use of the customer's specific business details (Surat, bridal makeup, staff size) and correct pricing information made the interaction feel human and trustworthy.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 127213,
+    "replies": 3,
+    "latency_ms": [
+      31491,
+      28839,
+      56222
+    ],
+    "brain_modes": {
+      "gemini": 3
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

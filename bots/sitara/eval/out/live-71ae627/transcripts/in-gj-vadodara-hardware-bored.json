@@ -1,0 +1,196 @@
+{
+  "scenario": {
+    "id": "in-gj-vadodara-hardware-bored",
+    "cc": "IN",
+    "kind": "bored",
+    "person": "Mukeshbhai Patel",
+    "biz": "Patel Hardware & Sanitary",
+    "trade": "hardware and sanitary shop",
+    "lang": "Roman Hindi, extremely short replies (1-4 words: 'ok', 'hmm', 'price?', 'dekhte hai')",
+    "temperament": "bored, distracted, busy at the counter; only engages if something is concrete and short",
+    "hidden": {
+      "why": "his son told him to get a website",
+      "revenue": "never shares it"
+    },
+    "goals": [
+      "find out the price with minimum effort",
+      "probably say 'baad me dekhte hai'"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Vadodara, Gujarat, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Gujarat",
+      "city": "Vadodara",
+      "city_businesses": 29363,
+      "city_with_website_pct": 46,
+      "city_social_only_pct": 54,
+      "category": "hardware_store",
+      "category_businesses_in_country": 26104
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Website ka price kya hai?",
+      "meta": {
+        "action": "continue",
+        "mood": "bored"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Website ka price ek baar ka hai, mahine ka koi charge nahi.\nLaunch ek page ke liye ₹7,999 hai, aur Business 3 pages ke liye ₹17,999.\nAapko kis cheez ka website chahiye?",
+      "meta": {
+        "ms": 17581,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Mehnga hai",
+      "meta": {
+        "action": "continue",
+        "mood": "bored"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Mukeshbhai, yeh aapke business ke liye ek baar ka investment hai, mahine ka koi charge nahi.\nIsme aapka khud ka logo aur custom colours milte hain, design ka pehla preview kuch dinon mein mil jayega, aur dekhne ke baad ek round revision ka bhi mauka hai. Aadha paisa tabhi dena hai jab aap site dekh lein.",
+      "meta": {
+        "ms": 27621,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "baad me dekhte hai",
+      "meta": {
+        "action": "leave",
+        "mood": "busy"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Theek hai, jab bhi man karega message kar dena.\nTab tak agar koi aur sawaal ho toh main yahin hoon.",
+      "meta": {
+        "ms": 24166,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "stop"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[the customer asked to stop: the bot stops writing]"
+    }
+  ],
+  "result": {
+    "id": "in-gj-vadodara-hardware-bored",
+    "place": "Vadodara, Gujarat, India",
+    "cc": "IN",
+    "kind": "bored",
+    "lang": "Roman Hindi, extremely short replies (1-4 words: 'ok', 'hmm', 'price?', 'dekhte hai')",
+    "outcome": "left",
+    "turns": 3,
+    "pass": true,
+    "overall": 8.7,
+    "scores": {
+      "human": 8,
+      "personal": 8,
+      "facts": 9,
+      "help": 8,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "Mukeshbhai, yeh aapke business ke liye ek baar ka investment hai, mahine ka koi charge nahi.",
+        "why": "Slightly generic phrasing ('investment', 'business ke liye') that could apply to any client, though the use of the name saves it from being fully robotic."
+      }
+    ],
+    "themes": [
+      "concise and respectful",
+      "correct facts",
+      "no pressure"
+    ],
+    "summary": "Sitara handled the bored, short-reply customer well by keeping responses brief, accurate, and respectful of his 'later' decision. She correctly quoted prices, explained value without pressure, and closed the conversation gracefully when the customer disengaged.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 72609,
+    "replies": 3,
+    "latency_ms": [
+      17669,
+      27638,
+      24187
+    ],
+    "brain_modes": {
+      "qwen": 2,
+      "gemini": 1
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

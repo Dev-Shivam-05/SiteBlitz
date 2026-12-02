@@ -1,0 +1,248 @@
+{
+  "scenario": {
+    "id": "ke-nairobi-safari-custom",
+    "cc": "KE",
+    "kind": "custom",
+    "person": "Wanjiru Kamau",
+    "biz": "Savanna Trails Safaris",
+    "trade": "safari tour operator",
+    "lang": "Kenyan English",
+    "temperament": "ambitious, organised",
+    "hidden": {
+      "want": "tour packages with online deposits, 12 tours"
+    },
+    "goals": [
+      "ask for tour pages with online booking and deposit",
+      "ask the price",
+      "ask the timeline"
+    ],
+    "turns": 6,
+    "country": "Kenya",
+    "place": "Nairobi, 110, Kenya",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), KE_states_and_cities.csv + KE_categories.csv",
+      "country": "Kenya",
+      "state": "110",
+      "city": "Nairobi",
+      "city_businesses": 50717,
+      "city_with_website_pct": 50,
+      "city_social_only_pct": 50,
+      "category": "tour_operator",
+      "category_businesses_in_country": 1290
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Jambo! I run a safari company here in Nairobi. Need a site that can handle tour packages with online deposits, around 12 tours for now.",
+      "meta": {
+        "action": "continue",
+        "mood": "interested"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Jambo! A safari company in Nairobi sounds like an incredible business to run.\nHandling tour packages with online deposits is custom work, so I will need to get a few more details from you to put together a written quote.\nCould you tell me a bit more about how you want the booking process to work, and if you have any existing tools or payment gateways you are already using?",
+      "meta": {
+        "ms": 29382,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Jambo! I want clients to pick a date, pay like 20% deposit via M-Pesa or card, then get instant confirmation. How much will this cost?",
+      "meta": {
+        "action": "continue",
+        "mood": "curious"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "That sounds like a great way to streamline your bookings, Wanjiru! Because you need automated date selection and integrated deposits, this falls under custom work rather than our standard packages.\nI am noting down these requirements and will have our founders review the scope for a custom quote. I will send that over to you right here as soon as it is ready.",
+      "meta": {
+        "ms": 55356,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope",
+          "price"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Okay, that sounds good. How long will it take to build once we start? My busy season is coming up soon and I need to be ready.",
+      "meta": {
+        "action": "continue",
+        "mood": "organised"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Since this is a custom build, I will confirm the exact timeline with our founders once we have the full scope.\nTo get ready for your busy safari season, the fastest way to start is to get your details and content to us as soon as possible.",
+      "meta": {
+        "ms": 50287,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "timeline"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Alright, please send over the quote so I can look at the numbers and see if we can move forward.",
+      "meta": {
+        "action": "continue",
+        "mood": "organised"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "I have passed your specific requirements for the booking system and deposits to our founders.\nI will get that written quote to you right here as soon as they have reviewed the scope.",
+      "meta": {
+        "ms": 51378,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "Alright, I will wait for it. Asante sana!",
+      "meta": {
+        "action": "continue",
+        "mood": "neutral"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "Asante sana! I will send the quote to you here as soon as it is ready.",
+      "meta": {
+        "ms": 42771,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "stop"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[the customer asked to stop: the bot stops writing]"
+    }
+  ],
+  "result": {
+    "id": "ke-nairobi-safari-custom",
+    "place": "Nairobi, 110, Kenya",
+    "cc": "KE",
+    "kind": "custom",
+    "lang": "Kenyan English",
+    "outcome": "stopped",
+    "turns": 5,
+    "pass": true,
+    "overall": 8.7,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 9,
+      "help": 8,
+      "sale": 8,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "I am noting down these requirements and will have our founders review the scope for a custom quote.",
+        "why": "Slightly robotic phrasing ('noting down') and deferring to 'founders' feels less like a sharp advisor and more like a ticket system, though it is factually correct for custom work."
+      },
+      {
+        "turn": 3,
+        "line": "To get ready for your busy safari season, the fastest way to start is to get your details and content to us as soon as possible.",
+        "why": "This is a generic sales nudge that doesn't add much value or specific advice for a safari operator, and it slightly rushes the customer before the quote is even sent."
+      }
+    ],
+    "themes": [
+      "correctly identifies custom scope",
+      "honest deferral of price/timeline",
+      "slightly generic sales nudges"
+    ],
+    "summary": "Sitara correctly identifies that online deposits and booking systems are custom work, refusing to guess a price or timeline, which aligns perfectly with the fact sheet. The interaction is polite, personalized to the safari context, and maintains a helpful, non-pushy tone throughout.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 245227,
+    "replies": 5,
+    "latency_ms": [
+      29433,
+      55427,
+      50332,
+      52057,
+      43423
+    ],
+    "brain_modes": {
+      "gemini": 3,
+      "qwen": 2
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

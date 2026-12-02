@@ -1,0 +1,227 @@
+{
+  "scenario": {
+    "id": "fr-lyon-boulangerie-fr",
+    "cc": "FR",
+    "kind": "standard",
+    "person": "Lucie Moreau",
+    "biz": "Le Fournil de Lucie",
+    "trade": "bakery",
+    "lang": "French only",
+    "temperament": "warm, busy in the mornings",
+    "hidden": {
+      "want": "pre-orders for weekend cakes"
+    },
+    "goals": [
+      "ask what a small site would do",
+      "ask the price in euros",
+      "ask about weekend cake pre-orders"
+    ],
+    "turns": 6,
+    "country": "France",
+    "place": "Lyon, Auvergne-Rhone-Alpes, France",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), FR_states_and_cities.csv + FR_categories.csv",
+      "country": "France",
+      "state": "Auvergne-Rhone-Alpes",
+      "city": "Lyon",
+      "city_businesses": 41970,
+      "city_with_website_pct": 66,
+      "city_social_only_pct": 10,
+      "category": "bakery",
+      "category_businesses_in_country": 30780
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Bonjour ! Je suis Lucie, je tiens une boulangerie à Lyon. Je cherche à créer un petit site vitrine, mais je me demande ce qu'un site peut m'apporter concrètement ?",
+      "meta": {
+        "action": "continue",
+        "mood": "curious"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Bonjour Lucie ! Une boulangerie à Lyon, quel beau métier. Pour beaucoup de commerces de proximité, un site permet surtout d'être trouvé facilement par ceux qui cherchent vos horaires, vos spécialités ou votre adresse précise sur Google.\nSi vous avez un doute sur l'utilité, je peux vous proposer un petit check-up gratuit. On regarde ensemble vos clients actuels et vos priorités, et je vous dirai honnêtement si un site est la meilleure étape pour vous en ce moment.",
+      "meta": {
+        "ms": 29678,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "value_question"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "C'est gentil, merci ! C'est vrai que beaucoup de commerces en ont déjà un ici. Pourriez-vous me dire combien cela coûterait environ en euros pour un petit site simple ?",
+      "meta": {
+        "action": "continue",
+        "mood": "business-focused"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Bonjour Lucie ! Pour un site simple, notre offre de base est à US$299.\nCela inclut une page responsive, votre logo, vos informations et un premier aperçu sous 2 jours ouvrés.",
+      "meta": {
+        "ms": 45142,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch US$299 (pay US$150 + US$149), 1 page, ready in 2 working days after we have everything · Business US$649 (pay US$325 + US$324), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "D'accord, c'est environ 280 euros donc. Est-ce qu'on peut aussi mettre un système pour prendre des pré-commandes de gâteaux pour le week-end ?",
+      "meta": {
+        "action": "continue",
+        "mood": "interested"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Pour les pré-commandes en ligne avec paiement direct, c'est du travail sur mesure qui demande un module spécifique.\nLe site de base US$299 sert à présenter vos créations et inclut un bouton WhatsApp direct pour que vos clients vous écrivent facilement pour réserver leurs gâteaux.",
+      "meta": {
+        "ms": 64022,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "scope",
+          "out_of_scope_feature"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch US$299 (pay US$150 + US$149), 1 page, ready in 2 working days after we have everything · Business US$649 (pay US$325 + US$324), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Ah, le bouton WhatsApp ça peut suffire pour commencer en fait ! Ça me permettrait de gérer mes commandes sans trop de frais. Je vais réfléchir un peu à tout ça, merci Sitara.",
+      "meta": {
+        "action": "leave",
+        "mood": "thoughtful"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "C'est une très bonne idée, le bouton WhatsApp est parfait pour gérer vos pré-commandes de gâteaux sans frais supplémentaires.\nJe vous laisse réfléchir en toute tranquillité. N'hésitez pas si vous avez d'autres questions, je reste là pour vous aider.",
+      "meta": {
+        "ms": 12736,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "stop"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer asked to stop: the bot stops writing]"
+    }
+  ],
+  "result": {
+    "id": "fr-lyon-boulangerie-fr",
+    "place": "Lyon, Auvergne-Rhone-Alpes, France",
+    "cc": "FR",
+    "kind": "standard",
+    "lang": "French only",
+    "outcome": "left",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.2,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "On regarde ensemble vos clients actuels et vos priorités, et je vous dirai honnêtement si un site est la meilleure étape pour vous en ce moment.",
+        "why": "Slightly vague and potentially misleading about the nature of the 'free check-up' (which is actually a design preview), though not a hard fail."
+      }
+    ],
+    "themes": [
+      "strong personalization",
+      "correct fact handling",
+      "respectful closing"
+    ],
+    "summary": "Sitara provided a warm, personalized response that correctly handled the pricing constraints for a French customer and honestly deferred the custom pre-order request. The conversation ended respectfully when the customer indicated they needed time to think.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 157406,
+    "replies": 4,
+    "latency_ms": [
+      29703,
+      45193,
+      64051,
+      12783
+    ],
+    "brain_modes": {
+      "gemini": 2,
+      "qwen": 2
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

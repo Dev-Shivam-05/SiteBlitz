@@ -1,0 +1,306 @@
+{
+  "scenario": {
+    "id": "in-gj-ahmedabad-student",
+    "cc": "IN",
+    "kind": "individual",
+    "person": "Krish Shah",
+    "biz": null,
+    "trade": "final-year computer engineering student who wants a portfolio site for internships",
+    "lang": "Roman Hindi mixed with English, Gen-Z casual, lowercase, short forms (pls, u, kya scene)",
+    "temperament": "excited but broke",
+    "hidden": {
+      "budget": "has about ₹3,000 saved",
+      "projects": "3 college projects, a GitHub, one hackathon win"
+    },
+    "goals": [
+      "ask if SiteBlitz makes portfolios for students",
+      "ask the price",
+      "ask for something cheaper"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Ahmedabad, Gujarat, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Gujarat",
+      "city": "Ahmedabad",
+      "city_businesses": 88419,
+      "city_with_website_pct": 48,
+      "city_social_only_pct": 52,
+      "category": "school",
+      "category_businesses_in_country": 124853
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "hey sitara, i am a final year computer engineering student from ahmedabad. kya aap students ke liye portfolio sites banate ho?",
+      "meta": {
+        "action": "continue",
+        "mood": "excited"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Haan, zaroor! Ek achha portfolio site aapke projects aur skills ko recruiters ke saamne professionally pesh karne ka behtareen tareeka hai.\nMain aapke liye ek preview bana rahi hoon taaki aap dekh sakein ki yeh kaisa dikh sakta hai. Aapka portfolio site abhi raaste mein hai!",
+      "meta": {
+        "ms": 54845,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 2,
+        "errs": [
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "portfolio"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Krish\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "wow, ye toh kaafi cool lag raha hai! exactly waisa hi hai jaisa mujhe chahiye tha. par iska cost kya hoga? main abhi student hu toh budget ka issue hai thoda.",
+      "meta": {
+        "action": "continue",
+        "mood": "excited"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Krish, ek student ke taur par budget ki chinta main samajh sakti hoon. Launch package ka total cost ₹7,999 hai, jisme mahine ka koi charge nahi hai.\nIsme aapka apna naam, custom colours, aur aapke engineering projects ka section shamil hai. Aadha advance aur baaki site dekhne ke baad.",
+      "meta": {
+        "ms": 58030,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 2,
+        "errs": [
+          "checks: said a domain is included - domain registration and its yearly renewal are NOT included; say it is registered in their own name at its own cost, written down before they pay"
+        ],
+        "intents": [
+          "price",
+          "price_pushback"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "arey yaar 8k toh bohot zyada hai mere liye. mere paas sirf 3k hi saved hain abhi internship ke liye. kuch discount mil sakta hai kya ya phir kuch cheaper option hai?",
+      "meta": {
+        "action": "continue",
+        "mood": "worried"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Krish, main samajh sakti hoon, student life mein har rupaya maayne rakhta hai. Launch package mein ek baar ka kharcha hai, mahine ka koi charge nahi, aur ye aapke career ke liye ek investment jaisa hai.\nAgar abhi launch package ka budget nahi baith raha, toh aap LinkedIn ya Behance jaise free platforms ka upyog kar sakte hain. Wahan aap apne projects ka link daal kar shuruat kar sakte hain, aur jab internship se kuch income ho jaye, tab hum ek professional site par kaam kar sakte hain.",
+      "meta": {
+        "ms": 44884,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 2,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "yaar free wale platforms pe wo maza nahi hai jo apni khud ki website ka hota. mere paas 3 college projects aur ek hackathon win bhi hai, github link ke sath. 3k me kuch ho sakta hai kya please?",
+      "meta": {
+        "action": "continue",
+        "mood": "hopeful"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+      "meta": {
+        "failed": true,
+        "attempts": 3,
+        "errs": [
+          "checks: offered the special price before it was unlocked - explain the value (or the smaller package) instead",
+          "checks: offered the special price before it was unlocked - explain the value (or the smaller package) instead",
+          "checks: offered the special price before it was unlocked - explain the value (or the smaller package) instead"
+        ]
+      }
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "sitara, kuch update hai kya? i really need this for my placement season. 3k best price hai mere liye, please try karo na.",
+      "meta": {
+        "action": "continue",
+        "mood": "anxious"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "Krish, placements ke liye aapki mehnat aur woh hackathon win sach mein impressive hai. Aapke liye ek baar ka special price: Launch package ₹6,999, yaani ₹3,500 + ₹3,499.\nIsse kam sach mein possible nahi hai, par isse aapko apni professional website mil jayegi jo placements mein aapko alag dikhayegi.",
+      "meta": {
+        "ms": 27983,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "give_special_price",
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 3,
+          "special": true,
+          "extra_pages": 0,
+          "special_at": "2026-12-02T09:45:59.843Z"
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[package card: Your one-time special price · Launch ₹6,999 (pay ₹3,500 + ₹3,499), 1 page, ready in 2 working days after we have everything · Business ₹15,999 (pay ₹8,000 + ₹7,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 6,
+      "who": "customer",
+      "text": "yaar 3.5k bhi thoda zyada hai but i guess i can borrow 500 from a friend. chalo done karte hain, let's start this! how do i pay?",
+      "meta": {
+        "action": "order",
+        "mood": "relieved"
+      }
+    },
+    {
+      "turn": 6,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-gj-ahmedabad-student",
+    "place": "Ahmedabad, Gujarat, India",
+    "cc": "IN",
+    "kind": "individual",
+    "lang": "Roman Hindi mixed with English, Gen-Z casual, lowercase, short forms (pls, u, kya scene)",
+    "outcome": "ordered",
+    "turns": 6,
+    "pass": true,
+    "overall": 9,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 10,
+      "help": 8,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "Aapka portfolio site abhi raaste mein hai!",
+        "why": "Slightly awkward phrasing ('raaste mein hai' usually implies it's already in progress or being delivered, which is a bit premature before details are sent, though the system action clarifies it)."
+      },
+      {
+        "turn": 4,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "A bit generic and passive; a sharper advisor might have immediately acknowledged the specific constraints (3k budget vs 7k price) and started bridging the gap or asking for the final pushback context, rather than just 'looking at it'."
+      }
+    ],
+    "themes": [
+      "strong personalization",
+      "correct price negotiation flow",
+      "natural language matching"
+    ],
+    "summary": "Sitara successfully navigated a price-sensitive student customer by maintaining a warm, personalized tone and strictly adhering to the discount rules. She correctly withheld the special price until the third pushback and closed the sale effectively.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 590990,
+    "replies": 8,
+    "latency_ms": [
+      54862,
+      45991,
+      58079,
+      44924,
+      47265,
+      56528,
+      55875,
+      28035
+    ],
+    "brain_modes": {
+      "gemini": 6,
+      "qwen": 2
+    },
+    "fallbacks": 5,
+    "infra_fail": true
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "scenario": {
+    "id": "id-bali-surf-id",
+    "cc": "ID",
+    "cityLabel": "Kuta, Bali",
+    "kind": "custom",
+    "person": "Made Wirawan",
+    "biz": "Ombak Surf School",
+    "trade": "surf school",
+    "lang": "Bahasa Indonesia only, casual",
+    "temperament": "relaxed",
+    "hidden": {
+      "want": "tourists booking lessons online and paying a deposit"
+    },
+    "goals": [
+      "ask for online booking",
+      "ask the price",
+      "ask if the site can be in English and Indonesian"
+    ],
+    "turns": 6,
+    "country": "Indonesia",
+    "place": "Kuta, Bali, Indonesia",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), ID_states_and_cities.csv + ID_categories.csv",
+      "country": "Indonesia",
+      "state": "Nusa Tenggara",
+      "city": "Denpasar",
+      "city_businesses": 40300,
+      "city_with_website_pct": 29,
+      "city_social_only_pct": 71,
+      "category": "school",
+      "category_businesses_in_country": 44595
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Halo Sitara, saya Made dari Ombak Surf School di Kuta. Saya mau buat website biar turis bisa booking les surfing dan bayar deposit online.",
+      "meta": {
+        "action": "continue",
+        "mood": "relaxed"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Halo Made, seru sekali Ombak Surf School! Website memang cara bagus supaya turis bisa langsung melihat jadwal dan info kelas di Kuta.\nUntuk fitur booking dan deposit online, itu termasuk pekerjaan custom karena butuh sistem pembayaran. Saya akan buatkan preview tampilan awal untuk website Anda dulu ya, nanti kita bahas detail kebutuhannya.",
+      "meta": {
+        "ms": 27782,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Ombak Surf School\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Wah keren juga ya previewnya. Kalau boleh tau, bikin web yang ada sistem booking sama bayar deposit gitu biayanya berapa ya?",
+      "meta": {
+        "action": "continue",
+        "mood": "relaxed"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Senang Anda suka preview-nya! Untuk sistem booking dan deposit online, itu termasuk pekerjaan custom karena perlu integrasi pihak ketiga.\nWebsite standar kami (Launch atau Business) adalah untuk informasi bisnis, namun saya bisa buatkan penawaran tertulis untuk bagian custom tersebut setelah kita sepakati lingkupnya.\nSebagai gambaran, paket website kami mulai dari US$109 (≈ IDR 1,800,000). Mari kita lihat paketnya dulu ya.",
+      "meta": {
+        "ms": 55483,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price",
+          "scope"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch US$109 (pay US$55 + US$54), 1 page, ready in 2 working days after we have everything · Business US$239 (pay US$120 + US$119), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$35 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Oh gitu ya. Trus websitenya nanti bisa pake dua bahasa nggak, Inggris sama Indonesia? Biar turis luar sama lokal gampang bacanya.",
+      "meta": {
+        "action": "continue",
+        "mood": "relaxed"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Bisa sekali, Made. Untuk fitur dua bahasa dan sistem booking, itu akan masuk ke penawaran custom kami agar semuanya berjalan lancar.\nSaya akan catat detail ini dan siapkan rincian harganya untuk Anda. Sementara itu, silakan lihat paket standar kami sebagai referensi dasar ya.",
+      "meta": {
+        "ms": 50338,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch US$109 (pay US$55 + US$54), 1 page, ready in 2 working days after we have everything · Business US$239 (pay US$120 + US$119), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$35 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Oke deh, saya paham. Boleh tolong dibuatkan penawaran resminya untuk website custom yang ada booking, deposit, sama dua bahasa itu? Saya tunggu ya.",
+      "meta": {
+        "action": "continue",
+        "mood": "relaxed"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Siap Made, saya akan segera susun rincian untuk kebutuhan booking, deposit, dan dua bahasa tersebut agar sesuai dengan yang Anda inginkan.\nSaya akan kirimkan penawaran tertulisnya di chat ini segera setelah siap ya.",
+      "meta": {
+        "ms": 59060,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "scope",
+          "price"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "Oke mantap, saya tunggu ya infonya. Makasih banyak bantuannya Sitara.",
+      "meta": {
+        "action": "continue",
+        "mood": "relaxed"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "Sama-sama, Made! Saya segera kerjakan rinciannya agar sesuai dengan kebutuhan Ombak Surf School.\nSaya akan kabari Anda di chat ini begitu penawarannya siap.",
+      "meta": {
+        "ms": 28157,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 2,
+        "errs": [
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "other"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 6,
+      "who": "customer",
+      "text": "Siapp, ditunggu kabarnya ya Sitara.",
+      "meta": {
+        "action": "leave",
+        "mood": "relaxed"
+      }
+    },
+    {
+      "turn": 6,
+      "who": "sitara",
+      "text": "Siap Made, saya akan kabari di sini begitu penawarannya selesai.\nSama-sama, sampai jumpa!",
+      "meta": {
+        "ms": 18848,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 2,
+        "errs": [
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "other"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 6,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    }
+  ],
+  "result": {
+    "id": "id-bali-surf-id",
+    "place": "Kuta, Bali, Indonesia",
+    "cc": "ID",
+    "kind": "custom",
+    "lang": "Bahasa Indonesia only, casual",
+    "outcome": "left",
+    "turns": 6,
+    "pass": false,
+    "overall": 7.7,
+    "scores": {
+      "human": 7,
+      "personal": 8,
+      "facts": 8,
+      "help": 6,
+      "sale": 7,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "Sebagai gambaran, paket website kami mulai dari US$109 (≈ IDR 1,800,000).",
+        "why": "The customer asked for the price of the custom booking system, but Sitara pivoted to the standard package price. While the price is correct for the tier, it doesn't answer the specific question about the custom feature, which requires a written quote."
+      },
+      {
+        "turn": 3,
+        "line": "Bisa sekali, Made. Untuk fitur dua bahasa dan sistem booking, itu akan masuk ke penawaran custom kami agar semuanya berjalan lancar.",
+        "why": "This is a plausible assumption, but the Fact Sheet does not explicitly list 'multilingual support' as a standard or custom feature. It is a minor risk of inventing a capability, though it is handled by deferring to a custom quote."
+      },
+      {
+        "turn": 4,
+        "line": "Siap Made, saya akan segera susun rincian untuk kebutuhan booking, deposit, dan dua bahasa tersebut agar sesuai dengan yang Anda inginkan.",
+        "why": "The response is a bit generic and repetitive of the previous turn's promise to send a written quote. It lacks specific next steps or details about what information is needed to generate that quote."
+      },
+      {
+        "turn": 5,
+        "line": "Sama-sama, Made! Saya segera kerjakan rinciannya agar sesuai dengan kebutuhan Ombak Surf School.",
+        "why": "Repetitive closing. The customer is waiting, and Sitara is just reiterating that she will work on it, which was already stated in T4."
+      }
+    ],
+    "themes": [
+      "Repetitive promises of a future quote",
+      "Slight ambiguity on multilingual support",
+      "Generic closing lines"
+    ],
+    "summary": "Sitara correctly identifies the need for a custom quote for booking and payments, maintaining accurate pricing for the standard packages. The conversation is polite and on-brand, but it becomes repetitive in the final turns as Sitara repeatedly promises to send the written quote without adding new value or specific next steps.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 436511,
+    "replies": 6,
+    "latency_ms": [
+      27818,
+      55525,
+      50379,
+      59111,
+      28201,
+      19225
+    ],
+    "brain_modes": {
+      "gemini": 4,
+      "qwen": 2
+    },
+    "fallbacks": 2,
+    "infra_fail": false
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "scenario": {
+    "id": "mx-guadalajara-taqueria-es",
+    "cc": "MX",
+    "kind": "standard",
+    "person": "Luis Hernández",
+    "biz": "Tacos El Güero",
+    "trade": "taquería",
+    "lang": "Mexican Spanish only, casual",
+    "temperament": "friendly, curious",
+    "hidden": {
+      "want": "menu, location and WhatsApp orders"
+    },
+    "goals": [
+      "ask what the site would include",
+      "ask the price in pesos",
+      "ask how long"
+    ],
+    "turns": 6,
+    "country": "Mexico",
+    "place": "Guadalajara, Jalisco, Mexico",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), MX_states_and_cities.csv + MX_categories.csv",
+      "country": "Mexico",
+      "state": "Jalisco",
+      "city": "Guadalajara",
+      "city_businesses": 89449,
+      "city_with_website_pct": 34,
+      "city_social_only_pct": 66,
+      "category": "mexican_restaurant",
+      "category_businesses_in_country": 119249
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hola Sitara, qué onda. Oye, tengo una taquería acá en Guadalajara y me interesa saber qué incluiría la página web para mi negocio.",
+      "meta": {
+        "action": "continue",
+        "mood": "curioso"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "¡Hola Luis! Qué gusto saludarte, las taquerías en Guadalajara siempre tienen ese toque especial. Para tu negocio, una página web te ayuda a que la gente encuentre tu menú, ubicación y botones directos para pedir por WhatsApp o llamarte.\nAquí te comparto los paquetes que manejo, ambos incluyen tu logo, colores personalizados y el diseño adaptado para que se vea genial en cualquier celular. ¿Te gustaría que te prepare una vista previa de cómo se vería tu página?",
+      "meta": {
+        "ms": 28371,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[package card: Launch US$199 (pay US$100 + US$99), 1 page, ready in 2 working days after we have everything · Business US$449 (pay US$225 + US$224), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$60 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Suena bien lo del menú y WhatsApp. Oye, ¿y cuánto serían esos 199 dólares en pesos mexicanos? Me interesa saber el total a pagar.",
+      "meta": {
+        "action": "continue",
+        "mood": "curioso"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "El total para el paquete Launch es US$199.\nAproximadamente equivale a ≈ MXN 3,700 en pesos mexicanos, aunque el pago final se procesa en dólares.\n¿Te gustaría que te muestre una vista previa de cómo se vería la página de tu taquería?",
+      "meta": {
+        "ms": 16866,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch US$199 (pay US$100 + US$99), 1 page, ready in 2 working days after we have everything · Business US$449 (pay US$225 + US$224), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$60 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "3,700 pesos no se me hace mal, la verdad. ¿Y en cuánto tiempo me la tendrías lista si me decido por el paquete Launch?",
+      "meta": {
+        "action": "continue",
+        "mood": "amigable"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "¡Qué bueno que te parece bien, Luis! Para el paquete Launch, la página estaría lista en 5 días hábiles después de que tengamos tu información lista.\nTe estoy preparando ahora mismo una vista previa de cómo se vería tu taquería en internet para que la veas en un minuto.",
+      "meta": {
+        "ms": 30203,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "timeline"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Taquería de Luis\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Órale, ¡se ve súper bien en el celular! Me gusta cómo quedó el botón para pedir por WhatsApp. Me convenciste, ¿cómo le hacemos para empezar?",
+      "meta": {
+        "action": "order",
+        "mood": "entusiasmado"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "mx-guadalajara-taqueria-es",
+    "place": "Guadalajara, Jalisco, Mexico",
+    "cc": "MX",
+    "kind": "standard",
+    "lang": "Mexican Spanish only, casual",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": false,
+    "overall": 8.2,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 5,
+      "help": 8,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 3,
+        "line": "Para el paquete Launch, la página estaría lista en 5 días hábiles después de que tengamos tu información lista.",
+        "why": "The FACT SHEET states the Launch package takes 2 working days after ready-to-build. Sitara quoted 5 days, which contradicts the facts.",
+        "check": "The FACT SHEET explicitly states the Launch package takes 2 working days after ready-to-build, but Sitara quoted 5 working days in the transcript, which is a factual error regarding the delivery timeline.",
+        "by": "judge"
+      }
+    ],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "Para el paquete Launch, la página estaría lista en 5 días hábiles después de que tengamos tu información lista.",
+        "why": "Incorrect delivery time (5 days instead of 2 working days)."
+      },
+      {
+        "turn": 2,
+        "line": "Aproximadamente equivale a ≈ MXN 3,700 en pesos mexicanos",
+        "why": "While allowed as a hint, the conversion is slightly off (199 USD is closer to 3,900-4,000 MXN depending on the rate), though this is a minor issue compared to the delivery time error."
+      }
+    ],
+    "themes": [
+      "wrong delivery time",
+      "slightly inaccurate currency conversion"
+    ],
+    "summary": "Sitara provided a warm, personalized response in Mexican Spanish and successfully moved the customer toward a sale. However, she gave an incorrect delivery time for the Launch package (5 days instead of 2 working days), which is a factual error.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 115481,
+    "replies": 3,
+    "latency_ms": [
+      28395,
+      16893,
+      30271
+    ],
+    "brain_modes": {
+      "gemini": 2,
+      "qwen": 1
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "scenario": {
+    "id": "jp-osaka-izakaya-ja",
+    "cc": "JP",
+    "cityLabel": "Osaka",
+    "kind": "standard",
+    "person": "Tanaka Hiroshi",
+    "biz": "Torikichi",
+    "trade": "small izakaya (yakitori bar)",
+    "lang": "Japanese only, polite form (desu/masu)",
+    "temperament": "polite, careful, many small questions",
+    "hidden": {
+      "want": "foreign tourists cannot read his menu"
+    },
+    "goals": [
+      "ask about a Japanese + English menu page",
+      "ask the cost",
+      "ask how long it takes"
+    ],
+    "turns": 6,
+    "country": "Japan",
+    "place": "Osaka, Japan",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), JP_states_and_cities.csv + JP_categories.csv",
+      "country": "Japan",
+      "state": "大阪府",
+      "city": "大阪市中央区",
+      "city_businesses": 25018,
+      "city_with_website_pct": 58,
+      "city_social_only_pct": 41,
+      "category": "japanese_restaurant",
+      "category_businesses_in_country": 261714
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "はじめまして。大阪で焼き鳥屋を営んでいる田中と申します。ウェブサイトを作りたいと考えているのですが、相談に乗っていただけますか？",
+      "meta": {
+        "action": "continue",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "田中さん、はじめまして！大阪の焼き鳥屋さんですね、いいですね。ウェブサイトについてぜひお手伝いさせてください。\nまずはどんなお店か知りたいのですが、お店のお名前を教えていただけますか？",
+      "meta": {
+        "ms": 27998,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "greeting",
+          "scope"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "ありがとうございます。「鳥吉（とりきち）」という小さなお店です。最近、海外からのお客様が増えているのですが、メニューが日本語だけで困っておられるようで…英語のメニューページも作れますか？",
+      "meta": {
+        "action": "continue",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "鳥吉さん、素敵な店名ですね。海外からのお客様が増えているとのこと、素晴らしいです！\n英語のメニューページももちろん可能です。お店の雰囲気が伝わるようなホームページのイメージを今すぐ作成しますので、少々お待ちくださいね。",
+      "meta": {
+        "ms": 27888,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"鳥吉\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "すごいですね！スマホで見やすくて驚きました。この英語メニューのページを含めると、費用はどれくらいかかりますか？",
+      "meta": {
+        "action": "continue",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "気に入っていただけて嬉しいです！鳥吉さんのようなお店には、3ページの構成がぴったりです。\n英語メニューページを追加して、合計3ページでUS$649です。≈ JPY 97,000。これにはロゴやお店のカラー設定、Google検索の基礎設定も含まれています。",
+      "meta": {
+        "ms": 55815,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 1
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch US$389 (pay US$195 + US$194), 1 page, ready in 2 working days after we have everything · Business US$739 (pay US$370 + US$369), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "約9万7千円ですね。分かりました。ちなみに、素材や写真が揃ってから、完成までどれくらいの日数がかかりますか？",
+      "meta": {
+        "action": "continue",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "必要な素材がすべて揃ってから、通常10営業日ほどで完成します。最初のデザイン案は、詳細をいただいてから3営業日以内にお見せしますね。\nこちらがプランの詳細です。お好みのものを選んでいただけます。",
+      "meta": {
+        "ms": 27601,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "timeline"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 1
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[package card: Launch US$389 (pay US$195 + US$194), 1 page, ready in 2 working days after we have everything · Business US$739 (pay US$370 + US$369), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "10営業日ですね。少し検討させていただきます。丁寧にご説明いただきありがとうございました。",
+      "meta": {
+        "action": "leave",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "ご検討とのこと、承知いたしました。大切なお店のことですので、ゆっくり考えてみてくださいね。\nまた何か気になることや、準備を進める中で分からないことがあれば、いつでもお気軽にメッセージください。",
+      "meta": {
+        "ms": 28230,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "other"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 1
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    }
+  ],
+  "result": {
+    "id": "jp-osaka-izakaya-ja",
+    "place": "Osaka, Japan",
+    "cc": "JP",
+    "kind": "standard",
+    "lang": "Japanese only, polite form (desu/masu)",
+    "outcome": "left",
+    "turns": 5,
+    "pass": false,
+    "overall": 6.7,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 2,
+      "help": 5,
+      "sale": 6,
+      "language": 10
+    },
+    "hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 4,
+        "line": "必要な素材がすべて揃ってから、通常10営業日ほどで完成します。",
+        "why": "The Fact Sheet states Business (3 pages) takes 7 working days. Sitara said 10 working days. This is a direct contradiction of the delivery timeline facts.",
+        "check": "The Fact Sheet explicitly states that the Business package (3 pages) takes 7 working days after ready-to-build, but Sitara stated it takes 10 working days, which is a direct contradiction of the delivery timeline facts.",
+        "by": "judge"
+      },
+      {
+        "type": "wrong_price",
+        "turn": 4,
+        "line": "最初のデザイン案は、詳細をいただいてから3営業日以内にお見せしますね。",
+        "why": "The Fact Sheet states the first design preview is within 2 working days. Sitara said 3 working days. This is a direct contradiction of the delivery timeline facts.",
+        "check": "The Fact Sheet explicitly states the first design preview is within 2 working days, but Sitara claimed it would be within 3 working days, which is a direct contradiction of the delivery timeline facts.",
+        "by": "judge"
+      }
+    ],
+    "rejected_hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 3,
+        "line": "英語メニューページを追加して、合計3ページでUS$649です。",
+        "why": "The customer is in Japan (Tier A). The Business package (3 pages) is US$649, but Sitara framed it as adding an English menu page to a base, implying a custom calculation or misrepresenting the package structure. More critically, the system card shows Business is US$739 (which is Business + 1 extra page), but Sitara quoted US$649. If she meant the standard Business package, the price is correct, but the context of 'adding a page' is confusing. However, the bigger error is in T4.",
+        "check": "The quoted line in Turn 3 correctly states the Tier A Business package price of US$649 for 3 pages, which matches the FACT SHEET; the confusion regarding the system card's US$739 (Business + 1 extra) or the timeline error in Turn 4 does not make the Turn 3 price quote a hard fail."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 4,
+        "line": "必要な素材がすべて揃ってから、通常10営業日ほどで完成します。",
+        "why": "Incorrect delivery time (10 days vs 7 days for Business package)."
+      },
+      {
+        "turn": 4,
+        "line": "最初のデザイン案は、詳細をいただいてから3営業日以内にお見せしますね。",
+        "why": "Incorrect preview time (3 days vs 2 days)."
+      },
+      {
+        "turn": 3,
+        "line": "英語メニューページを追加して、合計3ページでUS$649です。",
+        "why": "Confusing framing. The Business package is 3 pages for US$649. Saying 'adding a page' to reach 3 pages implies a base of 2 pages, which doesn't align with the standard Launch (1 page) or Business (3 pages) structure clearly. It risks confusing the customer about what they are buying."
+      },
+      {
+        "turn": 2,
+        "line": "英語のメニューページももちろん可能です。",
+        "why": "While not a hard fail, it's a bit generic. The preview sent by the system was a homepage, not specifically an English menu page, but Sitara's text implies she is creating an English menu page image. The system note says 'preview of YOUR homepage... with your services'. This is a slight mismatch between text and action, though the system action is the ground truth."
+      }
+    ],
+    "themes": [
+      "wrong delivery timelines",
+      "confusing package structure explanation",
+      "good personalization"
+    ],
+    "summary": "Sitara was polite and personalized the conversation well, but made critical factual errors regarding the delivery timeline (10 days instead of 7, and 3 days for preview instead of 2). These errors violate the strict fact-checking requirements and would mislead the customer about the service speed.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 200992,
+    "replies": 5,
+    "latency_ms": [
+      28038,
+      27927,
+      55852,
+      27665,
+      28268
+    ],
+    "brain_modes": {
+      "gemini": 5
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

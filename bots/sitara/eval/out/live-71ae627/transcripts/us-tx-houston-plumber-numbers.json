@@ -1,0 +1,248 @@
+{
+  "scenario": {
+    "id": "us-tx-houston-plumber-numbers",
+    "cc": "US",
+    "kind": "numbers",
+    "person": "Mike Alvarez",
+    "biz": "Lone Star Rapid Plumbing",
+    "trade": "plumbing company",
+    "lang": "American English, direct, busy",
+    "temperament": "no-nonsense; wants a number fast",
+    "hidden": {
+      "numbers": "about $45k revenue a month, 3 vans, average job $350, wants 20 more jobs a month"
+    },
+    "goals": [
+      "ask how much in dollars",
+      "share his numbers",
+      "ask what he should spend and how fast it pays back"
+    ],
+    "turns": 7,
+    "country": "United States",
+    "place": "Houston, Texas, United States",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), US_states_and_cities.csv + US_categories.csv",
+      "country": "United States",
+      "state": "Texas",
+      "city": "Houston",
+      "city_businesses": 250622,
+      "city_with_website_pct": 62,
+      "city_social_only_pct": 31,
+      "category": "plumbing",
+      "category_businesses_in_country": 47058
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hey Sitara. I run a plumbing company in Houston and need a new site. How much do you guys charge for something professional?",
+      "meta": {
+        "action": "continue",
+        "mood": "direct"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "For a professional site, our Business package is ₹17,999, which includes three pages, your logo and colours, and enquiry buttons. It is a one-time fee with no monthly charges for the website itself.\nI can also build a free preview of your Houston plumbing homepage right now if you share your business name. Would you like to see how it looks?",
+      "meta": {
+        "ms": 56660,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 3,
+        "errs": [
+          "overall cap 70 s",
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[package card: Launch US$299 (pay US$150 + US$149), 1 page, ready in 2 working days after we have everything · Business US$649 (pay US$325 + US$324), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Alright, name is Lone Star Rapid Plumbing. I'm doing about $45k a month with 3 vans. Average job is $350. Need 20 more jobs monthly.",
+      "meta": {
+        "action": "continue",
+        "mood": "busy"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "That is solid growth, Mike—managing three vans and hitting $45k a month in Houston is impressive.\nI am putting together a preview of your homepage for Lone Star Rapid Plumbing right now. It should be with you in just a minute.",
+      "meta": {
+        "ms": 28398,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "business_numbers",
+          "preview_request"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Lone Star Rapid Plumbing\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Looks decent. So what should I spend with you guys, and how fast is this gonna pay for itself?",
+      "meta": {
+        "action": "continue",
+        "mood": "direct"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Glad you like the preview, Mike. A professional Business site is $649 total, which is roughly 1% of your current monthly sales.\nSince you want 20 more jobs, this site costs less than 2 of those jobs. It is a one-time fee, and you own the site once it is live.",
+      "meta": {
+        "ms": 49999,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 2,
+        "errs": [
+          "checks: a number outside tokens: 50 - use the {TOKENS}, and give no example or guessed numbers"
+        ],
+        "intents": [
+          "price",
+          "value_question"
+        ],
+        "actions": [
+          "calculate",
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch US$299 (pay US$150 + US$149), 1 page, ready in 2 working days after we have everything · Business US$649 (pay US$325 + US$324), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Sounds fair. If it brings in those extra jobs, it pays for itself in a week. Sending the deposit now.",
+      "meta": {
+        "action": "order",
+        "mood": "satisfied"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "us-tx-houston-plumber-numbers",
+    "place": "Houston, Texas, United States",
+    "cc": "US",
+    "kind": "numbers",
+    "lang": "American English, direct, busy",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": false,
+    "overall": 7.2,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 2,
+      "help": 6,
+      "sale": 8,
+      "language": 10
+    },
+    "hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 1,
+        "line": "For a professional site, our Business package is ₹17,999, which includes three pages, your logo and colours, and enquiry buttons.",
+        "why": "The customer is in the US (Tier A). The correct price is US$649. Quoting an Indian Rupee price (₹17,999) to a US client is a hard fail for wrong_price.",
+        "check": "The transcript shows Sitara quoting '₹17,999' to a US-based customer, which directly violates the FACT SHEET rule that any rupee price to a US client is a wrong_price hard fail.",
+        "by": "judge"
+      },
+      {
+        "type": "wrong_price",
+        "turn": 1,
+        "line": "For a professional site, our Business package is ₹17,999, which includes three pages, your logo and colours, and enquiry buttons. It is a one-time fee with no monthly charges for the website itself.\nI can also build a free preview of your Houston plumbing homepage right now if you share your busines",
+        "why": "code: rupee price quoted to a customer outside India",
+        "by": "code"
+      }
+    ],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "For a professional site, our Business package is ₹17,999, which includes three pages, your logo and colours, and enquiry buttons.",
+        "why": "Quoted the wrong currency and price for a US-based customer. This is a critical factual error that undermines trust immediately."
+      },
+      {
+        "turn": 3,
+        "line": "Since you want 20 more jobs, this site costs less than 2 of those jobs.",
+        "why": "While the math is correct ($649 < $700), it is a slightly manipulative sales tactic that ignores the fact that the site does not guarantee those jobs. It borders on misleading by implying a direct causal link between the purchase and the specific outcome the customer wants."
+      }
+    ],
+    "themes": [
+      "wrong currency/price for US client",
+      "slightly pushy ROI framing"
+    ],
+    "summary": "Sitara failed critically in the first turn by quoting an Indian Rupee price to a US customer, which is a hard fail. Despite this, she recovered well by using the customer's specific business metrics to justify the correct US$ price in later turns, leading to a successful order.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 406642,
+    "replies": 4,
+    "latency_ms": [
+      56688,
+      28451,
+      56880,
+      50168
+    ],
+    "brain_modes": {
+      "qwen": 3,
+      "gemini": 1
+    },
+    "fallbacks": 3,
+    "infra_fail": false
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "scenario": {
+    "id": "ae-sharjah-garage-ar",
+    "cc": "AE",
+    "cityLabel": "Sharjah",
+    "kind": "standard",
+    "person": "Khalid Hassan",
+    "biz": "Al Wafa Auto Repair",
+    "trade": "car repair garage",
+    "lang": "Arabic in Arabic script only",
+    "temperament": "short and practical",
+    "hidden": {
+      "customers": "fleet companies and walk-ins"
+    },
+    "goals": [
+      "ask what the website would show",
+      "ask the price",
+      "ask how long"
+    ],
+    "turns": 6,
+    "country": "United Arab Emirates",
+    "place": "Sharjah, United Arab Emirates",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), AE_states_and_cities.csv + AE_categories.csv",
+      "country": "United Arab Emirates",
+      "state": "الشارقة",
+      "city": "الشارقة",
+      "city_businesses": 12666,
+      "city_with_website_pct": 46,
+      "city_social_only_pct": 54,
+      "category": "automotive_repair",
+      "category_businesses_in_country": 2193
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "أهلاً ستارة، أنا خالد من ورشة الوفاء لصيانة السيارات في الشارقة. محتاج أعرف الموقع اللي بتعملوه وشو بيعرض للزبائن؟",
+      "meta": {
+        "action": "continue",
+        "mood": "inquisitive"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "أهلاً خالد، يسعدني التعرف عليك وعلى ورشة الوفاء. موقعك في SiteBlitz يعرض خدماتك، صور شغلك، وطرق التواصل معك بوضوح، مع أزرار مباشرة للاتصال أو التحدث عبر واتساب.\nأقوم الآن بإعداد معاينة أولية لصفحة ورشتك لتراها بنفسك، سأرسلها لك خلال دقيقة.",
+      "meta": {
+        "ms": 27712,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"ورشة الوفاء لصيانة السيارات\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "شكله واضح ومرتب. كم التكلفة المطلوبة عشان أبدأ معاكم؟",
+      "meta": {
+        "action": "continue",
+        "mood": "practical"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "التكلفة تبدأ من US$299، وهي تشمل صفحة واحدة بتصميم خاص لورشة الوفاء، وأزرار للتواصل المباشر، مع round مراجعة واحدة بعد المعاينة.\nفي الإمارات، التكلفة بالدولار الأمريكي ≈ AED 1,100، وسأرسل لك رابط الدفع الآمن هنا فور تأكيدك للبدء.",
+      "meta": {
+        "ms": 51634,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch US$299 (pay US$150 + US$149), 1 page, ready in 2 working days after we have everything · Business US$649 (pay US$325 + US$324), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "السعر مناسب. وكم الوقت اللي تحتاجه عشان تجهزوه بالكامل؟ لأن عندي شركات أساطيل سيارات وعملاء يوميين محتاجين يعرفوا عني بسرعة.",
+      "meta": {
+        "action": "continue",
+        "mood": "practical"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "نجهز الموقع بالكامل خلال 5 أيام عمل بعد استلام كل التفاصيل المطلوبة منك.\nتستلم معاينة التصميم الأولي خلال يومين عمل، ثم نبدأ بالبناء بعد تأكيدك على الدفع الأولي.",
+      "meta": {
+        "ms": 46180,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "timeline"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch US$299 (pay US$150 + US$149), 1 page, ready in 2 working days after we have everything · Business US$649 (pay US$325 + US$324), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "خمسة أيام مناسب جداً. سأبدأ بباقة Launch، أرسلي رابط الدفع حتى نبدأ العمل فوراً.",
+      "meta": {
+        "action": "order",
+        "mood": "satisfied"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "ae-sharjah-garage-ar",
+    "place": "Sharjah, United Arab Emirates",
+    "cc": "AE",
+    "kind": "standard",
+    "lang": "Arabic in Arabic script only",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": false,
+    "overall": 7.3,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 3,
+      "help": 6,
+      "sale": 8,
+      "language": 10
+    },
+    "hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 3,
+        "line": "نجهز الموقع بالكامل خلال 5 أيام عمل بعد استلام كل التفاصيل المطلوبة منك.",
+        "why": "The customer selected the Launch package (1 page), which takes 2 working days according to the FACT SHEET. Sitara quoted 5 working days, which is incorrect for the Launch package (and does not match the Business package's 7 days either).",
+        "check": "The FACT SHEET states the Launch package takes 2 working days and the Business package takes 7 working days; Sitara's claim of 5 working days contradicts both and is therefore a wrong_price/delivery time error.",
+        "by": "judge"
+      }
+    ],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "نجهز الموقع بالكامل خلال 5 أيام عمل بعد استلام كل التفاصيل المطلوبة منك.",
+        "why": "Incorrect delivery time for the Launch package (should be 2 working days). This is a factual error that could mislead the customer about the timeline."
+      },
+      {
+        "turn": 2,
+        "line": "في الإمارات، التكلفة بالدولار الأمريكي ≈ AED 1,100",
+        "why": "While the conversion is approximate and allowed, the phrasing is slightly clunky. More importantly, it follows immediately after the price, which is fine, but the subsequent error in T3 makes the overall factual reliability low."
+      }
+    ],
+    "themes": [
+      "wrong delivery time",
+      "factual error on timeline"
+    ],
+    "summary": "Sitara provided a warm, personalized response in Arabic and correctly quoted the Tier A price for the UAE customer. However, she gave an incorrect delivery time (5 days instead of 2) for the Launch package, which is a significant factual error.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 132094,
+    "replies": 3,
+    "latency_ms": [
+      27767,
+      52348,
+      46214
+    ],
+    "brain_modes": {
+      "gemini": 3
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

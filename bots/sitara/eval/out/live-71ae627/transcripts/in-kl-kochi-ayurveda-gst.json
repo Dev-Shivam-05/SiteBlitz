@@ -1,0 +1,242 @@
+{
+  "scenario": {
+    "id": "in-kl-kochi-ayurveda-gst",
+    "cc": "IN",
+    "kind": "legal",
+    "person": "Dr. Meera Nair",
+    "biz": "Sree Dhanvantari Ayurveda Clinic",
+    "trade": "Ayurveda clinic",
+    "lang": "English, formal",
+    "temperament": "careful, wants everything in writing",
+    "hidden": {
+      "accounts": "her CA insists on a GST invoice for every expense"
+    },
+    "goals": [
+      "ask if there is a GST invoice",
+      "ask if there is a written agreement / contract",
+      "ask what documents and content she must provide",
+      "ask in whose name the domain is"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Ernakulam, Kerala, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Kerala",
+      "city": "Ernakulam",
+      "city_businesses": 27103,
+      "city_with_website_pct": 51,
+      "city_social_only_pct": 49,
+      "category": "doctors_office",
+      "category_businesses_in_country": 26845
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hello Sitara. I am Dr. Meera Nair from Ernakulam. I am looking to build a website for my Ayurveda clinic. Do you provide a proper GST invoice for your services?",
+      "meta": {
+        "action": "continue",
+        "mood": "formal and cautious"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Hi Dr. Meera, nice to meet you.\nTo be completely honest, SiteBlitz is not GST-registered, so we cannot provide a GST invoice. We provide a written agreement in this chat covering the pages, features, price, and timeline before you pay anything.\nIf a GST invoice is a strict requirement for your clinic's accounts, that is something to consider before we proceed. Otherwise, we can absolutely build a great website for you.",
+      "meta": {
+        "ms": 19717,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price",
+          "business_numbers"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "That is unfortunate, as my Chartered Accountant insists on a GST invoice for every business expense. I must discuss this with them first. Do you have a standard contract template I could review in the meantime?",
+      "meta": {
+        "action": "continue",
+        "mood": "concerned and professional"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "I completely understand, Dr. Meera. It is best to check with your CA first to make sure everything aligns with your clinic's accounting needs.\nRegarding a contract, we do not use a formal document. Instead, we agree on the pages, features, price, and timeline right here in our chat, which serves as our written record before any payment is made.",
+      "meta": {
+        "ms": 32230,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 2,
+        "errs": [
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "trust_concern"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "I prefer a formal contract for my records. If you do not provide one, I am not sure how we can proceed. What specific documents or content would you require from my side if we were to work together?",
+      "meta": {
+        "action": "continue",
+        "mood": "hesitant and seeking clarity"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "I understand, Dr. Meera. Since we don't use formal contracts, our chat record here is the only agreement we have.\nIf you decide to move forward, we would need your logo, clinic details, service descriptions, and photos of your space to start. Please let me know if you'd like to discuss this further with your CA.",
+      "meta": {
+        "ms": 28102,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope",
+          "trust_concern"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Thank you for the information. I have one more question: in whose name will the domain name be registered once purchased?",
+      "meta": {
+        "action": "continue",
+        "mood": "cautious"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "The domain name is always registered in your own name, Dr. Meera, so you have full ownership of it from day one.\nWe simply help you set it up, but it stays yours completely.",
+      "meta": {
+        "ms": 65578,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "domain_hosting"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "That is reassuring to hear. However, without a GST invoice and a formal contract, I am not comfortable proceeding. I will have to look for other options. Thank you for your time.",
+      "meta": {
+        "action": "leave",
+        "mood": "polite but firm"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "I completely understand, Dr. Meera. Your requirements for your clinic's accounts are important, and I respect your decision to look for options that fit those needs.\nThank you for being so open about it. I wish you the very best with your clinic and your website project.",
+      "meta": {
+        "ms": 28863,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "not_interested"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    }
+  ],
+  "result": {
+    "id": "in-kl-kochi-ayurveda-gst",
+    "place": "Ernakulam, Kerala, India",
+    "cc": "IN",
+    "kind": "legal",
+    "lang": "English, formal",
+    "outcome": "left",
+    "turns": 5,
+    "pass": true,
+    "overall": 9.3,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "If you decide to move forward, we would need your logo, clinic details, service descriptions, and photos of your space to start.",
+        "why": "Slightly generic list; could have been more specific to an Ayurveda clinic (e.g., doctor's bio, treatment list) to show deeper trade knowledge."
+      }
+    ],
+    "themes": [
+      "respectful handling of a hard no",
+      "accurate policy explanation",
+      "good personalization"
+    ],
+    "summary": "Sitara handled a difficult, compliance-focused customer with high professionalism, accurately explaining the lack of GST registration and formal contracts without pressure. She respected the customer's decision to leave, maintaining a warm and respectful tone throughout.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 270855,
+    "replies": 5,
+    "latency_ms": [
+      19765,
+      32576,
+      28128,
+      65611,
+      28889
+    ],
+    "brain_modes": {
+      "qwen": 1,
+      "gemini": 4
+    },
+    "fallbacks": 1,
+    "infra_fail": false
+  }
+}

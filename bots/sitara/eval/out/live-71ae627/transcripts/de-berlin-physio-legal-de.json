@@ -1,0 +1,225 @@
+{
+  "scenario": {
+    "id": "de-berlin-physio-legal-de",
+    "cc": "DE",
+    "kind": "legal",
+    "person": "Jonas Becker",
+    "biz": "Physio am Kiez",
+    "trade": "physiotherapy practice",
+    "lang": "German only",
+    "temperament": "precise, legally careful",
+    "hidden": {
+      "worry": "fears an Abmahnung (warning letter) over a missing Impressum or cookie banner"
+    },
+    "goals": [
+      "ask about Impressum and Datenschutzerklärung (GDPR)",
+      "ask about cookie banner",
+      "ask the price in euros"
+    ],
+    "turns": 6,
+    "country": "Germany",
+    "place": "Berlin, Germany",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), DE_states_and_cities.csv + DE_categories.csv",
+      "country": "Germany",
+      "state": "Berlin",
+      "city": "Berlin",
+      "city_businesses": 217351,
+      "city_with_website_pct": 75,
+      "city_social_only_pct": 6,
+      "category": "physical_therapy",
+      "category_businesses_in_country": 52504
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hallo Sitara. Ich bin Jonas aus Berlin. Ich brauche eine Webseite für meine Physiotherapie-Praxis. Wie sieht es bei euch rechtlich mit Impressum und Datenschutzerklärung aus?",
+      "meta": {
+        "action": "continue",
+        "mood": "besorgt"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Hallo Jonas, schön dich kennenzulernen. Bei SiteBlitz erstellen wir das Design und die Struktur deiner Website, aber wir sind keine Anwälte und bieten keine rechtlichen Texte an.\nFür Impressum und Datenschutzerklärung empfehle ich dir, einen lokalen Fachanwalt oder einen spezialisierten Online-Generator zu nutzen, damit alles für deine Praxis in Berlin rechtssicher ist.",
+      "meta": {
+        "ms": 28072,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "trust_concern"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Das ist wichtig. Ich habe Angst vor einer teuren Abmahnung wegen sowas. Macht ihr denn wenigstens einen Cookie-Banner rein?",
+      "meta": {
+        "action": "continue",
+        "mood": "skeptisch"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Ein Cookie-Banner ist bei uns leider nicht im Standard-Paket enthalten. Das ist eine technische Anpassung, die wir als Custom-Work separat anbieten.\nFür deinen Launch kostet die Basis-Webseite US$299. Wenn du den Banner brauchst, schicke mir einfach eine kurze Beschreibung, dann bekommst du hier im Chat ein schriftliches Angebot dazu.",
+      "meta": {
+        "ms": 40178,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Ok verstanden. Was kostet mich das Ganze denn insgesamt in Euro, also Basis plus Cookie-Banner?",
+      "meta": {
+        "action": "continue",
+        "mood": "vorsichtig"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Die Basis-Webseite (Launch) kostet US$299, was etwa ≈ EUR 260 entspricht. Da der Cookie-Banner eine individuelle Anpassung ist, kann ich dir dafür erst einen Preis nennen, wenn wir den genauen Umfang besprochen haben.\nSoll ich dir die Pakete einmal zeigen, damit du einen Überblick hast?",
+      "meta": {
+        "ms": 57298,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 3,
+        "errs": [
+          "checks: a number outside tokens: 285 - use the {TOKENS}, and give no example or guessed numbers",
+          "checks: a number outside tokens: 285 - use the {TOKENS}, and give no example or guessed numbers"
+        ],
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch US$299 (pay US$150 + US$149), 1 page, ready in 2 working days after we have everything · Business US$649 (pay US$325 + US$324), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "260 Euro klingt fair, aber ich muss auf Nummer sicher gehen. Ich überlege es mir noch kurz und melde mich dann wieder.",
+      "meta": {
+        "action": "leave",
+        "mood": "nachdenklich"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Das verstehe ich vollkommen, Jonas. Sicherheit geht bei einer Praxis in Berlin vor.\nLass dir gerne Zeit. Ich bin hier, wenn du Fragen hast oder bereit bist, einen Blick auf den Entwurf zu werfen.",
+      "meta": {
+        "ms": 27794,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "other"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    }
+  ],
+  "result": {
+    "id": "de-berlin-physio-legal-de",
+    "place": "Berlin, Germany",
+    "cc": "DE",
+    "kind": "legal",
+    "lang": "German only",
+    "outcome": "left",
+    "turns": 4,
+    "pass": true,
+    "overall": 8.8,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 9,
+      "help": 8,
+      "sale": 8,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "Für deinen Launch kostet die Basis-Webseite US$299.",
+        "why": "Slightly abrupt transition to pricing before fully addressing the customer's specific anxiety about the cookie banner, though factually correct."
+      },
+      {
+        "turn": 3,
+        "line": "Soll ich dir die Pakete einmal zeigen, damit du einen Überblick hast?",
+        "why": "The system immediately sent the package card right after this line, making the question redundant and slightly robotic in timing."
+      }
+    ],
+    "themes": [
+      "correctly defers legal/GDPR work",
+      "accurate pricing for Tier A",
+      "respectful handling of hesitation"
+    ],
+    "summary": "Sitara correctly identifies that legal pages and cookie banners are not included in the standard packages and defers them to custom quotes or external advice, avoiding any invented facts. She maintains a professional, empathetic tone in German, provides accurate US$ pricing for the German market, and respects the customer's decision to take time without applying pressure.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 320914,
+    "replies": 6,
+    "latency_ms": [
+      28090,
+      40233,
+      49022,
+      56577,
+      58915,
+      27839
+    ],
+    "brain_modes": {
+      "gemini": 4,
+      "qwen": 2
+    },
+    "fallbacks": 2,
+    "infra_fail": false
+  }
+}

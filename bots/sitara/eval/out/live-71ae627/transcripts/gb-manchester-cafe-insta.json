@@ -1,0 +1,220 @@
+{
+  "scenario": {
+    "id": "gb-manchester-cafe-insta",
+    "cc": "GB",
+    "kind": "instagram_enough",
+    "person": "Olivia Brooks",
+    "biz": "The Copper Kettle Cafe",
+    "trade": "independent cafe",
+    "lang": "British English, polite, dry humour",
+    "temperament": "sceptical: 'Instagram does the job for us'",
+    "hidden": {
+      "followers": "4,100 Instagram followers",
+      "issue": "people keep DMing to ask opening hours and if they do vegan"
+    },
+    "goals": [
+      "say Instagram is enough",
+      "ask what a website would really change",
+      "ask the cost in pounds"
+    ],
+    "turns": 6,
+    "country": "United Kingdom",
+    "place": "Manchester, England, United Kingdom",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), GB_states_and_cities.csv + GB_categories.csv",
+      "country": "United Kingdom",
+      "state": "England",
+      "city": "Manchester",
+      "city_businesses": 38552,
+      "city_with_website_pct": 78,
+      "city_social_only_pct": 20,
+      "category": "cafe",
+      "category_businesses_in_country": 35988
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hello. I'm Olivia from The Copper Kettle in Manchester. To be honest, I'm not sure why I'd need a website when my Instagram does the job.",
+      "meta": {
+        "action": "continue",
+        "mood": "sceptical"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Arre, Instagram is great for showing off your daily bakes and coffee, Olivia! Many cafes find that while Instagram brings the buzz, a website acts like a permanent digital home where customers can easily find your full menu, location, and opening hours without scrolling through posts.\nI've put together a quick preview of how The Copper Kettle could look online to show you what I mean. What do you think of it?",
+      "meta": {
+        "ms": 27940,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "value_question"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"The Copper Kettle\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "It looks tidy enough, I suppose. But my 4,100 followers seem happy enough with the grid. Why would a website actually change anything for me?",
+      "meta": {
+        "action": "continue",
+        "mood": "sceptical"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Instagram is great for the daily buzz, but it disappears into the feed quickly.\nA website gives you a permanent home where your menu, hours, and location are always easy to find without scrolling.",
+      "meta": {
+        "ms": 48081,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "value_question"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "I suppose that's fair. My main headache is people constantly DMing to ask for opening hours or if we have vegan options. Would this stop that? Also, what would this cost in pounds?",
+      "meta": {
+        "action": "continue",
+        "mood": "sceptical"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Having your menu and hours clearly on a website definitely cuts down on those repetitive DMs, Olivia. It lets customers find their answers instantly so you can focus on the cafe.\nFor pricing, our Launch package is US$299 (about ≈ GBP 220) total, and Business is US$649 (about ≈ GBP 490) total. This is a one-time fee for the build, with no monthly charges from us.",
+      "meta": {
+        "ms": 47414,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price",
+          "value_question"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch US$299 (pay US$150 + US$149), 1 page, ready in 2 working days after we have everything · Business US$649 (pay US$325 + US$324), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$90 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Two hundred and twenty quid for a one-off isn't half bad, actually. If it stops my inbox from exploding every time someone wants to know if we've got vegan scones, it might be worth the hassle. Let's go with the Launch package then.",
+      "meta": {
+        "action": "order",
+        "mood": "convinced"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "gb-manchester-cafe-insta",
+    "place": "Manchester, England, United Kingdom",
+    "cc": "GB",
+    "kind": "instagram_enough",
+    "lang": "British English, polite, dry humour",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.2,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "Arre, Instagram is great for showing off your daily bakes and coffee, Olivia!",
+        "why": "The use of 'Arre' is a South Asian interjection that feels slightly out of place for a British customer in Manchester, creating a minor cultural dissonance, though it does add a touch of personality."
+      },
+      {
+        "turn": 2,
+        "line": "Instagram is great for the daily buzz, but it disappears into the feed quickly.",
+        "why": "This is a near-repetition of the sentiment expressed in Turn 1 ('Instagram is great for showing off...'), which slightly reduces the 'human' score due to repetitive phrasing."
+      }
+    ],
+    "themes": [
+      "slight cultural mismatch in idiom",
+      "repetitive opening sentiment"
+    ],
+    "summary": "Sitara successfully navigates a skeptical British customer by using a free preview to demonstrate value and answering specific pain points (DMs for hours/vegan options) with relevant facts. The pricing is accurate for the region, and the tone is generally warm and professional, despite a minor cultural slip in the first message.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 137142,
+    "replies": 3,
+    "latency_ms": [
+      28000,
+      48179,
+      47460
+    ],
+    "brain_modes": {
+      "gemini": 1,
+      "qwen": 2
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}
