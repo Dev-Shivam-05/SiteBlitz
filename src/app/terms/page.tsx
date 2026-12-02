@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/site/LegalPage";
 import { SITE } from "@/lib/site";
+import { DEFECT_FIX_DAYS, REVISION_ROUNDS, launchPkg } from "@/lib/offer";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" updated="July 2026">
+    <LegalPage title="Terms of Service" updated="December 2026">
       <p>
         These terms apply to services provided by SiteBlitz and to your use of {SITE.url}. By
         engaging us or using the site, you agree to them.
@@ -18,7 +19,7 @@ export default function TermsPage() {
       <h2>Scope of work</h2>
       <p>
         Each project is defined by a written brief (WhatsApp or email counts). Deliverables,
-        timeline and price are confirmed before work begins. Delivery timelines (e.g. 48 hours)
+        timeline and price are confirmed before work begins. Delivery timelines (e.g. {launchPkg.delivery.split(" after")[0]} for {launchPkg.name})
         start when we have your confirmed brief and required content.
       </p>
       <h2>Payment</h2>
@@ -34,12 +35,12 @@ export default function TermsPage() {
       </p>
       <h2>Revisions</h2>
       <p>
-        Each plan includes the stated revision rounds. Revisions cover refinements within the
+        Each fixed package includes {REVISION_ROUNDS === 1 ? "one consolidated revision round" : `${REVISION_ROUNDS} revision rounds`}. Revisions cover refinements within the
         agreed scope; new pages or features are quoted separately.
       </p>
       <h2>Warranties & liability</h2>
       <p>
-        We fix defects in our work free of charge within 30 days of launch. We cannot guarantee
+        We fix defects in our work free of charge within {DEFECT_FIX_DAYS} days of launch. We cannot guarantee
         specific search rankings or revenue outcomes — no honest provider can. Our total liability
         is limited to the fees paid for the project.
       </p>

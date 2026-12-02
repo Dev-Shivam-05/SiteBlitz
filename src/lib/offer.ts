@@ -212,6 +212,28 @@ export const INTL_COUNTRY_TIER: Readonly<Record<string, IntlTierId>> = {
 export const intlTierFor = (iso2: string): IntlTier =>
   INTL_TIERS[INTL_COUNTRY_TIER[String(iso2 || "").trim().toUpperCase()] ?? INTL_DEFAULT_TIER];
 
+/* ---------- Terms the website and Sitara both state (docs/FACTS-SYNC.md) ----------
+   One value each, read by src/app/refunds, src/app/terms, the FAQ and bots/sitara/brain.mjs; tests/facts-sync.test.ts
+   fails if either side types its own copy again. */
+
+/** Cancel before the build starts: the advance comes back in full within this many working days (refund policy). */
+export const REFUND_WORKING_DAYS = 7;
+
+/** Defects in our own work are fixed free of charge for this many days after launch (terms + refund policy). */
+export const DEFECT_FIX_DAYS = 30;
+
+/** Revision rounds included in every fixed package (the "one consolidated revision round" in PACKAGES.includes). */
+export const REVISION_ROUNDS = 1;
+
+/** What SiteBlitz also builds as Custom work, priced by a written quote (owner 2026-12-02, first stated by Sitara). */
+export const CUSTOM_BUILDS = [
+  "mobile apps (Android and iOS)",
+  "WhatsApp and Telegram bots",
+  "business automation (orders, bookings, reminders, CRM, reports)",
+  "e-commerce and online shops",
+  "custom software and web apps",
+] as const;
+
 /** When the delivery clock starts (the "ready-to-build" definition). */
 export const READY_TO_BUILD = [
   "The pages and features are confirmed in writing",

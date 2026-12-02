@@ -1,4 +1,4 @@
-import { EXCLUSIONS, FROM_PRICE, READY_TO_BUILD, businessPkg, inr, launchPkg } from "./offer";
+import { CUSTOM_BUILDS, EXCLUSIONS, FROM_PRICE, READY_TO_BUILD, businessPkg, inr, launchPkg } from "./offer";
 import { FIRST_CLIENT } from "./clientWork";
 
 export const SITE = {
@@ -157,7 +157,7 @@ export const FAQ_GROUPS: readonly { id: string; title: string; items: readonly Q
       },
       {
         q: "Do you build online stores or booking systems?",
-        a: "Yes, as a custom project. E-commerce, larger catalogues, bookings, more pages and integrations are scoped in writing and priced by quote before any work begins.",
+        a: `Yes, as a custom project. E-commerce, larger catalogues, bookings, more pages and integrations are scoped in writing and priced by quote before any work begins. The same goes for ${CUSTOM_BUILDS.filter((c) => !/^e-commerce/.test(c)).join(", ")}.`,
       },
     ],
   },
