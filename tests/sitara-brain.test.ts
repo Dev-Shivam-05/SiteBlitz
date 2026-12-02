@@ -239,3 +239,53 @@ describe("brain checks", () => {
     expect(brain.fillTokens("Rs. {X} only", { X: "₹7,999" })).toBe("₹7,999 only");
   });
 });
+
+describe("international pricing in the brain (offer.ts INTL_TIERS via pricing.mjs)", () => {
+  const base = { intents: ["price"], actions: [], asks_for: null, spoken: "" };
+  const ctxFor = (code: string) => {
+    const tokens = brain.personTokens({}, code);
+    return { userText: "How much is it?", userScript: "latin", card: {}, india: code === "IN", tokens, sitaraSaid: "",
+      historyText: Object.values(tokens).join(" "), specialAllowed: false, code, currency: code === "IN" ? "INR" : "USD" };
+  };
+
+  it("keeps India exactly as before", () => {
+    const t = brain.personTokens({}, "IN");
+    expect([t.LAUNCH_PRICE, t.LAUNCH_SPLIT, t.BUSINESS_PRICE, t.SPECIAL_LAUNCH_PRICE, t.EXTRA_PAGE_PRICE])
+      .toEqual(["₹7,999", "₹4,000 + ₹3,999", "₹17,999", "₹6,999", "₹2,500"]);
+    expect(brain.codeOf({ country: "India", city: "Surat" })).toBe("IN");
+    expect(brain.codeOf({})).toBe("IN");
+    expect(brain.specialNumbers("IN")).toEqual([6999, 15999, 3499]);
+  });
+
+  it.each([["AE", "A", "United Arab Emirates", "US$299", /^about AED/], ["MY", "B", "Malaysia", "US$199", /^about MYR/], ["NG", "C", "Nigeria", "US$109", /^about NGN/]])(
+    "%s pays tier %s in US dollars with a local hint", (code, tier, country, launch, hint) => {
+      expect(brain.codeOf({ country })).toBe(code);
+      const t = brain.personTokens({}, code);
+      expect(t.LAUNCH_PRICE).toBe(launch);
+      expect(t.LAUNCH_LOCAL).toMatch(hint);
+      const terms = brain.termsFor("launch", { special: true, extra_pages: 1 }, code);
+      expect(terms).toMatchObject({ currency: "USD", tier });
+      expect(terms.advance + terms.balance).toBe(terms.total);
+    });
+
+  it("a foreign country the code cannot map pays the default USD tier, never rupees", () => {
+    expect(brain.codeOf({ country: "Peru" })).toBe("ZZ");
+    expect(brain.personTokens({}, "ZZ").LAUNCH_PRICE).toMatch(/^US\$/);
+  });
+
+  it("price tokens pass for a foreigner; rupees, a typed USD advance and an early special do not", () => {
+    const c = ctxFor("AE");
+    expect(brain.check({ ...base, bubbles: ["For Crumb & Co it is {LAUNCH_PRICE} ({LAUNCH_LOCAL}), one time, no monthly fee."] }, c)).toEqual([]);
+    expect(brain.check({ ...base, bubbles: ["It is ₹7,999 one time."] }, c).some((i: string) => i.includes("Indian price"))).toBe(true);
+    expect(brain.check({ ...base, bubbles: ["Advance US$149 now, the rest later."] }, c).some((i: string) => i.includes("typed an advance"))).toBe(true);
+    expect(brain.check({ ...base, bubbles: ["Special for you: US$259."] }, c).some((i: string) => i.includes("before it was unlocked"))).toBe(true);
+    expect(brain.check({ ...base, bubbles: ["Special for you: US$99."] }, ctxFor("NG")).some((i: string) => i.includes("before it was unlocked"))).toBe(true);
+  });
+
+  it("order facts keep the order's currency", () => {
+    const o = brain.orderFacts({ id: "SB-1003", state: "confirmed", package: "launch", stage: 0, history: [], terms: { total: 299, advance: 150, balance: 149, currency: "USD", tier: "A" } });
+    expect([o.tokens.ORDER_TOTAL, o.tokens.ORDER_ADVANCE, o.tokens.STILL_TO_PAY]).toEqual(["US$299", "US$150", "US$299"]);
+    expect(o.text).toMatch(/payment link/i);
+    expect(o.text).not.toMatch(/UPI ID/);
+  });
+});

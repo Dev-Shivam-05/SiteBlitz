@@ -143,7 +143,9 @@ export function currencyOf(card = {}) {
   const c = code ? countryCards()[code] : null;
   const fromCard = typeof c?.currency === "string" ? c.currency : c?.currency?.code || c?.price_band_local?.currency;
   if (fromCard && /^[A-Z]{3}$/.test(fromCard)) return fromCard;
-  return code ? CURRENCY[code] || "USD" : "INR";
+  // A named foreign country the table does not know works in US dollars, never rupees.
+  const foreign = card.country && !/^\s*(in|ind)\s*$|india|bharat|hindustan|भारत|ભારત|unknown|not (specified|given)/i.test(card.country) && !isIndianPlace(card.country);
+  return code ? CURRENCY[code] || "USD" : foreign ? "USD" : "INR";
 }
 
 /** True when the place names an Indian state or city (the model has stored "Gujarat" as a country). */

@@ -130,7 +130,8 @@ export function previewBezelHtml() {
 /** Order summary: what they are about to confirm. */
 export function orderHtml({ orderId, card, pkg, customerName, terms }) {
   const name = esc(card.business_name || customerName || "Your business");
-  const r = (n) => `₹${n.toLocaleString("en-IN")}`;
+  // Foreign orders are in US dollars (terms.currency, offer.ts INTL_TIERS, 2026-12-02).
+  const r = (n) => (terms?.currency === "USD" ? `US$${n.toLocaleString("en-US")}` : `₹${n.toLocaleString("en-IN")}`);
   // `terms` (brain.termsFor or a custom quote) carries the person's real price: special price, extra pages, quote.
   const t = terms?.total ? terms : pkg.priceInr ? { total: pkg.priceInr, advance: pkg.payments[0], balance: pkg.payments[1] } : null;
   const lines = t

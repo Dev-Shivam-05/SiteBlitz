@@ -8,7 +8,8 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PACKAGES } from "../../src/lib/offer.ts";
 import { openStore } from "./store.mjs";
-import { reply as brainReply, previewCopy, statusLine, fillTokens, dominantScript, TOKENS, transcribeGemini, geminiReady, speakGemini, termsFor, splitOf, EXTRA_PAGE_INR, isIndia } from "./brain.mjs";
+import { reply as brainReply, previewCopy, statusLine, fillTokens, dominantScript, TOKENS, transcribeGemini, geminiReady, speakGemini, termsFor, splitOf, codeOf, moneyOf } from "./brain.mjs";
+import { priceFor, usd } from "./pricing.mjs";
 import { previewPageHtml, previewStageHtml, previewBezelHtml, SCREEN, orderHtml, statusHtml, STAGES } from "./cards.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -355,13 +356,13 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   person = store.getPerson(chatId);
   const ready = card.business_name && card.business_type;
   const willPreview = ready && ((acts.has("make_preview") && !person.preview_sent) || acts.has("remake_preview"));
-  const india = isIndia(card.country);
   // Someone who already ordered gets their status button, never a second "order" button.
   const existing = store.latestOrder(chatId);
   const ordered = existing && ["confirmed", "quote", "done"].includes(existing.state);
   let markup = null;
   if (ordered) markup = existing.state === "confirmed" ? kb([[{ text: b("status", key), callback_data: "st" }]]) : null;
-  else if (out.wants_order) markup = india ? packageButtons(key, store.nego(chatId)) : null;
+  // Every country has a price now (USD tiers outside India, 2026-12-02), so everyone gets the package buttons.
+  else if (out.wants_order) markup = packageButtons(key, store.nego(chatId), codeOf(card));
   else if (!willPreview && ready && person.preview_sent) markup = kb([[{ text: b("order", key), callback_data: "ord" }]]);
 
   const textOut = out.bubbles.map(fillTokens);
@@ -373,21 +374,21 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
 
   if (isFirst) await alertAdmins(person, "🌟 New conversation", `<b>First message:</b> ${esc(text)}`);
   if (out.team_note) await alertAdmins(person, "📝 Sitara's note (FYI)", `${esc(out.team_note)}\n<b>They wrote:</b> ${esc(text)}`);
-  if (out.wants_order && !india) {
-    await alertAdmins(person, "🌍 Order interest outside India: price needed", `<b>They wrote:</b> ${esc(text)}\nSend <code>/say ${person.chat_id} &lt;price text&gt;</code> or reply here.`);
-  }
   if (willPreview) await sendPreview(chatId);
   else if (acts.has("show_packages") && !out.wants_order && !ordered) await showPackages(chatId);
 }
 
 const rs = (n) => `₹${n.toLocaleString("en-IN")}`;
-/** Package buttons with the prices THIS person pays (special price / extra pages included). */
-function packageButtons(key, nego = {}) {
-  const l = termsFor("launch", nego), bz = termsFor("business", nego);
+/** An amount in the currency of a price or an order (US$ for the international tiers). */
+const money = (n, currency) => moneyOf(n, currency);
+const usdOrder = (o) => o?.terms?.currency === "USD";
+/** Package buttons with the prices THIS person pays (special price / extra pages included), in their currency. */
+function packageButtons(key, nego = {}, code = "IN") {
+  const l = termsFor("launch", nego, code), bz = termsFor("business", nego, code);
   const plus = nego.extra_pages ? ` + ${nego.extra_pages}` : "";
   return kb([
-    [{ text: `Launch · ${rs(l.total)} · 1${plus} page`, callback_data: "pkg:launch" }],
-    [{ text: `⭐ Business · ${rs(bz.total)} · 3${plus} pages`, callback_data: "pkg:business" }],
+    [{ text: `Launch · ${money(l.total, l.currency)} · 1${plus} page`, callback_data: "pkg:launch" }],
+    [{ text: `⭐ Business · ${money(bz.total, bz.currency)} · 3${plus} pages`, callback_data: "pkg:business" }],
     [{ text: key === "en" ? "Custom · written quote" : "Custom · quote", callback_data: "pkg:custom" }],
   ]);
 }
@@ -449,32 +450,32 @@ async function sendPreview(chatId) {
 async function showPackages(chatId) {
   const person = store.getPerson(chatId);
   const key = keyOf(person);
-  const india = isIndia(person.card?.country);
-  if (!india) {
-    await converse(person, chatId, { text: "(tapped Packages)", event: "They tapped 'Packages'. They are outside India: no price yet; you will send their country's price here in writing." });
-    return;
-  }
+  // Prices THIS person pays, in their country's currency (rupees in India, the USD tier elsewhere): the one-time
+  // special price and extra pages show up here once they apply.
+  const code = codeOf(person.card || {});
+  const p = priceFor(code);
   const [l, bz] = PACKAGES;
-  // Prices THIS person pays: the one-time special price and extra pages show up here once they apply.
   const nego = store.nego(chatId);
-  const tl = termsFor("launch", nego), tb = termsFor("business", nego);
+  const tl = termsFor("launch", nego, code), tb = termsFor("business", nego, code);
+  const m = (n) => money(n, p.currency);
   const plus = nego.extra_pages ? ` + ${nego.extra_pages} extra` : "";
+  const hint = (s) => (s ? ` <i>(${esc(s)})</i>` : "");
   const text = [
     ...(nego.special ? ["<b>Your one-time special price</b> 🎁", ""] : []),
-    `<b>Launch</b> · ${rs(tl.total)}${tl.special ? ` <s>${rs(l.priceInr + (tl.total - tl.base))}</s>` : ""}`,
+    `<b>Launch</b> · ${m(tl.total)}${tl.special ? ` <s>${m(p.launch + (tl.total - tl.base))}</s>` : ""}${hint(p.localHint && !tl.special ? p.localHint.launch : "")}`,
     `${l.pages}${plus} · ready in ${TOKENS.LAUNCH_DAYS} working days after we have everything`,
-    `Pay ${rs(tl.advance)} + ${rs(tl.balance)} (advance + when ready)`,
+    `Pay ${m(tl.advance)} + ${m(tl.balance)} (advance + when ready)`,
     "",
-    `<b>⭐ Business</b> · ${rs(tb.total)}${tb.special ? ` <s>${rs(bz.priceInr + (tb.total - tb.base))}</s>` : ""}`,
+    `<b>⭐ Business</b> · ${m(tb.total)}${tb.special ? ` <s>${m(p.business + (tb.total - tb.base))}</s>` : ""}${hint(p.localHint && !tb.special ? p.localHint.business : "")}`,
     `${bz.pages}${plus} · ready in ${TOKENS.BUSINESS_DAYS} working days after we have everything`,
-    `Pay ${rs(tb.advance)} + ${rs(tb.balance)}`,
+    `Pay ${m(tb.advance)} + ${m(tb.balance)}`,
     "",
     `<b>Custom</b> · written quote (shop, bookings, integrations)`,
-    `Extra page on any package: ${rs(EXTRA_PAGE_INR)}`,
+    `Extra page on any package: ${m(p.extraPage)}`,
     "",
-    `<i>Advance refunded in full if you cancel before the build starts.</i>`,
+    p.currency === "USD" ? "<i>Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). Advance refunded in full if you cancel before the build starts.</i>" : `<i>Advance refunded in full if you cancel before the build starts.</i>`,
   ].join("\n");
-  await tg("sendMessage", { chat_id: chatId, parse_mode: "HTML", text, reply_markup: packageButtons(key, store.nego(chatId)) });
+  await tg("sendMessage", { chat_id: chatId, parse_mode: "HTML", text, reply_markup: packageButtons(key, store.nego(chatId), code) });
 }
 
 async function startOrder(chatId, pkgId, existingId) {
@@ -483,14 +484,16 @@ async function startOrder(chatId, pkgId, existingId) {
   const pkg = PACKAGES.find((p) => p.id === pkgId);
   let order = existingId ? store.order(existingId) : null;
   // The order carries the price this person was given (special price, extra pages); custom work waits for /quote.
-  const terms = termsFor(pkgId, store.nego(chatId)) || {};
+  // Custom work keeps the person's currency on the order too, so /quote and the payment follow it.
+  const code = codeOf(person.card || {});
+  const terms = termsFor(pkgId, store.nego(chatId), code) || { currency: priceFor(code).currency, tier: priceFor(code).tier };
   if (order && order.chat_id === chatId && order.state === "draft") order = store.updateOrder(order.id, { package: pkgId, terms });
   else { order = store.newOrder(chatId, pkgId); order = store.updateOrder(order.id, { terms }); }
   const stop = busy(chatId, "upload_photo");
   const png = await render(orderHtml({ orderId: order.id, card: person.card || {}, pkg, customerName: person.tg_user?.first_name, terms }));
   stop();
   const caption = terms.total
-    ? `${person.card?.business_name ? `<b>${esc(person.card.business_name)}</b> · ` : ""}${pkg.name}${terms.extra_pages ? ` + ${terms.extra_pages}` : ""} · ${rs(terms.total)}\n${key === "en" ? "One tap and it's booked." : "Bas ek tap, aur order book."}`
+    ? `${person.card?.business_name ? `<b>${esc(person.card.business_name)}</b> · ` : ""}${pkg.name}${terms.extra_pages ? ` + ${terms.extra_pages}` : ""} · ${money(terms.total, terms.currency)}\n${key === "en" ? "One tap and it's booked." : "Bas ek tap, aur order book."}`
     : (key === "en" ? "Custom work gets a written price first. Confirm and I'll send it right here." : "Custom kaam ka written price main pehle yahin bhejungi. Confirm karein?");
   const markup = kb([[{ text: b("confirm", key), callback_data: `cf:${order.id}` }], [{ text: b("other", key), callback_data: `pkc:${order.id}` }]]);
   if (png) await tgFile("sendPhoto", "photo", png, { chat_id: chatId, parse_mode: "HTML", caption, reply_markup: markup });
@@ -510,20 +513,29 @@ async function confirmOrder(chatId, orderId) {
   });
   store.setCard(chatId, { ...person.card, stage: "customer" });
   if (!custom) await sendStatus(chatId, order, true);
-  // "Here are the details" only when sendPayment really has a UPI ID to send right after.
+  // "Here are the details" only when sendPayment really has a UPI ID to send right after. Outside India (USD) there is
+  // no UPI: the founders send a payment link / PayPal invoice, Sitara says it comes here (or by email).
   const upi = !!process.env.SITARA_UPI_ID;
-  const thanks = key === "en"
+  const adv = money(order.terms?.advance || 0, order.terms?.currency);
+  const thanks = usdOrder(order) && !custom
+    ? (key === "en" ? `Booked 🎉 I'll send you a secure payment link for the advance (${adv}) right here, card or PayPal; if you prefer an email invoice, just tell me your email. I'll keep you posted at every step.`
+      : key === "gu" ? `બુક થઈ ગયું 🎉 એડવાન્સ (${adv}) માટે સુરક્ષિત પેમેન્ટ લિંક હું અહીં જ મોકલીશ (કાર્ડ કે PayPal); ઈમેલ પર ઇન્વૉઇસ જોઈએ તો ઈમેલ લખી દો.`
+        : `Book ho gaya 🎉 Advance (${adv}) ka secure payment link main yahin bhejungi, card ya PayPal se; email pe invoice chahiye to apna email likh dijiye. Har step pe update deti rahungi.`)
+    : key === "en"
     ? (custom ? "Done. I'll work out your written price and send it right here." : `Booked 🎉${upi ? " Here are the payment details for the advance." : ""} I'll keep you posted at every step.`)
     : key === "gu"
       ? (custom ? "થઈ ગયું. હું તમારો લેખિત ભાવ તૈયાર કરીને અહીં જ મોકલીશ." : `બુક થઈ ગયું 🎉${upi ? " એડવાન્સ માટે પેમેન્ટની વિગત આ રહી." : ""} દરેક સ્ટેપ પર હું અપડેટ આપીશ.`)
       : (custom ? "Ho gaya. Main aapka written price nikaal ke yahin bhejungi." : `Book ho gaya 🎉${upi ? " Advance ke payment ki details yeh rahi." : ""} Har step pe main aapko update deti rahungi.`);
   await tg("sendMessage", { chat_id: chatId, text: thanks });
   if (!custom) await sendPayment(chatId, order, "advance");
-  store.addMessage(chatId, "assistant", `[order ${order.id} confirmed: ${order.package}${order.terms?.total ? `, total ${rs(order.terms.total)}` : ""}]`);
+  store.addMessage(chatId, "assistant", `[order ${order.id} confirmed: ${order.package}${order.terms?.total ? `, total ${money(order.terms.total, order.terms.currency)}` : ""}]`);
   const c = person.card || {};
+  const m = (n) => money(n, order.terms?.currency);
   const extra = custom
-    ? `<b>Scope so far:</b> ${esc([c.wants, ...(c.facts || [])].filter(Boolean).join(" · "))}\n\nPrice it with: <code>/quote ${order.id} &lt;amount&gt; &lt;scope and timeline&gt;</code>\nSitara presents it, answers questions and takes the payment.`
-    : `Total ${rs(order.terms.total)} (advance ${rs(order.terms.advance)}${order.terms.special ? ", special price" : ""}${order.terms.extra_pages ? `, +${order.terms.extra_pages} pages` : ""}). Sitara sent the UPI details. When the money is in your bank, tap ➡️ Advance received.`;
+    ? `<b>Scope so far:</b> ${esc([c.wants, ...(c.facts || [])].filter(Boolean).join(" · "))}\n\nPrice it with: <code>/quote ${order.id} &lt;amount${usdOrder(order) ? " in US$" : ""}&gt; &lt;scope and timeline&gt;</code>\nSitara presents it, answers questions and takes the payment.`
+    : usdOrder(order)
+      ? `Total ${m(order.terms.total)} (advance ${m(order.terms.advance)}${order.terms.special ? ", special price" : ""}${order.terms.extra_pages ? `, +${order.terms.extra_pages} pages` : ""}; tier ${order.terms.tier || "?"}). No UPI outside India: see the payment-link alert. When the money has arrived, tap ➡️ Advance received.`
+      : `Total ${m(order.terms.total)} (advance ${m(order.terms.advance)}${order.terms.special ? ", special price" : ""}${order.terms.extra_pages ? `, +${order.terms.extra_pages} pages` : ""}). Sitara sent the UPI details. When the money is in your bank, tap ➡️ Advance received.`;
   await alertAdmins(store.getPerson(chatId), custom ? `🧾 Custom quote needed ${order.id}` : `✅ ORDER ${order.id} · ${order.package}`, extra, order);
 }
 
@@ -533,6 +545,7 @@ async function sendPayment(chatId, order, which) {
   const key = keyOf(person);
   const t = order.terms?.total ? order.terms : termsFor(order.package, {});
   const amount = which === "balance" ? t.balance : t.advance;
+  if (usdOrder(order)) return sendPaymentLink(chatId, order, which, amount);
   const upi = process.env.SITARA_UPI_ID, payee = process.env.SITARA_UPI_NAME || "SiteBlitz";
   if (!upi) {
     // No UPI ID configured yet: tell the founders once per order instead of sending a wrong or empty account.
@@ -550,6 +563,33 @@ async function sendPayment(chatId, order, which) {
   const sent = qr && existsSync(qr) ? await tgFile("sendPhoto", "photo", qr, { chat_id: chatId, parse_mode: "HTML", caption: lines.join("\n") }) : null;
   if (!sent) await tg("sendMessage", { chat_id: chatId, parse_mode: "HTML", text: lines.join("\n") });
   store.addMessage(chatId, "assistant", `[sent UPI payment details: ${which} ${rs(amount)} for ${order.id}, UPI ID ${upi}]`);
+}
+
+/**
+ * Outside India (USD orders): never UPI. With a link the founders stored (/paylink) for this payment, Sitara sends it
+ * with the exact amount; without one she says it comes here (or by email) and the founders get the "link needed" alert.
+ * The advance / balance is marked received only by the founders' ➡️ button.
+ */
+async function sendPaymentLink(chatId, order, which, amount) {
+  const person = store.getPerson(chatId);
+  const key = keyOf(person);
+  const amt = usd(amount);
+  const link = order.terms?.paylinks?.[which];
+  const what = which === "balance" ? "Balance" : "Advance";
+  if (link) {
+    const lines = key === "en"
+      ? [`💳 <b>${what}: ${amt}</b> · order ${order.id}`, "", esc(link), "", "Pay by card or PayPal through this link, then send the receipt or a screenshot here."]
+      : [`💳 <b>${what}: ${amt}</b> · order ${order.id}`, "", esc(link), "", "Is link se card ya PayPal se pay karke receipt ya screenshot yahin bhej dijiye."];
+    await tg("sendMessage", { chat_id: chatId, parse_mode: "HTML", text: lines.join("\n"), link_preview_options: { is_disabled: true } });
+    store.addMessage(chatId, "assistant", `[sent payment link: ${which} ${amt} for ${order.id}]`);
+    return;
+  }
+  await alertAdmins(person, `💳 PAYMENT LINK NEEDED ${order.id} · ${order.package} · ${usd(order.terms.total)} (tier ${order.terms.tier || "?"}, ${codeOf(person.card || {})})`,
+    `Create a PayPal invoice / card payment link for the ${which} <b>${amt}</b> (or bank details), then send:\n<code>/paylink ${order.id} &lt;https link or bank details&gt;</code>\nSitara sends it to the customer with the exact amount. Tap ➡️ only when the money has arrived.`, order);
+  if (which === "balance") {
+    await tg("sendMessage", { chat_id: chatId, text: key === "en" ? `The payment link for the balance (${amt}) comes here shortly 🙏` : `Balance (${amt}) ka payment link thodi der me yahin aa jayega 🙏` });
+  }
+  store.addMessage(chatId, "assistant", `[payment link for the ${which} ${amt} of ${order.id} requested from the founders; it will be sent here]`);
 }
 
 async function sendStatus(chatId, order, first = false) {
@@ -591,7 +631,7 @@ async function onMessage(msg) {
       return;
     }
   }
-  if (isAdmin && /^\/(orders|say|help_admin|quote|st)\b/.test(text)) return adminCommand(chatId, text);
+  if (isAdmin && /^\/(orders|say|help_admin|quote|st|paylink)\b/.test(text)) return adminCommand(chatId, text);
 
   if (msg.contact) {
     if (msg.contact.user_id === msg.from.id) store.setFlag(chatId, "phone", msg.contact.phone_number);
@@ -681,7 +721,7 @@ async function onMessage(msg) {
   if (kind === "photo" && due?.state === "confirmed" && (due.stage === 0 || due.stage === 5)) {
     const which = due.stage === 0 ? "advance" : "balance";
     for (const admin of ADMINS) if (admin !== chatId) await tg("forwardMessage", { chat_id: admin, from_chat_id: chatId, message_id: msg.message_id });
-    await alertAdmins(person, `💸 ${due.id}: photo while the ${which} is due (payment screenshot?)`, `Check your bank for ${rs(which === "advance" ? due.terms?.advance ?? 0 : due.terms?.balance ?? 0)}, then tap ➡️.`, due);
+    await alertAdmins(person, `💸 ${due.id}: photo while the ${which} is due (payment screenshot?)`, `Check ${usdOrder(due) ? "your PayPal / card account" : "your bank"} for ${money(which === "advance" ? due.terms?.advance ?? 0 : due.terms?.balance ?? 0, due.terms?.currency)}, then tap ➡️.`, due);
   }
   if (person.paused) {
     await alertAdmins(person, "💬 (you have this chat)", `<b>They wrote:</b> ${esc(body)}`);
@@ -727,19 +767,14 @@ async function onCallback(q) {
   if (cmd === "pk") return showPackages(chatId);
   if (cmd === "vo") return toggleVoice(chatId);
   if (cmd === "ord") {
-    const india = isIndia(person.card?.country);
-    if (!india) {
-      await alertAdmins(person, "🌍 Wants to order (outside India): send price in writing");
-      return converse(person, chatId, { text: "(tapped: order this website)", event: "They tapped 'Order this website'. They are outside India: you will send the price for their country here in writing as soon as it is ready (no time promise)." });
-    }
-    return tg("sendMessage", { chat_id: chatId, text: keyOf(person) === "en" ? "Which one feels right?" : "Kaunsa sahi lag raha hai?", reply_markup: packageButtons(keyOf(person), store.nego(chatId)) });
+    return tg("sendMessage", { chat_id: chatId, text: keyOf(person) === "en" ? "Which one feels right?" : "Kaunsa sahi lag raha hai?", reply_markup: packageButtons(keyOf(person), store.nego(chatId), codeOf(person.card || {})) });
   }
   if (cmd === "chg") {
     store.addMessage(chatId, "user", "(tapped: change something in the preview)");
     return converse(person, chatId, { text: "(tapped: change something in the preview)", event: "They tapped 'Change something' under their preview. Ask in one warm line what they would like different (name, colours, services, feel)." });
   }
   if (cmd === "pkg") return startOrder(chatId, arg);
-  if (cmd === "pkc") return tg("sendMessage", { chat_id: chatId, text: "👇", reply_markup: kb(packageButtons(keyOf(person), store.nego(chatId)).inline_keyboard.map((r) => r.map((x) => ({ ...x, callback_data: `pks:${x.callback_data.split(":")[1]}:${arg}` })))) });
+  if (cmd === "pkc") return tg("sendMessage", { chat_id: chatId, text: "👇", reply_markup: kb(packageButtons(keyOf(person), store.nego(chatId), codeOf(person.card || {})).inline_keyboard.map((r) => r.map((x) => ({ ...x, callback_data: `pks:${x.callback_data.split(":")[1]}:${arg}` })))) });
   if (cmd === "pks") { const [, pkgId, oid] = data.split(":"); return startOrder(chatId, pkgId, oid); }
   if (cmd === "cf") {
     await tg("editMessageReplyMarkup", { chat_id: chatId, message_id: q.message.message_id, reply_markup: kb([]) });
@@ -755,10 +790,10 @@ async function onCallback(q) {
     if (!o || o.chat_id !== chatId || o.state !== "quote" || !o.terms?.total) return;
     await tg("editMessageReplyMarkup", { chat_id: chatId, message_id: q.message.message_id, reply_markup: kb([]) });
     o = store.updateOrder(o.id, { state: "confirmed", stage: 0, history: [...o.history, { stage: 0, at: new Date().toISOString() }] });
-    store.addMessage(chatId, "assistant", `[custom quote ${o.id} accepted: ${rs(o.terms.total)}]`);
+    store.addMessage(chatId, "assistant", `[custom quote ${o.id} accepted: ${money(o.terms.total, o.terms.currency)}]`);
     await sendStatus(chatId, o, true);
     await sendPayment(chatId, o, "advance");
-    await alertAdmins(store.getPerson(chatId), `✅ QUOTE ACCEPTED ${o.id} · ${rs(o.terms.total)}`, "Sitara sent the UPI details. When the advance is in your bank, tap ➡️ Advance received.", o);
+    await alertAdmins(store.getPerson(chatId), `✅ QUOTE ACCEPTED ${o.id} · ${money(o.terms.total, o.terms.currency)}`, usdOrder(o) ? "USD order: see the payment-link alert. When the advance has arrived, tap ➡️ Advance received." : "Sitara sent the UPI details. When the advance is in your bank, tap ➡️ Advance received.", o);
   }
 }
 
@@ -793,11 +828,15 @@ async function adminCommand(chatId, text) {
     return;
   }
   // /quote SB-1002 35000 Online saree shop, 40 products, Razorpay, 15 working days
-  const qm = text.match(/^\/quote\s+(SB-\d+)\s+₹?([\d,]+)\s*([\s\S]*)$/i);
+  // A foreign (USD) custom order is quoted in US dollars: /quote SB-1004 900 ... (amount 100 to 60,000).
+  const qm = text.match(/^\/quote\s+(SB-\d+)\s+(?:₹|US\$|\$)?([\d,]+)\s*([\s\S]*)$/i);
   if (qm) {
     let o = store.order(qm[1].toUpperCase());
     const total = Number(qm[2].replace(/,/g, ""));
-    if (!o || !(total >= 1000 && total <= 5_000_000)) return tg("sendMessage", { chat_id: chatId, text: "Usage: /quote SB-1002 35000 <scope and timeline>  (order must exist, amount 1,000 to 50,00,000)" });
+    const isUsd = usdOrder(o);
+    const [lo, hi] = isUsd ? [100, 60_000] : [1000, 5_000_000];
+    if (!o || !(total >= lo && total <= hi)) return tg("sendMessage", { chat_id: chatId, text: `Usage: /quote SB-1002 35000 <scope and timeline>  (order must exist; rupees 1,000 to 50,00,000, or US$ 100 to 60,000 for a foreign order)` });
+    const rs = (n) => money(n, o.terms?.currency);
     // Only a custom order that is waiting for its price (live test 2026-12-01 re-priced a confirmed Launch order).
     if (o.state !== "quote") return tg("sendMessage", { chat_id: chatId, text: `${o.id} is ${o.state} (${o.package}), not a custom order waiting for a quote. Nothing changed.` });
     const [advance, balance] = splitOf(total);
@@ -812,6 +851,22 @@ async function adminCommand(chatId, text) {
       await tg("sendMessage", { chat_id: o.chat_id, text: keyOf(person) === "en" ? `${o.id} · ${rs(total)}` : `${o.id} · ${rs(total)} · accept karne ke liye 👇`, reply_markup: kb([[{ text: keyOf(person) === "en" ? "✅ Accept quote" : "✅ Quote accept karo", callback_data: `qa:${o.id}` }]]) });
     });
     return tg("sendMessage", { chat_id: chatId, text: `✓ ${o.id} quoted ${rs(total)} (${rs(advance)} + ${rs(balance)}). Sitara is presenting it.` });
+  }
+  // /paylink SB-1003 https://www.paypal.com/invoice/p/#XXXX   (or plain bank details) -> sent to a USD customer with the
+  // exact amount due: the advance until "Advance received", then the balance.
+  const pl = text.match(/^\/paylink\s+(SB-\d+)\s+([\s\S]+)$/i);
+  if (pl) {
+    let o = store.order(pl[1].toUpperCase());
+    const what = pl[2].trim().slice(0, 500);
+    if (!o || !usdOrder(o) || !["confirmed", "quote"].includes(o.state)) return tg("sendMessage", { chat_id: chatId, text: "Usage: /paylink SB-1003 <https link or bank details>  (a confirmed foreign order in US$)" });
+    // Only an https link or plain text; never something that looks like card data.
+    if (/^[a-z]+:/i.test(what) && !/^https:\/\//i.test(what)) return tg("sendMessage", { chat_id: chatId, text: "Only https:// links (or plain bank details)." });
+    if (/\b(?:\d[ -]?){13,19}\b/.test(what.replace(/https:\/\/\S+/g, "")) && /cvv|cvc|expiry|exp\b/i.test(what)) return tg("sendMessage", { chat_id: chatId, text: "That looks like card data. Send a payment link instead." });
+    const which = o.stage >= 1 ? "balance" : "advance";
+    o = store.updateOrder(o.id, { terms: { ...o.terms, paylinks: { ...(o.terms?.paylinks || {}), [which]: what } } });
+    const t = o.terms;
+    enqueue(o.chat_id, () => sendPaymentLink(o.chat_id, o, which, which === "balance" ? t.balance : t.advance));
+    return tg("sendMessage", { chat_id: chatId, text: `✓ ${o.id}: ${which} link (${usd(which === "balance" ? t.balance : t.advance)}) is going to the customer. Tap ➡️ only when the money has arrived.` });
   }
   // /st SB-1001 Design ready, sharing the preview link tomorrow  -> Sitara tells the customer and answers follow-ups.
   const sm = text.match(/^\/st\s+(SB-\d+)\s+([\s\S]+)$/i);
@@ -834,7 +889,7 @@ async function adminCommand(chatId, text) {
     store.addMessage(Number(m[1]), "assistant", `[team] ${m[2]}`);
     return tg("sendMessage", { chat_id: chatId, text: "✓ sent" });
   }
-  return tg("sendMessage", { chat_id: chatId, text: "Admin (Sitara handles the customer; you only feed facts):\n/st SB-1001 <update> → Sitara tells the customer\n/quote SB-1002 <amount> <scope, timeline> → Sitara presents a custom price\n/orders · /say <chat_id> <text>\nButtons on alerts move order stages (➡️ Advance received after the money is in your bank) and take over / resume." });
+  return tg("sendMessage", { chat_id: chatId, text: "Admin (Sitara handles the customer; you only feed facts):\n/st SB-1001 <update> → Sitara tells the customer\n/quote SB-1002 <amount> <scope, timeline> → Sitara presents a custom price (US$ for a foreign order)\n/paylink SB-1003 <https link or bank details> → Sitara sends a foreign customer the payment link with the amount due\n/orders · /say <chat_id> <text>\nButtons on alerts move order stages (➡️ Advance received after the money is in your bank) and take over / resume." });
 }
 
 // ---------- one gentle follow-up (owner 2026-12-01: "convert even the ones who are not interested") ----------
