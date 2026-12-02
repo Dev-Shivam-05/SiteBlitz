@@ -923,7 +923,7 @@ export async function reply(p) {
   // Pricing country: rupees for India (or no country yet), the USD tier anywhere else (offer.ts INTL_TIERS).
   // No place on the card yet: a foreign country named in this message ("bakery in Dubai Marina") sets the prices before
   // the model call, so the first reply needs no second pass (live re-test 2026-12-02 hit the 70 s cap with it).
-  let code = !card.country && !card.city && !of ? (countryCode(null, String(p.userText || "").slice(0, 300)) || "IN") : codeOf(card);
+  let code = !card.country && !card.city && !orderFacts(p.order) ? (countryCode(null, String(p.userText || "").slice(0, 300)) || "IN") : codeOf(card);
   let price = priceFor(code);
   // The "about AED 1,100" hint is said once per chat.
   const localGiven = /(\babout |≈ ?)[A-Z]{3} [\d,]+/.test((p.history || []).filter((m) => m.role !== "user").map((m) => m.text).join(" "));
