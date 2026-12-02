@@ -22,6 +22,11 @@ export async function geminiJson(contents, { system, schema, models, temperature
   const errors = [];
   for (let pass = 0; Date.now() - t0 < deadlineMs; pass++) {
     let tried = 0;
+    // Every model/key pair recently failed (daily free quota gone): give up at once so the caller's fallback runs,
+    // instead of sleeping through the deadline on every call (that stalled the baseline at ~10 min a scenario).
+    if (pass === 0 && models.every((m) => ks.every((_, ki) => (coolUntil.get(`${m}#${ki}`) || 0) > Date.now()))) {
+      throw new Error("eval llm: every Gemini model/key is cooling down");
+    }
     for (const model of models) {
       for (let ki = 0; ki < ks.length; ki++) {
         const id = `${model}#${ki}`;
@@ -46,7 +51,7 @@ export async function geminiJson(contents, { system, schema, models, temperature
           }
           const code = j.error?.code || res.status;
           errors.push(`${model} ${code}`);
-          coolUntil.set(id, Date.now() + 60_000);
+          coolUntil.set(id, Date.now() + (code === 429 ? 300_000 : 60_000));
         } catch (e) {
           errors.push(`${model} ${e.name}`);
           coolUntil.set(id, Date.now() + 60_000);
