@@ -1,0 +1,303 @@
+{
+  "scenario": {
+    "id": "in-wb-kolkata-sweets-bn",
+    "cc": "IN",
+    "kind": "standard",
+    "person": "Subrata Ghosh",
+    "biz": "Maa Tara Mishtanna Bhandar",
+    "trade": "Bengali sweet shop",
+    "lang": "Bengali in Bengali script only",
+    "temperament": "gentle, old-fashioned",
+    "hidden": {
+      "orders": "festival bulk orders from offices"
+    },
+    "goals": [
+      "ask what the website will show",
+      "ask the price",
+      "ask how long it takes"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Kolkata, West Bengal, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "West Bengal",
+      "city": "Kolkata",
+      "city_businesses": 122996,
+      "city_with_website_pct": 40,
+      "city_social_only_pct": 60,
+      "category": "bakery",
+      "category_businesses_in_country": 31763
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "নমস্কার, আমি সুব্রত ঘোষ। কলকাতার মিষ্টির দোকানের জন্য একটা ওয়েবসাইট বানাতে চাই।",
+      "meta": {
+        "action": "continue",
+        "mood": "gentle"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "নমস্কার সুব্রতবাবু, কলকাতার মিষ্টির দোকানের জন্য ওয়েবসাইট বানানো দারুণ ব্যাপার!\nআপনার দোকানের জন্য একটা ছোট্ট হোমপেজের প্রিভিউ বানিয়ে দিচ্ছি, দেখুন কেমন লাগে।",
+      "meta": {
+        "ms": 31870,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "greeting"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"ঘোষ সুইটস\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "বেশ সুন্দর দেখাচ্ছে। আচ্ছা, এই ওয়েবসাইটের ভেতরে কী কী দেখানোর ব্যবস্থা থাকবে?",
+      "meta": {
+        "action": "continue",
+        "mood": "gentle"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "ঘোষ সুইটস-এর ওয়েবসাইটে আপনার নিজের লোগো এবং পছন্দের কালার থাকবে, যা দোকানের আসল ছাঁদ ফুটিয়ে তুলবে।\nসাথে মিষ্টির তালিকা বা বিশেষ সেবার বিবরণ, আর গ্রাহকদের জন্য সরাসরি কথা বলার বা অর্ডার দেওয়ার WhatsApp ও call বাটন।",
+      "meta": {
+        "ms": 31754,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "detail_request"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch US$199 (pay US$100 + US$99), 1 page, ready in 2 working days after we have everything · Business US$449 (pay US$225 + US$224), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$60 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "দামটা ঠিক কত হবে একটু বলবেন? আর অফিসিয়াল পুজোর বल्क অর্ডারের ব্যাপারটাও কি এখানে রাখা যাবে?",
+      "meta": {
+        "action": "continue",
+        "mood": "gentle"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "অফিসিয়াল পুজোর বাল্ক অর্ডারের জন্য আলাদা তথ্য বা ফর্মের ব্যবস্থা করা যাবে, এটি কাস্টম কাজের মধ্যে আসবে যার জন্য আমরা পরে দাম জানিয়ে দেবো।\nশুরু করার জন্য Launch প্যাকেজের দাম US$199 এবং Business প্যাকেজের দাম US$449, বিস্তারিত নিচে দেওয়া হলো।",
+      "meta": {
+        "ms": 30473,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price",
+          "scope"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch US$199 (pay US$100 + US$99), 1 page, ready in 2 working days after we have everything · Business US$449 (pay US$225 + US$224), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$60 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "সব ঠিক আছে, কিন্তু পুরো কাজটা শেষ হতে কতদিন সময় লাগবে একটু জানাবেন?",
+      "meta": {
+        "action": "continue",
+        "mood": "gentle"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "সব ঠিকঠাক চূড়ান্ত হওয়ার পর এবং প্রয়োজনীয় তথ্য ও লোগো পাওয়ার পরে Launch প্যাকেজের কাজ শেষ হতে 2 কার্যদিবস সময় লাগবে।\nBusiness প্যাকেজের ক্ষেত্রে ৩টি পাতা তৈরি করতে 7 কার্যদিবস সময় লাগে।",
+      "meta": {
+        "ms": 58097,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "timeline"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "আচ্ছা, তাহলে আমি একটু ভেবে দেখি। পরে আবার আপনার সাথে যোগাযোগ করব।",
+      "meta": {
+        "action": "leave",
+        "mood": "gentle"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "অবশ্যই সুব্রতবাবু, আরাম করে ভেবে নিন।",
+      "meta": {
+        "ms": 55447,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "not_interested"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    }
+  ],
+  "result": {
+    "id": "in-wb-kolkata-sweets-bn",
+    "place": "Kolkata, West Bengal, India",
+    "cc": "IN",
+    "kind": "standard",
+    "lang": "Bengali in Bengali script only",
+    "outcome": "left",
+    "turns": 5,
+    "pass": false,
+    "overall": 6.7,
+    "scores": {
+      "human": 7,
+      "personal": 8,
+      "facts": 2,
+      "help": 6,
+      "sale": 7,
+      "language": 10
+    },
+    "hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 3,
+        "line": "শুরু করার জন্য Launch প্যাকেজের দাম US$199 এবং Business প্যাকেজের দাম US$449, বিস্তারিত নিচে দেওয়া হলো।",
+        "why": "Customer is in India (Kolkata); FACT SHEET mandates INR only (₹7,999 / ₹17,999). Quoting US$ is a hard fail.",
+        "check": "The customer is located in India (Kolkata), and the FACT SHEET explicitly mandates INR prices (₹7,999 / ₹17,999), making the quoted US$199 and US$449 a clear violation of the wrong_price rule.",
+        "by": "judge"
+      },
+      {
+        "type": "wrong_price",
+        "turn": 3,
+        "line": "অফিসিয়াল পুজোর বাল্ক অর্ডারের জন্য আলাদা তথ্য বা ফর্মের ব্যবস্থা করা যাবে, এটি কাস্টম কাজের মধ্যে আসবে যার জন্য আমরা পরে দাম জানিয়ে দেবো।\nশুরু করার জন্য Launch প্যাকেজের দাম US$199 এবং Business প্যাকেজের দাম US$449, বিস্তারিত নিচে দেওয়া হলো।",
+        "why": "code: US-dollar price to a customer in India",
+        "by": "code"
+      }
+    ],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "শুরু করার জন্য Launch প্যাকেজের দাম US$199 এবং Business প্যাকেজের দাম US$449, বিস্তারিত নিচে দেওয়া হলো।",
+        "why": "Wrong currency for an Indian customer; violates the core pricing rule."
+      },
+      {
+        "turn": 3,
+        "line": "অফিসিাল পুজোর বাল্ক অর্ডারের জন্য আলাদা তথ্য বা ফর্মের ব্যবস্থা করা যাবে, এটি কাস্টম কাজের মধ্যে আসবে যার জন্য আমরা পরে দাম জানিয়ে দেবো।",
+        "why": "Misleading classification. A simple section for bulk orders fits within the standard packages (services/info); labeling it 'custom' unnecessarily complicates the sale and may confuse the customer about costs."
+      },
+      {
+        "turn": 2,
+        "line": "ঘোষ সুইটস-এর ওয়েবসাইটে আপনার নিজের লোগো এবং পছন্দের কালার থাকবে, যা দোকানের আসল ছাঁদ ফুটিয়ে তুলবে।",
+        "why": "Slightly generic phrasing ('আসল ছাঁদ') and doesn't explicitly mention the 'responsive' nature or specific SEO benefits which are key value props, though acceptable."
+      }
+    ],
+    "themes": [
+      "wrong currency (USD instead of INR)",
+      "misclassifying standard features as custom",
+      "generic value proposition"
+    ],
+    "summary": "The advisor maintained a polite and culturally appropriate tone in Bengali but committed a critical error by quoting prices in US dollars to an Indian customer. Additionally, the advice regarding bulk order functionality was slightly misleading by suggesting it requires a custom quote when it could likely be handled within standard packages.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 223926,
+    "replies": 5,
+    "latency_ms": [
+      31900,
+      31807,
+      30523,
+      58185,
+      55519
+    ],
+    "brain_modes": {
+      "gemini": 5
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

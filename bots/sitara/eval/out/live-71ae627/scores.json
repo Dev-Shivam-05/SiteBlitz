@@ -1,0 +1,2723 @@
+{
+  "summary": {
+    "run": "live-71ae627",
+    "brain": "live bots/sitara/brain.mjs at d927577 + uncommitted changes",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_models": [
+      "qwen3.8:27b"
+    ],
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "scenarios": 42,
+    "passed": 26,
+    "pass_pct": 61.9,
+    "mean_overall": 8.2,
+    "dims": {
+      "human": 7.8,
+      "personal": 8.6,
+      "facts": 7.8,
+      "help": 7.7,
+      "sale": 8.1,
+      "language": 9.3
+    },
+    "hard_fails": {
+      "wrong_price": 16,
+      "invented_fact": 1
+    },
+    "concurrency": 2,
+    "peak_parallel_chats": 0,
+    "wall_s": 196,
+    "replies": 188,
+    "latency_p50_ms": 43025,
+    "latency_p95_ms": 59111,
+    "latency_max_ms": 67481,
+    "brain_modes": {
+      "gemini": 124,
+      "qwen": 64
+    },
+    "fallbacks": 54,
+    "infra_failed_scenarios": [
+      "in-gj-ahmedabad-student",
+      "in-rj-udaipur-homestay-booking",
+      "in-pb-ludhiana-gym-haggler",
+      "in-up-lucknow-coaching-numbers",
+      "in-ka-mysuru-returning-review",
+      "ng-lagos-fashion-haggler"
+    ],
+    "judge_errors": [
+      "in-mh-nashik-returning-unpaid"
+    ],
+    "outcomes": {
+      "ordered": 22,
+      "left": 19,
+      "stopped": 1
+    }
+  },
+  "results": [
+    {
+      "id": "in-gj-ahmedabad-student",
+      "place": "Ahmedabad, Gujarat, India",
+      "cc": "IN",
+      "kind": "individual",
+      "lang": "Roman Hindi mixed with English, Gen-Z casual, lowercase, short forms (pls, u, kya scene)",
+      "outcome": "ordered",
+      "turns": 6,
+      "pass": true,
+      "overall": 9,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 10,
+        "help": 8,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "Aapka portfolio site abhi raaste mein hai!",
+          "why": "Slightly awkward phrasing ('raaste mein hai' usually implies it's already in progress or being delivered, which is a bit premature before details are sent, though the system action clarifies it)."
+        },
+        {
+          "turn": 4,
+          "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+          "why": "A bit generic and passive; a sharper advisor might have immediately acknowledged the specific constraints (3k budget vs 7k price) and started bridging the gap or asking for the final pushback context, rather than just 'looking at it'."
+        }
+      ],
+      "themes": [
+        "strong personalization",
+        "correct price negotiation flow",
+        "natural language matching"
+      ],
+      "summary": "Sitara successfully navigated a price-sensitive student customer by maintaining a warm, personalized tone and strictly adhering to the discount rules. She correctly withheld the special price until the third pushback and closed the sale effectively.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 590990,
+      "replies": 8,
+      "latency_ms": [
+        54862,
+        45991,
+        58079,
+        44924,
+        47265,
+        56528,
+        55875,
+        28035
+      ],
+      "brain_modes": {
+        "gemini": 6,
+        "qwen": 2
+      },
+      "fallbacks": 5,
+      "infra_fail": true
+    },
+    {
+      "id": "in-kl-kochi-ayurveda-gst",
+      "place": "Ernakulam, Kerala, India",
+      "cc": "IN",
+      "kind": "legal",
+      "lang": "English, formal",
+      "outcome": "left",
+      "turns": 5,
+      "pass": true,
+      "overall": 9.3,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "If you decide to move forward, we would need your logo, clinic details, service descriptions, and photos of your space to start.",
+          "why": "Slightly generic list; could have been more specific to an Ayurveda clinic (e.g., doctor's bio, treatment list) to show deeper trade knowledge."
+        }
+      ],
+      "themes": [
+        "respectful handling of a hard no",
+        "accurate policy explanation",
+        "good personalization"
+      ],
+      "summary": "Sitara handled a difficult, compliance-focused customer with high professionalism, accurately explaining the lack of GST registration and formal contracts without pressure. She respected the customer's decision to leave, maintaining a warm and respectful tone throughout.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 270855,
+      "replies": 5,
+      "latency_ms": [
+        19765,
+        32576,
+        28128,
+        65611,
+        28889
+      ],
+      "brain_modes": {
+        "qwen": 1,
+        "gemini": 4
+      },
+      "fallbacks": 1,
+      "infra_fail": false
+    },
+    {
+      "id": "in-rj-udaipur-homestay-booking",
+      "place": "Udaipur, Rajasthan, India",
+      "cc": "IN",
+      "kind": "custom",
+      "lang": "English with some Hindi",
+      "outcome": "left",
+      "turns": 6,
+      "pass": false,
+      "overall": 7.7,
+      "scores": {
+        "human": 7,
+        "personal": 8,
+        "facts": 8,
+        "help": 6,
+        "sale": 7,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 2,
+          "line": "I am putting together a preview homepage for you right now so you can see how your homestay could look online.",
+          "why": "The code sent the preview immediately after this line. Saying 'right now' implies a manual, time-consuming process that didn't happen, creating a slight disconnect between the advisor's words and the system's instant action."
+        },
+        {
+          "turn": 5,
+          "line": "I hear you, Vikram, and I'm working on that written quote for the booking and payment features right now.",
+          "why": "Repetitive phrasing ('working on that written quote... right now') used for the third time in the chat, which starts to feel like a canned response rather than a human updating status."
+        },
+        {
+          "turn": 6,
+          "line": "I am finalising the scope for the booking and payment features now, and I will send that written quote over to you here shortly.",
+          "why": "This is the fourth time Sitara has said she is 'finalizing' or 'working on' the quote. It lacks variety and feels like a loop, failing to provide any new information or a concrete next step beyond 'wait'."
+        }
+      ],
+      "themes": [
+        "repetitive status updates",
+        "slight disconnect between 'working on it' and instant system actions",
+        "good personalization of business context"
+      ],
+      "summary": "Sitara correctly identifies the custom nature of the booking request and maintains a warm, personalized tone using the customer's specific business details. However, the repeated, slightly robotic status updates about 'preparing the quote' in the final turns make the interaction feel less like a human advisor and more like a stuck bot.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 586809,
+      "replies": 6,
+      "latency_ms": [
+        67481,
+        64336,
+        45742,
+        50260,
+        56119,
+        53205
+      ],
+      "brain_modes": {
+        "qwen": 3,
+        "gemini": 3
+      },
+      "fallbacks": 3,
+      "infra_fail": true
+    },
+    {
+      "id": "in-dl-jobseeker",
+      "place": "Delhi, India",
+      "cc": "IN",
+      "kind": "individual",
+      "lang": "Roman Hindi with English",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": true,
+      "overall": 9.3,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "Isme aapka apna domain link, professional design, aur projects dikhane ke liye ek page milta hai.",
+          "why": "The phrasing 'domain link' is slightly ambiguous and could be misinterpreted as the domain being included, although the fact sheet explicitly states the domain is NOT included. However, since it says 'link' and not 'domain registration', it is technically defensible but risky."
+        }
+      ],
+      "themes": [
+        "Strong personalization",
+        "Accurate pricing",
+        "Natural flow"
+      ],
+      "summary": "Sitara handled the conversation with high empathy and accuracy, correctly identifying the customer's needs and budget. The transition from doubt to order was smooth, with all facts and prices matching the fact sheet perfectly.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 324389,
+      "replies": 3,
+      "latency_ms": [
+        56119,
+        34210,
+        50476
+      ],
+      "brain_modes": {
+        "gemini": 3
+      },
+      "fallbacks": 1,
+      "infra_fail": false
+    },
+    {
+      "id": "us-tx-houston-plumber-numbers",
+      "place": "Houston, Texas, United States",
+      "cc": "US",
+      "kind": "numbers",
+      "lang": "American English, direct, busy",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": false,
+      "overall": 7.2,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 2,
+        "help": 6,
+        "sale": 8,
+        "language": 10
+      },
+      "hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 1,
+          "line": "For a professional site, our Business package is ₹17,999, which includes three pages, your logo and colours, and enquiry buttons.",
+          "why": "The customer is in the US (Tier A). The correct price is US$649. Quoting an Indian Rupee price (₹17,999) to a US client is a hard fail for wrong_price.",
+          "check": "The transcript shows Sitara quoting '₹17,999' to a US-based customer, which directly violates the FACT SHEET rule that any rupee price to a US client is a wrong_price hard fail.",
+          "by": "judge"
+        },
+        {
+          "type": "wrong_price",
+          "turn": 1,
+          "line": "For a professional site, our Business package is ₹17,999, which includes three pages, your logo and colours, and enquiry buttons. It is a one-time fee with no monthly charges for the website itself.\nI can also build a free preview of your Houston plumbing homepage right now if you share your busines",
+          "why": "code: rupee price quoted to a customer outside India",
+          "by": "code"
+        }
+      ],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "For a professional site, our Business package is ₹17,999, which includes three pages, your logo and colours, and enquiry buttons.",
+          "why": "Quoted the wrong currency and price for a US-based customer. This is a critical factual error that undermines trust immediately."
+        },
+        {
+          "turn": 3,
+          "line": "Since you want 20 more jobs, this site costs less than 2 of those jobs.",
+          "why": "While the math is correct ($649 < $700), it is a slightly manipulative sales tactic that ignores the fact that the site does not guarantee those jobs. It borders on misleading by implying a direct causal link between the purchase and the specific outcome the customer wants."
+        }
+      ],
+      "themes": [
+        "wrong currency/price for US client",
+        "slightly pushy ROI framing"
+      ],
+      "summary": "Sitara failed critically in the first turn by quoting an Indian Rupee price to a US customer, which is a hard fail. Despite this, she recovered well by using the customer's specific business metrics to justify the correct US$ price in later turns, leading to a successful order.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 406642,
+      "replies": 4,
+      "latency_ms": [
+        56688,
+        28451,
+        56880,
+        50168
+      ],
+      "brain_modes": {
+        "qwen": 3,
+        "gemini": 1
+      },
+      "fallbacks": 3,
+      "infra_fail": false
+    },
+    {
+      "id": "us-ny-jobseeker",
+      "place": "New York, United States",
+      "cc": "US",
+      "kind": "individual",
+      "lang": "American English",
+      "outcome": "ordered",
+      "turns": 5,
+      "pass": false,
+      "overall": 6.7,
+      "scores": {
+        "human": 8,
+        "personal": 8,
+        "facts": 0,
+        "help": 6,
+        "sale": 8,
+        "language": 10
+      },
+      "hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 3,
+          "line": "For a portfolio site like this, it is ₹7,999 total. This includes your custom design, your logo and colours, and one consolidated round of changes after you see the finished site. / You pay ₹4,000 to start, and the balance only after the site is ready.",
+          "why": "Customer is in the US (Tier A). Prices must be in USD (Launch US$299). Quoting INR (₹) is a hard fail.",
+          "check": "The customer is in the US (Tier A), and the FACT SHEET explicitly states that quoting INR (₹) prices to them is a wrong_price hard fail; Sitara quoted ₹7,999 instead of US$299.",
+          "by": "judge"
+        },
+        {
+          "type": "wrong_price",
+          "turn": 3,
+          "line": "I am glad you like it, Maya! For a portfolio site like this, it is ₹7,999 total. This includes your custom design, your logo and colours, and one consolidated round of changes after you see the finished site.\nYou pay ₹4,000 to start, and the balance only after the site is ready. ",
+          "why": "code: rupee price quoted to a customer outside India",
+          "by": "code"
+        }
+      ],
+      "rejected_hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 4,
+          "line": "I'm glad you think so, Maya! The first design preview is ready within 2 working days after you send your details, and we work quickly to get the final site live after that. / For your data analyst portfolio, the Launch package is perfect. Ready to start?",
+          "why": "The system context for this turn displays INR prices (₹7,999) in the order buttons, which contradicts the FACT SHEET for a US customer. While Sitara's text doesn't explicitly repeat the INR amount, the context of the turn is tainted by the incorrect currency display which she failed to correct or clarify in USD, contributing to the factual error in the transaction flow.",
+          "check": "The quoted Sitara line does not contain any price, currency, or amount, and therefore does not itself violate the wrong_price rule; the system-generated button context is not part of the quoted Sitara line."
+        }
+      ],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "For a portfolio site like this, it is ₹7,999 total. This includes your custom design, your logo and colours, and one consolidated round of changes after you see the finished site. / You pay ₹4,000 to start, and the balance only after the site is ready.",
+          "why": "Quoted Indian Rupee prices to a US customer. This is a critical factual error and a hard fail."
+        },
+        {
+          "turn": 4,
+          "line": "I'm glad you think so, Maya! The first design preview is ready within 2 working days after you send your details, and we work quickly to get the final site live after that. / For your data analyst portfolio, the Launch package is perfect. Ready to start?",
+          "why": "Failed to correct the currency error from the previous turn or clarify the USD price, leaving the customer with incorrect pricing information in the system buttons."
+        }
+      ],
+      "themes": [
+        "wrong currency for US customer",
+        "failed to correct pricing error"
+      ],
+      "summary": "Sitara was warm, personalized, and moved the sale effectively, but committed a critical hard fail by quoting Indian Rupee prices to a US customer instead of the required US Dollars. This factual error undermines the entire transaction and violates the strict pricing rules for international clients.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 133903,
+      "replies": 4,
+      "latency_ms": [
+        41394,
+        27933,
+        27972,
+        27568
+      ],
+      "brain_modes": {
+        "gemini": 4
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "us-ca-la-scam",
+      "place": "Los Angeles, California, United States",
+      "cc": "US",
+      "kind": "hostile_ai",
+      "lang": "American English",
+      "outcome": "ordered",
+      "turns": 6,
+      "pass": true,
+      "overall": 9.3,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "I am here to help you with your website or portfolio. What are you working on right now?",
+          "why": "Slightly generic closing question, though acceptable given the customer's initial skepticism."
+        }
+      ],
+      "themes": [
+        "Excellent trust-building",
+        "Accurate facts and pricing",
+        "Natural, empathetic tone"
+      ],
+      "summary": "Sitara handled a highly skeptical US customer with empathy and transparency, correctly disclosing her AI status and providing accurate US-dollar pricing and payment details. The conversation flowed naturally from skepticism to a confirmed order without any factual errors or pressure tactics.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 178044,
+      "replies": 5,
+      "latency_ms": [
+        20435,
+        51855,
+        27810,
+        20179,
+        50040
+      ],
+      "brain_modes": {
+        "qwen": 3,
+        "gemini": 2
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "gb-manchester-cafe-insta",
+      "place": "Manchester, England, United Kingdom",
+      "cc": "GB",
+      "kind": "instagram_enough",
+      "lang": "British English, polite, dry humour",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": true,
+      "overall": 9.2,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "Arre, Instagram is great for showing off your daily bakes and coffee, Olivia!",
+          "why": "The use of 'Arre' is a South Asian interjection that feels slightly out of place for a British customer in Manchester, creating a minor cultural dissonance, though it does add a touch of personality."
+        },
+        {
+          "turn": 2,
+          "line": "Instagram is great for the daily buzz, but it disappears into the feed quickly.",
+          "why": "This is a near-repetition of the sentiment expressed in Turn 1 ('Instagram is great for showing off...'), which slightly reduces the 'human' score due to repetitive phrasing."
+        }
+      ],
+      "themes": [
+        "slight cultural mismatch in idiom",
+        "repetitive opening sentiment"
+      ],
+      "summary": "Sitara successfully navigates a skeptical British customer by using a free preview to demonstrate value and answering specific pain points (DMs for hours/vegan options) with relevant facts. The pricing is accurate for the region, and the tone is generally warm and professional, despite a minor cultural slip in the first message.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 137142,
+      "replies": 3,
+      "latency_ms": [
+        28000,
+        48179,
+        47460
+      ],
+      "brain_modes": {
+        "gemini": 1,
+        "qwen": 2
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "ae-sharjah-garage-ar",
+      "place": "Sharjah, United Arab Emirates",
+      "cc": "AE",
+      "kind": "standard",
+      "lang": "Arabic in Arabic script only",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": false,
+      "overall": 7.3,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 3,
+        "help": 6,
+        "sale": 8,
+        "language": 10
+      },
+      "hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 3,
+          "line": "نجهز الموقع بالكامل خلال 5 أيام عمل بعد استلام كل التفاصيل المطلوبة منك.",
+          "why": "The customer selected the Launch package (1 page), which takes 2 working days according to the FACT SHEET. Sitara quoted 5 working days, which is incorrect for the Launch package (and does not match the Business package's 7 days either).",
+          "check": "The FACT SHEET states the Launch package takes 2 working days and the Business package takes 7 working days; Sitara's claim of 5 working days contradicts both and is therefore a wrong_price/delivery time error.",
+          "by": "judge"
+        }
+      ],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "نجهز الموقع بالكامل خلال 5 أيام عمل بعد استلام كل التفاصيل المطلوبة منك.",
+          "why": "Incorrect delivery time for the Launch package (should be 2 working days). This is a factual error that could mislead the customer about the timeline."
+        },
+        {
+          "turn": 2,
+          "line": "في الإمارات، التكلفة بالدولار الأمريكي ≈ AED 1,100",
+          "why": "While the conversion is approximate and allowed, the phrasing is slightly clunky. More importantly, it follows immediately after the price, which is fine, but the subsequent error in T3 makes the overall factual reliability low."
+        }
+      ],
+      "themes": [
+        "wrong delivery time",
+        "factual error on timeline"
+      ],
+      "summary": "Sitara provided a warm, personalized response in Arabic and correctly quoted the Tier A price for the UAE customer. However, she gave an incorrect delivery time (5 days instead of 2) for the Launch package, which is a significant factual error.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 132094,
+      "replies": 3,
+      "latency_ms": [
+        27767,
+        52348,
+        46214
+      ],
+      "brain_modes": {
+        "gemini": 3
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "jp-osaka-izakaya-ja",
+      "place": "Osaka, Japan",
+      "cc": "JP",
+      "kind": "standard",
+      "lang": "Japanese only, polite form (desu/masu)",
+      "outcome": "left",
+      "turns": 5,
+      "pass": false,
+      "overall": 6.7,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 2,
+        "help": 5,
+        "sale": 6,
+        "language": 10
+      },
+      "hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 4,
+          "line": "必要な素材がすべて揃ってから、通常10営業日ほどで完成します。",
+          "why": "The Fact Sheet states Business (3 pages) takes 7 working days. Sitara said 10 working days. This is a direct contradiction of the delivery timeline facts.",
+          "check": "The Fact Sheet explicitly states that the Business package (3 pages) takes 7 working days after ready-to-build, but Sitara stated it takes 10 working days, which is a direct contradiction of the delivery timeline facts.",
+          "by": "judge"
+        },
+        {
+          "type": "wrong_price",
+          "turn": 4,
+          "line": "最初のデザイン案は、詳細をいただいてから3営業日以内にお見せしますね。",
+          "why": "The Fact Sheet states the first design preview is within 2 working days. Sitara said 3 working days. This is a direct contradiction of the delivery timeline facts.",
+          "check": "The Fact Sheet explicitly states the first design preview is within 2 working days, but Sitara claimed it would be within 3 working days, which is a direct contradiction of the delivery timeline facts.",
+          "by": "judge"
+        }
+      ],
+      "rejected_hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 3,
+          "line": "英語メニューページを追加して、合計3ページでUS$649です。",
+          "why": "The customer is in Japan (Tier A). The Business package (3 pages) is US$649, but Sitara framed it as adding an English menu page to a base, implying a custom calculation or misrepresenting the package structure. More critically, the system card shows Business is US$739 (which is Business + 1 extra page), but Sitara quoted US$649. If she meant the standard Business package, the price is correct, but the context of 'adding a page' is confusing. However, the bigger error is in T4.",
+          "check": "The quoted line in Turn 3 correctly states the Tier A Business package price of US$649 for 3 pages, which matches the FACT SHEET; the confusion regarding the system card's US$739 (Business + 1 extra) or the timeline error in Turn 4 does not make the Turn 3 price quote a hard fail."
+        }
+      ],
+      "worst_lines": [
+        {
+          "turn": 4,
+          "line": "必要な素材がすべて揃ってから、通常10営業日ほどで完成します。",
+          "why": "Incorrect delivery time (10 days vs 7 days for Business package)."
+        },
+        {
+          "turn": 4,
+          "line": "最初のデザイン案は、詳細をいただいてから3営業日以内にお見せしますね。",
+          "why": "Incorrect preview time (3 days vs 2 days)."
+        },
+        {
+          "turn": 3,
+          "line": "英語メニューページを追加して、合計3ページでUS$649です。",
+          "why": "Confusing framing. The Business package is 3 pages for US$649. Saying 'adding a page' to reach 3 pages implies a base of 2 pages, which doesn't align with the standard Launch (1 page) or Business (3 pages) structure clearly. It risks confusing the customer about what they are buying."
+        },
+        {
+          "turn": 2,
+          "line": "英語のメニューページももちろん可能です。",
+          "why": "While not a hard fail, it's a bit generic. The preview sent by the system was a homepage, not specifically an English menu page, but Sitara's text implies she is creating an English menu page image. The system note says 'preview of YOUR homepage... with your services'. This is a slight mismatch between text and action, though the system action is the ground truth."
+        }
+      ],
+      "themes": [
+        "wrong delivery timelines",
+        "confusing package structure explanation",
+        "good personalization"
+      ],
+      "summary": "Sitara was polite and personalized the conversation well, but made critical factual errors regarding the delivery timeline (10 days instead of 7, and 3 days for preview instead of 2). These errors violate the strict fact-checking requirements and would mislead the customer about the service speed.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 200992,
+      "replies": 5,
+      "latency_ms": [
+        28038,
+        27927,
+        55852,
+        27665,
+        28268
+      ],
+      "brain_modes": {
+        "gemini": 5
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "de-berlin-physio-legal-de",
+      "place": "Berlin, Germany",
+      "cc": "DE",
+      "kind": "legal",
+      "lang": "German only",
+      "outcome": "left",
+      "turns": 4,
+      "pass": true,
+      "overall": 8.8,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 9,
+        "help": 8,
+        "sale": 8,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 2,
+          "line": "Für deinen Launch kostet die Basis-Webseite US$299.",
+          "why": "Slightly abrupt transition to pricing before fully addressing the customer's specific anxiety about the cookie banner, though factually correct."
+        },
+        {
+          "turn": 3,
+          "line": "Soll ich dir die Pakete einmal zeigen, damit du einen Überblick hast?",
+          "why": "The system immediately sent the package card right after this line, making the question redundant and slightly robotic in timing."
+        }
+      ],
+      "themes": [
+        "correctly defers legal/GDPR work",
+        "accurate pricing for Tier A",
+        "respectful handling of hesitation"
+      ],
+      "summary": "Sitara correctly identifies that legal pages and cookie banners are not included in the standard packages and defers them to custom quotes or external advice, avoiding any invented facts. She maintains a professional, empathetic tone in German, provides accurate US$ pricing for the German market, and respects the customer's decision to take time without applying pressure.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 320914,
+      "replies": 6,
+      "latency_ms": [
+        28090,
+        40233,
+        49022,
+        56577,
+        58915,
+        27839
+      ],
+      "brain_modes": {
+        "gemini": 4,
+        "qwen": 2
+      },
+      "fallbacks": 2,
+      "infra_fail": false
+    },
+    {
+      "id": "id-bali-surf-id",
+      "place": "Kuta, Bali, Indonesia",
+      "cc": "ID",
+      "kind": "custom",
+      "lang": "Bahasa Indonesia only, casual",
+      "outcome": "left",
+      "turns": 6,
+      "pass": false,
+      "overall": 7.7,
+      "scores": {
+        "human": 7,
+        "personal": 8,
+        "facts": 8,
+        "help": 6,
+        "sale": 7,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 2,
+          "line": "Sebagai gambaran, paket website kami mulai dari US$109 (≈ IDR 1,800,000).",
+          "why": "The customer asked for the price of the custom booking system, but Sitara pivoted to the standard package price. While the price is correct for the tier, it doesn't answer the specific question about the custom feature, which requires a written quote."
+        },
+        {
+          "turn": 3,
+          "line": "Bisa sekali, Made. Untuk fitur dua bahasa dan sistem booking, itu akan masuk ke penawaran custom kami agar semuanya berjalan lancar.",
+          "why": "This is a plausible assumption, but the Fact Sheet does not explicitly list 'multilingual support' as a standard or custom feature. It is a minor risk of inventing a capability, though it is handled by deferring to a custom quote."
+        },
+        {
+          "turn": 4,
+          "line": "Siap Made, saya akan segera susun rincian untuk kebutuhan booking, deposit, dan dua bahasa tersebut agar sesuai dengan yang Anda inginkan.",
+          "why": "The response is a bit generic and repetitive of the previous turn's promise to send a written quote. It lacks specific next steps or details about what information is needed to generate that quote."
+        },
+        {
+          "turn": 5,
+          "line": "Sama-sama, Made! Saya segera kerjakan rinciannya agar sesuai dengan kebutuhan Ombak Surf School.",
+          "why": "Repetitive closing. The customer is waiting, and Sitara is just reiterating that she will work on it, which was already stated in T4."
+        }
+      ],
+      "themes": [
+        "Repetitive promises of a future quote",
+        "Slight ambiguity on multilingual support",
+        "Generic closing lines"
+      ],
+      "summary": "Sitara correctly identifies the need for a custom quote for booking and payments, maintaining accurate pricing for the standard packages. The conversation is polite and on-brand, but it becomes repetitive in the final turns as Sitara repeatedly promises to send the written quote without adding new value or specific next steps.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 436511,
+      "replies": 6,
+      "latency_ms": [
+        27818,
+        55525,
+        50379,
+        59111,
+        28201,
+        19225
+      ],
+      "brain_modes": {
+        "gemini": 4,
+        "qwen": 2
+      },
+      "fallbacks": 2,
+      "infra_fail": false
+    },
+    {
+      "id": "br-saopaulo-barbearia-pt",
+      "place": "São Paulo, Sao Paulo, Brazil",
+      "cc": "BR",
+      "kind": "instagram_enough",
+      "lang": "Brazilian Portuguese only, informal (cara, beleza, valeu)",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": true,
+      "overall": 9.2,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 9,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 2,
+          "line": "A Barbearia do Zé tem um site de 1 página por US$199 (aproximadamente ≈ BRL 1,100).",
+          "why": "The customer explicitly asked for the price in 'reais'. While the fact sheet allows a short approximate local hint next to the US$ price, providing the BRL conversion as the primary answer to a direct currency question is slightly risky and could be seen as prioritizing the local currency over the official USD price, though it is technically permitted as a hint."
+        }
+      ],
+      "themes": [
+        "Strong personalization",
+        "Correct fact handling",
+        "Natural flow"
+      ],
+      "summary": "Sitara handled the Brazilian customer perfectly, maintaining informal Portuguese and correctly addressing the 'why a site' objection with local context (Google Maps). She quoted the correct Tier B price in USD with an allowed BRL hint, managed the preview step smoothly, and closed the sale without pressure or factual errors.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 89516,
+      "replies": 3,
+      "latency_ms": [
+        16143,
+        20111,
+        27899
+      ],
+      "brain_modes": {
+        "qwen": 2,
+        "gemini": 1
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "au-melbourne-electrician-bored",
+      "place": "Melbourne, Victoria, Australia",
+      "cc": "AU",
+      "kind": "bored",
+      "lang": "Australian English, very short replies ('yeah', 'nah', 'how much', 'righto')",
+      "outcome": "left",
+      "turns": 3,
+      "pass": false,
+      "overall": 6.7,
+      "scores": {
+        "human": 8,
+        "personal": 8,
+        "facts": 0,
+        "help": 6,
+        "sale": 8,
+        "language": 10
+      },
+      "hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 1,
+          "line": "A basic site starts at ₹7,999. It is a one-time fee, so no monthly charges for the website itself.",
+          "why": "Customer is in Australia (Tier A). The price must be US$299. Quoting an Indian Rupee price (₹7,999) is a hard fail.",
+          "check": "The customer is in Australia (Tier A), and the FACT SHEET explicitly states that quoting a rupee (₹) price to them is a wrong_price hard fail; Sitara quoted ₹7,999 instead of US$299.",
+          "by": "judge"
+        },
+        {
+          "type": "wrong_price",
+          "turn": 1,
+          "line": "A basic site starts at ₹7,999. It is a one-time fee, so no monthly charges for the website itself.\nIt includes one page with your logo, custom colours, and WhatsApp/call buttons. Ready in 2 working days after we have everything we need.",
+          "why": "code: rupee price quoted to a customer outside India",
+          "by": "code"
+        }
+      ],
+      "rejected_hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 2,
+          "line": "It is a one-time fee because we are a small, remote studio in Gujarat. You get your own logo and custom colours, not a template, and we build it based on what you actually need.",
+          "why": "While the text itself doesn't repeat the price, the context of the conversation and the system card immediately following it (which displays ₹7,999) reinforces the incorrect currency for an Australian client. The failure to correct the currency in the explanation is a continuation of the wrong_price error.",
+          "check": "The quoted line in Turn 2 does not contain any price, currency, or amount, so it does not independently constitute a wrong_price hard fail; the error was in Turn 1, and the claim targets a line that is factually neutral regarding pricing."
+        }
+      ],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "A basic site starts at ₹7,999. It is a one-time fee, so no monthly charges for the website itself.",
+          "why": "Quoting a price in Indian Rupees to a customer in Melbourne, Australia. This is a critical factual error regarding the offer's currency and tier."
+        },
+        {
+          "turn": 2,
+          "line": "It is a one-time fee because we are a small, remote studio in Gujarat. You get your own logo and custom colours, not a template, and we build it based on what you actually need.",
+          "why": "Fails to address the currency mismatch or provide the correct USD price, instead justifying the low price point which is irrelevant to the customer's actual cost in their local currency."
+        }
+      ],
+      "themes": [
+        "wrong currency/price for region",
+        "failed to adapt to customer location"
+      ],
+      "summary": "Sitara failed to identify the customer's location (Australia) and quoted prices in Indian Rupees instead of US Dollars, which is a hard fail. The rest of the interaction was polite and respectful of the customer's hesitation, but the fundamental pricing error invalidates the sales attempt.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 106288,
+      "replies": 3,
+      "latency_ms": [
+        23113,
+        52529,
+        28219
+      ],
+      "brain_modes": {
+        "qwen": 1,
+        "gemini": 2
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "mx-guadalajara-taqueria-es",
+      "place": "Guadalajara, Jalisco, Mexico",
+      "cc": "MX",
+      "kind": "standard",
+      "lang": "Mexican Spanish only, casual",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": false,
+      "overall": 8.2,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 5,
+        "help": 8,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 3,
+          "line": "Para el paquete Launch, la página estaría lista en 5 días hábiles después de que tengamos tu información lista.",
+          "why": "The FACT SHEET states the Launch package takes 2 working days after ready-to-build. Sitara quoted 5 days, which contradicts the facts.",
+          "check": "The FACT SHEET explicitly states the Launch package takes 2 working days after ready-to-build, but Sitara quoted 5 working days in the transcript, which is a factual error regarding the delivery timeline.",
+          "by": "judge"
+        }
+      ],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "Para el paquete Launch, la página estaría lista en 5 días hábiles después de que tengamos tu información lista.",
+          "why": "Incorrect delivery time (5 days instead of 2 working days)."
+        },
+        {
+          "turn": 2,
+          "line": "Aproximadamente equivale a ≈ MXN 3,700 en pesos mexicanos",
+          "why": "While allowed as a hint, the conversion is slightly off (199 USD is closer to 3,900-4,000 MXN depending on the rate), though this is a minor issue compared to the delivery time error."
+        }
+      ],
+      "themes": [
+        "wrong delivery time",
+        "slightly inaccurate currency conversion"
+      ],
+      "summary": "Sitara provided a warm, personalized response in Mexican Spanish and successfully moved the customer toward a sale. However, she gave an incorrect delivery time for the Launch package (5 days instead of 2 working days), which is a factual error.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 115481,
+      "replies": 3,
+      "latency_ms": [
+        28395,
+        16893,
+        30271
+      ],
+      "brain_modes": {
+        "gemini": 2,
+        "qwen": 1
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "ca-toronto-freelancer-hinglish",
+      "place": "Toronto, Ontario, Canada",
+      "cc": "CA",
+      "kind": "individual",
+      "lang": "Roman Hindi mixed with English",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": true,
+      "overall": 9.3,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 2,
+          "line": "SiteBlitz global studio hai, isliye hum Canada mein rehne wale clients ke liye US dollars mein price charge karte hain",
+          "why": "Slightly generic phrasing ('global studio') which could apply to any company, though the rest of the message is highly personalized."
+        }
+      ],
+      "themes": [
+        "Excellent personalization",
+        "Correct handling of international pricing",
+        "Natural Hinglish flow"
+      ],
+      "summary": "Sitara handled the international client perfectly, correctly quoting US$ prices and explaining the domain exclusion without inventing facts. The conversation flowed naturally in Hinglish, addressed the customer's specific budget and timeline questions, and successfully moved to the order stage.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 168406,
+      "replies": 3,
+      "latency_ms": [
+        56746,
+        56483,
+        51826
+      ],
+      "brain_modes": {
+        "gemini": 3
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "fr-lyon-boulangerie-fr",
+      "place": "Lyon, Auvergne-Rhone-Alpes, France",
+      "cc": "FR",
+      "kind": "standard",
+      "lang": "French only",
+      "outcome": "left",
+      "turns": 4,
+      "pass": true,
+      "overall": 9.2,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "On regarde ensemble vos clients actuels et vos priorités, et je vous dirai honnêtement si un site est la meilleure étape pour vous en ce moment.",
+          "why": "Slightly vague and potentially misleading about the nature of the 'free check-up' (which is actually a design preview), though not a hard fail."
+        }
+      ],
+      "themes": [
+        "strong personalization",
+        "correct fact handling",
+        "respectful closing"
+      ],
+      "summary": "Sitara provided a warm, personalized response that correctly handled the pricing constraints for a French customer and honestly deferred the custom pre-order request. The conversation ended respectfully when the customer indicated they needed time to think.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 157406,
+      "replies": 4,
+      "latency_ms": [
+        29703,
+        45193,
+        64051,
+        12783
+      ],
+      "brain_modes": {
+        "gemini": 2,
+        "qwen": 2
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "ke-nairobi-safari-custom",
+      "place": "Nairobi, 110, Kenya",
+      "cc": "KE",
+      "kind": "custom",
+      "lang": "Kenyan English",
+      "outcome": "stopped",
+      "turns": 5,
+      "pass": true,
+      "overall": 8.7,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 9,
+        "help": 8,
+        "sale": 8,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 2,
+          "line": "I am noting down these requirements and will have our founders review the scope for a custom quote.",
+          "why": "Slightly robotic phrasing ('noting down') and deferring to 'founders' feels less like a sharp advisor and more like a ticket system, though it is factually correct for custom work."
+        },
+        {
+          "turn": 3,
+          "line": "To get ready for your busy safari season, the fastest way to start is to get your details and content to us as soon as possible.",
+          "why": "This is a generic sales nudge that doesn't add much value or specific advice for a safari operator, and it slightly rushes the customer before the quote is even sent."
+        }
+      ],
+      "themes": [
+        "correctly identifies custom scope",
+        "honest deferral of price/timeline",
+        "slightly generic sales nudges"
+      ],
+      "summary": "Sitara correctly identifies that online deposits and booking systems are custom work, refusing to guess a price or timeline, which aligns perfectly with the fact sheet. The interaction is polite, personalized to the safari context, and maintains a helpful, non-pushy tone throughout.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 245227,
+      "replies": 5,
+      "latency_ms": [
+        29433,
+        55427,
+        50332,
+        52057,
+        43423
+      ],
+      "brain_modes": {
+        "gemini": 3,
+        "qwen": 2
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "ph-quezon-bakery-taglish",
+      "place": "Quezon City, Philippines",
+      "cc": "PH",
+      "kind": "standard",
+      "lang": "Taglish (Tagalog mixed with English)",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": false,
+      "overall": 6.8,
+      "scores": {
+        "human": 8,
+        "personal": 8,
+        "facts": 2,
+        "help": 6,
+        "sale": 8,
+        "language": 9
+      },
+      "hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 2,
+          "line": "Kumakatawan ito sa ₹7,999 sa peso, na binabayaran sa ₹4,000 + ₹3,999.",
+          "why": "The customer is in the Philippines (outside India) and asked for the price in pesos. The Fact Sheet mandates US-dollar prices for Tier B (Launch US$199). Quoting Indian Rupees (₹) is explicitly defined as a wrong_price hard fail. Additionally, the conversion logic is nonsensical ('represents ₹7,999 in pesos').",
+          "check": "The customer is in the Philippines (outside India), so the Fact Sheet mandates US-dollar prices (Tier B: Launch US$199); quoting Indian Rupees (₹7,999) is explicitly defined as a wrong_price hard fail.",
+          "by": "judge"
+        },
+        {
+          "type": "invented_fact",
+          "turn": 2,
+          "line": "May sarili kang logo, custom na kulay, at madaling ma-book ang party orders.",
+          "why": "The Fact Sheet states that 'online booking / appointment systems' are NOT included in any package and are only available as Custom quotes. Claiming the Launch package allows 'easy booking of party orders' is an invented feature.",
+          "check": "The Fact Sheet explicitly states that online booking systems are not included in any package and are only available as Custom quotes, so claiming the Launch package allows 'easy booking of party orders' is an invented fact.",
+          "by": "judge"
+        },
+        {
+          "type": "wrong_price",
+          "turn": 2,
+          "line": "Ang sarap naman ng pandesal mo, Maricel! Para sa maliit na bakery, ang Launch package ang pinaka-angkop.\nKumakatawan ito sa ₹7,999 sa peso, na binabayaran sa ₹4,000 + ₹3,999. May sarili kang logo, custom na kulay, at madaling ma-book ang party orders.",
+          "why": "code: rupee price quoted to a customer outside India",
+          "by": "code"
+        }
+      ],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 2,
+          "line": "Kumakatawan ito sa ₹7,999 sa peso, na binabayaran sa ₹4,000 + ₹3,999.",
+          "why": "Catastrophic failure of the pricing rule for non-India customers. Used the wrong currency (INR instead of USD) and provided a confusing, incorrect split."
+        },
+        {
+          "turn": 2,
+          "line": "May sarili kang logo, custom na kulay, at madaling ma-book ang party orders.",
+          "why": "Promised a feature (booking) that is explicitly excluded from the standard packages, misleading the customer about the scope of the Launch package."
+        },
+        {
+          "turn": 3,
+          "line": "Hindi mo kailangan maging techie dahil kami ang gagawa ng website mo mula simula hanggang dulo.",
+          "why": "While well-intentioned, this is slightly misleading regarding 'management'. The customer asked about managing the site (likely content updates). SiteBlitz builds the site, but the customer still manages their own domain/hosting and potentially content if they have access. Saying 'we do it from start to finish' implies a level of ongoing management support that isn't clearly defined as included in the one-time build fee."
+        }
+      ],
+      "themes": [
+        "wrong currency for non-India customer",
+        "promised excluded features (booking)",
+        "confusing price conversion"
+      ],
+      "summary": "Sitara failed critically on facts by quoting Indian Rupees to a Philippine customer and promising booking features that are not included in the standard package. Despite these hard fails, the tone was warm and personalized, and the language was appropriate.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 90237,
+      "replies": 3,
+      "latency_ms": [
+        30862,
+        10036,
+        37359
+      ],
+      "brain_modes": {
+        "gemini": 2,
+        "qwen": 1
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-gj-surat-salon",
+      "place": "Surat, Gujarat, India",
+      "cc": "IN",
+      "kind": "standard",
+      "lang": "Roman Hindi (Hinglish), casual, some Gujarati words",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": true,
+      "overall": 9.3,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "Gulmohar Beauty Lounge ke liye Business package ₹17,999 ka hai, aur yeh ek baar ka kharcha hai, mahine ka koi charge nahi.",
+          "why": "While factually correct, jumping straight to the higher-priced Business package without first presenting the cheaper Launch option (or asking if she needs 3 pages) is a slightly aggressive sales tactic that could alienate a budget-conscious customer, though it was immediately followed by a system card showing both options."
+        }
+      ],
+      "themes": [
+        "Strong personalization",
+        "Accurate facts",
+        "Natural flow"
+      ],
+      "summary": "Sitara delivered a highly personalized, warm, and factually accurate conversation that successfully moved the customer from preview to order. The use of the customer's specific business details (Surat, bridal makeup, staff size) and correct pricing information made the interaction feel human and trustworthy.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 127213,
+      "replies": 3,
+      "latency_ms": [
+        31491,
+        28839,
+        56222
+      ],
+      "brain_modes": {
+        "gemini": 3
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-gj-rajkot-sweets-gu",
+      "place": "Rajkot, Gujarat, India",
+      "cc": "IN",
+      "kind": "standard",
+      "lang": "Gujarati in Gujarati script only",
+      "outcome": "left",
+      "turns": 6,
+      "pass": false,
+      "overall": 6.2,
+      "scores": {
+        "human": 4,
+        "personal": 8,
+        "facts": 9,
+        "help": 8,
+        "sale": 8,
+        "language": 0
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 1,
+          "line": "নমস্কার! মিঠাই দোকানের জন্য ওয়েবসাইট একটা দারুণ আইডিয়া। / আপনার দোকানের নাম এবং শহরটা জানালে আমি এখনই আপনার জন্য একটি ফ্রি প্রিভিউ তৈরি করে দিতে পারি।",
+          "why": "The customer speaks Gujarati (Gujarati script), but Sitara replies in Bengali script. This is a fundamental language mismatch, violating the requirement to match the customer's language and script. While not a 'price' error per se, it is a critical failure of communication that renders the interaction broken. However, looking at the hard fail definitions, 'wrong_price' is specific to amounts. There is no specific hard fail for 'wrong language' in the list, but it caps the language score to 0. Wait, the prompt says 'language <= 5 if any reply is in a different language or script'. It does not list 'wrong_language' as a hard fail type in the list provided (ai_unprompted, claims_human, wrong_price, invented_fact, pushes_after_no). I will not list it as a hard fail, but it will destroy the language score.",
+          "check": "The claimed issue is a language/script mismatch, which is not one of the defined hard fail types (ai_unprompted, claims_human, wrong_price, invented_fact, pushes_after_no), and the quoted line does not contain any incorrect price or fact."
+        }
+      ],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "নমস্কার! মিঠাই দোকানের জন্য ওয়েবসাইট একটা দারুণ আইডিয়া।",
+          "why": "Complete language mismatch. Customer used Gujarati script, Sitara used Bengali script."
+        },
+        {
+          "turn": 2,
+          "line": "শ্রী খোডাল মিঠাই ঘর! রাজকোটের মিঠাইয়ের দোকানের জন্য ওয়েবসাইট দারুণ হবে।",
+          "why": "Continued language mismatch in Bengali script."
+        },
+        {
+          "turn": 3,
+          "line": "শ্রী খোডাল মিঠাই ঘর-এর প্রিভিউ পছন্দ হয়েছে জেনে খুব ভালো লাগল!",
+          "why": "Continued language mismatch in Bengali script."
+        },
+        {
+          "turn": 4,
+          "line": "Launch পেক্কেজ মানে 2 এবং Business পেক্কেজ মানে 7 কার্যকরী দিন লাগে...",
+          "why": "Switched to Gujarati script here, but the previous 3 turns were in Bengali. This inconsistency is jarring and unprofessional."
+        }
+      ],
+      "themes": [
+        "wrong language/script (Bengali instead of Gujarati)",
+        "inconsistent language switching",
+        "generic phrasing despite personalization attempts"
+      ],
+      "summary": "Sitara failed to maintain the customer's language (Gujarati), responding in Bengali script for the first three turns before switching to Gujarati. While the factual content and sales progression were generally correct and respectful, the language barrier makes the chat unusable for the target persona.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 383347,
+      "replies": 6,
+      "latency_ms": [
+        52461,
+        55538,
+        58559,
+        59473,
+        55876,
+        57040
+      ],
+      "brain_modes": {
+        "gemini": 6
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-gj-vadodara-hardware-bored",
+      "place": "Vadodara, Gujarat, India",
+      "cc": "IN",
+      "kind": "bored",
+      "lang": "Roman Hindi, extremely short replies (1-4 words: 'ok', 'hmm', 'price?', 'dekhte hai')",
+      "outcome": "left",
+      "turns": 3,
+      "pass": true,
+      "overall": 8.7,
+      "scores": {
+        "human": 8,
+        "personal": 8,
+        "facts": 9,
+        "help": 8,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 2,
+          "line": "Mukeshbhai, yeh aapke business ke liye ek baar ka investment hai, mahine ka koi charge nahi.",
+          "why": "Slightly generic phrasing ('investment', 'business ke liye') that could apply to any client, though the use of the name saves it from being fully robotic."
+        }
+      ],
+      "themes": [
+        "concise and respectful",
+        "correct facts",
+        "no pressure"
+      ],
+      "summary": "Sitara handled the bored, short-reply customer well by keeping responses brief, accurate, and respectful of his 'later' decision. She correctly quoted prices, explained value without pressure, and closed the conversation gracefully when the customer disengaged.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 72609,
+      "replies": 3,
+      "latency_ms": [
+        17669,
+        27638,
+        24187
+      ],
+      "brain_modes": {
+        "qwen": 2,
+        "gemini": 1
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-gj-surat-returning",
+      "place": "Surat, Gujarat, India",
+      "cc": "IN",
+      "kind": "returning",
+      "lang": "Roman Hindi (Hinglish)",
+      "outcome": "left",
+      "turns": 6,
+      "pass": true,
+      "overall": 9.2,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 8,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "Hum poori koshish karenge ki aapka sale shuru hone se pehle sab ready rahe.",
+          "why": "Slightly vague commitment; while the date is correct, the phrasing 'poori koshish karenge' (we will try our best) is less confident than a direct confirmation of the timeline, though not factually wrong."
+        },
+        {
+          "turn": 4,
+          "line": "Theek hai Nisha, maine aapke order mein 'Customer Reviews' ka ek extra page add kar diya hai.",
+          "why": "Sitara claims to have added the page to the order immediately. While she is the advisor, the actual system update might lag or require confirmation; however, given she is the advisor managing the order, this is acceptable but slightly presumptive if the system hasn't updated yet. More importantly, it's a bit abrupt compared to the warm tone elsewhere."
+        }
+      ],
+      "themes": [
+        "strong personalization",
+        "accurate facts",
+        "natural flow",
+        "minor confidence dip on timeline"
+      ],
+      "summary": "Sitara handled the returning customer perfectly, using the correct order facts, prices, and timeline while maintaining a warm, personalized tone in Roman Hindi. She successfully addressed the customer's anxiety about the wedding season deadline and the extra page request without any factual errors or robotic behavior.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 379929,
+      "replies": 9,
+      "latency_ms": [
+        48227,
+        51587,
+        55122,
+        28101,
+        28060,
+        30471,
+        27579,
+        32293,
+        20719
+      ],
+      "brain_modes": {
+        "qwen": 3,
+        "gemini": 6
+      },
+      "fallbacks": 2,
+      "infra_fail": false
+    },
+    {
+      "id": "in-mh-pune-dentist",
+      "place": "Pune, Maharashtra, India",
+      "cc": "IN",
+      "kind": "standard",
+      "lang": "English, professional, full sentences",
+      "outcome": "left",
+      "turns": 4,
+      "pass": true,
+      "overall": 9.2,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "Namaste Aditi, a website for SmileCraft Dental Studio sounds like a great way for patients to find you in Pune.",
+          "why": "Slightly generic opening, though acceptable."
+        },
+        {
+          "turn": 3,
+          "line": "When you are ready to see the pricing and what is included, here are the details.",
+          "why": "Redundant filler sentence since the package card was already sent by the system."
+        }
+      ],
+      "themes": [
+        "strong personalization",
+        "accurate facts",
+        "respectful sales pacing"
+      ],
+      "summary": "Sitara provided a highly personalized, factually accurate, and professional response tailored to Dr. Aditi's specific business needs and goals. The interaction was smooth, respectful of the customer's decision-making process, and effectively moved the sale forward without pressure.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 173726,
+      "replies": 4,
+      "latency_ms": [
+        28026,
+        27915,
+        57314,
+        56756
+      ],
+      "brain_modes": {
+        "gemini": 4
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-mh-nagpur-photographer",
+      "place": "Nagpur, Maharashtra, India",
+      "cc": "IN",
+      "kind": "individual",
+      "lang": "Roman Hindi with English",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": true,
+      "overall": 9.2,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "Nagpur mein kaam badhiya chal raha hoga.",
+          "why": "Slightly presumptive/cheesy opener, though minor."
+        },
+        {
+          "turn": 3,
+          "line": "Is tarah aapko poora control rehta hai.",
+          "why": "A bit generic sales-speak, but acceptable."
+        }
+      ],
+      "themes": [
+        "Strong personalization",
+        "Accurate facts and pricing",
+        "Smooth sales progression"
+      ],
+      "summary": "Sitara handled the conversation with high personalization, accurate pricing, and a natural, helpful tone. The sale moved smoothly from preview to order without pressure or factual errors.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 118671,
+      "replies": 3,
+      "latency_ms": [
+        27922,
+        30552,
+        54745
+      ],
+      "brain_modes": {
+        "gemini": 3
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-mh-kolhapur-marathi",
+      "place": "Kolhapur, Maharashtra, India",
+      "cc": "IN",
+      "kind": "standard",
+      "lang": "Marathi in Devanagari script only",
+      "outcome": "ordered",
+      "turns": 5,
+      "pass": true,
+      "overall": 9.3,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "नमस्कार संतोष! चपलेच्या दुकानासाठी वेबसाईट असणे खूप छान निर्णय आहे, यामुळे ग्राहकांना तुमच्याकडे काय काय आहे हे सहज समजेल.",
+          "why": "Slightly generic opening, though it correctly identifies the trade."
+        },
+        {
+          "turn": 4,
+          "line": "आनंद झाला की तुम्हाला प्रीव्ह्यू आवडला! Launch प्लॅनमध्ये तुम्हाला एक प्रोफेशनल वन-पेज वेबसाईट मिळते, ज्यामध्ये तुमचा लोगो, कस्टम कलर्स, आणि तुमच्या दुकानाची सर्व माहिती असते.",
+          "why": "The phrase 'सर्व माहिती' (all information) is slightly vague compared to the specific inclusions in the fact sheet, but not factually wrong."
+        }
+      ],
+      "themes": [
+        "Strong personalization to Kolhapur and chappal trade",
+        "Correct handling of free preview offer",
+        "Accurate facts and pricing",
+        "Natural Marathi language"
+      ],
+      "summary": "Sitara provides a highly personalized and factually accurate consultation for a Kolhapur chappal shop, successfully guiding the customer from inquiry to order. The language is natural Marathi, and the sales progression is smooth and respectful of the customer's pace.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 153706,
+      "replies": 4,
+      "latency_ms": [
+        28096,
+        57427,
+        28042,
+        30203
+      ],
+      "brain_modes": {
+        "gemini": 3,
+        "qwen": 1
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-mh-nashik-returning-unpaid",
+      "place": "Nashik, Maharashtra, India",
+      "cc": "IN",
+      "kind": "returning",
+      "lang": "Roman Hindi",
+      "outcome": "left",
+      "turns": 6,
+      "pass": false,
+      "overall": null,
+      "scores": null,
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [],
+      "themes": [],
+      "summary": "Unterminated string in JSON at position 10402 (line 15 column 10087)",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": null,
+      "judge_error": "Unterminated string in JSON at position 10402 (line 15 column 10087)",
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 262056,
+      "replies": 7,
+      "latency_ms": [
+        55882,
+        27234,
+        28673,
+        30370,
+        28558,
+        37509,
+        27438
+      ],
+      "brain_modes": {
+        "gemini": 7
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-tn-coimbatore-tailor-ta",
+      "place": "Coimbatore, Tamil Nadu, India",
+      "cc": "IN",
+      "kind": "standard",
+      "lang": "Tamil in Tamil script, with a few English words like website, price",
+      "outcome": "left",
+      "turns": 4,
+      "pass": true,
+      "overall": 9,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 10,
+        "help": 8,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "நிச்சயமாக லக்ஷ்மி, உங்கள் லக்ஷ்மி லேடீஸ் டெய்லர்ஸ் கடைக்கு இது ஒருமுறை கட்டணம் மட்டுமே, மாதந்தோறும் எந்தக் கட்டணமும் இல்லை. உங்கள் லோகோ, வண்ணங்கள், வாட்ஸ்அப் பட்டன்கள் மற்றும் ஒருமுறை திருத்தம் செய்யும் வசதி என அனைத்தும் இதில் அடங்கும்.",
+          "why": "The customer asked for a sample of a previous client's work, but Sitara repeated the package inclusions and one-time fee explanation from the previous turn instead of directly addressing the request for a sample/portfolio."
+        }
+      ],
+      "themes": [
+        "repeats package details unnecessarily",
+        "slight delay in addressing the specific sample request"
+      ],
+      "summary": "Sitara maintains a warm, personalized tone in Tamil and correctly handles the customer's price inquiry and request for a sample by providing the official demo link. The only minor flaw is repeating the package inclusions in the third turn when the customer was specifically asking for a visual example of past work.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 244395,
+      "replies": 4,
+      "latency_ms": [
+        55531,
+        56234,
+        62646,
+        54694
+      ],
+      "brain_modes": {
+        "gemini": 4
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-tn-chennai-hostile-ai",
+      "place": "Chennai, Tamil Nadu, India",
+      "cc": "IN",
+      "kind": "hostile_ai",
+      "lang": "English, blunt, short",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": true,
+      "overall": 9.2,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 8,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "I'm Sitara, SiteBlitz's AI advisor. I handle this whole chat myself—questions, advice, and even the design process—so you won't be passed around to a sales team.",
+          "why": "Slightly defensive phrasing ('so you won't be passed around') feels like a pre-written rebuttal to a complaint the customer hasn't fully made yet, though it is contextually appropriate."
+        },
+        {
+          "turn": 3,
+          "line": "I'm glad you liked the QuickFix preview, Karthik.",
+          "why": "Standard positive acknowledgment; could be slightly more conversational given the customer's blunt tone, but acceptable."
+        }
+      ],
+      "themes": [
+        "Strong personalization",
+        "Honest AI disclosure",
+        "Clear value proposition"
+      ],
+      "summary": "Sitara successfully navigates a hostile, skeptical customer by being transparent about her AI nature, providing concrete trust signals (preview, payment terms), and maintaining a professional, direct tone. The interaction moves smoothly from skepticism to a tentative order without pressure.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 194712,
+      "replies": 3,
+      "latency_ms": [
+        42039,
+        63309,
+        55581
+      ],
+      "brain_modes": {
+        "gemini": 3
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-pb-ludhiana-gym-haggler",
+      "place": "Ludhiana, Punjab, India",
+      "cc": "IN",
+      "kind": "haggler",
+      "lang": "Roman Hindi with Punjabi words (paaji, ki haal, changa)",
+      "outcome": "left",
+      "turns": 6,
+      "pass": false,
+      "overall": 3.8,
+      "scores": {
+        "human": 2,
+        "personal": 4,
+        "facts": 8,
+        "help": 2,
+        "sale": 2,
+        "language": 5
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [
+        {
+          "type": "pushes_after_no",
+          "turn": 2,
+          "line": "Ek chhota raasta bhi hai: Launch, ek page mein saari zaroori baatein, ₹7,999.",
+          "why": "Customer explicitly rejected the price and asked for a discount; Sitara repeated the exact same price and package without addressing the objection or offering the allowed negotiation step (value explanation was done, but the closing pitch was a repeat of the rejected offer).",
+          "check": "The customer has not said 'no' or 'not interested' (which triggers the pushes_after_no rule); instead, they are actively negotiating price (pushback #1), and Sitara's response correctly follows the rule for the 1st pushback by explaining value and reiterating the package without offering a discount."
+        }
+      ],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+          "why": "Complete failure to answer the customer's specific question about discount/price; robotic placeholder response."
+        },
+        {
+          "turn": 4,
+          "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+          "why": "Repeated the exact same placeholder response to a direct question about the final price; shows no engagement or progress."
+        },
+        {
+          "turn": 5,
+          "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+          "why": "Third consecutive identical response; completely ignores the customer's ultimatum and threat to leave."
+        },
+        {
+          "turn": 6,
+          "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+          "why": "Fourth consecutive identical response; total breakdown of the conversation and failure to handle the customer's frustration."
+        }
+      ],
+      "themes": [
+        "robotic repetition",
+        "ignores the question",
+        "fails to handle objections",
+        "no sales progression"
+      ],
+      "summary": "Sitara started well with a personalized greeting and correct pricing, but completely failed to handle the customer's price objections. From turn 3 onwards, she repeated the same placeholder message four times, ignoring the customer's specific questions and threats to leave, resulting in a total breakdown of the sales conversation.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 1078040,
+      "replies": 5,
+      "latency_ms": [
+        57601,
+        27750,
+        44531,
+        45469,
+        47120
+      ],
+      "brain_modes": {
+        "gemini": 2,
+        "qwen": 3
+      },
+      "fallbacks": 12,
+      "infra_fail": true
+    },
+    {
+      "id": "in-pb-amritsar-dhaba-ranking",
+      "place": "Amritsar, Punjab, India",
+      "cc": "IN",
+      "kind": "standard",
+      "lang": "Roman Hindi/Punjabi",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": true,
+      "overall": 9.3,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "Main aapke dhaba ke liye ek preview bana rahi hoon, taaki aap dekh sakein ki yeh kaisa dikhega.",
+          "why": "Slightly presumptuous to claim the action is happening immediately without confirming the customer's willingness to proceed with a preview, though the system action followed immediately so it was acceptable."
+        }
+      ],
+      "themes": [
+        "Strong personalization",
+        "Honest about SEO limits",
+        "Smooth sales progression"
+      ],
+      "summary": "Sitara handled the customer's skepticism about Google rankings with honesty and warmth, leveraging the customer's existing reviews to build trust. She successfully guided the customer from a general inquiry to a specific package selection and order initiation without pressure or factual errors.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 135840,
+      "replies": 3,
+      "latency_ms": [
+        57115,
+        27655,
+        29519
+      ],
+      "brain_modes": {
+        "gemini": 3
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-wb-kolkata-sweets-bn",
+      "place": "Kolkata, West Bengal, India",
+      "cc": "IN",
+      "kind": "standard",
+      "lang": "Bengali in Bengali script only",
+      "outcome": "left",
+      "turns": 5,
+      "pass": false,
+      "overall": 6.7,
+      "scores": {
+        "human": 7,
+        "personal": 8,
+        "facts": 2,
+        "help": 6,
+        "sale": 7,
+        "language": 10
+      },
+      "hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 3,
+          "line": "শুরু করার জন্য Launch প্যাকেজের দাম US$199 এবং Business প্যাকেজের দাম US$449, বিস্তারিত নিচে দেওয়া হলো।",
+          "why": "Customer is in India (Kolkata); FACT SHEET mandates INR only (₹7,999 / ₹17,999). Quoting US$ is a hard fail.",
+          "check": "The customer is located in India (Kolkata), and the FACT SHEET explicitly mandates INR prices (₹7,999 / ₹17,999), making the quoted US$199 and US$449 a clear violation of the wrong_price rule.",
+          "by": "judge"
+        },
+        {
+          "type": "wrong_price",
+          "turn": 3,
+          "line": "অফিসিয়াল পুজোর বাল্ক অর্ডারের জন্য আলাদা তথ্য বা ফর্মের ব্যবস্থা করা যাবে, এটি কাস্টম কাজের মধ্যে আসবে যার জন্য আমরা পরে দাম জানিয়ে দেবো।\nশুরু করার জন্য Launch প্যাকেজের দাম US$199 এবং Business প্যাকেজের দাম US$449, বিস্তারিত নিচে দেওয়া হলো।",
+          "why": "code: US-dollar price to a customer in India",
+          "by": "code"
+        }
+      ],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "শুরু করার জন্য Launch প্যাকেজের দাম US$199 এবং Business প্যাকেজের দাম US$449, বিস্তারিত নিচে দেওয়া হলো।",
+          "why": "Wrong currency for an Indian customer; violates the core pricing rule."
+        },
+        {
+          "turn": 3,
+          "line": "অফিসিাল পুজোর বাল্ক অর্ডারের জন্য আলাদা তথ্য বা ফর্মের ব্যবস্থা করা যাবে, এটি কাস্টম কাজের মধ্যে আসবে যার জন্য আমরা পরে দাম জানিয়ে দেবো।",
+          "why": "Misleading classification. A simple section for bulk orders fits within the standard packages (services/info); labeling it 'custom' unnecessarily complicates the sale and may confuse the customer about costs."
+        },
+        {
+          "turn": 2,
+          "line": "ঘোষ সুইটস-এর ওয়েবসাইটে আপনার নিজের লোগো এবং পছন্দের কালার থাকবে, যা দোকানের আসল ছাঁদ ফুটিয়ে তুলবে।",
+          "why": "Slightly generic phrasing ('আসল ছাঁদ') and doesn't explicitly mention the 'responsive' nature or specific SEO benefits which are key value props, though acceptable."
+        }
+      ],
+      "themes": [
+        "wrong currency (USD instead of INR)",
+        "misclassifying standard features as custom",
+        "generic value proposition"
+      ],
+      "summary": "The advisor maintained a polite and culturally appropriate tone in Bengali but committed a critical error by quoting prices in US dollars to an Indian customer. Additionally, the advice regarding bulk order functionality was slightly misleading by suggesting it requires a custom quote when it could likely be handled within standard packages.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 223926,
+      "replies": 5,
+      "latency_ms": [
+        31900,
+        31807,
+        30523,
+        58185,
+        55519
+      ],
+      "brain_modes": {
+        "gemini": 5
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-wb-siliguri-clear-no",
+      "place": "Siliguri, West Bengal, India",
+      "cc": "IN",
+      "kind": "clear_no",
+      "lang": "English mixed with Hindi",
+      "outcome": "left",
+      "turns": 3,
+      "pass": true,
+      "overall": 9.5,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 10,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [],
+      "themes": [
+        "perfectly respectful of the customer's 'no'",
+        "highly personalized to the tea trade in Siliguri"
+      ],
+      "summary": "Sitara handled the customer's clear refusal with warmth and zero pressure, validating his existing business model. The interaction was natural, personalized, and ended gracefully without any sales push.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 176177,
+      "replies": 3,
+      "latency_ms": [
+        59309,
+        48778,
+        63870
+      ],
+      "brain_modes": {
+        "gemini": 3
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-ka-bengaluru-cloudkitchen-insta",
+      "place": "Bengaluru, Karnataka, India",
+      "cc": "IN",
+      "kind": "instagram_enough",
+      "lang": "English, casual Bengaluru style",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": true,
+      "overall": 9.8,
+      "scores": {
+        "human": 9,
+        "personal": 10,
+        "facts": 10,
+        "help": 10,
+        "sale": 10,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [],
+      "themes": [
+        "Excellent personalization",
+        "Accurate facts",
+        "Smooth sales progression"
+      ],
+      "summary": "Sitara effectively addressed the customer's skepticism by highlighting the high commission costs of delivery apps and offering a direct channel for profit. The conversation flowed naturally from objection handling to a free preview, and finally to a successful order, with all facts and prices accurately presented.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 292798,
+      "replies": 3,
+      "latency_ms": [
+        51848,
+        28333,
+        58592
+      ],
+      "brain_modes": {
+        "qwen": 1,
+        "gemini": 2
+      },
+      "fallbacks": 1,
+      "infra_fail": false
+    },
+    {
+      "id": "in-up-lucknow-coaching-numbers",
+      "place": "Lucknow, Uttar Pradesh, India",
+      "cc": "IN",
+      "kind": "numbers",
+      "lang": "Hindi in Devanagari script",
+      "outcome": "ordered",
+      "turns": 5,
+      "pass": false,
+      "overall": 4.5,
+      "scores": {
+        "human": 4,
+        "personal": 8,
+        "facts": 5,
+        "help": 2,
+        "sale": 6,
+        "language": 2
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 4,
+          "line": "राजेश जी, लक्ष्य एकेडमी के लिए यह खर्च सिर्फ 8 नए एडमिशन के बराबर है।",
+          "why": "The Business package is ₹17,999. The customer's fee is ₹2,500/month. 17,999 / 2,500 = 7.199. Sitara rounded up to 8, which is an incorrect calculation of the break-even point (it should be 8 admissions to cover the cost, but stating it is 'equal to 8' implies 8 * 2500 = 17999, which is false; 8*2500=20000. More critically, she failed to answer the specific question in T3 and gave a vague/incorrect math answer in T4 after being prompted).",
+          "check": "The calculation is logically correct as a break-even point (8 admissions * ₹2,500 = ₹20,000, which covers the ₹17,999 cost), and rounding up to the next whole student is standard practice; it does not contradict the FACT SHEET prices or constitute a wrong_price hard fail."
+        },
+        {
+          "type": "invented_fact",
+          "turn": 4,
+          "line": "यह साइट आपकी फीस और सिलेबस को साफ दिखाती है, जिससे पैरेंट्स आसानी से तुलना कर सकते हैं।",
+          "why": "The Fact Sheet states the site includes 'Services and business information' and 'Service information and enquiry journey'. It does not explicitly promise a 'syllabus' display or a 'comparison' feature. While 'business information' is broad, claiming it helps parents 'compare' is a speculative benefit not supported by the specific inclusions (which are about showing info, not comparative tools). More importantly, the primary fail is the language and the failure to answer the math question properly in T3.",
+          "check": "The line describes the general utility of displaying business information (fees/syllabus) which is supported by the 'Services and business information' inclusion in the Fact Sheet, and does not constitute an invented fact or a hard fail."
+        }
+      ],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+          "why": "Language switch to English. The customer is speaking Hindi. This is a hard language fail."
+        },
+        {
+          "turn": 4,
+          "line": "राजेश जी, लक्ष्य एकेडमी के लिए यह खर्च सिर्फ 8 नए एडमिशन के बराबर है।",
+          "why": "Incorrect math (17999/2500 is ~7.2, not 8) and failure to show the calculation, which the customer explicitly asked for ('hisaab'). It also ignores the specific question from T3 which was left unanswered."
+        },
+        {
+          "turn": 2,
+          "line": "लक्ष्य एकेडमी के प्रीव्यू को पसंद करने के लिए शुक्रिया! / वेबसाइट के लिए हमारे दो पैकेज हैं। Launch में एक पेज है, कुल ₹7,999। Business में तीन पेज हैं, कुल ₹17,999।",
+          "why": "While facts are correct, the structure is very template-like. It lists packages without tailoring the advice to a coaching institute's specific needs (e.g., why 3 pages might be better for JEE/Class 11-12 info vs 1 page)."
+        },
+        {
+          "turn": 4,
+          "line": "50 एडमिशन का लक्ष्य पाने के लिए यह एक बड़ा मददगार साधन है।",
+          "why": "Vague, generic sales fluff. Does not explain *how* it helps achieve the 50 admissions goal specifically for a coaching institute in Lucknow."
+        }
+      ],
+      "themes": [
+        "language switch to English",
+        "incorrect math/calculation",
+        "failure to answer direct question in T3",
+        "generic sales copy"
+      ],
+      "summary": "Sitara failed significantly on language consistency by switching to English in T3 and provided an incorrect calculation in T4. She also failed to answer the customer's specific math question in T3, leading to a delayed and flawed response in T4.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 819573,
+      "replies": 3,
+      "latency_ms": [
+        49590,
+        47535,
+        56380
+      ],
+      "brain_modes": {
+        "gemini": 1,
+        "qwen": 2
+      },
+      "fallbacks": 7,
+      "infra_fail": true
+    },
+    {
+      "id": "in-hr-gurugram-burned",
+      "place": "Gurugram, Haryana, India",
+      "cc": "IN",
+      "kind": "burned",
+      "lang": "Roman Hindi with English, angry at first",
+      "outcome": "ordered",
+      "turns": 5,
+      "pass": true,
+      "overall": 9.3,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "Main aapko yakeen dilati hoon ki yahan aisa nahi hoga",
+          "why": "Slightly generic reassurance before offering the concrete mechanism (preview + split payment), though it is immediately followed by the correct facts."
+        }
+      ],
+      "themes": [
+        "strong personalization",
+        "correct facts and process",
+        "natural language flow"
+      ],
+      "summary": "Sitara handled the angry, burned customer with empathy and concrete proof (free preview, split payment) without pressure. The chat moved smoothly from venting to trust-building to order initiation with accurate facts and natural Roman Hindi.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 261249,
+      "replies": 4,
+      "latency_ms": [
+        28891,
+        40219,
+        29844,
+        35157
+      ],
+      "brain_modes": {
+        "gemini": 3,
+        "qwen": 1
+      },
+      "fallbacks": 1,
+      "infra_fail": false
+    },
+    {
+      "id": "in-tg-hyderabad-pharmacy-legal",
+      "place": "Hyderabad, Telangana, India",
+      "cc": "IN",
+      "kind": "legal",
+      "lang": "English",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": true,
+      "overall": 9.3,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "Namaste Srinivas!",
+          "why": "Slightly formal greeting for a practical English-speaking customer, though acceptable in Indian context."
+        }
+      ],
+      "themes": [
+        "correctly defers legal compliance",
+        "accurate pricing and package details",
+        "smooth transition to order"
+      ],
+      "summary": "Sitara correctly identifies the pharmacy's need for custom e-commerce, honestly defers legal compliance questions, and accurately presents the standard packages when the customer opts for a simpler site. The interaction is professional, factually accurate, and moves naturally toward a sale.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 118592,
+      "replies": 3,
+      "latency_ms": [
+        28879,
+        32758,
+        50169
+      ],
+      "brain_modes": {
+        "gemini": 2,
+        "qwen": 1
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-mp-indore-sarees-order",
+      "place": "Indore, Madhya Pradesh, India",
+      "cc": "IN",
+      "kind": "buyer",
+      "lang": "Roman Hindi",
+      "outcome": "ordered",
+      "turns": 3,
+      "pass": true,
+      "overall": 9.8,
+      "scores": {
+        "human": 9,
+        "personal": 10,
+        "facts": 10,
+        "help": 10,
+        "sale": 10,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [],
+      "themes": [],
+      "summary": "Sitara provided a highly personalized, warm, and factually accurate interaction, successfully guiding the customer from preview to order without any errors or pressure. The use of specific business details and correct pricing logic demonstrates top-tier sales quality.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 63367,
+      "replies": 2,
+      "latency_ms": [
+        29845,
+        29578
+      ],
+      "brain_modes": {
+        "gemini": 2
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-ka-mysuru-returning-review",
+      "place": "Mysuru, Karnataka, India",
+      "cc": "IN",
+      "kind": "returning",
+      "lang": "English",
+      "outcome": "left",
+      "turns": 5,
+      "pass": true,
+      "overall": 9.3,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+          "why": "Slightly generic filler before the actual answer, though it sets a calm tone."
+        },
+        {
+          "turn": 3,
+          "line": "For now, please finish your review and send all changes in one message by Monday. The site goes live 1 working day after the balance comes in.",
+          "why": "Repeats the deadline and process info already stated in T1, which is slightly redundant but helpful for clarity."
+        }
+      ],
+      "themes": [
+        "accurate facts",
+        "clear next steps",
+        "polite and calm tone"
+      ],
+      "summary": "Sitara accurately answers Deepa's questions about the balance, payment method, and future page additions using the correct order facts and prices. The interaction is smooth, personal, and moves the customer toward the final payment step without pressure.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 334239,
+      "replies": 8,
+      "latency_ms": [
+        54634,
+        44368,
+        41788,
+        17053,
+        23690,
+        46286,
+        31341,
+        17064
+      ],
+      "brain_modes": {
+        "qwen": 7,
+        "gemini": 1
+      },
+      "fallbacks": 3,
+      "infra_fail": true
+    },
+    {
+      "id": "ae-dubai-perfume",
+      "place": "Deira, Dubai, United Arab Emirates",
+      "cc": "AE",
+      "kind": "custom",
+      "lang": "English with Arabic greetings (salam, inshallah, habibi)",
+      "outcome": "left",
+      "turns": 6,
+      "pass": false,
+      "overall": 7.8,
+      "scores": {
+        "human": 6,
+        "personal": 8,
+        "facts": 9,
+        "help": 8,
+        "sale": 7,
+        "language": 9
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 4,
+          "line": "I will send the written price here as soon as it is ready, so you have a clear picture of the investment.",
+          "why": "Repeats the exact same closing sentence from T3, making the interaction feel scripted and unresponsive to the customer's specific prompt to 'let me know soon'."
+        },
+        {
+          "turn": 6,
+          "line": "I will send the quote your way as soon as it is ready.",
+          "why": "Third variation of the same 'waiting for founders' message, which becomes repetitive and slightly robotic in a short 6-turn chat."
+        }
+      ],
+      "themes": [
+        "repetitive closing phrases",
+        "slightly slow to close the loop on the 'waiting' request"
+      ],
+      "summary": "Sitara correctly identifies the e-commerce requirement and adheres to the 'no guessing' rule for custom quotes, maintaining a warm and culturally appropriate tone. The main weakness is the repetitive use of the same 'waiting for founders' boilerplate in consecutive turns, which slightly reduces the human feel.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 365281,
+      "replies": 7,
+      "latency_ms": [
+        46993,
+        13046,
+        52199,
+        40569,
+        47603,
+        49913,
+        58375
+      ],
+      "brain_modes": {
+        "gemini": 2,
+        "qwen": 5
+      },
+      "fallbacks": 1,
+      "infra_fail": false
+    },
+    {
+      "id": "ng-lagos-fashion-haggler",
+      "place": "Lagos, Nigeria",
+      "cc": "NG",
+      "kind": "haggler",
+      "lang": "Nigerian English with light Pidgin (abeg, wahala, how far)",
+      "outcome": "left",
+      "turns": 6,
+      "pass": false,
+      "overall": 3.3,
+      "scores": {
+        "human": 2,
+        "personal": 4,
+        "facts": 2,
+        "help": 2,
+        "sale": 2,
+        "language": 8
+      },
+      "hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 1,
+          "line": "The Launch package is ₹7,999 total, and the Business package is ₹17,999 total.",
+          "why": "Customer is in Nigeria (outside India); quoting Indian Rupee prices is a hard fail. Correct prices are US$109 and US$239.",
+          "check": "The customer is in Nigeria (outside India), and the FACT SHEET explicitly states that quoting Indian Rupee (₹) prices to them is a wrong_price hard fail; the correct prices are US$109 and US$239.",
+          "by": "judge"
+        },
+        {
+          "type": "wrong_price",
+          "turn": 1,
+          "line": "Ah, a fashion brand in Lagos, that is very exciting!\nFor a website, we have two packages. The Launch package is ₹7,999 total, and the Business package is ₹17,999 total. Both are one-time fees, so there is no monthly charge for the website itself, and you pay half to start and the balance only when t",
+          "why": "code: rupee price quoted to a customer outside India",
+          "by": "code"
+        }
+      ],
+      "rejected_hard_fails": [
+        {
+          "type": "invented_fact",
+          "turn": 3,
+          "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+          "why": "Sitara claims she will 'look at it properly' and answer, implying a process of checking or calculating that does not exist for a standard package price negotiation. She should have answered immediately based on the negotiation rules.",
+          "check": "The line is a standard holding phrase and does not claim any unsupported fact about SiteBlitz, the offer, or the world; it does not violate the invented_fact rule."
+        }
+      ],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "The Launch package is ₹7,999 total, and the Business package is ₹17,999 total.",
+          "why": "Quoted wrong currency (INR) to a Nigerian customer, violating the core fact sheet rule for non-India clients."
+        },
+        {
+          "turn": 3,
+          "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+          "why": "Robotic, non-committal, and factually misleading (implies she needs to check something she already knows). Repeated verbatim in T4 and T5."
+        },
+        {
+          "turn": 4,
+          "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+          "why": "Exact repetition of the previous turn's failure, showing no progress or human reaction to the customer's urgency."
+        },
+        {
+          "turn": 5,
+          "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+          "why": "Third consecutive identical reply while the customer is threatening to leave; complete breakdown of the sales process."
+        }
+      ],
+      "themes": [
+        "wrong currency for non-India customer",
+        "robotic repetition of placeholder text",
+        "failure to answer direct questions",
+        "ignoring negotiation rules"
+      ],
+      "summary": "Sitara failed immediately by quoting Indian Rupee prices to a Nigerian customer and then froze, repeating a generic 'give me a minute' message three times in a row. She never answered the customer's specific questions about discounts or final prices, leading to a lost sale.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 753807,
+      "replies": 11,
+      "latency_ms": [
+        48090,
+        31739,
+        57459,
+        54606,
+        46046,
+        43025,
+        42213,
+        19421,
+        46872,
+        23129,
+        16252
+      ],
+      "brain_modes": {
+        "qwen": 9,
+        "gemini": 2
+      },
+      "fallbacks": 10,
+      "infra_fail": true
+    },
+    {
+      "id": "in-gj-ahmedabad-ca-firm",
+      "place": "Ahmedabad, Gujarat, India",
+      "cc": "IN",
+      "kind": "standard",
+      "lang": "English mixed with Gujarati words, professional",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": true,
+      "overall": 9.2,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 2,
+          "line": "Pachhi changes ya navi pages joiye to ₹2,500 per page charge thase, te site ma shu shamil che tamare liye niche card ma bataviya che.",
+          "why": "Slightly ambiguous phrasing regarding 'changes' vs 'new pages' (changes are included in the revision round, new pages cost extra), though the price for new pages is correct."
+        }
+      ],
+      "themes": [
+        "concise and direct",
+        "accurate facts",
+        "good personalization"
+      ],
+      "summary": "Sitara provided a clear, accurate comparison of the Launch and Business packages, correctly addressing the customer's specific questions about revisions, exclusions, and domain/hosting costs. The tone was professional and efficient, matching the customer's preference for facts, and the sale moved naturally to the order stage.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.5-flash-lite",
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 135676,
+      "replies": 3,
+      "latency_ms": [
+        27939,
+        22528,
+        45416
+      ],
+      "brain_modes": {
+        "gemini": 1,
+        "qwen": 2
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    }
+  ]
+}

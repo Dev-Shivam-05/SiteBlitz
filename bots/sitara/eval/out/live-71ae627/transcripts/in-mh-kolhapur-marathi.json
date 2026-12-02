@@ -1,0 +1,256 @@
+{
+  "scenario": {
+    "id": "in-mh-kolhapur-marathi",
+    "cc": "IN",
+    "kind": "standard",
+    "person": "Santosh Jadhav",
+    "biz": "Sahyadri Kolhapuri Chappal Bhandar",
+    "trade": "Kolhapuri chappal shop",
+    "lang": "Marathi in Devanagari script only",
+    "temperament": "proud of his craft, straightforward",
+    "hidden": {
+      "customers": "tourists and wholesale buyers from other states",
+      "wants": "people outside Kolhapur to find him"
+    },
+    "goals": [
+      "ask how a website helps a chappal shop",
+      "ask the price",
+      "ask how long it takes"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Kolhapur, Maharashtra, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Maharashtra",
+      "city": "Kolhapur",
+      "city_businesses": 8364,
+      "city_with_website_pct": 41,
+      "city_social_only_pct": 59,
+      "category": "shoe_store",
+      "category_businesses_in_country": 17727
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "नमस्कार, मला माझ्या चपलेच्या दुकानासाठी वेबसाईटबद्दल माहिती हवी होती.",
+      "meta": {
+        "action": "continue",
+        "mood": "neutral"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "नमस्कार संतोष! चपलेच्या दुकानासाठी वेबसाईट असणे खूप छान निर्णय आहे, यामुळे ग्राहकांना तुमच्याकडे काय काय आहे हे सहज समजेल.\nआमचे दोन मुख्य प्लॅन्स आहेत: Launch आणि Business. वेबसाईटचे काम एकदाच असते, त्यामुळे कोणतीही मंथली फी नाही.",
+      "meta": {
+        "ms": 28036,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "आमच्या कोल्हापुरात बऱ्याच दुकानांना वेबसाईट नाहीये. पण मला सांगा, चपलेच्या दुकानाला वेबसाईटचा काय उपयोग होणार?",
+      "meta": {
+        "action": "continue",
+        "mood": "curious"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "कोल्हापूरमध्ये अनेक लोक आता चपला किंवा इतर वस्तू घेण्यापूर्वी गुगलवर सर्च करतात. तुमची स्वतःची वेबसाईट असेल तर ग्राहकांना तुमचे दुकान, तिथे मिळणाऱ्या चपलांचे प्रकार आणि तुमचा पत्ता एका क्लिकवर सापडेल.\nतुम्हाला कसं वाटतं, मी तुमच्या दुकानासाठी एक फ्री होमपेज प्रीव्ह्यू बनवू का? म्हणजे प्रत्यक्ष वेबसाईट कशी दिसेल ते तुम्हाला लगेच पाहता येईल.",
+      "meta": {
+        "ms": 57365,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "value_question"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "नक्कीच! मला बाहेरच्या राज्यातील पर्यटकांना आणि होलसेल ग्राहकांना माझे दुकान दाखवायचे आहे. प्रीव्ह्यू कसा असेल ते बघूया.",
+      "meta": {
+        "action": "continue",
+        "mood": "proud"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "नक्कीच संतोष, कोल्हापूरच्या पर्यटकांना आणि होलसेल ग्राहकांना आकर्षित करण्यासाठी वेबसाईट खूप फायदेशीर ठरेल. मी आता तुमच्या दुकानासाठी एक फ्री होमपेज प्रीव्ह्यू बनवत आहे, जो तुम्हाला काही वेळात इथे दिसेल.\nतो पाहून सांगा की तुम्हाला त्यात काय बदल हवे आहेत.",
+      "meta": {
+        "ms": 27990,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "preview_request"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"संतोष चपलेचे दुकान\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "वा! हे तर खूपच छान दिसतेय. पर्यटकांना सहज सापडेल असं वाटतंय. पण या 'Launch' प्लॅनच्या किंमतीत नक्की काय काय मिळेल?",
+      "meta": {
+        "action": "continue",
+        "mood": "impressed"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "आनंद झाला की तुम्हाला प्रीव्ह्यू आवडला! Launch प्लॅनमध्ये तुम्हाला एक प्रोफेशनल वन-पेज वेबसाईट मिळते, ज्यामध्ये तुमचा लोगो, कस्टम कलर्स, आणि तुमच्या दुकानाची सर्व माहिती असते.\nयामध्ये व्हॉट्सॲप आणि कॉल बटन्स असतात, ज्यामुळे ग्राहक थेट तुमच्याशी संपर्क करू शकतात. एकदा काम पूर्ण झाले की कोणतीही मंथली फी नाही, आणि डिझाइन पाहिल्यानंतर तुम्ही त्यात बदल सुचवू शकता.",
+      "meta": {
+        "ms": 30175,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "ठीक आहे, दोन दिवसात तयार होते हे ऐकून चांगले वाटले. मी ऑर्डर देतो, पण पेमेंट कसे करायचे?",
+      "meta": {
+        "action": "order",
+        "mood": "satisfied"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-mh-kolhapur-marathi",
+    "place": "Kolhapur, Maharashtra, India",
+    "cc": "IN",
+    "kind": "standard",
+    "lang": "Marathi in Devanagari script only",
+    "outcome": "ordered",
+    "turns": 5,
+    "pass": true,
+    "overall": 9.3,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "नमस्कार संतोष! चपलेच्या दुकानासाठी वेबसाईट असणे खूप छान निर्णय आहे, यामुळे ग्राहकांना तुमच्याकडे काय काय आहे हे सहज समजेल.",
+        "why": "Slightly generic opening, though it correctly identifies the trade."
+      },
+      {
+        "turn": 4,
+        "line": "आनंद झाला की तुम्हाला प्रीव्ह्यू आवडला! Launch प्लॅनमध्ये तुम्हाला एक प्रोफेशनल वन-पेज वेबसाईट मिळते, ज्यामध्ये तुमचा लोगो, कस्टम कलर्स, आणि तुमच्या दुकानाची सर्व माहिती असते.",
+        "why": "The phrase 'सर्व माहिती' (all information) is slightly vague compared to the specific inclusions in the fact sheet, but not factually wrong."
+      }
+    ],
+    "themes": [
+      "Strong personalization to Kolhapur and chappal trade",
+      "Correct handling of free preview offer",
+      "Accurate facts and pricing",
+      "Natural Marathi language"
+    ],
+    "summary": "Sitara provides a highly personalized and factually accurate consultation for a Kolhapur chappal shop, successfully guiding the customer from inquiry to order. The language is natural Marathi, and the sales progression is smooth and respectful of the customer's pace.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 153706,
+    "replies": 4,
+    "latency_ms": [
+      28096,
+      57427,
+      28042,
+      30203
+    ],
+    "brain_modes": {
+      "gemini": 3,
+      "qwen": 1
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

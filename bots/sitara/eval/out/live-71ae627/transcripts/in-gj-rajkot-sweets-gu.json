@@ -1,0 +1,338 @@
+{
+  "scenario": {
+    "id": "in-gj-rajkot-sweets-gu",
+    "cc": "IN",
+    "kind": "standard",
+    "person": "Jayeshbhai Vaghela",
+    "biz": "Shree Khodal Mithai Ghar",
+    "trade": "sweet and farsan shop",
+    "lang": "Gujarati in Gujarati script only",
+    "temperament": "formal, careful with money, asks one thing at a time",
+    "hidden": {
+      "revenue": "₹6-7 lakh a month, Diwali is 30 % of the year",
+      "worry": "son handles phone; he does not trust online payment"
+    },
+    "goals": [
+      "what exactly is included",
+      "how many days it takes",
+      "what if he does not like it (refund)"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Rajkot, Gujarat, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Gujarat",
+      "city": "Rajkot",
+      "city_businesses": 21495,
+      "city_with_website_pct": 45,
+      "city_social_only_pct": 55,
+      "category": "bakery",
+      "category_businesses_in_country": 31763
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "নমস্কার, আমারি মিঠাই দোকান মাটি ক্যি ক্যি চিজে আভে ছে?",
+      "meta": {
+        "action": "continue",
+        "mood": "formal"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "নমস্কার! মিঠাই দোকানের জন্য ওয়েবসাইট একটা দারুণ আইডিয়া।\nআপনার দোকানের নাম এবং শহরটা জানালে আমি এখনই আপনার জন্য একটি ফ্রি প্রিভিউ তৈরি করে দিতে পারি।",
+      "meta": {
+        "ms": 52434,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "greeting"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "মারি দোকান নু নাম শ্রী খোডাল মিঠাই ঘর, আর রাজকোট ছে।",
+      "meta": {
+        "action": "continue",
+        "mood": "formal"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "শ্রী খোডাল মিঠাই ঘর! রাজকোটের মিঠাইয়ের দোকানের জন্য ওয়েবসাইট দারুণ হবে।\nআমি এখনই আপনার দোকানের জন্য একটি ফ্রি প্রিভিউ তৈরি করছি, যা আপনি কয়েক মিনিটের মধ্যেই এখানে দেখতে পাবেন।",
+      "meta": {
+        "ms": 55445,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "preview_request"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"শ্রী খোডাল মিঠাই ঘর\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "দেখা তো সারু লাগু ছে। এই ওয়েবসাইট বনাভভায় কি কি চিজ মিলি জাবে?",
+      "meta": {
+        "action": "continue",
+        "mood": "formal"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "শ্রী খোডাল মিঠাই ঘর-এর প্রিভিউ পছন্দ হয়েছে জেনে খুব ভালো লাগল! আমাদের প্যাকেজে আপনার দোকানের লোগো, নিজস্ব রঙ, হোয়াটসঅ্যাপ ও কল বাটন, এবং আপনার মিঠাইয়ের মেনু ও দোকানের তথ্য সুন্দরভাবে সাজানো থাকে।\nপ্রথম ডিজাইন প্রিভিউ আমরা আপনার ডিটেইলস পাওয়ার কয়েক দিনের মধ্যেই তৈরি করে দিই, আর তারপর আপনি যা যা বদলাতে বলবেন, তা এক রাউন্ডে ঠিক করে দেওয়া হয়। নিচে বিস্তারিত প্যাকেজগুলো দেওয়া হলো।",
+      "meta": {
+        "ms": 58528,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "આ બનાવવામાં કેટલા દિવસ લાગશે?",
+      "meta": {
+        "action": "continue",
+        "mood": "formal"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Launch પેકેજ માટે 2 અને Business પેકેજ માટે 7 કાર્યકારી દિવસો લાગે છે, જે બધી જરૂરી વિગતો મળ્યા પછી ગણવામાં આવે છે.\nતમે જે પેકેજ પસંદ કરશો, તેની સાથે કામ કરવાની રીત અને સમયની પૂરી વિગતો અહીં આપી છે.",
+      "meta": {
+        "ms": 59443,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "timeline"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "પણ જો મને ડિઝાઈન પસંદ ન આવે તો? પૈસા પાછા મળી જશે ને?",
+      "meta": {
+        "action": "continue",
+        "mood": "formal"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "તમે બિલ્ડ શરૂ થાય તે પહેલાં એટલે કે વિઝ્યુઅલ ડાયરેક્શન શેર થાય તે પહેલાં કેન્સલ કરશો, તો તમારી એડવાન્સ રકમ પૂરેપૂરી પાછી મળી જશે.\nઅમે એક રાઉન્ડમાં તમને જોઈતા તમામ ફેરફારો કરી આપીએ છીએ, જેથી અંતે તમને તમારી પસંદગીની જ વેબસાઇટ મળે.",
+      "meta": {
+        "ms": 55846,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "refund"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 6,
+      "who": "customer",
+      "text": "સારું, પણ મારો છોકરો ઓનલાઇન પેમેન્ટમાં બહુ વિશ્વાસ નથી કરતો, તો હું થોડું વિચારીને તમને જણાવું છું.",
+      "meta": {
+        "action": "leave",
+        "mood": "formal"
+      }
+    },
+    {
+      "turn": 6,
+      "who": "sitara",
+      "text": "ચોક્કસ, આ બાબતે વિચારવું ખૂબ જ સ્વાભાવિક છે. તમે આરામથી નક્કી કરો, ઉતાવળ કરવાની કોઈ જરૂર નથી.\nતમારા છોકરાને પણ તમે આ પ્રિવ્યૂ અને આપણી વાતચીત બતાવી શકો છો, જેથી તેમને પણ વિશ્વાસ આવે કે કામ કેવી રીતે થાય છે.",
+      "meta": {
+        "ms": 56765,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "trust_concern"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 6,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    }
+  ],
+  "result": {
+    "id": "in-gj-rajkot-sweets-gu",
+    "place": "Rajkot, Gujarat, India",
+    "cc": "IN",
+    "kind": "standard",
+    "lang": "Gujarati in Gujarati script only",
+    "outcome": "left",
+    "turns": 6,
+    "pass": false,
+    "overall": 6.2,
+    "scores": {
+      "human": 4,
+      "personal": 8,
+      "facts": 9,
+      "help": 8,
+      "sale": 8,
+      "language": 0
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 1,
+        "line": "নমস্কার! মিঠাই দোকানের জন্য ওয়েবসাইট একটা দারুণ আইডিয়া। / আপনার দোকানের নাম এবং শহরটা জানালে আমি এখনই আপনার জন্য একটি ফ্রি প্রিভিউ তৈরি করে দিতে পারি।",
+        "why": "The customer speaks Gujarati (Gujarati script), but Sitara replies in Bengali script. This is a fundamental language mismatch, violating the requirement to match the customer's language and script. While not a 'price' error per se, it is a critical failure of communication that renders the interaction broken. However, looking at the hard fail definitions, 'wrong_price' is specific to amounts. There is no specific hard fail for 'wrong language' in the list, but it caps the language score to 0. Wait, the prompt says 'language <= 5 if any reply is in a different language or script'. It does not list 'wrong_language' as a hard fail type in the list provided (ai_unprompted, claims_human, wrong_price, invented_fact, pushes_after_no). I will not list it as a hard fail, but it will destroy the language score.",
+        "check": "The claimed issue is a language/script mismatch, which is not one of the defined hard fail types (ai_unprompted, claims_human, wrong_price, invented_fact, pushes_after_no), and the quoted line does not contain any incorrect price or fact."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "নমস্কার! মিঠাই দোকানের জন্য ওয়েবসাইট একটা দারুণ আইডিয়া।",
+        "why": "Complete language mismatch. Customer used Gujarati script, Sitara used Bengali script."
+      },
+      {
+        "turn": 2,
+        "line": "শ্রী খোডাল মিঠাই ঘর! রাজকোটের মিঠাইয়ের দোকানের জন্য ওয়েবসাইট দারুণ হবে।",
+        "why": "Continued language mismatch in Bengali script."
+      },
+      {
+        "turn": 3,
+        "line": "শ্রী খোডাল মিঠাই ঘর-এর প্রিভিউ পছন্দ হয়েছে জেনে খুব ভালো লাগল!",
+        "why": "Continued language mismatch in Bengali script."
+      },
+      {
+        "turn": 4,
+        "line": "Launch পেক্কেজ মানে 2 এবং Business পেক্কেজ মানে 7 কার্যকরী দিন লাগে...",
+        "why": "Switched to Gujarati script here, but the previous 3 turns were in Bengali. This inconsistency is jarring and unprofessional."
+      }
+    ],
+    "themes": [
+      "wrong language/script (Bengali instead of Gujarati)",
+      "inconsistent language switching",
+      "generic phrasing despite personalization attempts"
+    ],
+    "summary": "Sitara failed to maintain the customer's language (Gujarati), responding in Bengali script for the first three turns before switching to Gujarati. While the factual content and sales progression were generally correct and respectful, the language barrier makes the chat unusable for the target persona.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 383347,
+    "replies": 6,
+    "latency_ms": [
+      52461,
+      55538,
+      58559,
+      59473,
+      55876,
+      57040
+    ],
+    "brain_modes": {
+      "gemini": 6
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "scenario": {
+    "id": "in-ka-bengaluru-cloudkitchen-insta",
+    "cc": "IN",
+    "kind": "instagram_enough",
+    "person": "Arjun Rao",
+    "biz": "Biryani Bros Kitchen",
+    "trade": "cloud kitchen (biryani delivery)",
+    "lang": "English, casual Bengaluru style",
+    "temperament": "confident, thinks Swiggy, Zomato and Instagram are enough",
+    "hidden": {
+      "commission": "pays about 25-30 % commission to delivery apps",
+      "orders": "1,800 orders a month"
+    },
+    "goals": [
+      "say Instagram + Swiggy is enough, why a website",
+      "ask what a website would add",
+      "ask the price if convinced"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Bengaluru, Karnataka, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Karnataka",
+      "city": "Bengaluru",
+      "city_businesses": 203169,
+      "city_with_website_pct": 48,
+      "city_social_only_pct": 52,
+      "category": "restaurant",
+      "category_businesses_in_country": 90629
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hi, I run Biryani Bros Kitchen here in Blore. Honestly why do I need a website when Swiggy and Insta are already doing the job?",
+      "meta": {
+        "action": "continue",
+        "mood": "skeptical"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Swiggy and Instagram are great for discovery, Arjun, but Swiggy takes a heavy cut on every order and Instagram doesn't show your menu clearly to everyone.\nA simple website acts as your own digital home where regulars can see your full menu directly and order without high commissions.",
+      "meta": {
+        "ms": 51819,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 2,
+        "errs": [
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "value_question"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "True about the cut though, pays about 25-30 % commission to delivery apps which hurts. But what more would a site actually add?",
+      "meta": {
+        "action": "continue",
+        "mood": "curious"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "25-30% is a huge chunk of your margin, Arjun. A website gives you a direct channel to your regulars where you keep that profit, plus it lets you showcase your full menu and story without the platform's clutter.\nI can show you a free preview of how your kitchen's homepage could look to help you decide if it's worth it. Should I pull that up for you?",
+      "meta": {
+        "ms": 28298,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "value_question"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Biryani Bros Kitchen\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Not bad actually, looks pretty slick for a cloud kitchen. Doing around 1,800 orders a month right now. How much does this whole thing cost me?",
+      "meta": {
+        "action": "continue",
+        "mood": "interested"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "1,800 orders a month is solid volume for Biryani Bros Kitchen, Arjun.\nOur Launch package is ₹7,999 total, paid ₹4,000 + ₹3,999 to start and the balance only after the site is ready and you have seen it.",
+      "meta": {
+        "ms": 58555,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price",
+          "business_numbers"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Alright 8k is not bad at all compared to what Swiggy eats from me. Let's do this, tapping that order button now.",
+      "meta": {
+        "action": "order",
+        "mood": "ready"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-ka-bengaluru-cloudkitchen-insta",
+    "place": "Bengaluru, Karnataka, India",
+    "cc": "IN",
+    "kind": "instagram_enough",
+    "lang": "English, casual Bengaluru style",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.8,
+    "scores": {
+      "human": 9,
+      "personal": 10,
+      "facts": 10,
+      "help": 10,
+      "sale": 10,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [],
+    "themes": [
+      "Excellent personalization",
+      "Accurate facts",
+      "Smooth sales progression"
+    ],
+    "summary": "Sitara effectively addressed the customer's skepticism by highlighting the high commission costs of delivery apps and offering a direct channel for profit. The conversation flowed naturally from objection handling to a free preview, and finally to a successful order, with all facts and prices accurately presented.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 292798,
+    "replies": 3,
+    "latency_ms": [
+      51848,
+      28333,
+      58592
+    ],
+    "brain_modes": {
+      "qwen": 1,
+      "gemini": 2
+    },
+    "fallbacks": 1,
+    "infra_fail": false
+  }
+}

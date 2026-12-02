@@ -1,0 +1,166 @@
+{
+  "scenario": {
+    "id": "in-mp-indore-sarees-order",
+    "cc": "IN",
+    "kind": "buyer",
+    "person": "Kavita Jain",
+    "biz": "Rangrez Saree Sansar",
+    "trade": "saree shop",
+    "lang": "Roman Hindi",
+    "temperament": "decisive; wants to see her preview, asks one change (colour), then orders",
+    "hidden": {
+      "colour": "wants maroon and gold"
+    },
+    "goals": [
+      "give business details",
+      "see the preview",
+      "ask for a colour change",
+      "order the Business package"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Indore, Madhya Pradesh, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Madhya Pradesh",
+      "city": "Indore",
+      "city_businesses": 38993,
+      "city_with_website_pct": 42,
+      "city_social_only_pct": 58,
+      "category": "clothing_store",
+      "category_businesses_in_country": 71469
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Namaste. Mera saree ka shop hai Indore me, Rangrez Saree Sansar naam se. Ek choti si website banwani hai.",
+      "meta": {
+        "action": "continue",
+        "mood": "interested"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Namaste Kavita! Rangrez Saree Sansar, naam bahut sundar hai. Indore ki ladies ke liye sarees dikhana toh kamaal ka kaam hai.\nMain aapke liye abhi ek preview bana rahi hoon taaki aap dekh sakein ki website kaisi dikh sakti hai.",
+      "meta": {
+        "ms": 29830,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "greeting",
+          "scope"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Rangrez Saree Sansar\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Wah, yeh toh bahut accha lag raha hai! Par iska colour thoda change kar sakte ho? Mujhe maroon aur gold me chahiye.",
+      "meta": {
+        "action": "continue",
+        "mood": "impressed"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Zaroor, maroon aur gold ka combination saree shop ke liye bahut hi classy lagega! Main abhi isse update kar deti hoon.",
+      "meta": {
+        "ms": 29557,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "preview_request"
+        ],
+        "actions": [
+          "remake_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Rangrez Saree Sansar\", your trade and city, your services, call/WhatsApp buttons; changed as asked: maroon and gold theme]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Haan, ab yeh bilkul perfect hai! Business package ka price kya hai aur main payment kaise karoon?",
+      "meta": {
+        "action": "order",
+        "mood": "satisfied"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-mp-indore-sarees-order",
+    "place": "Indore, Madhya Pradesh, India",
+    "cc": "IN",
+    "kind": "buyer",
+    "lang": "Roman Hindi",
+    "outcome": "ordered",
+    "turns": 3,
+    "pass": true,
+    "overall": 9.8,
+    "scores": {
+      "human": 9,
+      "personal": 10,
+      "facts": 10,
+      "help": 10,
+      "sale": 10,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [],
+    "themes": [],
+    "summary": "Sitara provided a highly personalized, warm, and factually accurate interaction, successfully guiding the customer from preview to order without any errors or pressure. The use of specific business details and correct pricing logic demonstrates top-tier sales quality.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 63367,
+    "replies": 2,
+    "latency_ms": [
+      29845,
+      29578
+    ],
+    "brain_modes": {
+      "gemini": 2
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

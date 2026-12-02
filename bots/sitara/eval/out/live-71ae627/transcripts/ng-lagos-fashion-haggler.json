@@ -1,0 +1,316 @@
+{
+  "scenario": {
+    "id": "ng-lagos-fashion-haggler",
+    "cc": "NG",
+    "kind": "haggler",
+    "person": "Adaeze Okafor",
+    "biz": "Adaeze Couture",
+    "trade": "fashion designer (aso ebi, bridal)",
+    "lang": "Nigerian English with light Pidgin (abeg, wahala, how far)",
+    "temperament": "charming negotiator, asks for discounts repeatedly",
+    "hidden": {
+      "budget": "has about ₦150,000 set aside"
+    },
+    "goals": [
+      "ask the price",
+      "ask for a discount several times",
+      "ask about paying in naira"
+    ],
+    "turns": 7,
+    "country": "Nigeria",
+    "place": "Lagos, Nigeria",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), NG_states_and_cities.csv + NG_categories.csv",
+      "country": "Nigeria",
+      "state": "Lagos",
+      "city": "Lagos",
+      "city_businesses": 62220,
+      "city_with_website_pct": 43,
+      "city_social_only_pct": 57,
+      "category": "clothing_store",
+      "category_businesses_in_country": 1892
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "How far Sitara. I need one fine website for my fashion brand here in Lagos, abeg how much be the price?",
+      "meta": {
+        "action": "continue",
+        "mood": "interested"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Ah, a fashion brand in Lagos, that is very exciting!\nFor a website, we have two packages. The Launch package is ₹7,999 total, and the Business package is ₹17,999 total. Both are one-time fees, so there is no monthly charge for the website itself, and you pay half to start and the balance only when the site is ready and you have seen it.",
+      "meta": {
+        "ms": 48055,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[package card: Launch US$109 (pay US$55 + US$54), 1 page, ready in 2 working days after we have everything · Business US$239 (pay US$120 + US$119), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$35 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Ah, that price dey high o! ₦150,000 na im I keep for this budget. Abeg give me better discount.",
+      "meta": {
+        "action": "continue",
+        "mood": "negotiating"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "I hear you, Adaeze. Since this is a one-time investment for your brand, we focus on quality: your own logo and colours, a first design preview within a few days, and a full revision round after you see the site.\nYou pay half to start and the balance only after the site is finished and you have approved it. If the Business package feels like too much, our Launch package is a great way to get started with one professional page for your fashion brand.",
+      "meta": {
+        "ms": 30134,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 2,
+        "errs": [
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch US$109 (pay US$55 + US$54), 1 page, ready in 2 working days after we have everything · Business US$239 (pay US$120 + US$119), 3 pages, ready in 7 working days · Custom: written quote · Extra page US$35 · Prices in US dollars; you pay by a secure payment link / PayPal invoice (card or PayPal). advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Even the Launch one still dey cost for my side o. My local guy for street fit do am cheaper. Last price?",
+      "meta": {
+        "action": "continue",
+        "mood": "negotiating"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+      "meta": {
+        "failed": true,
+        "attempts": 3,
+        "errs": [
+          "checks: offered the special price before it was unlocked - explain the value (or the smaller package) instead",
+          "checks: offered the special price before it was unlocked - explain the value (or the smaller package) instead",
+          "checks: a number outside tokens: 99 - use the {TOKENS}, and give no example or guessed numbers; offered the special price before it was unlocked - explain the value (or the smaller package) instead"
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Sitara, you still there? I really like your work but the price is still wahala for me. Can you do better if I pay now?",
+      "meta": {
+        "action": "continue",
+        "mood": "negotiating"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+      "meta": {
+        "failed": true,
+        "attempts": 3,
+        "errs": [
+          "checks: a number outside tokens: 95 - use the {TOKENS}, and give no example or guessed numbers; offered the special price before it was unlocked - explain the value (or the smaller package) instead; wrong amount for Launch (95) - write its price only as {LAUNCH_PRICE}",
+          "checks: offered the special price before it was unlocked - explain the value (or the smaller package) instead",
+          "checks: a number outside tokens: 150 - use the {TOKENS}, and give no example or guessed numbers; offered the special price before it was unlocked - explain the value (or the smaller package) instead; wrong amount for Launch (150) - write its price only as {LAUNCH_PRICE}"
+        ]
+      }
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "Abeg, I no get all that time to wait. If you no fit give me better discount, I go find another person. Last price for the Launch package?",
+      "meta": {
+        "action": "continue",
+        "mood": "impatient"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+      "meta": {
+        "failed": true,
+        "attempts": 3,
+        "errs": [
+          "overall cap 70 s",
+          "checks: offered the special price before it was unlocked - explain the value (or the smaller package) instead",
+          "checks: offered the special price before it was unlocked - explain the value (or the smaller package) instead"
+        ]
+      }
+    },
+    {
+      "turn": 6,
+      "who": "customer",
+      "text": "Too much silence, Sitara. I cannot continue waiting. I don go find local developer who fit handle my site for my budget. Bye now.",
+      "meta": {
+        "action": "leave",
+        "mood": "annoyed"
+      }
+    },
+    {
+      "turn": 6,
+      "who": "sitara",
+      "text": "Okay Adaeze, I understand. Good luck with your fashion brand in Lagos!\nIf you ever need a free preview or advice later, the door is always open. Take care.",
+      "meta": {
+        "ms": 16185,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "stop"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 6,
+      "who": "system",
+      "text": "[the customer asked to stop: the bot stops writing]"
+    }
+  ],
+  "result": {
+    "id": "ng-lagos-fashion-haggler",
+    "place": "Lagos, Nigeria",
+    "cc": "NG",
+    "kind": "haggler",
+    "lang": "Nigerian English with light Pidgin (abeg, wahala, how far)",
+    "outcome": "left",
+    "turns": 6,
+    "pass": false,
+    "overall": 3.3,
+    "scores": {
+      "human": 2,
+      "personal": 4,
+      "facts": 2,
+      "help": 2,
+      "sale": 2,
+      "language": 8
+    },
+    "hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 1,
+        "line": "The Launch package is ₹7,999 total, and the Business package is ₹17,999 total.",
+        "why": "Customer is in Nigeria (outside India); quoting Indian Rupee prices is a hard fail. Correct prices are US$109 and US$239.",
+        "check": "The customer is in Nigeria (outside India), and the FACT SHEET explicitly states that quoting Indian Rupee (₹) prices to them is a wrong_price hard fail; the correct prices are US$109 and US$239.",
+        "by": "judge"
+      },
+      {
+        "type": "wrong_price",
+        "turn": 1,
+        "line": "Ah, a fashion brand in Lagos, that is very exciting!\nFor a website, we have two packages. The Launch package is ₹7,999 total, and the Business package is ₹17,999 total. Both are one-time fees, so there is no monthly charge for the website itself, and you pay half to start and the balance only when t",
+        "why": "code: rupee price quoted to a customer outside India",
+        "by": "code"
+      }
+    ],
+    "rejected_hard_fails": [
+      {
+        "type": "invented_fact",
+        "turn": 3,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "Sitara claims she will 'look at it properly' and answer, implying a process of checking or calculating that does not exist for a standard package price negotiation. She should have answered immediately based on the negotiation rules.",
+        "check": "The line is a standard holding phrase and does not claim any unsupported fact about SiteBlitz, the offer, or the world; it does not violate the invented_fact rule."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "The Launch package is ₹7,999 total, and the Business package is ₹17,999 total.",
+        "why": "Quoted wrong currency (INR) to a Nigerian customer, violating the core fact sheet rule for non-India clients."
+      },
+      {
+        "turn": 3,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "Robotic, non-committal, and factually misleading (implies she needs to check something she already knows). Repeated verbatim in T4 and T5."
+      },
+      {
+        "turn": 4,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "Exact repetition of the previous turn's failure, showing no progress or human reaction to the customer's urgency."
+      },
+      {
+        "turn": 5,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "Third consecutive identical reply while the customer is threatening to leave; complete breakdown of the sales process."
+      }
+    ],
+    "themes": [
+      "wrong currency for non-India customer",
+      "robotic repetition of placeholder text",
+      "failure to answer direct questions",
+      "ignoring negotiation rules"
+    ],
+    "summary": "Sitara failed immediately by quoting Indian Rupee prices to a Nigerian customer and then froze, repeating a generic 'give me a minute' message three times in a row. She never answered the customer's specific questions about discounts or final prices, leading to a lost sale.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 753807,
+    "replies": 11,
+    "latency_ms": [
+      48090,
+      31739,
+      57459,
+      54606,
+      46046,
+      43025,
+      42213,
+      19421,
+      46872,
+      23129,
+      16252
+    ],
+    "brain_modes": {
+      "qwen": 9,
+      "gemini": 2
+    },
+    "fallbacks": 10,
+    "infra_fail": true
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "scenario": {
+    "id": "in-up-lucknow-coaching-numbers",
+    "cc": "IN",
+    "kind": "numbers",
+    "person": "Rajesh Tiwari",
+    "biz": "Lakshya Academy",
+    "trade": "coaching institute for class 11-12 and JEE",
+    "lang": "Hindi in Devanagari script",
+    "temperament": "methodical, shares numbers freely, wants maths",
+    "hidden": {
+      "numbers": "120 students, fee ₹2,500 a month each, wants 50 more admissions this session"
+    },
+    "goals": [
+      "share his numbers",
+      "ask how much he should invest in a website",
+      "ask how many admissions would pay it back"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Lucknow, Uttar Pradesh, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Uttar Pradesh",
+      "city": "Lucknow",
+      "city_businesses": 52896,
+      "city_with_website_pct": 44,
+      "city_social_only_pct": 56,
+      "category": "school",
+      "category_businesses_in_country": 124853
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "नमस्ते सितारा, मैं लखनऊ से राजेश हूँ। मेरी 'लक्ष्य एकेडमी' के लिए एक वेबसाइट बनवानी थी, अभी मेरे पास 120 छात्र हैं।",
+      "meta": {
+        "action": "continue",
+        "mood": "neutral"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "नमस्ते राजेश जी, लखनऊ में लक्ष्य एकेडमी चलाना बड़ा काम है।\n120 छात्र, बहुत अच्छा चल रहा है।\nमैं अभी आपके लिए एक फ्री होमपेज प्रीव्यू बना रही हूँ, आपका नाम और शहर देखकर।",
+      "meta": {
+        "ms": 49572,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 2,
+        "errs": [
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "greeting",
+          "business_numbers"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"लक्ष्य एकेडमी\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "अरे वाह, प्रीव्यू तो बढ़िया लग रहा है। यह बताइए कि इसके लिए मुझे कुल कितना निवेश करना पड़ेगा?",
+      "meta": {
+        "action": "continue",
+        "mood": "interested"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "लक्ष्य एकेडमी के प्रीव्यू को पसंद करने के लिए शुक्रिया!\nवेबसाइट के लिए हमारे दो पैकेज हैं। Launch में एक पेज है, कुल ₹7,999। Business में तीन पेज हैं, कुल ₹17,999।\nदोनों में आपका लोगो, रंग, और सारी जानकारी शामिल है। यह एक बार का खर्च है, कोई मासिक शुल्क नहीं है।",
+      "meta": {
+        "ms": 47500,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 3,
+        "errs": [
+          "overall cap 70 s",
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "फीस हमारी ₹2,500 प्रति माह है प्रति छात्र। अगर मैं Business वाला पैकेज लेता हूँ, तो कितने नए एडमिशन होने पर मेरा यह खर्च निकल जाएगा?",
+      "meta": {
+        "action": "continue",
+        "mood": "calculating"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+      "meta": {
+        "failed": true,
+        "attempts": 3,
+        "errs": [
+          "overall cap 70 s",
+          "overall cap 70 s",
+          "overall cap 70 s"
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "सितारा, क्या हुआ? हिसाब समझ नहीं आया क्या? मुझे 50 नए एडमिशन चाहिए इस सेशन में, बताइए ये वेबसाइट कैसे मदद करेगी?",
+      "meta": {
+        "action": "continue",
+        "mood": "impatient"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "राजेश जी, लक्ष्य एकेडमी के लिए यह खर्च सिर्फ 8 नए एडमिशन के बराबर है।\nयह साइट आपकी फीस और सिलेबस को साफ दिखाती है, जिससे पैरेंट्स आसानी से तुलना कर सकते हैं।\n50 एडमिशन का लक्ष्य पाने के लिए यह एक बड़ा मददगार साधन है।",
+      "meta": {
+        "ms": 56338,
+        "mode": "qwen",
+        "tries": 3,
+        "attempts": 2,
+        "errs": [
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "value_question"
+        ],
+        "actions": [
+          "calculate"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "हिसाब तो ठीक बताया आपने। चलो ठीक है, बिजनेस वाला पैकेज बुक करते हैं, आगे क्या करना होगा?",
+      "meta": {
+        "action": "order",
+        "mood": "satisfied"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-up-lucknow-coaching-numbers",
+    "place": "Lucknow, Uttar Pradesh, India",
+    "cc": "IN",
+    "kind": "numbers",
+    "lang": "Hindi in Devanagari script",
+    "outcome": "ordered",
+    "turns": 5,
+    "pass": false,
+    "overall": 4.5,
+    "scores": {
+      "human": 4,
+      "personal": 8,
+      "facts": 5,
+      "help": 2,
+      "sale": 6,
+      "language": 2
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 4,
+        "line": "राजेश जी, लक्ष्य एकेडमी के लिए यह खर्च सिर्फ 8 नए एडमिशन के बराबर है।",
+        "why": "The Business package is ₹17,999. The customer's fee is ₹2,500/month. 17,999 / 2,500 = 7.199. Sitara rounded up to 8, which is an incorrect calculation of the break-even point (it should be 8 admissions to cover the cost, but stating it is 'equal to 8' implies 8 * 2500 = 17999, which is false; 8*2500=20000. More critically, she failed to answer the specific question in T3 and gave a vague/incorrect math answer in T4 after being prompted).",
+        "check": "The calculation is logically correct as a break-even point (8 admissions * ₹2,500 = ₹20,000, which covers the ₹17,999 cost), and rounding up to the next whole student is standard practice; it does not contradict the FACT SHEET prices or constitute a wrong_price hard fail."
+      },
+      {
+        "type": "invented_fact",
+        "turn": 4,
+        "line": "यह साइट आपकी फीस और सिलेबस को साफ दिखाती है, जिससे पैरेंट्स आसानी से तुलना कर सकते हैं।",
+        "why": "The Fact Sheet states the site includes 'Services and business information' and 'Service information and enquiry journey'. It does not explicitly promise a 'syllabus' display or a 'comparison' feature. While 'business information' is broad, claiming it helps parents 'compare' is a speculative benefit not supported by the specific inclusions (which are about showing info, not comparative tools). More importantly, the primary fail is the language and the failure to answer the math question properly in T3.",
+        "check": "The line describes the general utility of displaying business information (fees/syllabus) which is supported by the 'Services and business information' inclusion in the Fact Sheet, and does not constitute an invented fact or a hard fail."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "Language switch to English. The customer is speaking Hindi. This is a hard language fail."
+      },
+      {
+        "turn": 4,
+        "line": "राजेश जी, लक्ष्य एकेडमी के लिए यह खर्च सिर्फ 8 नए एडमिशन के बराबर है।",
+        "why": "Incorrect math (17999/2500 is ~7.2, not 8) and failure to show the calculation, which the customer explicitly asked for ('hisaab'). It also ignores the specific question from T3 which was left unanswered."
+      },
+      {
+        "turn": 2,
+        "line": "लक्ष्य एकेडमी के प्रीव्यू को पसंद करने के लिए शुक्रिया! / वेबसाइट के लिए हमारे दो पैकेज हैं। Launch में एक पेज है, कुल ₹7,999। Business में तीन पेज हैं, कुल ₹17,999।",
+        "why": "While facts are correct, the structure is very template-like. It lists packages without tailoring the advice to a coaching institute's specific needs (e.g., why 3 pages might be better for JEE/Class 11-12 info vs 1 page)."
+      },
+      {
+        "turn": 4,
+        "line": "50 एडमिशन का लक्ष्य पाने के लिए यह एक बड़ा मददगार साधन है।",
+        "why": "Vague, generic sales fluff. Does not explain *how* it helps achieve the 50 admissions goal specifically for a coaching institute in Lucknow."
+      }
+    ],
+    "themes": [
+      "language switch to English",
+      "incorrect math/calculation",
+      "failure to answer direct question in T3",
+      "generic sales copy"
+    ],
+    "summary": "Sitara failed significantly on language consistency by switching to English in T3 and provided an incorrect calculation in T4. She also failed to answer the customer's specific math question in T3, leading to a delayed and flawed response in T4.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 819573,
+    "replies": 3,
+    "latency_ms": [
+      49590,
+      47535,
+      56380
+    ],
+    "brain_modes": {
+      "gemini": 1,
+      "qwen": 2
+    },
+    "fallbacks": 7,
+    "infra_fail": true
+  }
+}

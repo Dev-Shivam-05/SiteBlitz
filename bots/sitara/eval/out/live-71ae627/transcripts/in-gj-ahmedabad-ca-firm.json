@@ -1,0 +1,215 @@
+{
+  "scenario": {
+    "id": "in-gj-ahmedabad-ca-firm",
+    "cc": "IN",
+    "kind": "standard",
+    "person": "CA Nirav Mehta",
+    "biz": "Mehta & Associates",
+    "trade": "chartered accountant firm",
+    "lang": "English mixed with Gujarati words, professional",
+    "temperament": "busy, wants facts in one go",
+    "hidden": {
+      "clients": "300 small business clients"
+    },
+    "goals": [
+      "ask Business vs Launch in detail",
+      "ask about revisions and changes later",
+      "ask what is not included"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Ahmedabad, Gujarat, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Gujarat",
+      "city": "Ahmedabad",
+      "city_businesses": 88419,
+      "city_with_website_pct": 48,
+      "city_social_only_pct": 52,
+      "category": "financial_service",
+      "category_businesses_in_country": 71111
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Kem cho, website banavani che mareahu. Business package ane Launch package ma shu farak che?",
+      "meta": {
+        "action": "continue",
+        "mood": "busy"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Kem cho Nirav! Launch package ek page ni website mate che, jem ma badhi mahiti ek j page par aavi jay.\nBusiness package 3 pages ni website che, jya tame tamari services ne vadhare vistaar thi samjavi shako chho. Tamare tamara business mate shu vicharyu che?",
+      "meta": {
+        "ms": 27881,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price",
+          "scope"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Hu 3 pages valu j vicharu chhu. Mara 300 jetla small business clients che teo mate pan joiye. Pachhi thi pages ya changes karva hoy to shu charges thay?",
+      "meta": {
+        "action": "continue",
+        "mood": "busy"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "300 clients! Tamare 3 pages ni website ta business package mate perfect che. Launch ek page ni che, te business package ma 3 pages, mobile design, WhatsApp/call buttons, aur ek revision round shamil che.\nPachhi changes ya navi pages joiye to ₹2,500 per page charge thase, te site ma shu shamil che tamare liye niche card ma bataviya che.",
+      "meta": {
+        "ms": 22478,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope",
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Barabar. Ane aa package ma shu include nathi? Matlab hosting ke domain alag thi levu padse ke shu?",
+      "meta": {
+        "action": "continue",
+        "mood": "busy"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Tamari vat barabar che, domain registration ane hosting alag thi levu padse. SiteBlitz na package ma domain ke hosting no kharch shamil nathi.\nAa package ma website banavani one-time fee che, pan domain renewal ane hosting no kharch tamare alag thi provider ne chukavvo padse. Tame tamara naam par domain register karavi shako chho.",
+      "meta": {
+        "ms": 45391,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "value_question",
+          "domain_hosting"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Samjyo. Total investment thodu vadhare che pan quality mali jaay to vandho nathi. Business package mate order kyam thi karu? Payment link moklo.",
+      "meta": {
+        "action": "order",
+        "mood": "convinced"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-gj-ahmedabad-ca-firm",
+    "place": "Ahmedabad, Gujarat, India",
+    "cc": "IN",
+    "kind": "standard",
+    "lang": "English mixed with Gujarati words, professional",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.2,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "Pachhi changes ya navi pages joiye to ₹2,500 per page charge thase, te site ma shu shamil che tamare liye niche card ma bataviya che.",
+        "why": "Slightly ambiguous phrasing regarding 'changes' vs 'new pages' (changes are included in the revision round, new pages cost extra), though the price for new pages is correct."
+      }
+    ],
+    "themes": [
+      "concise and direct",
+      "accurate facts",
+      "good personalization"
+    ],
+    "summary": "Sitara provided a clear, accurate comparison of the Launch and Business packages, correctly addressing the customer's specific questions about revisions, exclusions, and domain/hosting costs. The tone was professional and efficient, matching the customer's preference for facts, and the sale moved naturally to the order stage.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 135676,
+    "replies": 3,
+    "latency_ms": [
+      27939,
+      22528,
+      45416
+    ],
+    "brain_modes": {
+      "gemini": 1,
+      "qwen": 2
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

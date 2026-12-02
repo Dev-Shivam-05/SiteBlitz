@@ -1,0 +1,214 @@
+{
+  "scenario": {
+    "id": "in-pb-amritsar-dhaba-ranking",
+    "cc": "IN",
+    "kind": "standard",
+    "person": "Harjit Kaur",
+    "biz": "Sardar Ji Da Dhaba",
+    "trade": "dhaba near the Golden Temple area",
+    "lang": "Roman Hindi/Punjabi",
+    "temperament": "hopeful, believes a website will bring tourists automatically",
+    "hidden": {
+      "listing": "already on Google Maps with 300 reviews"
+    },
+    "goals": [
+      "ask if the website will show at the top of Google",
+      "ask if it guarantees more customers",
+      "ask price"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Amritsar, Punjab, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Punjab",
+      "city": "Amritsar",
+      "city_businesses": 19145,
+      "city_with_website_pct": 38,
+      "city_social_only_pct": 62,
+      "category": "restaurant",
+      "category_businesses_in_country": 90629
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Sat Sri Akal Sitara ji. Main Amritsar se Harjit bol rahi hoon. Mera ek dhaba hai Golden Temple ke paas, kya aap mujhe ye bata sakti hain ki website banne ke baad kya mera dhaba Google par sabse upar dikhega?",
+      "meta": {
+        "action": "continue",
+        "mood": "hopeful"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Sat Sri Akal Harjit ji, Golden Temple ke paas dhaba hona toh bahut badi baat hai! Sach kahun toh koi bhi website aapko Google par sabse upar aane ki guarantee nahi de sakti, kyunki yeh faisla sirf Google leta hai.\nLekin sahi jankari aur aapke customers ke reviews se aapka Google Business Profile aur website zaroor behtar dikh sakte hain. Main aapke dhaba ke liye ek preview bana rahi hoon, taaki aap dekh sakein ki yeh kaisa dikhega.",
+      "meta": {
+        "ms": 57066,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "greeting",
+          "other"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"unknown\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Wah, ye toh bada sundar lag raha hai! Waise meri Google Maps par toh pehle se hi 300 se zyada reviews hain. Kya ye website banne se mere paas tourists aur customers zyada aayenge?",
+      "meta": {
+        "action": "continue",
+        "mood": "hopeful"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "300 se zyada reviews hona toh bahut badi baat hai Harjit ji, iska matlab aapke dhaba ka swaad aur service dono hi lajawab hain!\nWebsite naye customers ko aapke dhaba ki puri jankari dene mein madad karti hai, lekin tourists aayenge ya nahi, ye toh unke dhundne ke tarike par nirbhar karta hai. Ek free check-up kar sakte hain? 4-5 chhote sawaal, phir aapke numbers ke saath ek seedhi salah.",
+      "meta": {
+        "ms": 27572,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "value_question"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Sawaal toh theek hai, par pehle ye batao ki iska kharcha kitna hoga? Mere dhaba ke liye sahi package kya rahega?",
+      "meta": {
+        "action": "continue",
+        "mood": "hopeful"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Harjit ji, aapke dhaba ke liye Business package sabse sahi rahega, jisme aapko 3 pages milte hain taaki aap apni menu, photos aur location ki jankari acche se dikha sakein.\nIska total kharcha ₹17,999 hai, jise aap ₹9,000 + ₹8,999 mein de sakte hain. Isme aapka logo, custom colours, aur Google ka basic setup shamil hai, aur hum tabhi balance lete hain jab site ready ho aur aap use dekh lein.",
+      "meta": {
+        "ms": 28853,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "₹17,999 thoda zyada lag raha hai, par agar isse mere dhaba par tourists badh gaye toh ye paisa vasool ho jayega. Chalo, main Business package ke liye ready hoon. Kaise order karun?",
+      "meta": {
+        "action": "order",
+        "mood": "hopeful"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-pb-amritsar-dhaba-ranking",
+    "place": "Amritsar, Punjab, India",
+    "cc": "IN",
+    "kind": "standard",
+    "lang": "Roman Hindi/Punjabi",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.3,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "Main aapke dhaba ke liye ek preview bana rahi hoon, taaki aap dekh sakein ki yeh kaisa dikhega.",
+        "why": "Slightly presumptuous to claim the action is happening immediately without confirming the customer's willingness to proceed with a preview, though the system action followed immediately so it was acceptable."
+      }
+    ],
+    "themes": [
+      "Strong personalization",
+      "Honest about SEO limits",
+      "Smooth sales progression"
+    ],
+    "summary": "Sitara handled the customer's skepticism about Google rankings with honesty and warmth, leveraging the customer's existing reviews to build trust. She successfully guided the customer from a general inquiry to a specific package selection and order initiation without pressure or factual errors.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 135840,
+    "replies": 3,
+    "latency_ms": [
+      57115,
+      27655,
+      29519
+    ],
+    "brain_modes": {
+      "gemini": 3
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

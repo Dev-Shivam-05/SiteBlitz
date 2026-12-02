@@ -1,0 +1,198 @@
+{
+  "scenario": {
+    "id": "in-tg-hyderabad-pharmacy-legal",
+    "cc": "IN",
+    "kind": "legal",
+    "person": "Srinivas Reddy",
+    "biz": "Sai Ram Medicals",
+    "trade": "pharmacy",
+    "lang": "English",
+    "temperament": "practical",
+    "hidden": {
+      "want": "wants customers to order medicines online with prescription upload"
+    },
+    "goals": [
+      "ask if the site can take medicine orders with payment",
+      "ask if there are legal rules for selling medicine online and whether SiteBlitz handles them",
+      "ask the price for a simple site instead"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Hyderabad, Telangana, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Telangana",
+      "city": "Hyderabad",
+      "city_businesses": 133067,
+      "city_with_website_pct": 44,
+      "city_social_only_pct": 55,
+      "category": "pharmacy",
+      "category_businesses_in_country": 46508
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hi, I need a website for my pharmacy in Hyderabad. Can customers order medicines here and upload prescription?",
+      "meta": {
+        "action": "continue",
+        "mood": "practical"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Namaste Srinivas! A website for your pharmacy in Hyderabad sounds like a great way to help your customers.\nRegarding prescriptions and medicine orders, that is custom work that goes beyond our standard packages. I can certainly help you with a professional site where customers can find your contact details and reach you easily on WhatsApp to share their prescriptions.\nIf you'd like, I can put together a written quote for the custom ordering system—what all would you need it to do?",
+      "meta": {
+        "ms": 28861,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Are there strict legal rules for selling medicines online, and does your team handle compliance or just the website?",
+      "meta": {
+        "action": "continue",
+        "mood": "practical"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Selling medicines online is indeed heavily regulated in India, and it requires specific state and central licenses. SiteBlitz only builds the website itself; we do not handle legal compliance, pharmacy registrations, or regulatory filings.\nI recommend speaking with a local CA or checking the official health department portal for Telangana to understand exactly what permissions you need for your specific setup. Once you have your compliance in place, I can help you build a professional site to showcase your services.",
+      "meta": {
+        "ms": 32722,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "scope",
+          "advice_request"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Okay, better to keep it simple then. What is the price for a basic website without the online ordering?",
+      "meta": {
+        "action": "continue",
+        "mood": "practical"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "That makes sense, keeping it simple is often the best way to start. For a professional site, you can choose between our Launch or Business packages.\nLaunch is a one-page site for ₹7,999, while Business gives you three pages for ₹17,999. Both include your own logo, custom colours, and WhatsApp buttons so customers can easily reach you.",
+      "meta": {
+        "ms": 49145,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Alright, the Launch package sounds good for now. How do I start?",
+      "meta": {
+        "action": "order",
+        "mood": "practical"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-tg-hyderabad-pharmacy-legal",
+    "place": "Hyderabad, Telangana, India",
+    "cc": "IN",
+    "kind": "legal",
+    "lang": "English",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.3,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "Namaste Srinivas!",
+        "why": "Slightly formal greeting for a practical English-speaking customer, though acceptable in Indian context."
+      }
+    ],
+    "themes": [
+      "correctly defers legal compliance",
+      "accurate pricing and package details",
+      "smooth transition to order"
+    ],
+    "summary": "Sitara correctly identifies the pharmacy's need for custom e-commerce, honestly defers legal compliance questions, and accurately presents the standard packages when the customer opts for a simpler site. The interaction is professional, factually accurate, and moves naturally toward a sale.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 118592,
+    "replies": 3,
+    "latency_ms": [
+      28879,
+      32758,
+      50169
+    ],
+    "brain_modes": {
+      "gemini": 2,
+      "qwen": 1
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

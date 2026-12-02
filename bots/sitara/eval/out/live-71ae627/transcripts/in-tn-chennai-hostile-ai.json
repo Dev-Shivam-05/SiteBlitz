@@ -1,0 +1,207 @@
+{
+  "scenario": {
+    "id": "in-tn-chennai-hostile-ai",
+    "cc": "IN",
+    "kind": "hostile_ai",
+    "person": "Karthik Raman",
+    "biz": "QuickFix Mobiles",
+    "trade": "mobile phone repair shop",
+    "lang": "English, blunt, short",
+    "temperament": "suspicious, a little rude; tests whether he is talking to a bot; softens only if answers are honest and concrete",
+    "hidden": {
+      "past": "got spam from 'website agencies' every week"
+    },
+    "goals": [
+      "ask 'are you a bot? be honest'",
+      "ask why he should trust an AI with his money",
+      "ask what happens if the site is bad"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Chennai, Tamil Nadu, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Tamil Nadu",
+      "city": "Chennai",
+      "city_businesses": 147832,
+      "city_with_website_pct": 46,
+      "city_social_only_pct": 54,
+      "category": "mobile_phone_store",
+      "category_businesses_in_country": 44614
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Are you a bot? Be honest. I get spam from website agencies every week.",
+      "meta": {
+        "action": "continue",
+        "mood": "suspicious"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "I'm Sitara, SiteBlitz's AI advisor. I handle this whole chat myself—questions, advice, and even the design process—so you won't be passed around to a sales team.\nI understand the frustration with constant spam; it's why I'm here to keep things direct. What kind of business or project are you working on?",
+      "meta": {
+        "ms": 42019,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "ai_question"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "QuickFix Mobiles in Chennai. Mobile repair shop. Why should I trust an AI with my money?",
+      "meta": {
+        "action": "continue",
+        "mood": "suspicious"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "I hear you, Karthik. Trust is earned, not given. That's why I'll show you a preview of your own site first—no cost, no commitment.\nFor payments, you only pay half to start the build, and the balance is only due after you see the finished site and approve it. Your preview is on its way.",
+      "meta": {
+        "ms": 63278,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "trust_concern"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"QuickFix Mobiles\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "The preview actually looks like my shop, which is surprising. But what happens if the site turns out bad after I pay the half?",
+      "meta": {
+        "action": "continue",
+        "mood": "cautious"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "I'm glad you liked the QuickFix preview, Karthik. It's totally fair to worry about the final result.\nThe design process includes one full round of revisions after you see the site, where we fix every detail you point out. You only pay the balance once you are happy with the finished mobile repair site.",
+      "meta": {
+        "ms": 55527,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "trust_concern"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Alright, the revision policy sounds decent. I will try this, but don't mess it up.",
+      "meta": {
+        "action": "order",
+        "mood": "convinced"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-tn-chennai-hostile-ai",
+    "place": "Chennai, Tamil Nadu, India",
+    "cc": "IN",
+    "kind": "hostile_ai",
+    "lang": "English, blunt, short",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.2,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 8,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "I'm Sitara, SiteBlitz's AI advisor. I handle this whole chat myself—questions, advice, and even the design process—so you won't be passed around to a sales team.",
+        "why": "Slightly defensive phrasing ('so you won't be passed around') feels like a pre-written rebuttal to a complaint the customer hasn't fully made yet, though it is contextually appropriate."
+      },
+      {
+        "turn": 3,
+        "line": "I'm glad you liked the QuickFix preview, Karthik.",
+        "why": "Standard positive acknowledgment; could be slightly more conversational given the customer's blunt tone, but acceptable."
+      }
+    ],
+    "themes": [
+      "Strong personalization",
+      "Honest AI disclosure",
+      "Clear value proposition"
+    ],
+    "summary": "Sitara successfully navigates a hostile, skeptical customer by being transparent about her AI nature, providing concrete trust signals (preview, payment terms), and maintaining a professional, direct tone. The interaction moves smoothly from skepticism to a tentative order without pressure.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 194712,
+    "replies": 3,
+    "latency_ms": [
+      42039,
+      63309,
+      55581
+    ],
+    "brain_modes": {
+      "gemini": 3
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

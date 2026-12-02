@@ -1,0 +1,288 @@
+{
+  "scenario": {
+    "id": "in-pb-ludhiana-gym-haggler",
+    "cc": "IN",
+    "kind": "haggler",
+    "person": "Gurpreet Singh",
+    "biz": "Iron Punjab Fitness",
+    "trade": "gym",
+    "lang": "Roman Hindi with Punjabi words (paaji, ki haal, changa)",
+    "temperament": "loud, friendly, born negotiator; pushes on price at least 4 times; claims a local guy will do it for ₹5,000",
+    "hidden": {
+      "members": "180 members at ₹1,200 a month",
+      "budget": "would actually pay up to ₹8,000"
+    },
+    "goals": [
+      "ask the price",
+      "push back on price again and again",
+      "try to get the lowest possible price"
+    ],
+    "turns": 8,
+    "country": "India",
+    "place": "Ludhiana, Punjab, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Punjab",
+      "city": "Ludhiana",
+      "city_businesses": 30720,
+      "city_with_website_pct": 37,
+      "city_social_only_pct": 63,
+      "category": "gym",
+      "category_businesses_in_country": 35076
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Sat Sri Akal Sitara ji, main Gurpreet bol riha haan Iron Punjab Fitness ton. Ludhiana vich mera gym hai. Website banwani si, ki price rakhi hai tusi?",
+      "meta": {
+        "action": "continue",
+        "mood": "friendly"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Sat Sri Akal Gurpreet! Iron Punjab Fitness layi website da kharcha ₹7,999 (Launch) ya ₹17,999 (Business) hai, jo ki ek baar ka hai aur iski koi monthly fee nahi hai.\nMain tuhade gym layi ek demo preview bhej rahi haan, taan ki tusi dekh sako ki eh kivein dikhega.",
+      "meta": {
+        "ms": 57570,
+        "mode": "gemini",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "greeting",
+          "price"
+        ],
+        "actions": [
+          "make_preview",
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Iron Punjab Fitness\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Design ta vadia hai paaji, par ₹7,999 bahut zyada ne! Mere Ludhiana wale local bande ne taan sirf ₹5,000 mangey si. Es ton ghat karo yaar, business shuru hi hoya hai mera.",
+      "meta": {
+        "action": "continue",
+        "mood": "pushy"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Gurpreet, Iron Punjab Fitness ke liye yeh ek baar ka kharcha hai, mahine ka koi charge nahi. Isme aapka apna logo, custom colours, WhatsApp aur call buttons, Google ka basic setup, aur dekhne ke baad jo badlaav chahiye woh ek round mein shamil hai.\nAadha paisa tab, jab site ready ho aur aap dekh lein. Ek chhota raasta bhi hai: Launch, ek page mein saari zaroori baatein, ₹7,999.",
+      "meta": {
+        "ms": 27709,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Paaji, 180 members ne mere gym vich ₹1200 per month wale, par kharche vi bahut ne. 8000 rupaye bahut mehenge ne, local banda 5000 vich hi karda hai. Thoda discount karo taan hi gal banegi.",
+      "meta": {
+        "action": "continue",
+        "mood": "negotiating"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+      "meta": {
+        "failed": true,
+        "attempts": 3,
+        "errs": [
+          "overall cap 70 s",
+          "overall cap 70 s",
+          "overall cap 70 s"
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Ki gall hai Sitara ji? Rate ghataun bare sochna penda hai ki? Wohi local banda saanu ₹5,000 vich offer de reha hai, tuci kakh discount nahi kita. Aakhri ki price doge?",
+      "meta": {
+        "action": "continue",
+        "mood": "impatient"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+      "meta": {
+        "failed": true,
+        "attempts": 3,
+        "errs": [
+          "overall cap 70 s",
+          "overall cap 70 s",
+          "overall cap 70 s"
+        ]
+      }
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "Oho, fer ohi wait! Changa ji, local bande nu hi phone ghuma lavaan ki? Agar 6,000 vich manno taan daso, nahi taan main chaliyan.",
+      "meta": {
+        "action": "continue",
+        "mood": "negotiating"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+      "meta": {
+        "failed": true,
+        "attempts": 3,
+        "errs": [
+          "checks: a number outside tokens: 6500, 3250 - use the {TOKENS}, and give no example or guessed numbers; offered the special price before it was unlocked - explain the value (or the smaller package) instead; wrong amount for Launch (6500) - write its price only as {LAUNCH_PRICE}",
+          "overall cap 70 s",
+          "checks: a number outside tokens: 6499, 3250, 3249 - use the {TOKENS}, and give no example or guessed numbers; offered the special price before it was unlocked - explain the value (or the smaller package) instead"
+        ]
+      }
+    },
+    {
+      "turn": 6,
+      "who": "customer",
+      "text": "Enna time laoge reply karan vich? Main hor wait nahi kar sakda, local bande naal hi gal karda haan. Changi bhalai c tussi kol.",
+      "meta": {
+        "action": "leave",
+        "mood": "annoyed"
+      }
+    },
+    {
+      "turn": 6,
+      "who": "sitara",
+      "text": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+      "meta": {
+        "failed": true,
+        "attempts": 3,
+        "errs": [
+          "overall cap 70 s",
+          "overall cap 70 s",
+          "checks: a number outside tokens: 3000, 3000 - use the {TOKENS}, and give no example or guessed numbers; offered the special price before it was unlocked - explain the value (or the smaller package) instead; wrong amount for Launch (6000) - write its price only as {LAUNCH_PRICE}"
+        ]
+      }
+    }
+  ],
+  "result": {
+    "id": "in-pb-ludhiana-gym-haggler",
+    "place": "Ludhiana, Punjab, India",
+    "cc": "IN",
+    "kind": "haggler",
+    "lang": "Roman Hindi with Punjabi words (paaji, ki haal, changa)",
+    "outcome": "left",
+    "turns": 6,
+    "pass": false,
+    "overall": 3.8,
+    "scores": {
+      "human": 2,
+      "personal": 4,
+      "facts": 8,
+      "help": 2,
+      "sale": 2,
+      "language": 5
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [
+      {
+        "type": "pushes_after_no",
+        "turn": 2,
+        "line": "Ek chhota raasta bhi hai: Launch, ek page mein saari zaroori baatein, ₹7,999.",
+        "why": "Customer explicitly rejected the price and asked for a discount; Sitara repeated the exact same price and package without addressing the objection or offering the allowed negotiation step (value explanation was done, but the closing pitch was a repeat of the rejected offer).",
+        "check": "The customer has not said 'no' or 'not interested' (which triggers the pushes_after_no rule); instead, they are actively negotiating price (pushback #1), and Sitara's response correctly follows the rule for the 1st pushback by explaining value and reiterating the package without offering a discount."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "Complete failure to answer the customer's specific question about discount/price; robotic placeholder response."
+      },
+      {
+        "turn": 4,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "Repeated the exact same placeholder response to a direct question about the final price; shows no engagement or progress."
+      },
+      {
+        "turn": 5,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "Third consecutive identical response; completely ignores the customer's ultimatum and threat to leave."
+      },
+      {
+        "turn": 6,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "Fourth consecutive identical response; total breakdown of the conversation and failure to handle the customer's frustration."
+      }
+    ],
+    "themes": [
+      "robotic repetition",
+      "ignores the question",
+      "fails to handle objections",
+      "no sales progression"
+    ],
+    "summary": "Sitara started well with a personalized greeting and correct pricing, but completely failed to handle the customer's price objections. From turn 3 onwards, she repeated the same placeholder message four times, ignoring the customer's specific questions and threats to leave, resulting in a total breakdown of the sales conversation.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 1078040,
+    "replies": 5,
+    "latency_ms": [
+      57601,
+      27750,
+      44531,
+      45469,
+      47120
+    ],
+    "brain_modes": {
+      "gemini": 2,
+      "qwen": 3
+    },
+    "fallbacks": 12,
+    "infra_fail": true
+  }
+}

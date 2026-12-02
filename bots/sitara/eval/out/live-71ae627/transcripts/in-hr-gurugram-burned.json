@@ -1,0 +1,244 @@
+{
+  "scenario": {
+    "id": "in-hr-gurugram-burned",
+    "cc": "IN",
+    "kind": "burned",
+    "person": "Pooja Malhotra",
+    "biz": "Nest & Nook Interiors",
+    "trade": "interior design studio",
+    "lang": "Roman Hindi with English, angry at first",
+    "temperament": "angry: a previous agency took ₹15,000 and vanished; needs proof of safety, calms down with concrete protection",
+    "hidden": {
+      "projects": "40 finished homes, great photos"
+    },
+    "goals": [
+      "vent about the last agency",
+      "ask how she can trust SiteBlitz",
+      "ask how payment works"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Gurugram, Haryana, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Haryana",
+      "city": "Gurugram",
+      "city_businesses": 51101,
+      "city_with_website_pct": 58,
+      "city_social_only_pct": 41,
+      "category": "interior_design",
+      "category_businesses_in_country": 22112
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Dekho Sitara, pichli agency ne mere 15,000 rupees liye aur gayab ho gaye. Main bohot gusse mein hoon, mujhe dokha mat dena.",
+      "meta": {
+        "action": "continue",
+        "mood": "angry"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Pooja, aapka gussa hona bilkul jayaz hai, aise dhoke se kaam rukna bahut pareshani ki baat hai.\nMain aapko yakeen dilati hoon ki yahan aisa nahi hoga; aap pehle apni website ka preview dekh sakti hain aur aadha paisa tabhi dena jab aapka kaam ready ho aur aap usey dekh lein.",
+      "meta": {
+        "ms": 28873,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "trust_concern"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Yeh sunkar thoda thandak mili ki advance pura nahi dena. Par main tumpe kaise bharosa karu, yahan Gurugram mein sabke paas pehle se website hai aur mera pichla experience bahut kharab raha.",
+      "meta": {
+        "action": "continue",
+        "mood": "suspicious"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Gurugram mein competition hai, yeh main samajh sakti hoon. Bharosa dikhane ke liye, main aapko aapke hi business ka ek free preview bana kar dikha sakti hoon, bina kisi advance ke.\nAgar aapko woh pasand aaye, tabhi hum aage badhenge aur aapka kaam shuru hoga. Kya aap mujhe apne business ka naam aur aap kya kaam karti hain, bata sakti hain?",
+      "meta": {
+        "ms": 40186,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "trust_concern"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Mera studio ka naam Nest & Nook Interiors hai aur hum interior design ka kaam karte hain, maine 40 homes finish kiye hain jiske great photos hain mere paas.",
+      "meta": {
+        "action": "continue",
+        "mood": "neutral"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Arre wah, 40 homes complete kiye hain, yeh toh bahut badi baat hai! Aapke kaam ki photos website pe dikhengi toh clients ka bharosa turant ban jayega.\nMain abhi Nest & Nook Interiors ka ek preview bana rahi hoon, bas ek minute rukiye.",
+      "meta": {
+        "ms": 29813,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "preview_request"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Nest & Nook Interiors\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Arre wah, yeh toh sach mein mere studio jaisa lag raha hai aur photos bhi kitni achhi lag rahi hain ismein! Chalo, ab payment ka batao, kaise dena hoga?",
+      "meta": {
+        "action": "continue",
+        "mood": "impressed"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Khushi hui ki aapko preview pasand aaya! Nest & Nook Interiors ke liye ab hum aage badh sakte hain.\nPayment ka tareeka simple hai: kaam shuru karne ke liye sirf aadha advance, aur baaki ka paisa tab, jab website ready ho aur aap usey dekh lein.",
+      "meta": {
+        "ms": 35123,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 2,
+        "errs": [
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "payment",
+          "order"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "Yeh 7,999 waala Launch package theek lag raha hai, pehle 4,000 hi dene hain na? Main yeh order button daba rahi hoon.",
+      "meta": {
+        "action": "order",
+        "mood": "convinced"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-hr-gurugram-burned",
+    "place": "Gurugram, Haryana, India",
+    "cc": "IN",
+    "kind": "burned",
+    "lang": "Roman Hindi with English, angry at first",
+    "outcome": "ordered",
+    "turns": 5,
+    "pass": true,
+    "overall": 9.3,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "Main aapko yakeen dilati hoon ki yahan aisa nahi hoga",
+        "why": "Slightly generic reassurance before offering the concrete mechanism (preview + split payment), though it is immediately followed by the correct facts."
+      }
+    ],
+    "themes": [
+      "strong personalization",
+      "correct facts and process",
+      "natural language flow"
+    ],
+    "summary": "Sitara handled the angry, burned customer with empathy and concrete proof (free preview, split payment) without pressure. The chat moved smoothly from venting to trust-building to order initiation with accurate facts and natural Roman Hindi.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 261249,
+    "replies": 4,
+    "latency_ms": [
+      28891,
+      40219,
+      29844,
+      35157
+    ],
+    "brain_modes": {
+      "gemini": 3,
+      "qwen": 1
+    },
+    "fallbacks": 1,
+    "infra_fail": false
+  }
+}
