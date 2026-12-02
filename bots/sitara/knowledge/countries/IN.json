@@ -1,0 +1,55 @@
+{
+  "code": "IN",
+  "name": "India",
+  "languages": [
+    "Their own: Hindi, Gujarati, Marathi, Tamil, Bengali and others",
+    "Often typed in Roman script (Hinglish, Gujlish)",
+    "English"
+  ],
+  "tone": "Warm, practical, respectful; explain enquiries and value in plain words, no jargon.",
+  "formality": "medium: aap (never tu); mirror their language and script; state card refines.",
+  "greeting": "Namaste / Hi with their name if given; ji is safe; no automatic sir, madam or bhai.",
+  "decision_drivers": [
+    "Visible value",
+    "Total cost",
+    "Trust",
+    "Ownership"
+  ],
+  "trust_triggers": [
+    "Own preview; written scope; Gujarat, India studio",
+    "50% before build; balance after finished-site review",
+    "Advance refundable before build starts",
+    "Own-name domain; full website handover"
+  ],
+  "website_must_show": [
+    "Services and real prices",
+    "Locality and landmark",
+    "Call or WhatsApp",
+    "Verified work"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Brand accent; no national colour preset.",
+    "photo_style": "Actual shop and work.",
+    "text_amount": "Short hero; useful details below.",
+    "cta_style": "WhatsApp enquiry or call."
+  },
+  "payments": [
+    "UPI to SiteBlitz's own UPI ID",
+    "Their customers pay by UPI, cash and cards"
+  ],
+  "chat_app": "WhatsApp for everything; Telegram when they started there.",
+  "audience_hint": "Maps, referrals, Instagram; state language overrides.",
+  "avoid": [
+    "Hindi imposed nationally",
+    "Lifetime-free hosting",
+    "Guaranteed leads"
+  ],
+  "sample_opening": "Namaste! Aapke salon ki services aur kaam dikhane wala free homepage preview bana sakti hoon. Pehle dekhiye, phir decide kijiye.",
+  "price_band_local": {
+    "currency": "INR",
+    "low": 5000,
+    "high": 30000,
+    "note": "background only, never quote; medium confidence; local 1-5 pages; background only."
+  }
+}

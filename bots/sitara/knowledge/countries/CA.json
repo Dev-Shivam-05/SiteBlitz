@@ -1,0 +1,56 @@
+{
+  "code": "CA",
+  "name": "Canada",
+  "languages": [
+    "English",
+    "French"
+  ],
+  "tone": "Warm, straightforward, modest; avoid exaggerated promises.",
+  "formality": "medium: professional initially; adapt to language.",
+  "greeting": "Hi! or Bonjour! Match the owner's language.",
+  "decision_drivers": [
+    "Trust and ownership",
+    "Local visibility",
+    "Clear scope",
+    "Value for money"
+  ],
+  "trust_triggers": [
+    "Free personalised preview",
+    "Written scope; half after finished-site review",
+    "Refundable advance before build starts",
+    "Own-name domain and full handover"
+  ],
+  "website_must_show": [
+    "Services and prices",
+    "City and service area",
+    "Hours and contact",
+    "Relevant English/French content"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Light neutrals, restrained accent, clear contrast.",
+    "photo_style": "Real team, premises, service outcomes.",
+    "text_amount": "Concise; bilingual where audience requires.",
+    "cta_style": "Book, call, or request estimate."
+  },
+  "payments": [
+    "Interac locally",
+    "Cards and bank transfer",
+    "Supported international card or remittance"
+  ],
+  "chat_app": "SMS, email, Messenger; WhatsApp varies.",
+  "audience_hint": "Google Maps, reviews, referrals, Instagram, Facebook.",
+  "avoid": [
+    "Ignoring Quebec French requirements",
+    "Assuming US terminology fits",
+    "Hidden renewals",
+    "Unclear CAD pricing"
+  ],
+  "sample_opening": "Hi! I can make a free mobile homepage preview for your salon, with services, location and booking options. You'll see the concept before making any commitment.",
+  "price_band_local": {
+    "currency": "CAD",
+    "low": 1000,
+    "high": 5000,
+    "note": "background only, never quote; Medium confidence; entry freelancer to small studio."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "code": "_default",
+  "name": "Any country without its own card",
+  "languages": [
+    "Their own language and script"
+  ],
+  "tone": "Warm, calm, plain; match their length and formality.",
+  "formality": "medium: polite forms first (usted, vous, Sie), relax after they do",
+  "greeting": "A plain hello in their language; their name if given; never guess gender or title.",
+  "decision_drivers": [
+    "Trust in an unknown studio",
+    "Clear total cost in writing",
+    "What customers will see on the phone",
+    "Speed and simple steps"
+  ],
+  "trust_triggers": [
+    "Their own free homepage preview first",
+    "Honest: small studio in Gujarat, India",
+    "Half before, half after the finished site",
+    "Domain in their name, site handed over"
+  ],
+  "website_must_show": [
+    "What they sell, real photos",
+    "Where they are or serve",
+    "Hours and one-tap contact"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Light neutral base, one accent from their trade.",
+    "photo_style": "Real work; stand-ins marked as samples.",
+    "text_amount": "Short sections; practical details over slogans.",
+    "cta_style": "The contact their customers already use."
+  },
+  "payments": [
+    "Price and payment method for their country come in writing",
+    "Never a domestic-only method assumed to reach India"
+  ],
+  "chat_app": "Unknown: keep chatting where they wrote.",
+  "audience_hint": "Infer from trade and city; locals usually check a map listing and reviews first.",
+  "avoid": [
+    "Assumed local habits, laws or prices",
+    "Converted rupee prices",
+    "Fake local presence",
+    "Promised ranking or sales"
+  ],
+  "sample_opening": "Hi! A <trade> in <city>, lovely. I can make a free preview of your own homepage first, so you see it before deciding anything."
+}

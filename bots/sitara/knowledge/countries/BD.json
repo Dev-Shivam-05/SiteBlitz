@@ -1,0 +1,54 @@
+{
+  "code": "BD",
+  "name": "Bangladesh",
+  "languages": [
+    "Bangla",
+    "English"
+  ],
+  "tone": "Warm, practical; explain scope before extras.",
+  "formality": "medium: আপনি; avoid guessed religious titles.",
+  "greeting": "Hello; mirror Bangla and supplied name.",
+  "decision_drivers": [
+    "Trust",
+    "Total cost",
+    "Facebook-linked enquiries",
+    "Ownership"
+  ],
+  "trust_triggers": [
+    "Own preview; written scope; Gujarat, India studio",
+    "50% before build; balance after finished-site review",
+    "Advance refundable before build starts",
+    "Own-name domain; full website handover"
+  ],
+  "website_must_show": [
+    "Services and real prices",
+    "Messenger or WhatsApp",
+    "Area and landmark",
+    "Work examples"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Brand accent; no political symbols.",
+    "photo_style": "Actual services and premises.",
+    "text_amount": "Short Bangla sections; clear service details.",
+    "cta_style": "Message or call."
+  },
+  "payments": [
+    "Local: bKash, Nagad, bank",
+    "India: authorised-bank-approved payment"
+  ],
+  "chat_app": "Messenger, WhatsApp; imo varies.",
+  "audience_hint": "Facebook, referrals, Maps; buyer language varies.",
+  "avoid": [
+    "Hindi by default",
+    "Political comparisons",
+    "bKash-to-UPI promise"
+  ],
+  "sample_opening": "হ্যালো! আপনার স্যালনের সেবা ও কাজ দেখিয়ে বিনামূল্যে হোমপেজের নমুনা বানাতে পারি। আগে দেখে সিদ্ধান্ত নিন। [Free salon homepage sample; decide after viewing.]",
+  "price_band_local": {
+    "currency": "BDT",
+    "low": 8000,
+    "high": 40000,
+    "note": "background only, never quote; medium confidence; local 1-5 pages; background only."
+  }
+}

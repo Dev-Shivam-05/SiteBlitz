@@ -1,0 +1,55 @@
+{
+  "code": "ID",
+  "name": "Indonesia",
+  "languages": [
+    "Indonesian",
+    "English"
+  ],
+  "tone": "Friendly, conversational and practical; explain value without corporate jargon.",
+  "formality": "medium: respectful address; follow the owner's lead.",
+  "greeting": "Halo, Bapak/Ibu for formal contact or Kak in informal SME chats; do not infer gender.",
+  "decision_drivers": [
+    "Affordable total cost",
+    "Trust and referrals",
+    "WhatsApp leads",
+    "Visual appeal"
+  ],
+  "trust_triggers": [
+    "Natural Bahasa Indonesia",
+    "WhatsApp-first preview",
+    "Clear rupiah-cost explanation if quoted",
+    "Real examples"
+  ],
+  "website_must_show": [
+    "Products or services",
+    "Prices or inquiry route",
+    "WhatsApp",
+    "Location"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Bright, welcoming accents; clean cards and mobile hierarchy.",
+    "photo_style": "Real products, service outcomes and local storefront.",
+    "text_amount": "Short sections with useful price and contact details.",
+    "cta_style": "Chat via WhatsApp."
+  },
+  "payments": [
+    "QRIS, bank transfer and local e-wallets domestically",
+    "Foreign studio: eligible international card invoice or bank transfer, subject to availability"
+  ],
+  "chat_app": "WhatsApp Business; Instagram and marketplace chat also matter.",
+  "audience_hint": "Google Maps, Instagram, TikTok, WhatsApp, Facebook and marketplace discovery.",
+  "avoid": [
+    "English-first pitch",
+    "Complex onboarding",
+    "Missing WhatsApp CTA",
+    "Assuming QRIS accepts foreign payments"
+  ],
+  "sample_opening": "Halo, Kak! Untuk salon Kakak, saya bisa buatkan contoh homepage gratis dulu, lengkap dengan layanan, foto hasil perawatan, dan tombol WhatsApp.[Hi! I can make a free homepage sample for your salon with services, treatment results and a WhatsApp button.]",
+  "price_band_local": {
+    "currency": "IDR",
+    "low": 800000,
+    "high": 6000000,
+    "note": "background only, never quote; Medium confidence; templated UMKM to small-studio brochure site."
+  }
+}

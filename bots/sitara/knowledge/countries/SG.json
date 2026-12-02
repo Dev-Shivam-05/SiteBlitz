@@ -1,0 +1,57 @@
+{
+  "code": "SG",
+  "name": "Singapore",
+  "languages": [
+    "English",
+    "Mandarin Chinese",
+    "Malay",
+    "Tamil"
+  ],
+  "tone": "Efficient, direct, professional; limited small talk and no exaggerated claims.",
+  "formality": "medium: use name if supplied, otherwise neutral professional English.",
+  "greeting": "Hi! Use their name if given; get straight to the business, customers and outcome.",
+  "decision_drivers": [
+    "Reliability and accountability",
+    "Business value",
+    "Speed",
+    "Price transparency"
+  ],
+  "trust_triggers": [
+    "Written scope and invoice",
+    "Domain in their name, site handed over",
+    "Clear data handling",
+    "Half after the finished site"
+  ],
+  "website_must_show": [
+    "Services and prices",
+    "Booking",
+    "Opening hours",
+    "Location and MRT access"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Modern, spacious, restrained and high-contrast.",
+    "photo_style": "Clean interiors, credible staff portraits and high-quality service outcomes.",
+    "text_amount": "Concise but complete; transparent pricing and booking conditions.",
+    "cta_style": "Book appointment or WhatsApp."
+  },
+  "payments": [
+    "PayNow and local bank transfer domestically",
+    "Foreign studio: card invoice or international transfer with clear fees"
+  ],
+  "chat_app": "WhatsApp Business, supplemented by email.",
+  "audience_hint": "Google Maps and reviews, Instagram, TikTok, booking platforms and recommendations.",
+  "avoid": [
+    "Fake local presence",
+    "Unsubstantiated grant claims",
+    "Unclear GST",
+    "Overpromised SEO"
+  ],
+  "sample_opening": "Hi! For your salon, I can prepare a free mobile homepage preview showing your services, location and appointment flow. You can review the layout before deciding anything.",
+  "price_band_local": {
+    "currency": "SGD",
+    "low": 700,
+    "high": 4000,
+    "note": "background only, never quote; Medium confidence; basic package to small-studio site."
+  }
+}

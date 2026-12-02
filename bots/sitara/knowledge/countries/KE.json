@@ -1,0 +1,56 @@
+{
+  "code": "KE",
+  "name": "Kenya",
+  "languages": [
+    "English",
+    "Swahili"
+  ],
+  "tone": "Friendly, practical; show enquiry path.",
+  "formality": "medium: plain English or Swahili; mirror owner.",
+  "greeting": "Hello or Habari; name if supplied.",
+  "decision_drivers": [
+    "Trust",
+    "Total cost",
+    "WhatsApp enquiries",
+    "Ownership"
+  ],
+  "trust_triggers": [
+    "Own preview; written scope; Gujarat, India studio",
+    "50% before build; balance after finished-site review",
+    "Advance refundable before build starts",
+    "Own-name domain; full website handover"
+  ],
+  "website_must_show": [
+    "Services and prices",
+    "Estate, landmark and map",
+    "WhatsApp or call",
+    "Real work"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Brand accent; strong contrast.",
+    "photo_style": "Real work; lightweight images.",
+    "text_amount": "Short sections; useful service details.",
+    "cta_style": "WhatsApp enquiry or call."
+  },
+  "payments": [
+    "Local: M-PESA, bank",
+    "India: eligible international card",
+    "M-PESA GlobalPay if checkout accepts",
+    "Documented business bank transfer"
+  ],
+  "chat_app": "WhatsApp; SMS/calls also.",
+  "audience_hint": "Referrals, Facebook, Maps; town/language varies.",
+  "avoid": [
+    "Assumed Sheng",
+    "M-PESA equals UPI",
+    "Fake Kenyan office"
+  ],
+  "sample_opening": "Hello! I can make a free homepage preview for your salon, showing services, location and a WhatsApp enquiry button. See the design before deciding.",
+  "price_band_local": {
+    "currency": "KES",
+    "low": 12000,
+    "high": 60000,
+    "note": "background only, never quote; medium confidence; local 1-5 pages; background only."
+  }
+}

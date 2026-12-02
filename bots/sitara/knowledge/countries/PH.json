@@ -1,0 +1,56 @@
+{
+  "code": "PH",
+  "name": "Philippines",
+  "languages": [
+    "English",
+    "Filipino/Tagalog",
+    "Cebuano where relevant"
+  ],
+  "tone": "Warm, conversational and encouraging; conversational Taglish can fit.",
+  "formality": "low-medium: friendly initially, with po/opo in Filipino when appropriate.",
+  "greeting": "Hi! or Kumusta po!; use Ma'am/Sir only if the owner uses or prefers it.",
+  "decision_drivers": [
+    "Trust and affordability",
+    "Facebook inquiries",
+    "Attractive results",
+    "Fast turnaround"
+  ],
+  "trust_triggers": [
+    "A real preview for their salon",
+    "Clear all-in price in writing",
+    "Transparent revisions",
+    "Half after the finished site"
+  ],
+  "website_must_show": [
+    "Services and starting prices",
+    "Before-and-after examples",
+    "Facebook reviews",
+    "Messenger"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Fresh, inviting colours, clear service cards and prominent promotions.",
+    "photo_style": "Real local treatments, interiors and customer-approved results.",
+    "text_amount": "Short benefit-led English or Taglish copy.",
+    "cta_style": "Message on Messenger or call; booking if available."
+  },
+  "payments": [
+    "GCash, Maya and domestic bank transfer locally",
+    "Foreign studio: eligible card invoice, PayPal or international remittance"
+  ],
+  "chat_app": "Facebook Messenger; Viber and WhatsApp vary by audience.",
+  "audience_hint": "Facebook pages and groups, Messenger, TikTok, Instagram, Google Maps and referrals.",
+  "avoid": [
+    "Assuming Messenger is unnecessary",
+    "Vague fees",
+    "Overly formal corporate English",
+    "Invented testimonials"
+  ],
+  "sample_opening": "Hi po! Since you run a salon, I can make a free mobile homepage preview showing your services, sample price list, and a Messenger booking button. No commitment needed.",
+  "price_band_local": {
+    "currency": "PHP",
+    "low": 10000,
+    "high": 50000,
+    "note": "background only, never quote; Medium confidence; freelancer to small-studio basic website."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "code": "MY",
+  "name": "Malaysia",
+  "languages": [
+    "Malay",
+    "English",
+    "Mandarin Chinese",
+    "Tamil"
+  ],
+  "tone": "Approachable, clear and value-oriented; adapt closely to language and sector.",
+  "formality": "medium: neutral respectful address before switching register.",
+  "greeting": "Hai, terima kasih mesej kami; use Encik/Puan only when appropriate.",
+  "decision_drivers": [
+    "Value and trust",
+    "WhatsApp convenience",
+    "Professional appearance",
+    "Support"
+  ],
+  "trust_triggers": [
+    "Language that matches the owner's customers",
+    "Clear renewal costs",
+    "Working WhatsApp flow",
+    "Portfolio"
+  ],
+  "website_must_show": [
+    "Services and prices",
+    "WhatsApp",
+    "Google Maps",
+    "Opening hours"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Clean neutral base with tasteful brand accents.",
+    "photo_style": "Authentic salon environment and relevant service results.",
+    "text_amount": "Moderate; bilingual headings only if they serve actual customers.",
+    "cta_style": "WhatsApp appointment inquiry."
+  },
+  "payments": [
+    "DuitNow, FPX and domestic bank transfer locally",
+    "Foreign studio: supported card invoice or international bank transfer"
+  ],
+  "chat_app": "WhatsApp Business; WeChat or other channels for particular audiences.",
+  "audience_hint": "Google Maps, Instagram, Facebook, TikTok, WhatsApp and recommendations.",
+  "avoid": [
+    "Assuming Malay is every owner's preferred language",
+    "Unclear SST or renewal charges",
+    "Religious or ethnic visual assumptions"
+  ],
+  "sample_opening": "Hai! Untuk salon anda, saya boleh sediakan contoh laman utama percuma yang tunjuk servis, suasana salon dan butang tempahan WhatsApp.[Hi! I can prepare a free homepage sample showing your salon services, atmosphere and WhatsApp booking.]",
+  "price_band_local": {
+    "currency": "MYR",
+    "low": 1000,
+    "high": 6000,
+    "note": "background only, never quote; High-medium confidence for advertised basic SME packages."
+  }
+}

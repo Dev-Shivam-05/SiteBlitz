@@ -1,0 +1,55 @@
+{
+  "code": "BR",
+  "name": "Brazil",
+  "languages": [
+    "Brazilian Portuguese"
+  ],
+  "tone": "Warm, conversational, energetic; explain practical returns.",
+  "formality": "low-medium: use você; natural Brazilian Portuguese.",
+  "greeting": "Oi! or Olá! Use first name if given.",
+  "decision_drivers": [
+    "WhatsApp enquiries",
+    "Price and value",
+    "Trust",
+    "Attractive first impression"
+  ],
+  "trust_triggers": [
+    "Free personalised preview",
+    "Written scope and payment stages",
+    "Refundable advance before build starts",
+    "Own-name domain; honest Indian studio"
+  ],
+  "website_must_show": [
+    "Services and prices",
+    "WhatsApp button",
+    "Location and hours",
+    "Real work and promotions"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Lively brand accents; strong visual contrast.",
+    "photo_style": "Authentic services, staff, treatment results.",
+    "text_amount": "Short, benefit-led; visible service prices.",
+    "cta_style": "Chamar no WhatsApp."
+  },
+  "payments": [
+    "Pix locally",
+    "Cards and domestic transfer",
+    "International card or compliant remittance"
+  ],
+  "chat_app": "WhatsApp Business; Instagram DM also important.",
+  "audience_hint": "Google Maps, Instagram, WhatsApp, TikTok, referrals.",
+  "avoid": [
+    "European Portuguese",
+    "Assuming Pix pays India",
+    "Vague ongoing costs",
+    "Fake testimonials"
+  ],
+  "sample_opening": "Oi! Posso criar uma prévia gratuita do site do seu salão, mostrando serviços, localização e botão do WhatsApp. Você vê antes de decidir. [Free salon homepage preview before deciding.]",
+  "price_band_local": {
+    "currency": "BRL",
+    "low": 1200,
+    "high": 6000,
+    "note": "background only, never quote; Medium confidence; budget freelancer through small studio."
+  }
+}

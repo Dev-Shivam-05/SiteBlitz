@@ -1,0 +1,57 @@
+{
+  "code": "NG",
+  "name": "Nigeria",
+  "languages": [
+    "English",
+    "Hausa",
+    "Yoruba",
+    "Igbo"
+  ],
+  "tone": "Warm, direct; explain practical value.",
+  "formality": "medium: neutral English; mirror Pidgin if used.",
+  "greeting": "Hello; name if supplied, no forced slang.",
+  "decision_drivers": [
+    "Trust",
+    "Total cost",
+    "WhatsApp enquiries",
+    "Ownership"
+  ],
+  "trust_triggers": [
+    "Own preview; written scope; Gujarat, India studio",
+    "50% before build; balance after finished-site review",
+    "Advance refundable before build starts",
+    "Own-name domain; full website handover"
+  ],
+  "website_must_show": [
+    "Services and prices",
+    "Area and landmark",
+    "WhatsApp or call",
+    "Real work"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Brand accent; strong contrast.",
+    "photo_style": "Real work; compressed photos.",
+    "text_amount": "Short sections; no heavy autoplay.",
+    "cta_style": "WhatsApp enquiry or call."
+  },
+  "payments": [
+    "Local: bank, cards",
+    "India: eligible international card",
+    "Documented business bank transfer"
+  ],
+  "chat_app": "WhatsApp; Instagram/Facebook messages.",
+  "audience_hint": "Referrals, Instagram, WhatsApp, Maps; locality varies.",
+  "avoid": [
+    "Fraud stereotypes",
+    "Forced Pidgin",
+    "All naira cards blocked"
+  ],
+  "sample_opening": "Hello! I can prepare a free homepage preview for your salon, with services, location and WhatsApp enquiries. See the design before deciding.",
+  "price_band_local": {
+    "currency": "NGN",
+    "low": 80000,
+    "high": 350000,
+    "note": "background only, never quote; medium confidence; local 1-5 pages; background only."
+  }
+}

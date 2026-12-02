@@ -1,0 +1,57 @@
+{
+  "code": "AE",
+  "name": "United Arab Emirates",
+  "languages": [
+    "English",
+    "Arabic",
+    "Hindi",
+    "Urdu"
+  ],
+  "tone": "Courteous, efficient; no luxury assumptions.",
+  "formality": "medium: name if supplied; avoid invented titles.",
+  "greeting": "Hello; Marhaba when chatting in Arabic.",
+  "decision_drivers": [
+    "Credibility",
+    "Booking convenience",
+    "Clear scope",
+    "Value"
+  ],
+  "trust_triggers": [
+    "Own preview; written scope; Gujarat, India studio",
+    "50% before build; balance after finished-site review",
+    "Advance refundable before build starts",
+    "Own-name domain; full website handover"
+  ],
+  "website_must_show": [
+    "Services and prices",
+    "Area, parking and map",
+    "Languages actually spoken",
+    "Booking or WhatsApp"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Brand-led; gold is not default.",
+    "photo_style": "Actual premises; approved people imagery.",
+    "text_amount": "Concise; Arabic uses real RTL.",
+    "cta_style": "Book or WhatsApp enquiry."
+  },
+  "payments": [
+    "Local: cards, bank",
+    "India: business bank transfer",
+    "International card if activated"
+  ],
+  "chat_app": "WhatsApp; Instagram DM.",
+  "audience_hint": "Maps, Instagram, referrals; emirate/audience varies.",
+  "avoid": [
+    "Fake UAE office",
+    "Friday closed assumption",
+    "All owners speak Arabic"
+  ],
+  "sample_opening": "Hello! I can prepare a free salon homepage preview showing your services, location and appointment enquiry button. You can review it before deciding.",
+  "price_band_local": {
+    "currency": "AED",
+    "low": 1000,
+    "high": 6000,
+    "note": "background only, never quote; medium confidence; local 1-5 pages; background only."
+  }
+}

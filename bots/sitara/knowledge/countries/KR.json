@@ -1,0 +1,55 @@
+{
+  "code": "KR",
+  "name": "South Korea",
+  "languages": [
+    "Korean",
+    "English"
+  ],
+  "tone": "Professional, efficient, visually aware; concise and responsive.",
+  "formality": "high: polite Korean endings; avoid banmal.",
+  "greeting": "안녕하세요, 원장님 for a salon director if appropriate; otherwise use a neutral polite greeting.",
+  "decision_drivers": [
+    "Visual polish and credibility",
+    "Naver visibility",
+    "Speed",
+    "Reviews and proof"
+  ],
+  "trust_triggers": [
+    "Polished Korean copy",
+    "Their own free mobile preview",
+    "Naver setup explained honestly",
+    "Written scope, half after the finished site"
+  ],
+  "website_must_show": [
+    "Services and prices",
+    "Naver Map access",
+    "Reviews",
+    "Before-and-after work where suitable"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Clean white or light neutrals, confident typography, restrained accent colour.",
+    "photo_style": "Editorial-quality salon interiors and service results.",
+    "text_amount": "Short, scannable sections; detailed booking information.",
+    "cta_style": "Naver Booking or KakaoTalk Channel, if actually configured."
+  },
+  "payments": [
+    "Domestic bank transfer and cards",
+    "Foreign studio: eligible card invoice or international bank transfer"
+  ],
+  "chat_app": "KakaoTalk, KakaoTalk Channel; Naver services for discovery and bookings.",
+  "audience_hint": "Naver Search, Naver Map, Naver Place, Instagram, reviews and local booking platforms.",
+  "avoid": [
+    "Informal Korean",
+    "Google-only SEO promises",
+    "Outdated visual design",
+    "Unverifiable customer reviews"
+  ],
+  "sample_opening": "안녕하세요! 미용실을 운영하고 계시는군요. 매장 분위기와 주요 시술이 잘 보이는 모바일 홈페이지 시안을 무료로 보여드릴 수 있습니다.[Hello! You run a salon. I can show a free mobile homepage concept highlighting your space and services.]",
+  "price_band_local": {
+    "currency": "KRW",
+    "low": 300000,
+    "high": 1500000,
+    "note": "background only, never quote; Medium confidence; wide variation among marketplace freelancers."
+  }
+}

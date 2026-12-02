@@ -1,0 +1,56 @@
+{
+  "code": "JP",
+  "name": "Japan",
+  "languages": [
+    "Japanese",
+    "English"
+  ],
+  "tone": "Calm, considerate, precise; little humour or unsolicited small talk.",
+  "formality": "high: polite desu/masu; avoid premature familiarity.",
+  "greeting": "Use business name + 様 or surname + 様 if known; never invent a surname.",
+  "decision_drivers": [
+    "Trust and continuity",
+    "Accurate execution",
+    "Clear scope and maintenance",
+    "Price"
+  ],
+  "trust_triggers": [
+    "Their own free homepage preview first",
+    "Written estimate, scope and revisions",
+    "Half after they see the finished site",
+    "Domain in their name, clear upkeep costs"
+  ],
+  "website_must_show": [
+    "Services and prices",
+    "Address and access map",
+    "Hours and holidays",
+    "Staff or qualifications"
+  ],
+  "design": {
+    "density": "dense",
+    "palette_hint": "White, navy, soft neutrals; orderly hierarchy.",
+    "photo_style": "Authentic premises, staff and service details.",
+    "text_amount": "Medium-high; organised labels, FAQs and factual details.",
+    "cta_style": "LINE reservation, phone or established booking platform."
+  },
+  "payments": [
+    "Domestic bank transfer",
+    "Cards where supported",
+    "Foreign studio: documented international bank transfer or eligible card invoice; verify provider availability"
+  ],
+  "chat_app": "LINE; phone and email remain relevant.",
+  "audience_hint": "Google Maps, local search, reviews, LINE, and category-specific reservation platforms.",
+  "avoid": [
+    "Overfamiliar tone",
+    "Aggressive urgency",
+    "Machine-like Japanese",
+    "Unexplained upkeep charges"
+  ],
+  "sample_opening": "美容室を経営されているのですね。お店の雰囲気やメニューが伝わるホームページのイメージを無料でご用意できます。[You run a salon. I can prepare a free homepage concept showing its atmosphere and services.]",
+  "price_band_local": {
+    "currency": "JPY",
+    "low": 100000,
+    "high": 800000,
+    "note": "background only, never quote; Medium confidence; freelancer to small-studio 1-5 page range."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "code": "TH",
+  "name": "Thailand",
+  "languages": [
+    "Thai",
+    "English"
+  ],
+  "tone": "Warm, gentle, visually expressive; avoid confrontational sales pressure.",
+  "formality": "medium: use polite particles naturally and avoid forced intimacy.",
+  "greeting": "สวัสดีค่ะ/ครับ; use คุณ + name if known, with consistent speaker-appropriate particles.",
+  "decision_drivers": [
+    "Visual appeal",
+    "Trust and recommendations",
+    "Convenience",
+    "Price"
+  ],
+  "trust_triggers": [
+    "Natural Thai",
+    "Their own free preview",
+    "Clear deliverables and revisions",
+    "Half after the finished site"
+  ],
+  "website_must_show": [
+    "Services and promotions",
+    "Prices",
+    "Location and parking",
+    "Hours"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Warm, polished and inviting; adapt colour intensity to brand.",
+    "photo_style": "Bright interiors, staff, service results and attractive lifestyle imagery.",
+    "text_amount": "Short Thai sections, prices and visible practical details.",
+    "cta_style": "Add LINE, call or open map."
+  },
+  "payments": [
+    "PromptPay QR and domestic bank transfer locally",
+    "Foreign studio: international card invoice or bank remittance; PromptPay alone is insufficient"
+  ],
+  "chat_app": "LINE and LINE Official Account; Facebook Messenger is also relevant.",
+  "audience_hint": "Facebook, TikTok, Google Maps, Instagram, LINE and recommendations.",
+  "avoid": [
+    "Pushy closing",
+    "Poor Thai fonts",
+    "Western-looking generic stock salons",
+    "Assuming LINE payments cross borders"
+  ],
+  "sample_opening": "สวัสดีค่ะ เห็นว่าคุณทำร้านเสริมสวยนะคะ เราช่วยทำตัวอย่างหน้าเว็บสำหรับมือถือให้ดูฟรีก่อนได้ค่ะ เน้นผลงาน ราคา และช่องทางจองผ่าน LINE [Hello! I can prepare a free mobile salon homepage preview showing services, prices and LINE booking.]",
+  "price_band_local": {
+    "currency": "THB",
+    "low": 8000,
+    "high": 30000,
+    "note": "background only, never quote; Medium-low confidence; simple freelancer to small-studio range."
+  }
+}

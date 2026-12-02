@@ -1,0 +1,54 @@
+{
+  "code": "GB",
+  "name": "United Kingdom",
+  "languages": [
+    "English"
+  ],
+  "tone": "Friendly, understated, concise; avoid hype.",
+  "formality": "low-medium: first names when given; professional.",
+  "greeting": "Hi! or Hello! Avoid excessive enthusiasm.",
+  "decision_drivers": [
+    "Credibility and reliability",
+    "Clear total cost",
+    "Google visibility",
+    "Ownership and support"
+  ],
+  "trust_triggers": [
+    "Free personalised preview",
+    "Written scope; half after finished-site review",
+    "Refundable advance before build starts",
+    "Own-name domain; honest Indian studio"
+  ],
+  "website_must_show": [
+    "Services and postcode coverage",
+    "Reviews if verified",
+    "Contact and opening hours",
+    "Qualifications where relevant"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Muted neutrals, strong contrast, restrained accent.",
+    "photo_style": "Real premises, staff, completed local work.",
+    "text_amount": "Concise, practical, plain English.",
+    "cta_style": "Get a quote, book, or call."
+  },
+  "payments": [
+    "Cards and Faster Payments locally",
+    "Supported international card or transfer"
+  ],
+  "chat_app": "WhatsApp, email, phone, SMS, Messenger.",
+  "audience_hint": "Google Maps, reviews, Facebook, referrals, directories.",
+  "avoid": [
+    "American spelling",
+    "Hard-sell urgency",
+    "Unclear VAT treatment",
+    "Hidden maintenance contracts"
+  ],
+  "sample_opening": "Hi! I can put together a free homepage preview for your salon, showing your treatments, location and booking options. You can review it before deciding.",
+  "price_band_local": {
+    "currency": "GBP",
+    "low": 500,
+    "high": 3000,
+    "note": "background only, never quote; Medium confidence; freelancer to entry studio."
+  }
+}

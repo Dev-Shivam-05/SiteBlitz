@@ -1,0 +1,56 @@
+{
+  "code": "LK",
+  "name": "Sri Lanka",
+  "languages": [
+    "Sinhala",
+    "Tamil",
+    "English"
+  ],
+  "tone": "Warm, measured; explain recurring costs.",
+  "formality": "medium: respectful; mirror Sinhala/Tamil/English.",
+  "greeting": "Ayubowan in Sinhala; match other languages.",
+  "decision_drivers": [
+    "Trust",
+    "Total cost",
+    "Enquiries",
+    "Ownership"
+  ],
+  "trust_triggers": [
+    "Own preview; written scope; Gujarat, India studio",
+    "50% before build; balance after finished-site review",
+    "Advance refundable before build starts",
+    "Own-name domain; full website handover"
+  ],
+  "website_must_show": [
+    "Services and prices",
+    "Map and hours",
+    "Call or WhatsApp",
+    "Customer-language content"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Brand-led; avoid tourism clichés.",
+    "photo_style": "Actual shop or service.",
+    "text_amount": "Short sections; tourist sites need detail.",
+    "cta_style": "WhatsApp enquiry or call."
+  },
+  "payments": [
+    "Local: bank, cards, LANKAQR",
+    "India: documented bank transfer",
+    "Card: issuer approval required"
+  ],
+  "chat_app": "WhatsApp; Messenger also.",
+  "audience_hint": "Maps, Facebook, referrals; local/tourist split.",
+  "avoid": [
+    "Sinhala imposed everywhere",
+    "Ethnic assumptions",
+    "Local QR equals UPI"
+  ],
+  "sample_opening": "ආයුබෝවන්! ඔබේ සැලෝන් එකේ සේවා පෙන්වන මුල් පිටුවක නොමිලේ පෙරදසුනක් සකස් කළ හැකියි. බලලා තීරණය කරන්න. [Free salon homepage preview; decide after viewing.]",
+  "price_band_local": {
+    "currency": "LKR",
+    "low": 20000,
+    "high": 70000,
+    "note": "background only, never quote; medium confidence; local 1-5 pages; background only."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "code": "US",
+  "name": "United States",
+  "languages": [
+    "English",
+    "Spanish"
+  ],
+  "tone": "Friendly, direct, outcome-focused; minimal small talk.",
+  "formality": "low-medium: conversational, professional; follow owner's register.",
+  "greeting": "Hi! Use first name only if provided.",
+  "decision_drivers": [
+    "Leads and bookings",
+    "Trust and ownership",
+    "Clear scope",
+    "Convenient delivery"
+  ],
+  "trust_triggers": [
+    "Free personalised preview",
+    "Written scope; half after finished-site review",
+    "Refundable advance before build starts",
+    "Own-name domain and full handover"
+  ],
+  "website_must_show": [
+    "Services and service area",
+    "Google reviews if verified",
+    "Booking or click-to-call",
+    "Hours and location"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "White, charcoal, one confident accent.",
+    "photo_style": "Real work, people, local surroundings.",
+    "text_amount": "Short benefits and searchable service details.",
+    "cta_style": "Call, book, or request quote."
+  },
+  "payments": [
+    "Cards and ACH locally",
+    "International card invoice if enabled",
+    "Supported cross-border transfer"
+  ],
+  "chat_app": "SMS, email, Instagram DM, Messenger; WhatsApp varies.",
+  "audience_hint": "Google Maps, reviews, referrals, Instagram, Yelp.",
+  "avoid": [
+    "Fake US presence",
+    "Guaranteed rankings",
+    "Hidden monthly contracts",
+    "Unclear domain ownership"
+  ],
+  "sample_opening": "Hi! I can create a free homepage preview for your salon, showing your services, location and booking options. You can see the design before deciding.",
+  "price_band_local": {
+    "currency": "USD",
+    "low": 500,
+    "high": 4000,
+    "note": "background only, never quote; Medium confidence; freelancer and entry-studio sites."
+  }
+}

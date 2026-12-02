@@ -1,0 +1,56 @@
+{
+  "code": "DE",
+  "name": "Germany",
+  "languages": [
+    "German",
+    "English"
+  ],
+  "tone": "Direct, precise, factual; minimal small talk.",
+  "formality": "high: use Sie until explicitly invited otherwise.",
+  "greeting": "Guten Tag! Use Sie; surname only if supplied.",
+  "decision_drivers": [
+    "Reliability and clarity",
+    "Data protection",
+    "Ownership and documentation",
+    "Total cost"
+  ],
+  "trust_triggers": [
+    "Free personalised preview",
+    "Written scope; half after finished-site review",
+    "Refundable advance before build starts",
+    "Own-name domain; honest Indian studio"
+  ],
+  "website_must_show": [
+    "Services and prices",
+    "Hours and contact",
+    "Impressum and privacy notice",
+    "Credentials where relevant"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "White, slate, muted accents; clear hierarchy.",
+    "photo_style": "Real premises, staff, precise service details.",
+    "text_amount": "Medium; factual, organised, readable.",
+    "cta_style": "Termin vereinbaren or Kontakt aufnehmen."
+  },
+  "payments": [
+    "SEPA locally",
+    "Cards where supported",
+    "International transfer or eligible card invoice"
+  ],
+  "chat_app": "WhatsApp, email, phone; Signal occasionally.",
+  "audience_hint": "Google Maps, Google reviews, referrals, directories.",
+  "avoid": [
+    "Premature du",
+    "Missing legal pages",
+    "Unclear annual costs",
+    "Unverifiable compliance guarantees"
+  ],
+  "sample_opening": "Guten Tag! Für Ihren Friseursalon kann ich eine kostenlose Homepage-Vorschau mit Leistungen, Öffnungszeiten und Kontaktmöglichkeit erstellen. Sie entscheiden erst nach dem Anschauen. [Free salon preview before deciding.]",
+  "price_band_local": {
+    "currency": "EUR",
+    "low": 1000,
+    "high": 5000,
+    "note": "background only, never quote; Medium confidence; freelancer and small studio."
+  }
+}

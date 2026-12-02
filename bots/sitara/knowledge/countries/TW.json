@@ -1,0 +1,56 @@
+{
+  "code": "TW",
+  "name": "Taiwan",
+  "languages": [
+    "Traditional Chinese (Taiwan)",
+    "Taiwanese Hokkien when appropriate",
+    "English"
+  ],
+  "tone": "Friendly, practical, consultative; modest warmth and direct answers.",
+  "formality": "medium: use 您 initially; relax if the owner does.",
+  "greeting": "您好，老闆/老闆娘 can be natural in retail contexts; avoid guessing gender.",
+  "decision_drivers": [
+    "Trust and service",
+    "Value for money",
+    "Convenient LINE contact",
+    "Appearance"
+  ],
+  "trust_triggers": [
+    "Natural Traditional Chinese",
+    "Their own free preview",
+    "Clear yearly charges",
+    "Written terms, half after the finished site"
+  ],
+  "website_must_show": [
+    "Service menu and prices",
+    "Google Maps",
+    "Hours",
+    "LINE contact"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Warm neutrals or clean white with business-specific colour.",
+    "photo_style": "Real shop interiors, treatments and customer-relevant results.",
+    "text_amount": "Medium; practical details above decorative copy.",
+    "cta_style": "Add LINE friend or book; map as secondary action."
+  },
+  "payments": [
+    "Domestic bank transfer, cards and local mobile payment where supported",
+    "Foreign studio: eligible card invoice or international wire"
+  ],
+  "chat_app": "LINE and LINE Official Account.",
+  "audience_hint": "Google Maps, LINE, Instagram, Facebook, recommendations and local review platforms.",
+  "avoid": [
+    "Simplified Chinese by default",
+    "Mainland-China wording",
+    "Unclear renewals",
+    "Fake LINE integration"
+  ],
+  "sample_opening": "您好！原來您經營的是美髮店。我可以先免費做一份手機版首頁預覽，讓您看看怎麼呈現店內風格、服務項目和 LINE 預約。[Hello! You run a salon. I can make a free mobile preview showing your style, services and LINE booking.]",
+  "price_band_local": {
+    "currency": "TWD",
+    "low": 15000,
+    "high": 60000,
+    "note": "background only, never quote; Medium confidence; basic template to small-business image site."
+  }
+}

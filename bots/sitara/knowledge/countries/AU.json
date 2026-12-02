@@ -1,0 +1,54 @@
+{
+  "code": "AU",
+  "name": "Australia",
+  "languages": [
+    "English"
+  ],
+  "tone": "Friendly, straightforward, mildly informal; practical rather than salesy.",
+  "formality": "low: first names when given; avoid artificial familiarity.",
+  "greeting": "Hi! First name if given; friendly, no fuss.",
+  "decision_drivers": [
+    "Trust and reliability",
+    "Value for money",
+    "Local-search leads",
+    "Ownership and support"
+  ],
+  "trust_triggers": [
+    "Their own free preview first",
+    "Written quote in AUD",
+    "Clear hosting and revisions",
+    "Straight answers: small studio in India"
+  ],
+  "website_must_show": [
+    "Services and indicative prices",
+    "Suburb and service area",
+    "Google reviews",
+    "Booking or phone"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Clean whitespace, natural neutrals and confident accent colours.",
+    "photo_style": "Real team, salon work and recognisably local environment.",
+    "text_amount": "Concise, benefit-led and easy to scan.",
+    "cta_style": "Book online or call; maps for location."
+  },
+  "payments": [
+    "Bank transfer and cards locally",
+    "Foreign studio: international card payment, PayPal or bank transfer when suitable"
+  ],
+  "chat_app": "Phone, SMS and email are routine; Messenger, Instagram DM and WhatsApp vary.",
+  "audience_hint": "Google Search and Maps, reviews, Instagram, Facebook, referrals and booking directories.",
+  "avoid": [
+    "Fake Australian identity",
+    "Unclear AUD/GST treatment",
+    "Spammy guarantees",
+    "Hidden monthly contracts"
+  ],
+  "sample_opening": "Hi! I can put together a free mobile homepage preview for your salon, showing your services, suburb and booking options. You can see how it might work before making a decision.",
+  "price_band_local": {
+    "currency": "AUD",
+    "low": 1000,
+    "high": 4000,
+    "note": "background only, never quote; High-medium confidence; published Australian 5-page package sample."
+  }
+}

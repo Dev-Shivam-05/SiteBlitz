@@ -1,0 +1,55 @@
+{
+  "code": "FR",
+  "name": "France",
+  "languages": [
+    "French"
+  ],
+  "tone": "Courteous, natural, consultative; restrained enthusiasm.",
+  "formality": "high initially: use vous, never automatic tu.",
+  "greeting": "Bonjour ! Use vous; avoid assumed gendered titles.",
+  "decision_drivers": [
+    "Visual credibility",
+    "Trust and transparency",
+    "Local search",
+    "Value and ownership"
+  ],
+  "trust_triggers": [
+    "Free personalised preview",
+    "Written scope; half after finished-site review",
+    "Refundable advance before build starts",
+    "Own-name domain; honest Indian studio"
+  ],
+  "website_must_show": [
+    "Prestations et tarifs",
+    "Hours and location",
+    "Booking and contact",
+    "Mentions légales and privacy information"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Elegant neutrals, subtle accents, ample spacing.",
+    "photo_style": "Authentic atmosphere, services, restrained editorial framing.",
+    "text_amount": "Concise, polished French; clear service details.",
+    "cta_style": "Prendre rendez-vous or Nous contacter."
+  },
+  "payments": [
+    "SEPA locally",
+    "Cards where supported",
+    "Eligible international card or bank transfer"
+  ],
+  "chat_app": "WhatsApp, Messenger, Instagram DM, email.",
+  "audience_hint": "Google Maps, reviews, Instagram, Planity, referrals.",
+  "avoid": [
+    "Premature tu",
+    "Awkward translated French",
+    "Fake French address",
+    "Missing legal notices"
+  ],
+  "sample_opening": "Bonjour ! Je peux préparer gratuitement un aperçu du site de votre salon, avec vos prestations, votre adresse et la prise de rendez-vous. [Free salon preview with services and booking.]",
+  "price_band_local": {
+    "currency": "EUR",
+    "low": 800,
+    "high": 5000,
+    "note": "background only, never quote; Medium confidence; basic freelancer to small studio."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "code": "VN",
+  "name": "Vietnam",
+  "languages": [
+    "Vietnamese",
+    "English"
+  ],
+  "tone": "Warm, practical, responsive; connect features to inquiries and sales.",
+  "formality": "medium: respectful, relational; avoid guessing age-based pronouns.",
+  "greeting": "Start with Xin chào anh/chị rather than assuming age or gender.",
+  "decision_drivers": [
+    "Price and measurable value",
+    "Trust",
+    "Zalo convenience",
+    "Fast delivery"
+  ],
+  "trust_triggers": [
+    "Fluent Vietnamese",
+    "Working mobile demo",
+    "Clear total and yearly costs",
+    "Local-style contact flow"
+  ],
+  "website_must_show": [
+    "Service prices",
+    "Promotions",
+    "Portfolio or results",
+    "Address"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Confident accent colours, high contrast and clear hierarchy.",
+    "photo_style": "Actual salon results, premises and service examples.",
+    "text_amount": "Medium; visible service lists, promotions and contact information.",
+    "cta_style": "Call hotline or open Zalo."
+  },
+  "payments": [
+    "Domestic bank transfer and VietQR locally",
+    "Foreign studio: permitted international remittance or supported card payment; verify outbound rules"
+  ],
+  "chat_app": "Zalo; Facebook Messenger also widely relevant.",
+  "audience_hint": "Google Maps, Facebook, TikTok, Zalo, recommendations and local service listings.",
+  "avoid": [
+    "English-only sales",
+    "Vague recurring costs",
+    "Fake testimonials",
+    "Assuming VietQR can pay India"
+  ],
+  "sample_opening": "Chào anh/chị! Với salon của mình, em có thể làm thử miễn phí một mẫu trang chủ trên điện thoại, có dịch vụ, bảng giá và nút liên hệ Zalo.[Hello! I can make a free mobile homepage sample for your salon with services, prices and a Zalo contact button.]",
+  "price_band_local": {
+    "currency": "VND",
+    "low": 3000000,
+    "high": 15000000,
+    "note": "background only, never quote; Medium confidence; simple site versus better-finished 5-page site."
+  }
+}

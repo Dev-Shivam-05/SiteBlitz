@@ -1,0 +1,55 @@
+{
+  "code": "MX",
+  "name": "Mexico",
+  "languages": [
+    "Mexican Spanish"
+  ],
+  "tone": "Warm, respectful, conversational; avoid aggressive closing.",
+  "formality": "medium: usted initially; mirror invited informality.",
+  "greeting": "¡Hola! Use usted unless owner establishes tú.",
+  "decision_drivers": [
+    "Trust and recommendations",
+    "WhatsApp contact",
+    "Value for money",
+    "Visible business credibility"
+  ],
+  "trust_triggers": [
+    "Free personalised preview",
+    "Written scope; half after finished-site review",
+    "Refundable advance before build starts",
+    "Own-name domain; honest Indian studio"
+  ],
+  "website_must_show": [
+    "Services and prices",
+    "WhatsApp contact",
+    "Google Maps and hours",
+    "Real work examples"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Warm neutrals, confident local-brand accents.",
+    "photo_style": "Real premises, services, customer-relevant results.",
+    "text_amount": "Short sections, visible practical information.",
+    "cta_style": "Agendar por WhatsApp."
+  },
+  "payments": [
+    "SPEI and cards locally",
+    "International card if enabled",
+    "Supported bank remittance"
+  ],
+  "chat_app": "WhatsApp Business, Facebook Messenger, Instagram DM.",
+  "audience_hint": "Google Maps, Facebook, WhatsApp, Instagram, referrals.",
+  "avoid": [
+    "Peninsular Spanish",
+    "Forced tú",
+    "Unclear foreign payment",
+    "Unverified reviews"
+  ],
+  "sample_opening": "¡Hola! Puedo preparar una vista previa gratuita para su salón, con servicios, ubicación y botón de WhatsApp. Así ve el diseño antes de decidir. [Free salon preview before deciding.]",
+  "price_band_local": {
+    "currency": "MXN",
+    "low": 5000,
+    "high": 25000,
+    "note": "background only, never quote; Medium confidence; simple freelance to studio websites."
+  }
+}
