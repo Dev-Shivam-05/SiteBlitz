@@ -169,13 +169,19 @@ export const INTL_TIERS: Readonly<Record<IntlTierId, IntlTier>> = {
   C: {
     id: "C",
     label: "Lower-income markets",
-    launch: intlPrice(99),
-    business: intlPrice(229),
-    specialLaunch: intlPrice(89),
-    specialBusiness: intlPrice(199),
-    extraPageUsd: 30,
+    // the lowest round prices that still clear INTL_PARITY (raised from 99 / 229 in the review: fee headroom)
+    launch: intlPrice(109),
+    business: intlPrice(239),
+    specialLaunch: intlPrice(99),
+    specialBusiness: intlPrice(215),
+    extraPageUsd: 35,
   },
 };
+
+/** No foreign price may earn less than the same India price: USD x (1 - payment-cost reserve) x a strong-rupee rate
+ *  must reach the INR price of the same rung (Launch, Business, each special, extra page). The reserve is an estimate
+ *  for card / PayPal fees and currency conversion (review 2026-12-02); tests/offer.test.ts enforces it. */
+export const INTL_PARITY = { inrPerUsd: 85, paymentCostReserve: 0.1 } as const;
 
 /** A country with no entry below pays tier B. India is not here: it pays the INR prices in PACKAGES. */
 export const INTL_DEFAULT_TIER: IntlTierId = "B";
@@ -188,15 +194,16 @@ export const INTL_COUNTRY_TIER: Readonly<Record<string, IntlTierId>> = {
     "A",
     // North America, UK and Ireland, EU / EEA and Switzerland, Australia and New Zealand, the rich East Asian and Gulf markets
     "US CA GB IE DE FR NL BE LU AT CH LI MC DK SE NO FI IS IT ES PT GR CY MT SI HR CZ SK PL HU EE LV LT " +
-      "AU NZ JP KR TW SG HK MO IL AE SA QA KW BH OM BN"
+      "AU NZ JP KR TW SG HK MO IL AE SA QA KW BH OM BN CL UY PA"
   ),
   ...tierOf(
     "B",
-    "MY TH BR MX CN TR ZA AR CL CO PE UY PA CR DO EC MV KZ RO BG RS BA ME MK AL GE AM AZ MU BW NA JM TT IQ JO"
+    // PH sits here, not in C: its local band (about US$170-860) carries the B prices
+    "MY TH BR MX CN TR ZA AR CO PE CR DO EC MV KZ RO BG RS BA ME MK AL GE AM AZ MU BW NA JM TT IQ JO PH"
   ),
   ...tierOf(
     "C",
-    "NP BD LK PK AF BT MM KH LA MN PH ID VN UZ KG TJ UA BO HN NI GT SV HT PG " +
+    "NP BD LK PK AF BT MM KH LA MN ID VN UZ KG TJ UA BO HN NI GT SV HT PG " +
       "NG KE GH ET TZ UG RW ZM ZW MZ MW SN CI CM EG MA TN DZ LB SD YE NE ML BF BJ TG CD AO SL LR MG"
   ),
 };

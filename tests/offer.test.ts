@@ -6,6 +6,7 @@ import {
   INTL_TIERS,
   INTL_COUNTRY_TIER,
   INTL_DEFAULT_TIER,
+  INTL_PARITY,
   SPECIAL_INR,
   EXTRA_PAGE_INR,
   launchPkg,
@@ -138,13 +139,15 @@ describe("international offer (Sitara, USD tiers)", () => {
     }
   });
 
-  it("no foreign price is below the India price, even at a strong rupee (85 INR per USD)", () => {
-    const c = INTL_TIERS.C;
-    expect(c.launch.usd * 85).toBeGreaterThanOrEqual(launchPkg.priceInr!);
-    expect(c.business.usd * 85).toBeGreaterThanOrEqual(businessPkg.priceInr!);
-    expect(c.specialLaunch.usd * 85).toBeGreaterThanOrEqual(SPECIAL_INR.launch);
-    expect(c.specialBusiness.usd * 85).toBeGreaterThanOrEqual(SPECIAL_INR.business);
-    expect(c.extraPageUsd * 85).toBeGreaterThanOrEqual(EXTRA_PAGE_INR);
+  it("no foreign price earns less than the same India price after payment costs, at a strong rupee", () => {
+    const net = (usd: number) => usd * (1 - INTL_PARITY.paymentCostReserve) * INTL_PARITY.inrPerUsd;
+    for (const t of tiers) {
+      expect(net(t.launch.usd), `${t.id} launch`).toBeGreaterThanOrEqual(launchPkg.priceInr!);
+      expect(net(t.business.usd), `${t.id} business`).toBeGreaterThanOrEqual(businessPkg.priceInr!);
+      expect(net(t.specialLaunch.usd), `${t.id} special launch`).toBeGreaterThanOrEqual(SPECIAL_INR.launch);
+      expect(net(t.specialBusiness.usd), `${t.id} special business`).toBeGreaterThanOrEqual(SPECIAL_INR.business);
+      expect(net(t.extraPageUsd), `${t.id} extra page`).toBeGreaterThanOrEqual(EXTRA_PAGE_INR);
+    }
   });
 
   it("an unknown or empty code gets the default tier", () => {
