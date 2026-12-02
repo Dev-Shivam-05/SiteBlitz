@@ -346,7 +346,6 @@ def main():
                 except TimeoutError:
                     log("no preview (not promised)")
                 pg.wait_for_timeout(6000)
-                say_db(c, "/packages", settle=3, want="") if False else None
                 c.send("/packages")
                 pg.wait_for_timeout(6000)
                 c.shot("packages")
@@ -365,6 +364,15 @@ def main():
                         log(f"   [{r}] {t[:300]}")
                     pg.wait_for_timeout(4000)
                     c.shot("paylink")
+            if a.part == "beast-ae-price":
+                # Re-test after the fix: the FIRST message from Dubai must get US$, not rupees.
+                reset_chat()
+                c.prefix = "beast-ae-retest-"
+                before = len(db_msgs())
+                say_db(c, "Hi, I run a bakery called Crumb & Co in Dubai Marina. How much would a website cost?", settle=4)
+                c.shot("price")
+                txt = " ".join(t for r, t in db_msgs()[before:] if r == "assistant")
+                log("RUPEE FOUND" if "₹" in txt else ("US$ OK" if "US$" in txt else "no price"))
             if a.part in ("beast", "beast-st"):
                 # Founder status line via /st on the latest order -> Sitara relays it and answers a follow-up.
                 c.prefix = "beast-st-"

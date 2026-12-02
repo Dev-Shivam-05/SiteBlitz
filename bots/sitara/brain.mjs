@@ -527,7 +527,9 @@ export function check(out, ctx) {
     issues.push("they wrote in English but you answered in Roman Hindi / Gujarati - answer in English");
   }
   // Outside India the price tokens carry US dollars now; only rupees themselves are wrong there.
-  if (ctx.india === false && /(₹|\brs\.?\s?\d|rupee|\binr\b)/i.test(text)) {
+  // The reply's own card counts too: a first message from Dubai has no country on the card yet (live e2e 2026-12-02).
+  const foreignNow = ctx.india === false || (filled(out.card?.country) && !isIndia(out.card.country));
+  if (foreignNow && /(₹|\brs\.?\s?\d|rupee|\binr\b)/i.test(text)) {
     issues.push("quoted an Indian price to a business outside India");
   }
   if (/https?:\/\/|www\./i.test(text)) issues.push("wrote a link itself - use {DEMO_LINK} or {REFUNDS_LINK}");
@@ -897,15 +899,15 @@ export async function reply(p) {
   const askT = async (m) => { const r = await ask(m); calls.push({ mode: r.mode, ms: r.ms, ...(r.out?._stats || {}) }); return r; };
   const card = p.card || {};
   const userScript = p.kind === "voice" ? null : dominantScript(p.userText);
-  const india = card.country ? isIndia(card.country) : undefined;
+  let india = card.country ? isIndia(card.country) : undefined;
   // Pricing country: rupees for India (or no country yet), the USD tier anywhere else (offer.ts INTL_TIERS).
-  const code = codeOf(card);
-  const price = priceFor(code);
+  let code = codeOf(card);
+  let price = priceFor(code);
   // The "about AED 1,100" hint is said once per chat.
   const localGiven = /(\babout |≈ ?)[A-Z]{3} [\d,]+/.test((p.history || []).filter((m) => m.role !== "user").map((m) => m.text).join(" "));
   const of = orderFacts(p.order);
   const nego = { pushes: 0, special: false, extra_pages: 0, ...(p.nego || {}) };
-  const baseTokens = { ...personTokens(nego, code), ...(of?.tokens || {}) };
+  let baseTokens = { ...personTokens(nego, code), ...(of?.tokens || {}) };
   const nextPush = nego.pushes + 1;
   const priceTalk = nego.special
     ? "PRICE TALK: their one-time special price WAS ALREADY GIVEN (Launch {SPECIAL_LAUNCH_PRICE}, Business {SPECIAL_BUSINESS_PRICE}). It is final: hold it warmly, never lower, no new number. If they ask WHY it costs this / the reason: that is a question, not a pushback: explain the value point by point from FACTS (what they get, one-time fee, half after they see it, refundable advance, written scope), with new words. If they push again: remind them their special price stays reserved for them, give one NEW reason (not said before), and leave the door open kindly."
@@ -981,12 +983,28 @@ export async function reply(p) {
 
   let messages = build(card, calc);
   let res = await askT(messages);
+  let cardBase = card;
+  // Their first message names a foreign country (live e2e 2026-12-02: "bakery in Dubai Marina, how much?" got ₹7,999,
+  // because the card had no country when the price tokens were filled): switch to that country's prices and write the
+  // reply again with the US$ tier in view.
+  const cardSeen = mergeCard(card, res.out.card, CARD_FIELDS);
+  if (!of && codeOf(cardSeen) !== code) {
+    code = codeOf(cardSeen);
+    price = priceFor(code);
+    india = cardSeen.country ? isIndia(cardSeen.country) : india;
+    baseTokens = { ...personTokens(nego, code), ...(of?.tokens || {}) };
+    tokens = { ...baseTokens, ...calc.tokens };
+    historyText = `${baseText} ${knownOf(tokens)}`;
+    cardBase = cardSeen;
+    messages = [...build(cardSeen, calc), { role: "system", content: `Their country is now known (${cardSeen.country || code}): use the prices in the STATE (${price.currency === "USD" ? "US dollars, never rupees" : "Indian rupees"}) and write your reply again.` }];
+    const resP = await askT(messages);
+    res = { ...resP, ms: res.ms + resP.ms, countryPass: true };
+  }
   // The calculator runs when the model asks for it (or writes a CALC token not worked out yet) and the figures from THIS
   // message give new results: the reply is then written again with the results in view, so the words fit the numbers.
-  let cardBase = card;
   const calcTokensIn = (out) => ((out.bubbles || []).join(" ").match(/\{CALC_[A-Z_]+\}/g) || []).map((t) => t.slice(1, -1));
   if ((res.out.actions || []).includes("calculate") || calcTokensIn(res.out).some((k) => !(k in calc.tokens))) {
-    const cardNow = mergeCard(card, res.out.card, CARD_FIELDS);
+    const cardNow = mergeCard(cardBase, res.out.card, CARD_FIELDS);
     const calc2 = calcOf(cardNow);
     if (Object.entries(calc2.tokens).some(([k, v]) => calc.tokens[k] !== v)) {
       calc = calc2;
@@ -999,7 +1017,7 @@ export async function reply(p) {
     }
   }
   let issues = check(res.out, ctxFor(res.out));
-  let tries = res.calcPass ? 2 : 1;
+  let tries = 1 + (res.calcPass ? 1 : 0) + (res.countryPass ? 1 : 0);
   if (issues.length) {
     const retry = [...messages, { role: "assistant", content: JSON.stringify(res.out) },
       { role: "system", content: `Your reply broke these rules: ${issues.join("; ")}. Write it again, fixing only that.` }];

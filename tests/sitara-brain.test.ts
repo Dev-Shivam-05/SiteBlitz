@@ -360,3 +360,14 @@ describe("eval fix loop 2026-12-02 (13 failing scenarios on a66015e)", () => {
     expect(tokens.CALC_PRICE_SHARE_OF_SALES_BUSINESS).toBe("1%");
   });
 });
+
+describe("live e2e 2026-12-02: first message from abroad", () => {
+  it("rupees are caught when only the reply's own card names the foreign country", () => {
+    const out = { intents: ["price"], actions: [], asks_for: null, spoken: "", card: { country: "UAE", city: "Dubai Marina" },
+      bubbles: ["For Crumb & Co, our Launch package is ₹7,999, and Business is ₹17,999."] };
+    const ctx = { userText: "Hi, I run a bakery called Crumb & Co in Dubai Marina. How much would a website cost?", userScript: "latin", card: {},
+      india: undefined, historyText: "₹7,999 ₹17,999", tokens: brain.personTokens({}, "IN"), sitaraSaid: "", specialAllowed: false };
+    expect(brain.check(out, ctx).some((i: string) => i.includes("Indian price"))).toBe(true);
+    expect(brain.codeOf({ country: "UAE", city: "Dubai Marina" })).toBe("AE");
+  });
+});
