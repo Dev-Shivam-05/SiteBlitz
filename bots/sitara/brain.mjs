@@ -523,7 +523,11 @@ export function check(out, ctx) {
   // action, after the preview had already been sent).
   const acts = out.actions || [];
   const promisesPreview = /preview[^.!?।]{0,40}\b(bana rahi|banati|bana deti|bhej rahi|bhejti|bana ke bhej|sending|making|on its way|coming)|\b(bana rahi|bhej rahi|sending|making)\b[^.!?।]{0,30}preview|प्रीव्यू[^।.!?]{0,30}(बना रही|भेज रही)|પ્રિવ્યૂ[^।.!?]{0,30}(બનાવ|મોકલ)/i.test(text);
-  if (promisesPreview && ctx.previewSent && !acts.includes("remake_preview")) {
+  const notesNew = out.card?.preview_notes && out.card.preview_notes !== ctx.card?.preview_notes;
+  if (acts.includes("remake_preview") && !notesNew) {
+    issues.push("remake_preview without a change to make - only when they ask for a change, written in card.preview_notes");
+  }
+  if (promisesPreview && ctx.previewSent && !(acts.includes("remake_preview") && notesNew)) {
     issues.push("promised a preview, but their preview was already sent: talk about the one they have, or add remake_preview only if they asked for changes");
   } else if (promisesPreview && !ctx.previewSent && !acts.includes("make_preview")) {
     issues.push("said a preview is on its way but did not add the make_preview action (nothing would arrive) - add it, or do not promise it");
@@ -923,7 +927,12 @@ export async function reply(p) {
   res.out.card = merged;
   // Actions are the model's tools; the old flags are derived for the callers and the lab.
   const acts = new Set((res.out.actions || []).filter((a) => ACTIONS.includes(a)));
+  // A remake (a new ~50 s render) only when there is something new to change: "hmm ok" after the preview had both
+  // preview_request and remake_preview from the model (lab 2026-12-02).
+  const newNotes = filled(res.out.card?.preview_notes) && res.out.card.preview_notes !== card.preview_notes;
   if (res.out.intents?.includes("preview_request")) acts.add(p.previewSent ? "remake_preview" : "make_preview");
+  if (acts.has("remake_preview") && !newNotes) acts.delete("remake_preview");
+  if (acts.has("make_preview") && p.previewSent) acts.delete("make_preview");
   res.out.actions = [...acts];
   res.out.ready_for_preview = acts.has("make_preview");
   res.out.wants_order = acts.has("show_order_buttons");
@@ -945,8 +954,10 @@ export async function previewCopy(card) {
       why: { type: "array", items: { type: "string" }, minItems: 3, maxItems: 3 },
       cta: { type: "string" }, accent: { type: "string", enum: ["rose", "amber", "emerald", "sky", "violet", "lime", "orange", "teal"] },
       icon: { type: "string" },
+      // knowledge/design-by-market.md density family, for the renderer (cards.mjs) once it supports it.
+      density: { type: "string", enum: ["minimal", "balanced", "dense", "premium"] },
     },
-    required: ["family", "headline", "sub", "local_line", "about", "services", "why", "cta", "accent", "icon"],
+    required: ["family", "headline", "sub", "local_line", "about", "services", "why", "cta", "accent", "icon", "density"],
   };
   const lang = card.lang_key === "gu" ? "Gujarati in Gujarati script" : card.lang_key === "hi" || card.lang_key === "hiR" ? "Hindi in Devanagari"
     : card.voice && !/^en/.test(card.voice) ? `the language of locale ${card.voice}, native script` : "English";
@@ -958,7 +969,7 @@ sub: at most 14 words. local_line: one warm line of at most 8 words in ${lang} t
 about: 2 sentences, warm, specific, no invented awards, years, reviews, numbers, staff, or claims.
 services: 4, typical for this trade, the card's services first; title max 4 words, line max 10 words.
 why: 3 short reasons to choose them (max 6 words each) that are true of any honest business of this kind (e.g. "Book on WhatsApp in a minute"); never ratings, years, awards or numbers.
-cta: 2-4 words. accent: a colour that suits the trade${taste ? " and the local taste below" : ""}. icon: one emoji for the trade. JSON only.${taste ? `
+cta: 2-4 words. accent: a colour that suits the trade${taste ? " and the local taste below" : ""}. icon: one emoji for the trade. density (first match wins): the owner asked for a look (simple / luxury / all details) -> that; positioning words (luxury, bridal studio, premium, signature, fine dining, boutique) -> premium; clinic, dentist, coaching, school, CA / legal, wholesale / manufacturer, restaurant with a long menu -> dense; one service, one product or a portfolio -> minimal; else the LOCAL TASTE density; else balanced. JSON only.${taste ? `
 LOCAL TASTE (research on what owners and customers there like; follow it for tone and accent):
 ${taste}` : ""}` },
     { role: "user", content: JSON.stringify(pageCard) },
