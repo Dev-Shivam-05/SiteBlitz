@@ -224,6 +224,12 @@ describe("brain checks", () => {
     expect(lang("Haan ji, ho jayega.", { ...ctx, userText: "kitne din me ban jayegi website?" })).toBe(false);
   });
 
+  it("records the special price when it is offered as a typed amount", () => {
+    expect(brain.offersSpecial({ bubbles: ["Aapke liye ek baar ka special price: Launch ₹6,999, yaani ₹3,500 + ₹3,499."], actions: [] })).toBe(true);
+    expect(brain.offersSpecial({ bubbles: ["Launch {SPECIAL_LAUNCH_PRICE}"], actions: [] })).toBe(true);
+    expect(brain.offersSpecial({ bubbles: ["Launch ₹7,999 hai."], actions: [] })).toBe(false);
+  });
+
   it("fills tokens safely when called through .map (index as second argument)", () => {
     expect(["a {CALC_COSTS} b"].map(brain.fillTokens)).toEqual(["a {CALC_COSTS} b"]);
   });

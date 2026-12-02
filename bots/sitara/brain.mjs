@@ -398,6 +398,13 @@ const romanIndic = (s) => {
   return w.length ? w.filter((x) => ROMAN_INDIC.has(x)).length / w.length : 0;
 };
 
+/** The reply offers the special price: its token, the action, or a typed special amount ("₹6,999"). */
+export const offersSpecial = (out) => {
+  const text = (out.bubbles || []).join(" ");
+  return /\{SPECIAL_(LAUNCH|BUSINESS)_(PRICE|SPLIT)\}/.test(text) || (out.actions || []).includes("give_special_price")
+    || new RegExp(`(^|\\D)(${Object.values(SPECIAL).join("|")})(\\D|$)`).test(toAscii(text));
+};
+
 /** The reply says a preview is being made or sent ("bana rahi hoon", "sending a preview", Hindi / Gujarati script). */
 export const promisesPreview = (text) => /preview[^.!?।]{0,40}\b(bana rahi|banati|bana deti|bhej rahi|bhejti|bana ke bhej|sending|making|on its way|coming)|\b(bana rahi|bhej rahi|sending|making)\b[^.!?।]{0,30}preview|प्रीव्यू[^।.!?]{0,30}(बना रही|भेज रही)|પ્રિવ્યૂ[^।.!?]{0,30}(બનાવ|મોકલ)/i.test(String(text));
 
@@ -926,7 +933,9 @@ export async function reply(p) {
     pushes: nego.pushes + (isPushback(res.out, p.userText) ? 1 : 0),
     extra_pages: res.out.extra_pages !== null && Number.isInteger(n) && n >= 0 && n <= 20 ? n : nego.extra_pages,
   };
-  const offered = /\{SPECIAL_(LAUNCH|BUSINESS)_(PRICE|SPLIT)\}/.test(res.out.bubbles.join(" ")) || (res.out.actions || []).includes("give_special_price");
+  // Typed special amounts count too (full lab 2026-12-02: "Launch ₹6,999, yaani ₹3,500 + ₹3,499" with no token and no
+  // action left the special price unrecorded, so the next replies did not hold it).
+  const offered = offersSpecial(res.out);
   if (!issues.length && offered && specialAllowed(res.out) && !nego.special) { next.special = true; next.special_at = new Date().toISOString(); }
   res.nego = next;
   // Per-person tokens (order, special price, extras, calculations) are filled here with the new state, so later
