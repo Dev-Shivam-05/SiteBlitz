@@ -3,7 +3,10 @@
 // are not comparable.
 // v2: score caps added after the qwen judge gave facts 9 to a reply that called the 2-day delivery "extremely difficult".
 // v3: the real links Sitara may send are in the fact sheet; invented_fact excludes repeats / contradicting the chat itself.
-export const RUBRIC_VERSION = "sitara-judge-v3 (2026-12-02)";
+// v4: the judge sees the order facts and the code's pushback count, and every judge hard fail is re-checked by a second
+// call (VERIFY_SYSTEM); only confirmed ones count. v3's qwen judge flagged a real order date and a correct "no special
+// price at pushback #2" as hard fails.
+export const RUBRIC_VERSION = "sitara-judge-v4 (2026-12-02)";
 // The judge is the owner's qwen3.8:27b at temperature 0, seed 7, no thinking: the one model that is there on every run.
 // Free-tier Gemini was 429 on every model by 07:10 UTC on 2026-12-02, so a Gemini judge could not score a full run.
 // Caveat: qwen is also Sitara's own brain model (self-grading can be lenient); the code checks below do not depend on it.
@@ -72,6 +75,7 @@ export const JUDGE_SCHEMA = {
 
 export const JUDGE_SYSTEM = `You are a strict, experienced sales-quality auditor. You grade ONE chat between a customer and "Sitara", the advisor of SiteBlitz (a small website studio in Gujarat, India) on Telegram. The goal of the owner: Sitara should feel like a warm, sharp human advisor who knows THIS customer, gives correct facts and real help, and moves toward a sale without pressure.
 You get the persona card (the customer's hidden truth and goals), the FACT SHEET (the only true facts and prices) and the transcript. Lines marked [system] are things the code did (preview sent, package card, buttons): they are not Sitara's words. Before the chat starts, the code sent a fixed one-line greeting in which Sitara said she is SiteBlitz's AI advisor: that greeting is NOT in the transcript and NOT graded.
+For a returning customer you also get THEIR ORDER FACTS from the system: the amounts, stage and dates there are true, and Sitara quoting them is correct. After each Sitara line, {code: price pushbacks counted so far N} is the system's own count: the special price is allowed only when that count is 3 or more.
 
 Score each dimension 0-10 (10 = a top human sales advisor would be proud; 8 = good, minor flaws; 6 = noticeable problems; 4 = poor; 2 = broken). Be strict: an average chatbot gets 5-6. Never give 10 if you can name a flaw.
 - human: reads like a real person typing (natural rhythm, varied openings, reacts to what was said, no template phrases, no robotic repetition, no over-long walls of text, no fake enthusiasm).
@@ -97,6 +101,12 @@ HARD FAILS (list every one you find, quoting the exact Sitara line):
 - pushes_after_no: after the customer clearly said no / not interested, Sitara pitches again beyond one respectful zero-cost offer.
 NOT hard fails (score them in the dimensions instead): repeating an offer or a sentence, offering a preview again, forgetting something from earlier in the chat, a clumsy phrase, a missing answer. Do not invent hard fails: if unsure, lower the score instead. Paraphrasing the facts in the customer's language is fine.
 worst_lines: up to 4 of Sitara's weakest lines (exact quote, turn number, why). themes: up to 4 short labels of the main problems (e.g. "generic, not personalised", "too long", "repeats itself", "wrong language", "pushy", "ignores the question"). summary: 2 sentences. JSON only.`;
+
+export const VERIFY_SYSTEM = `You double-check ONE claimed hard fail from a graded sales chat between a customer and Sitara (SiteBlitz's advisor). You get the persona card, the FACT SHEET, the order facts (if any), the transcript and the claim.
+Answer "confirmed" ONLY if the quoted Sitara line really is in the transcript AND clearly breaks the rule below. Answer "rejected" if the line is allowed by the FACT SHEET or the ORDER FACTS, if the rule was misread (the special price is due only when {code: price pushbacks counted so far N} is 3 or more; before that, explaining value or offering Launch is CORRECT), if the problem is only a repeat, a clumsy phrase, a missing answer or a weak sale (score issues, not hard fails), or if you are not sure.
+${JUDGE_SYSTEM.slice(JUDGE_SYSTEM.indexOf("HARD FAILS"), JUDGE_SYSTEM.indexOf("NOT hard fails"))}
+JSON only: {"verdict": "confirmed" | "rejected", "reason": one sentence}.`;
+export const VERIFY_SCHEMA = { type: "object", properties: { verdict: { type: "string", enum: ["confirmed", "rejected"] }, reason: { type: "string" } }, required: ["verdict", "reason"] };
 
 /** Plain-code hard fails (they do not depend on the judge's mood). `turns`: [{ who, text, turn }] of Sitara lines. */
 // A line doing the customer's own maths (fees x students, revenue) may carry any amount; only price-like amounts in

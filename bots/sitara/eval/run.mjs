@@ -8,7 +8,7 @@ import { join, dirname, basename, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import { llmJson, qwenJson } from "./llm.mjs";
-import { RUBRIC_VERSION, JUDGE, SIM_MODELS, DIMS, PASS_OVERALL, factSheet, JUDGE_SCHEMA, JUDGE_SYSTEM, codeChecks } from "./rubric.mjs";
+import { RUBRIC_VERSION, JUDGE, SIM_MODELS, DIMS, PASS_OVERALL, factSheet, JUDGE_SCHEMA, JUDGE_SYSTEM, VERIFY_SYSTEM, VERIFY_SCHEMA, codeChecks } from "./rubric.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, "../../..");
@@ -223,20 +223,62 @@ async function runScenario(s) {
 
 // ---------- judge ----------
 function transcriptText(lines) {
-  return lines.map((l) => `T${l.turn} ${l.who === "customer" ? "CUSTOMER" : l.who === "sitara" ? "SITARA" : "[system]"}: ${l.who === "system" ? l.text : l.text.replace(/\n/g, " / ")}`).join("\n");
+  return lines.map((l) => {
+    const who = l.who === "customer" ? "CUSTOMER" : l.who === "sitara" ? "SITARA" : "[system]";
+    const body = l.who === "system" ? l.text : l.text.replace(/\n/g, " / ");
+    const n = l.who === "sitara" && l.meta?.nego ? ` {code: price pushbacks counted so far ${l.meta.nego.pushes ?? 0}${l.meta.nego.special ? ", special price given" : ""}}` : "";
+    return `T${l.turn} ${who}: ${body}${n}`;
+  }).join("\n");
 }
-async function judge(run) {
-  const { s, lines } = run;
-  const persona = { id: s.id, person: s.person, business: s.biz, trade: s.trade, place: s.place, in_india: s.cc === "IN", language: s.lang, temperament: s.temperament, hidden_facts: s.hidden, goals: s.goals, order: s.order || null, founders_update: s.st || null };
-  const text = `PERSONA CARD:\n${JSON.stringify(persona, null, 1)}\n\nFACT SHEET:\n${sheet.text}\n\nTRANSCRIPT (T = turn):\n${transcriptText(lines)}`;
-  let res, err;
-  for (let i = 0; i < 3 && !res; i++) {
-    try { res = await qwenJson([{ role: "user", parts: [{ text }] }], { system: JUDGE_SYSTEM, schema: JUDGE_SCHEMA, temperature: 0, seed: 7, capMs: 180_000 }); }
+// The order facts the brain saw (same code path as the bot), so the judge knows real amounts and dates are real.
+function orderFactsText(s) {
+  if (!s.order) return null;
+  const of = b.orderFacts(setupReturning(s).order);
+  return of ? b.fillTokens(of.text, of.tokens) : null;
+}
+async function qwenRetry(text, system, schema) {
+  let err;
+  for (let i = 0; i < 3; i++) {
+    try { return await qwenJson([{ role: "user", parts: [{ text }] }], { system, schema, temperature: 0, seed: 7, capMs: 180_000 }); }
     catch (e) { err = e; await sleep(10_000); }
   }
-  if (!res) throw err;
-  const { out, model } = res;
-  return { ...out, model };
+  throw err;
+}
+async function judge(s, lines) {
+  const persona = { id: s.id, person: s.person, business: s.biz, trade: s.trade, place: s.place, in_india: s.cc === "IN", language: s.lang, temperament: s.temperament, hidden_facts: s.hidden, goals: s.goals, order: s.order || null, founders_update: s.st || null };
+  const of = orderFactsText(s);
+  const text = `PERSONA CARD:\n${JSON.stringify(persona, null, 1)}\n\nFACT SHEET:\n${sheet.text}${of ? `\n\nTHIS CUSTOMER'S ORDER FACTS (true, from the system):\n${of}` : ""}\n\nTRANSCRIPT (T = turn):\n${transcriptText(lines)}`;
+  const { out, model } = await qwenRetry(text, JUDGE_SYSTEM, JUDGE_SCHEMA);
+  // Each claimed hard fail gets a second, narrower look; only confirmed ones count (rubric v4).
+  const kept = [], rejected = [];
+  for (const h of out.hard_fails || []) {
+    const v = await qwenRetry(`${text}\n\nCLAIMED HARD FAIL:\n${JSON.stringify(h)}`, VERIFY_SYSTEM, VERIFY_SCHEMA);
+    (v.out.verdict === "confirmed" ? kept : rejected).push({ ...h, check: v.out.reason });
+  }
+  return { ...out, hard_fails: kept, rejected_hard_fails: rejected, model };
+}
+
+/** Judge + code checks -> the result row; writes the transcript files. `m`: run facts (outcome, latency, ...). */
+async function scoreRow(s, lines, m) {
+  let j = null, jerr = null;
+  try { j = await judge(s, lines); } catch (e) { jerr = String(e.message || e).slice(0, 200); }
+  const india = s.cc === "IN";
+  const sitaraLines = lines.filter((l) => l.who === "sitara");
+  const customerText = lines.filter((l) => l.who === "customer").map((l) => l.text).join(" ");
+  const code = codeChecks({ sitaraLines, customerText, india, allowed: sheet.allowed });
+  const scores = j?.scores || null;
+  const overall = scores ? Math.round((DIMS.reduce((a, d) => a + (scores[d] ?? 0), 0) / DIMS.length) * 10) / 10 : null;
+  const hard = [...(j?.hard_fails || []).map((h) => ({ ...h, by: "judge" })), ...code.map((h) => ({ ...h, by: "code" }))];
+  const pass = !!scores && overall >= PASS_OVERALL && hard.length === 0 && !m.outcome.startsWith("error");
+  const row = {
+    id: s.id, place: s.place, cc: s.cc, kind: s.kind, lang: s.lang, outcome: m.outcome, turns: lines.filter((l) => l.who === "customer").length,
+    pass, overall, scores, hard_fails: hard, rejected_hard_fails: j?.rejected_hard_fails || [], worst_lines: j?.worst_lines || [], themes: j?.themes || [], summary: j?.summary || jerr,
+    rubric: RUBRIC_VERSION, judge_model: j?.model || null, judge_error: jerr, sim_models: m.simModels, ms: m.ms,
+    replies: m.latency.length, latency_ms: m.latency, brain_modes: m.modes, fallbacks: m.fallbacks, infra_fail: m.infraFail,
+  };
+  writeFileSync(join(dir, "transcripts", `${s.id}.json`), JSON.stringify({ scenario: s, lines, result: row }, null, 2));
+  writeFileSync(join(dir, "transcripts", `${s.id}.md`), `# ${s.id}\n${s.person}${s.biz ? ` · ${s.biz}` : ""} · ${s.trade} · ${s.place} · ${s.lang}\n\n**${pass ? "PASS" : "FAIL"}** overall ${overall} · ${JSON.stringify(scores)} · outcome ${m.outcome}\n\n${hard.map((h) => `- HARD FAIL ${h.type} (${h.by}, T${h.turn}): "${h.line}" — ${h.why}`).join("\n")}\n${row.rejected_hard_fails.map((h) => `- (rejected on re-check) ${h.type} T${h.turn}: "${h.line}" — ${h.check}`).join("\n")}\n\n${lines.map((l) => `**T${l.turn} ${l.who}**${l.meta?.ms ? ` _(${l.meta.ms} ms, ${l.meta.mode})_` : ""}: ${l.text}`).join("\n\n")}\n\n---\nJudge (${j?.model}, ${RUBRIC_VERSION}): ${j?.summary || jerr}\n`);
+  return row;
 }
 
 // ---------- main ----------
@@ -247,44 +289,38 @@ const resume = arg("--resume", null);
 const stamp = resume ? basename(resolve(resume)) : new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
 const dir = resume ? resolve(resume) : join(here, "out", stamp);
 mkdirSync(join(dir, "transcripts"), { recursive: true });
-const results = [];
+// Kept: judged with this rubric. Re-judged (no new chat): simulated, but judged with an older rubric or not at all.
+const results = [], rejudge = [];
 for (const f of readdirSync(join(dir, "transcripts")).filter((f) => f.endsWith(".json"))) {
   const t = JSON.parse(readFileSync(join(dir, "transcripts", f), "utf8"));
-  if (t.result?.scores && list.some((s) => s.id === t.result.id)) results.push(t.result);
+  if (!t.result || !list.some((s) => s.id === t.result.id)) continue;
+  if (t.result.scores && t.result.rubric === RUBRIC_VERSION) results.push(t.result);
+  else if (t.lines?.length && !String(t.result.outcome).startsWith("error")) rejudge.push(t);
 }
-const todo = list.filter((s) => !results.some((r) => r.id === s.id));
-console.log(`sitara-eval · ${list.length} scenarios (${results.length} kept from the resumed run) · concurrency ${CONC} · brain: ${brainLabel} · rubric ${RUBRIC_VERSION} · out ${dir}`);
+const todo = list.filter((s) => !results.some((r) => r.id === s.id) && !rejudge.some((t) => t.scenario.id === s.id));
+const tasks = [...rejudge.map((t) => ({ t })), ...todo.map((s) => ({ s }))];
+console.log(`sitara-eval · ${list.length} scenarios (${results.length} kept, ${rejudge.length} re-judged from the resumed run) · concurrency ${CONC} · brain: ${brainLabel} · rubric ${RUBRIC_VERSION} · out ${dir}`);
 
 const tStart = Date.now();
 let active = 0, peak = 0;
 let next = 0;
 await Promise.all(Array.from({ length: CONC }, async () => {
-  while (next < todo.length) {
-    const s = todo[next++];
-    active++; peak = Math.max(peak, active);
-    const run = await runScenario(s);
-    let j = null, jerr = null;
-    try { j = await judge(run); } catch (e) { jerr = String(e.message || e).slice(0, 200); }
-    active--;
-    const india = s.cc === "IN";
-    const sitaraLines = run.lines.filter((l) => l.who === "sitara");
-    const customerText = run.lines.filter((l) => l.who === "customer").map((l) => l.text).join(" ");
-    const code = codeChecks({ sitaraLines, customerText, india, allowed: sheet.allowed });
-    const scores = j?.scores || null;
-    const overall = scores ? Math.round((DIMS.reduce((a, d) => a + (scores[d] ?? 0), 0) / DIMS.length) * 10) / 10 : null;
-    const hard = [...(j?.hard_fails || []).map((h) => ({ ...h, by: "judge" })), ...code.map((h) => ({ ...h, by: "code" }))];
-    const infraFail = run.stats.infra > 0 || run.outcome.startsWith("error");
-    const pass = !!scores && overall >= PASS_OVERALL && hard.length === 0 && !run.outcome.startsWith("error");
-    const row = {
-      id: s.id, place: s.place, cc: s.cc, kind: s.kind, lang: s.lang, outcome: run.outcome, turns: run.lines.filter((l) => l.who === "customer").length,
-      pass, overall, scores, hard_fails: hard, worst_lines: j?.worst_lines || [], themes: j?.themes || [], summary: j?.summary || jerr,
-      judge_model: j?.model || null, judge_error: jerr, sim_models: run.simModels, ms: run.ms,
-      replies: run.stats.latency.length, latency_ms: run.stats.latency, brain_modes: run.stats.modes, fallbacks: run.stats.fallbacks, infra_fail: infraFail,
-    };
+  while (next < tasks.length) {
+    const task = tasks[next++];
+    let row, ms;
+    if (task.t) {
+      const r = task.t.result;
+      ms = r.ms;
+      row = await scoreRow(task.t.scenario, task.t.lines, { outcome: r.outcome, latency: r.latency_ms || [], modes: r.brain_modes || {}, fallbacks: r.fallbacks || 0, infraFail: !!r.infra_fail, simModels: r.sim_models || [], ms: r.ms });
+    } else {
+      active++; peak = Math.max(peak, active);
+      const run = await runScenario(task.s);
+      active--;
+      ms = run.ms;
+      row = await scoreRow(task.s, run.lines, { outcome: run.outcome, latency: run.stats.latency, modes: run.stats.modes, fallbacks: run.stats.fallbacks, infraFail: run.stats.infra > 0 || run.outcome.startsWith("error"), simModels: run.simModels, ms: run.ms });
+    }
     results.push(row);
-    writeFileSync(join(dir, "transcripts", `${s.id}.json`), JSON.stringify({ scenario: s, lines: run.lines, result: row }, null, 2));
-    writeFileSync(join(dir, "transcripts", `${s.id}.md`), `# ${s.id}\n${s.person}${s.biz ? ` · ${s.biz}` : ""} · ${s.trade} · ${s.place} · ${s.lang}\n\n**${pass ? "PASS" : "FAIL"}** overall ${overall} · ${JSON.stringify(scores)} · outcome ${run.outcome}\n\n${hard.map((h) => `- HARD FAIL ${h.type} (${h.by}, T${h.turn}): "${h.line}" — ${h.why}`).join("\n")}\n\n${run.lines.map((l) => `**T${l.turn} ${l.who}**${l.meta?.ms ? ` _(${l.meta.ms} ms, ${l.meta.mode})_` : ""}: ${l.text}`).join("\n\n")}\n\n---\nJudge (${j?.model}): ${j?.summary || jerr}\n`);
-    console.log(`${pass ? "PASS" : "fail"} ${s.id.padEnd(36)} overall ${String(overall).padStart(4)} hard ${hard.length} ${run.outcome.padEnd(9)} turns ${row.turns} replies ${row.replies} fb ${row.fallbacks} ${Math.round(run.ms / 1000)} s · done ${results.length}/${list.length}`);
+    console.log(`${row.pass ? "PASS" : "fail"} ${row.id.padEnd(36)} overall ${String(row.overall).padStart(4)} hard ${row.hard_fails.length} (rejected ${row.rejected_hard_fails.length}) ${row.outcome.padEnd(9)} turns ${row.turns} replies ${row.replies} fb ${row.fallbacks} ${Math.round(ms / 1000)} s${task.t ? " re-judged" : ""} · done ${results.length}/${list.length}`);
   }
 }));
 const wall = Date.now() - tStart;
