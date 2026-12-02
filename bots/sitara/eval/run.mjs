@@ -117,9 +117,22 @@ HOW YOU WRITE: like a real person on a phone: short (usually 3-25 words), no lis
 Do not leave before turn 4 unless Sitara is rude or keeps ignoring you: even a bored person answers with a word or two first.
 action: "continue" normally; "order" when you would really tap the order button now (only if you are convinced and India-based or she gave you a way); "leave" when you would stop replying (not interested, annoyed, or done) - then "message" is your last message. JSON only.`;
 }
+// The persona's script, when its language line names one ("Gujarati in Gujarati script", "Arabic in Arabic script"...).
+const SCRIPT_OF = { gujarati: /[઀-૿]/g, devanagari: /[ऀ-ॿ]/g, tamil: /[஀-௿]/g, bengali: /[ঀ-৿]/g, arabic: /[؀-ۿ]/g, japanese: /[぀-ヿ一-鿿]/g };
+const wantScript = (s) => (/gujarati/i.test(s.lang) ? "gujarati" : /bengali/i.test(s.lang) ? "bengali" : /tamil/i.test(s.lang) ? "tamil" : /arabic/i.test(s.lang) ? "arabic" : /japanese/i.test(s.lang) ? "japanese" : /devanagari/i.test(s.lang) ? "devanagari" : null);
 async function simulate(s, contents, turn) {
-  const { out, model } = await llmJson(contents, { system: simSystem(s), schema: SIM_SCHEMA, models: SIM_MODELS, temperature: 0.8, seed: (hash(s.id) + turn) % 100000, deadlineMs: 60_000 });
-  return { ...out, model };
+  // A customer typed in the wrong script is a simulator error, not Sitara's (2026-12-02: a "Gujarati" customer wrote
+  // Gujarati words in Bengali script and Sitara was marked down for mirroring it). Up to 2 more tries, then keep it.
+  const want = wantScript(s);
+  let res;
+  for (let i = 0; i < 3; i++) {
+    res = await llmJson(contents, { system: simSystem(s), schema: SIM_SCHEMA, models: SIM_MODELS, temperature: 0.8, seed: (hash(s.id) + turn + i * 997) % 100000, deadlineMs: 60_000 });
+    if (!want) break;
+    const counts = Object.fromEntries(Object.entries(SCRIPT_OF).map(([k, re]) => [k, (String(res.out.message).match(re) || []).length]));
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+    if (!top[1] || top[0] === want) break;
+  }
+  return { ...res.out, model: res.model };
 }
 
 // ---------- one scenario ----------
@@ -257,7 +270,8 @@ function orderFactsText(s) {
 async function qwenRetry(text, system, schema) {
   let err;
   for (let i = 0; i < 3; i++) {
-    try { return await qwenJson([{ role: "user", parts: [{ text }] }], { system, schema, temperature: 0, seed: 7, capMs: 180_000 }); }
+    // Retries need another seed: at temperature 0 the same seed repeats the same broken answer.
+    try { return await qwenJson([{ role: "user", parts: [{ text }] }], { system, schema, temperature: 0, seed: 7 + i, capMs: 180_000 }); }
     catch (e) { err = e; await sleep(10_000); }
   }
   throw err;
