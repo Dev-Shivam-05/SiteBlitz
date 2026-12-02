@@ -282,6 +282,13 @@ describe("international pricing in the brain (offer.ts INTL_TIERS via pricing.mj
     expect(brain.check({ ...base, bubbles: ["Special for you: US$99."] }, ctxFor("NG")).some((i: string) => i.includes("before it was unlocked"))).toBe(true);
   });
 
+  it("counts English pushbacks from foreign customers", () => {
+    const out = { intents: ["price_pushback"] };
+    for (const t of ["I really can't pay that, please reduce it", "Too pricey for us", "Can we negotiate?", "That is out of my budget"]) {
+      expect(brain.isPushback(out, t), t).toBe(true);
+    }
+  });
+
   it("order facts keep the order's currency", () => {
     const o = brain.orderFacts({ id: "SB-1003", state: "confirmed", package: "launch", stage: 0, history: [], terms: { total: 299, advance: 150, balance: 149, currency: "USD", tier: "A" } });
     expect([o.tokens.ORDER_TOTAL, o.tokens.ORDER_ADVANCE, o.tokens.STILL_TO_PAY]).toEqual(["US$299", "US$150", "US$299"]);

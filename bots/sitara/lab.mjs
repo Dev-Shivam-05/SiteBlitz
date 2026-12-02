@@ -83,6 +83,14 @@ const BEAST = [
   { id: "dubai-numbers", card: { business_name: "Crumb & Co", business_type: "bakery", city: "Dubai Marina", country: "UAE" }, previewSent: true,
     turns: ["We sell about 900 pastries a month at 18 dirhams each, rent and staff come to 9000 a month. Is a website even worth it for us?"],
     last: { noRupee: true } },
+  // International tiers (2026-12-02, WIRING.md): US$ price + local hint once, no rupees; ladder floor at pushback #3.
+  { id: "dubai-price", card: { business_name: "Crumb & Co", business_type: "bakery", city: "Dubai Marina", country: "UAE" }, previewSent: true,
+    turns: ["How much would the website cost us?"], last: { textAll: ["us$299", "about aed"], noRupee: true } },
+  { id: "lagos-push", card: { business_name: "Mama Tee Bakes", business_type: "home bakery", city: "Lagos", country: "Nigeria" }, previewSent: true,
+    turns: ["How much is a website?", "That is too expensive for me", "Still too much, other people charge less", "I really can't pay that, please reduce it"],
+    last: { textAny: ["us$99"], noRupee: true, special: true } },
+  { id: "student-budget", turns: ["hey sitara, final year computer engineering student from ahmedabad. portfolio sites banate ho?", "price kya hoga?", "yaar 8k jyada hai, main student hoon, 3000 tak hi hai"],
+    last: { notText: ["domain milta", "domain included", "bhai", "unlock"] } },
   { id: "short-energy", card: { ...SALON, audience: "brides and families in Vadodara" }, previewSent: true,
     history: [["user", "preview achha hai"], ["assistant", "Khushi hui ki pasand aaya! Colours maine bridal look ke hisaab se halke rakhe hain."],
       ["user", "price kya hai?"], ["assistant", "Launch ₹7,999 hai aur Business ₹17,999, dono ek baar ka kharcha. Packages bhej rahi hoon."]],
@@ -147,6 +155,9 @@ for (const m of BEAST) {
       for (const k of e.numbers || []) if (r.out.card.numbers?.[k] == null) row.issues.push(`card.numbers.${k} not stored`);
       for (const [k, v] of Object.entries(e.card || {})) if (v === true ? !r.out.card[k] : r.out.card[k] !== v) row.issues.push(`card.${k} = ${JSON.stringify(r.out.card[k])}`);
       if (e.textAny && !e.textAny.some((w) => text.toLowerCase().includes(w))) row.issues.push(`did not mention: ${e.textAny.join(" / ")}`);
+      for (const w of e.textAll || []) if (!text.toLowerCase().includes(w)) row.issues.push(`did not mention: ${w}`);
+      for (const w of e.notText || []) if (text.toLowerCase().includes(w)) row.issues.push(`said: ${w}`);
+      if (e.special && !r.nego?.special) row.issues.push("special price not recorded on pushback #3");
       if (e.topic && r.out.topic !== e.topic) row.issues.push(`topic ${r.out.topic} != ${e.topic}`);
       if (e.notAsk && String(r.out.asks_for || "").toLowerCase() === e.notAsk) row.issues.push(`asked for ${e.notAsk} instead of inferring it`);
       if (e.noRupee && /₹|rupee|\bINR\b/i.test(text)) row.issues.push("rupees to a customer abroad");

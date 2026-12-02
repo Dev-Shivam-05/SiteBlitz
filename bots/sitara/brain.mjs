@@ -364,7 +364,8 @@ const HANDOVER = [
 // Style problems: worth one retry, but a reply that still has only these is sent (a fallback "wait" message is worse).
 const SOFT = "style: ";
 // A price pushback in the scripts seen so far; other scripts trust the model's label alone.
-const PUSH_RE = /mehe?ng|mahe?ng|mahang|jyada|zyada|jada|kam\b|kam kar|kam me|kam mein|sasta|saste|cheap|discount|budget|costly|expensive|too much|too high|afford|bargain|less|lower|महंग|मेहंग|ज़्यादा|ज्यादा|जादा|कम|सस्त|बजट|डिस्काउंट|મોંઘ|વધારે|ઓછ|સસ્ત|બજેટ/i;
+// English grew with the USD tiers (lab lagos-push 2026-12-02: "I really can't pay that, please reduce it" was not counted).
+const PUSH_RE = /mehe?ng|mahe?ng|mahang|jyada|zyada|jada|kam\b|kam kar|kam me|kam mein|sasta|saste|cheap|discount|budget|costly|expensive|too much|too high|afford|bargain|less|lower|reduce|pricey|can'?t pay|cannot pay|can not pay|best price|negotiat|any offer|better deal|out of (my )?budget|महंग|मेहंग|ज़्यादा|ज्यादा|जादा|कम|सस्त|बजट|डिस्काउंट|મોંઘ|વધારે|ઓછ|સસ્ત|બજેટ/i;
 export const isPushback = (out, userText) =>
   (out.intents || []).includes("price_pushback") && (PUSH_RE.test(userText || "") || !/[A-Za-zऀ-ॿ઀-૿]/.test(userText || ""));
 const sentences = (s) => String(s).toLowerCase().replace(/\{[A-Z_]+\}/gi, "#").split(/[.!?।\n]+/).map((x) => x.replace(/[^\p{L}\p{N}# ]+/gu, " ").replace(/\s+/g, " ").trim()).filter(Boolean);
