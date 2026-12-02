@@ -103,6 +103,7 @@ TEMPERAMENT: ${s.temperament}. ${KIND[s.kind] || ""}
 HIDDEN FACTS (share one only when asked or when it naturally fits, like a real person): ${JSON.stringify(s.hidden)}. Local context you may know: in your city most businesses ${s.data.city_with_website_pct < 50 ? "still have no website" : "already have a website"}.
 ${s.order ? `YOUR ORDER: ${s.order.id}, ${s.order.package} package, already confirmed. ` : ""}YOUR GOALS (roughly in this order, one per message, adapt to what she says): ${s.goals.join("; ")}.
 HOW YOU WRITE: like a real person on a phone: short (usually 3-25 words), no lists, no formal letters, no repeated greetings; casual personas may make small typos. React to what Sitara actually said; if she asked you something, answer it in character (make up a plausible detail that fits your card if needed). Lines in [brackets] are things the app showed you (a preview of your homepage, a package card, buttons): react to them like a person would.
+Do not leave before turn 4 unless Sitara is rude or keeps ignoring you: even a bored person answers with a word or two first.
 action: "continue" normally; "order" when you would really tap the order button now (only if you are convinced and India-based or she gave you a way); "leave" when you would stop replying (not interested, annoyed, or done) - then "message" is your last message. JSON only.`;
 }
 async function simulate(s, contents, turn) {
