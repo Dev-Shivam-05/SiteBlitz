@@ -120,6 +120,12 @@ export function priceTokens(iso2, nego = {}) {
     t[`MY_${up}_SPLIT`] = `${fmt(mine.advance)} + ${fmt(mine.balance)}`;
   }
   t.MY_EXTRA_PAGES = String(Math.max(0, Number(nego.extra_pages) || 0));
+  // The hint travels with its own amount: "US$299 (about AED 1,100)" (owner review 2026-12-02: a model put the Launch
+  // hint on the Business price). India / no hint: the plain price.
+  for (const id of ["LAUNCH", "BUSINESS", "SPECIAL_LAUNCH", "SPECIAL_BUSINESS"]) {
+    const hint = t[`${id}_LOCAL`];
+    t[`${id}_PRICE_WITH_LOCAL`] = hint ? `${t[`${id}_PRICE`]} (${hint})` : t[`${id}_PRICE`];
+  }
   return t;
 }
 

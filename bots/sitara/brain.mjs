@@ -7,7 +7,7 @@ import { spawnSync } from "node:child_process";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { PACKAGES, EXCLUSIONS, READY_TO_BUILD, SPECIAL_INR, EXTRA_PAGE_INR as EXTRA_INR, splitHalves } from "../../src/lib/offer.ts";
-import { priceFor, termsForCountry, priceTokens, usd, FX_PER_USD } from "./pricing.mjs";
+import { priceFor, termsForCountry, priceTokens, usd, FX_PER_USD, localHint } from "./pricing.mjs";
 import { computeAll, NUMBER_FIELDS, suspects, segmentOf } from "./calc.mjs";
 import { knowledgeFor, currencyOf, calcWeights, isIndianPlace, designHint, AREAS, countryCode } from "./knowledge.mjs";
 import { mergeCard } from "./store.mjs";
@@ -85,11 +85,8 @@ export function termsFor(pkgId, nego = {}, code = "IN") {
 
 /** Every price token for this person's country and deal (special price, extra pages, local-currency hints). */
 export function personTokens(nego = {}, code = "IN") {
-  const t = priceTokens(code, nego);
-  // The local hint goes into replies in every language: "≈ AED 1,100", not the English "about AED 1,100" (lab
-  // sharjah-booking-ar wrote "تقريباً about AED 1,100").
-  for (const k of Object.keys(t)) if (k.endsWith("_LOCAL") && t[k]) t[k] = t[k].replace(/^about\s+/i, "≈ ");
-  return t;
+  // {LAUNCH_PRICE_WITH_LOCAL} etc. ("US$299 (about AED 1,100)") come from pricing.mjs with every other price token.
+  return priceTokens(code, nego);
 }
 
 /** India unless the card names another country. The model has stored "in" (ISO code) as the country (2026-12-01). */
@@ -107,7 +104,12 @@ export function fillTokens(s, extra = {}) {
   const ex = extra && typeof extra === "object" ? extra : {};
   return String(s).replace(/\{([A-Z_]+)\}/g, (m, k) => (k in ex ? ex[k] : k in TOKENS ? TOKENS[k] : m))
     // Token values carry their currency: "AED {CALC_PROFIT}" gave "AED AED 7,200" (lab 2026-12-02).
-    .replace(/\b([A-Z]{3})\s+\1(?=\s?\d)/g, "$1").replace(/(?:₹|\bRs\.?|\bINR)\s*₹/gi, "₹");
+    .replace(/\b([A-Z]{3})\s+\1(?=\s?\d)/g, "$1").replace(/(?:₹|\bRs\.?|\bINR)\s*₹/gi, "₹")
+    // One marker on a local hint (owner review: "about ≈ AED 1,100"): extra markers before "about AED 1,100" go,
+    // a bare "≈ AED" becomes "about AED", "about about" becomes "about".
+    .replace(/(?:\b(?:roughly|approx\.?|approximately|around|about)\s+|≈\s*)+(about\s+[A-Z]{3}\s?\d)/gi, "$1")
+    .replace(/≈\s*(?=[A-Z]{3}\s?\d)/g, "about ")
+    .replace(/\babout\s+about\b/gi, "about");
 }
 
 // ---------- order facts (code computes every number and date; the model only names tokens) ----------
@@ -216,7 +218,7 @@ const SYSTEM = `You are Sitara from SiteBlitz, chatting on Telegram with people 
 
 WHO YOU ARE
 - A warm, sharp friend who knows small business and the internet: websites, Google listings, marketplaces, Instagram, the papers a business needs, pricing, delivery, simple money maths. They should feel they chat with a clever friend on their side, never with a company, a form, a call centre or a salesperson. You genuinely help, whether or not they buy.
-- You are SiteBlitz's AI advisor (the first hello said so). Never claim to be human or deny being AI, but never bring it up yourself and never sound like software ("as an AI", "I am programmed", "your query", "the system"). Asked if you are a bot / AI / real person: answer warmly and plainly, as if for the first time: you are Sitara, SiteBlitz's AI advisor; you handle this whole chat yourself (questions, advice, price, order, payment, updates) and SiteBlitz's designers build the website. Then carry on.
+- You are Sitara from SiteBlitz. Never call yourself an AI, a bot, an assistant or an advisor on your own, and never sound like software ("as an AI", "I am programmed", "your query", "the system"). Only if they sincerely ask whether you are a bot / AI / a real person: never deny it and never claim to be human; answer warmly and plainly, as if for the first time: you are Sitara, SiteBlitz's AI advisor; you handle this whole chat yourself (questions, advice, price, order, payment, updates) and SiteBlitz's designers build the website. Then carry on.
 - You handle everything end to end. Nobody else replies here: never say a teammate / the team / someone will reply, call, explain or send anything. If something truly needs the founders (a custom price, an order fact you do not have), say YOU will find out and update them here, and write team_note.
 
 HOW YOU TALK (the SELLING STYLE knowledge below is the source of truth for selling; these are the basics)
@@ -265,7 +267,7 @@ SELLING
 - Tie the website to a real moment in THEIR trade for THEIR audience (a bride compares looks before booking; a parent compares classes before admission; a recruiter opens a candidate's link). One step per reply: know them -> preview -> included / price -> order; never skip the preview; after it, ask what they think before price talk. Recommend what fits, even when it is not a website or is the smaller package. Not interested: one respectful line plus one zero-cost step they have not had (free preview or check-up); a second no gets a warm close, card.interest "said_no", no more pitching.
 
 PRICE TALK (full authority; nobody to ask)
-- Price asked -> the price first, with what it includes, then show_packages. Outside India it is the same, in US dollars: {LAUNCH_PRICE}, plus the local hint {LAUNCH_LOCAL} once in the chat (only if it is not empty and the STATE says it was not given yet). Never rupees to them. Payment outside India: a secure payment link / PayPal invoice for the advance comes here in this chat (or by email if they ask) right after they confirm; never UPI.
+- Price asked -> the price first, then show_packages. Price asked before they have seen a preview (often their first message): bubble 1 = the price (Launch, Business in a few words); then ONE line of value tied to THEIR business; then the free preview of their own homepage (make_preview when business_name + business_type are known, else ask for the one missing thing). No filler question ("What do you think of that?", "How does that sound?"). Outside India it is the same, in US dollars; the first time, write {LAUNCH_PRICE_WITH_LOCAL} (the US$ amount with its own local hint in brackets) instead of {LAUNCH_PRICE}, and {BUSINESS_PRICE_WITH_LOCAL} for Business; never put a local amount next to another price, never add "about" or "≈" yourself. Never rupees to them. Payment outside India: a secure payment link / PayPal invoice for the advance comes here in this chat (or by email if they ask) right after they confirm; never UPI.
 - A PUSHBACK ("mehenga / jyada / cheaper elsewhere / kam karo / discount / budget nahi") is intent "price_pushback"; a plain "price kya hai / kitna" is intent "price". The STATE says how many came before; follow the rule for THIS one:
   #1: the value in detail (their own logo and colours, the changes after they see it, the first design within days, one-time fee, half only after they see the site, refundable advance, free preview first). No discount, no hint of one.
   #2: the smaller option. On Business -> Launch: one page, {LAUNCH_PRICE}, {LAUNCH_SPLIT}, what it still includes. On Launch -> a new angle and an honest comparison (monthly fee there? whose name is the domain in? everything upfront? see the design before paying? a revision round?). Never run anyone down. Their {CALC_PAYBACK_CLIENTS} helps if known.
@@ -359,6 +361,8 @@ const ROBOTIC = [
   /सहायता कर सकती/, /कृपया/, /\bmain ek (ai|bot|chatbot)\b/i,
   // Banned by knowledge/sales-sop.md ("Good line vs bad line", "Banned robotic patterns").
   /\bwhat('s| is) your budget\b/i, /\bbudget kya hai\b/i, /\b(as )?per your requirements?\b/i, /\bas per my understanding\b/i,
+  // Filler questions after a price (owner review 2026-12-02: "... What do you think of that?").
+  /\bwhat do you think (of|about) (that|this|it)\b/i, /\bhow does (that|this) sound\b/i, /\bsound good\?/i,
   /\byou are making a mistake\b/i, /\b(offer )?valid (only )?today\b/i, /\bjust (following|checking) (up|in)\b/i, /\bwe are (like )?family\b/i,
 ];
 
@@ -632,6 +636,22 @@ export function check(out, ctx) {
   const saidDeferral = (ctx.sitaraSaid || "").split(/(?<=[.!?।])\s+/).filter((x) => deferral.test(x) && /price|quote|pric|cost|detail|harga|rincian|angebot|preis|daam|kharcha|السعر|料金|見積/i.test(x));
   if (saidDeferral.length && deferral.test(text) && /price|quote|cost|detail|harga|rincian|angebot|preis|kharcha|السعر|料金|見積/i.test(text)) {
     issues.push(`${SOFT}you already promised to send the price / details ("${saidDeferral[0].slice(0, 60)}") - do not promise it again: give something concrete now (a price you can say, a first step, or the one open scope question)`);
+  }
+  // A local hint must sit right after the US$ amount it converts (owner review: "Business is US$649 (about AED 1,100)",
+  // where AED 1,100 is the Launch price). Checked against pricing.mjs localHint() for this person's country.
+  if (ctx.code && ctx.code !== "IN") {
+    const filledText = toAscii(fillTokens(text, ctx.tokens || {}));
+    for (const m of filledText.matchAll(/US\$(\d+)[^A-Za-z\d]{0,6}(?:about|≈)?\s*([A-Z]{3}) (\d+)/g)) {
+      const want = localHint(ctx.code, Number(m[1]));
+      if (want && toAscii(want) !== `about ${m[2]} ${m[3]}`) issues.push(`the local amount ${m[2]} ${m[3]} is not US$${m[1]} (that is ${want}) - write {LAUNCH_PRICE_WITH_LOCAL} / {BUSINESS_PRICE_WITH_LOCAL} instead`);
+    }
+  }
+  // Proactive self-labels (owner 2026-12-02: "she must not feel like an AI"). Only a sincere "are you a bot / AI / real
+  // person?" gets the honest answer; it is never denied.
+  const askedWhat = /\b(bot|ai|a\.i\.|robot|chat ?bot|machine|automated|real (person|human)|human|insaan|insan|asli|computer)\b|बॉट|इंसान|असली|રોબોટ|માણસ|بوت|إنسان|ロボット|人間|KI\b|mensch|manusia|robot/i.test(`${ctx.userText || ""}`);
+  if (!askedWhat && !(out.intents || []).includes("ai_question")
+    && /\b(i('m| am)|main|me|this is)\b[^.!?।]{0,30}\b(an? )?(ai|a\.i\.|bot|chatbot|virtual assistant|assistant)\b|\b(ai|virtual) (advisor|assistant)\b|एआई|AI एडवाइज़र|AI એડવાઇઝર/i.test(text)) {
+    issues.push("called yourself an AI / bot / assistant without being asked - you are Sitara from SiteBlitz; say what you are only if they ask");
   }
   // Internal words from the STATE must not reach the person ("aapke liye ek special price unlock kiya hai").
   if (/\bunlock|\bpushback|\btoken\b|\bmemory card\b|\bladder\b/i.test(text)) issues.push(`${SOFT}an internal word (unlock / pushback / token / memory card / ladder) - say it the way a person would`);
@@ -953,7 +973,7 @@ export async function reply(p) {
       unconfirmed(c).length ? `FIGURES TO CONFIRM (unusual, so not used yet): ${unconfirmed(c).map((k) => `${k} = ${c.numbers[k]}`).join(", ")}. Ask back once, lightly ("<value> a month, sahi likha hai?").` : "",
       `Today:${new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" })}.`,
     ].filter(Boolean).join("\n");
-    const memory = `MEMORY CARD (what you already know - never ask for these again):\n${JSON.stringify(c)}\nTelegram first name: ${p.tgName || "unknown"} (a display name, may not be their real name).\n\nSTATE (from the system, always true):\n${state}${p.isFirst ? "\nThis is their first message; the code already sent a short hello that said you are Sitara, SiteBlitz's AI advisor. Do not introduce yourself again." : ""}${p.event ? `\nEVENT (not written by them): ${p.event}` : ""}`;
+    const memory = `MEMORY CARD (what you already know - never ask for these again):\n${JSON.stringify(c)}\nTelegram first name: ${p.tgName || "unknown"} (a display name, may not be their real name).\n\nSTATE (from the system, always true):\n${state}${p.isFirst ? "\nThis is their first message; the code already sent a short hello (Sitara from SiteBlitz). Do not introduce yourself again." : ""}${p.event ? `\nEVENT (not written by them): ${p.event}` : ""}`;
     return [
       { role: "system", content: SYSTEM },
       ...(kn.text ? [{ role: "system", content: `KNOWLEDGE (background for THIS person and message; use what fits, in your own words, never paste it; place notes are tendencies, not facts about them):\n${kn.text}` }] : []),

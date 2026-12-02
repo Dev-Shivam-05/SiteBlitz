@@ -160,10 +160,10 @@ function langKey(person, text) {
 }
 const COPY = {
   hello: {
-    hiR: (n) => `Namaste${n ? " " + n : ""} 🙏 Main Sitara hoon, SiteBlitz ki AI advisor. Price, design, order, updates: sab kuch main yahin sambhalungi.`,
-    hi: (n) => `नमस्ते${n ? " " + n : ""} 🙏 मैं सितारा हूँ, SiteBlitz की AI एडवाइज़र। प्राइस, डिज़ाइन, ऑर्डर, अपडेट: सब कुछ मैं यहीं संभालूँगी।`,
-    gu: (n) => `નમસ્તે${n ? " " + n : ""} 🙏 હું સિતારા છું, SiteBlitz ની AI એડવાઇઝર. પ્રાઇસ, ડિઝાઇન, ઓર્ડર, અપડેટ: બધું હું અહીં જ સંભાળીશ.`,
-    en: (n) => `Hi${n ? " " + n : ""} 🙏 I'm Sitara, SiteBlitz's AI advisor. Prices, design, your order and updates: I handle it all right here.`,
+    hiR: (n) => `Namaste${n ? " " + n : ""} 🙏 Main Sitara, SiteBlitz se. Price, design, order, updates: sab kuch main yahin sambhalungi.`,
+    hi: (n) => `नमस्ते${n ? " " + n : ""} 🙏 मैं सितारा, SiteBlitz से। प्राइस, डिज़ाइन, ऑर्डर, अपडेट: सब कुछ मैं यहीं संभालूँगी।`,
+    gu: (n) => `નમસ્તે${n ? " " + n : ""} 🙏 હું સિતારા, SiteBlitz તરફથી. પ્રાઇસ, ડિઝાઇન, ઓર્ડર, અપડેટ: બધું હું અહીં જ સંભાળીશ.`,
+    en: (n) => `Hi${n ? " " + n : ""} 🙏 I'm Sitara from SiteBlitz. Prices, design, your order and updates: I handle it all right here.`,
   },
   hello2: {
     hiR: "Apne business ke baare me bataiye — naam, kya karte hain, kaunsa shehar. Main aapki website ka free preview yahin bana ke dikhaungi ✨",
@@ -945,8 +945,8 @@ async function main() {
     { command: "packages", description: "Packages and prices" },
     { command: "voice", description: "Voice notes on / off" },
   ] });
-  await tg("setMyShortDescription", { short_description: "Sitara, SiteBlitz's AI advisor. Your own website preview, free, in your language." });
-  await tg("setMyDescription", { description: "Hi, I'm Sitara, SiteBlitz's AI advisor. I handle everything here: your questions, prices, your order and its updates (the SiteBlitz founders can read this chat). Tell me about your business, in any language, by text or voice note, and I'll show you a free preview of your own website. Ordering takes 2 taps." });
+  await tg("setMyShortDescription", { short_description: "Sitara from SiteBlitz. Your own website preview, free, in your language." });
+  await tg("setMyDescription", { description: "Hi, I'm Sitara from SiteBlitz. I handle everything here: your questions, prices, your order and its updates (the SiteBlitz founders can read this chat). Tell me about your business, in any language, by text or voice note, and I'll show you a free preview of your own website. Ordering takes 2 taps." });
   setInterval(() => followUps().catch((e) => log("follow-up error", String(e?.message || e))), 10 * 60_000);
   let offset = Number(store.get("offset") || 0);
   for (;;) {

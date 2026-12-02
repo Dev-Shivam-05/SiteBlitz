@@ -257,7 +257,7 @@ describe("international pricing in the brain (offer.ts INTL_TIERS via pricing.mj
     expect(brain.specialNumbers("IN")).toEqual([6999, 15999, 3499]);
   });
 
-  it.each([["AE", "A", "United Arab Emirates", "US$299", /^≈ AED/], ["MY", "B", "Malaysia", "US$199", /^≈ MYR/], ["NG", "C", "Nigeria", "US$109", /^≈ NGN/]])(
+  it.each([["AE", "A", "United Arab Emirates", "US$299", /^about AED/], ["MY", "B", "Malaysia", "US$199", /^about MYR/], ["NG", "C", "Nigeria", "US$109", /^about NGN/]])(
     "%s pays tier %s in US dollars with a local hint", (code, tier, country, launch, hint) => {
       expect(brain.codeOf({ country })).toBe(code);
       const t = brain.personTokens({}, code);
@@ -369,5 +369,50 @@ describe("live e2e 2026-12-02: first message from abroad", () => {
       india: undefined, historyText: "₹7,999 ₹17,999", tokens: brain.personTokens({}, "IN"), sitaraSaid: "", specialAllowed: false };
     expect(brain.check(out, ctx).some((i: string) => i.includes("Indian price"))).toBe(true);
     expect(brain.codeOf({ country: "UAE", city: "Dubai Marina" })).toBe("AE");
+  });
+});
+
+describe("owner review 2026-12-02: no AI self-label, hint on its own amount, price-first reply", () => {
+  const base = { intents: ["price"], actions: [], asks_for: null, spoken: "" };
+  const ctxFor = (code: string, userText: string) => {
+    const tokens = brain.personTokens({}, code);
+    return { userText, userScript: "latin", card: {}, india: code === "IN", tokens, sitaraSaid: "", historyText: Object.values(tokens).join(" "),
+      specialAllowed: false, code, currency: code === "IN" ? "INR" : "USD" };
+  };
+
+  it("the hint value equals the converted adjacent amount", async () => {
+    const pricing = await import("../bots/sitara/pricing.mjs");
+    const t = brain.personTokens({}, "AE");
+    expect(t.LAUNCH_PRICE_WITH_LOCAL).toBe(`US$299 (${pricing.localHint("AE", 299)})`);
+    expect(t.BUSINESS_PRICE_WITH_LOCAL).toBe(`US$649 (${pricing.localHint("AE", 649)})`);
+    expect(t.LAUNCH_PRICE_WITH_LOCAL).toMatch(/^US\$299 \(about AED [\d,]+\)$/);
+    expect(brain.personTokens({}, "IN").LAUNCH_PRICE_WITH_LOCAL).toBe("₹7,999");
+    const c = ctxFor("AE", "How much would a website cost?");
+    const wrong = brain.check({ ...base, bubbles: ["Our Launch package is US$299 total, and Business is US$649 (about AED 1,100)."] }, c);
+    expect(wrong.some((i: string) => i.includes("is not US$649"))).toBe(true);
+    const right = brain.check({ ...base, bubbles: ["Launch is {LAUNCH_PRICE_WITH_LOCAL} and Business is {BUSINESS_PRICE_WITH_LOCAL}, one time."] }, c);
+    expect(right.some((i: string) => i.includes("local amount"))).toBe(false);
+  });
+
+  it("one marker only on a hint", () => {
+    expect(brain.fillTokens("Business is US$649 (about ≈ AED 2,400).")).toBe("Business is US$649 (about AED 2,400).");
+    expect(brain.fillTokens("roughly about AED 1,100")).toBe("about AED 1,100");
+    expect(brain.fillTokens("that is ≈ AED 1,100")).toBe("that is about AED 1,100");
+    expect(brain.fillTokens("Launch is {X}", { X: "US$299 (about AED 1,100)" })).toBe("Launch is US$299 (about AED 1,100)");
+  });
+
+  it("no proactive AI / bot label; the sincere question still gets the honest answer", () => {
+    const c = ctxFor("IN", "Mera salon hai Surat me");
+    expect(brain.check({ ...base, intents: ["greeting"], bubbles: ["Main Sitara, SiteBlitz ki AI advisor, aapki madad karungi."] }, c)
+      .some((i: string) => i.includes("called yourself an AI"))).toBe(true);
+    const asked = ctxFor("IN", "kya aap real insaan ho ya bot?");
+    expect(brain.check({ ...base, intents: ["ai_question"], bubbles: ["Main Sitara hoon, SiteBlitz ki AI advisor. Yeh poori chat main khud sambhalti hoon."] }, asked)
+      .some((i: string) => i.includes("called yourself an AI"))).toBe(false);
+  });
+
+  it("flags a filler question after a price", () => {
+    const c = ctxFor("AE", "How much would a website cost?");
+    expect(brain.check({ ...base, bubbles: ["Launch is {LAUNCH_PRICE_WITH_LOCAL}. I'm putting together a preview now. What do you think of that?"] }, c)
+      .some((i: string) => i.includes("software or a call centre"))).toBe(true);
   });
 });

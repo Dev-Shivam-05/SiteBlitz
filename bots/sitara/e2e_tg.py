@@ -378,6 +378,17 @@ def main():
                 c.prefix = "beast-ae-retest-"
                 pg.wait_for_timeout(5000)
                 c.shot("preview")
+            if a.part == "beast-final":
+                # Owner review re-test: Dubai first reply (no AI self-label, hint on its own amount, price + value + preview).
+                reset_chat()
+                before = len(db_msgs())
+                say_db(c, "Hi, I run a bakery called Crumb & Co in Dubai Marina. How much would a website cost?", settle=4)
+                pg.wait_for_timeout(2500)
+                pg.screenshot(path=str(out / "beast-ae-final-01.png"))
+                log("shot beast-ae-final-01.png")
+                txt = " ".join(t for r, t in db_msgs()[before:] if r == "assistant")
+                log("RUPEE FOUND" if "₹" in txt else "no rupees")
+                log("AI LABEL FOUND" if re.search(r"AI|bot|assistant", txt) else "no AI label")
             if a.part in ("beast", "beast-st"):
                 # Founder status line via /st on the latest order -> Sitara relays it and answers a follow-up.
                 c.prefix = "beast-st-"
