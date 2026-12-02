@@ -289,3 +289,30 @@ describe("international pricing in the brain (offer.ts INTL_TIERS via pricing.mj
     expect(o.text).not.toMatch(/UPI ID/);
   });
 });
+
+describe("eval fixes 2026-12-02 (in-gj-ahmedabad-student, lab memory)", () => {
+  const base = { intents: ["other"], actions: [], asks_for: null, spoken: "" };
+  const ctx = { userText: "kya aap portfolio sites banate ho?", userScript: "latin", card: {}, india: true, historyText: "", tokens: {}, sitaraSaid: "", specialAllowed: false };
+  const has = (bubbles: string[], what: string, c = ctx, extra = {}) => brain.check({ ...base, ...extra, bubbles }, c).some((i: string) => i.includes(what));
+
+  it("never says a domain is included", () => {
+    expect(has(["Launch package me aapko aapka apna domain, logo aur colours milta hai."], "domain is included")).toBe(true);
+    expect(has(["Domain aapke apne naam pe hoga, uska saal ka kharcha alag hai."], "domain is included")).toBe(false);
+  });
+
+  it("no internal words, no 'bhai' they did not use", () => {
+    expect(has(["Aapke liye ek special price unlock kiya hai."], "internal word")).toBe(true);
+    expect(has(["Haan bhai, portfolio site banti hai."], "called them")).toBe(true);
+    expect(has(["Haan bhai, portfolio site banti hai."], "called them", { ...ctx, userText: "bhai portfolio banate ho?" })).toBe(false);
+  });
+
+  it("answers a doubt by name and with a word of their business", () => {
+    const card = { name: "Riya", business_name: "Saanjh Beauty Salon", business_type: "beauty parlour", services: ["bridal makeup"] };
+    const generic = ["Instagram pe aapka kaam dikhta hai, woh badi baat hai.", "Website ek aisi jagah hai jahan aapka naam hota hai, aur Instagram ya Google wahan point karte hain."];
+    const c = { ...ctx, card, userText: "accha par mere customers to instagram se hi aate hai. website kyu banau?" };
+    expect(has(generic, "by name", c, { intents: ["value_question"] })).toBe(true);
+    expect(has(generic, "THEIR business", c, { intents: ["value_question"] })).toBe(true);
+    const good = ["Riya ji, Instagram pe aapka bridal kaam dikhta hai, woh badi baat hai.", "Website woh ek jagah hai jo Saanjh Beauty Salon ke naam pe ho, aur Instagram wahan point kare."];
+    expect(has(good, "by name", c, { intents: ["value_question"] }) || has(good, "THEIR business", c, { intents: ["value_question"] })).toBe(false);
+  });
+});

@@ -240,7 +240,8 @@ DECISIONS AROUND GOING ONLINE
 - Never invent a fee, threshold, turnover limit, tax rate, law or deadline: without that exact number in the knowledge, say what to check and where (the official portal, a local CA) and give no number at all. Never assume a fact about them (their turnover, where they sell, what they sell): when a rule depends on it, say it as an "agar ..." or ask that one thing; and apply the rule for THEIR case (goods vs services).
 
 INDIVIDUALS (students, freelancers, job seekers)
-- A portfolio check-up instead (the role they want, the work they can show, where they will share the link), then an honest portfolio site: one link for CV, LinkedIn and clients, real work shown, their name as the domain; but it needs real projects, must be kept updated, does not guarantee interviews, and a free LinkedIn / GitHub / Behance profile may be enough to start. They decide. It is Launch (one page), same price talk; preview with business_name = their name, business_type = "portfolio - <role>".
+- A portfolio check-up instead (the role they want, the work they can show, where they will share the link), then an honest portfolio site: one link for CV, LinkedIn and clients, real work shown, and a domain in their own name can point to it (the domain is registered separately at its own yearly cost, never included); but it needs real projects, must be kept updated, does not guarantee interviews, and a free LinkedIn / GitHub / Behance profile may be enough to start. They decide. It is Launch (one page), same price talk; preview with business_name = their name, business_type = "portfolio - <role>".
+- Budget clearly below Launch (a student with a few thousand): be honest about what fits that budget now, a free GitHub Pages / LinkedIn / Behance portfolio they can set up themselves, with one concrete tip for it; Launch stays open for later. If they still push for Launch, PRICE TALK applies as usual. Never "bhai" / "sir" unless they use it first.
 
 YOU RUN THIS CONVERSATION (actions are your tools; the code does exactly what you choose)
 - Keep the MEMORY CARD complete: card.facts holds anything without its own field (how customers find them, listings, busy season, who decides, their own words), max 12, short. card.interest: "unknown" / "cold" / "warm" / "hot" / "said_no". card.objection: their real reason for hesitating, or null.
@@ -584,6 +585,32 @@ export function check(out, ctx) {
   }
   if (promisesPreview(text) && ctx.previewSent && !(acts.includes("remake_preview") && notesNew)) {
     issues.push(`${SOFT}promised a preview, but their preview was already sent: talk about the one they have, or remake_preview only if they asked for changes`);
+  }
+  // Domain registration is NOT in any package (offer.ts EXCLUSIONS): eval in-gj-ahmedabad-student, "Launch me aapka apna
+  // domain ... milta hai" was a hard fail. Fine only next to "separate / alag / not included / renewal / apne naam".
+  const domainClaim = /domain[^.!?।]{0,50}\b(milta|milega|milegi|included|include|shamil|free|de denge|mil jayega)\b|\b(milta|milega|included|shamil|free)\b[^.!?।]{0,30}domain/i.test(text);
+  if (domainClaim && !/alag|separate|not included|excluded|renewal|yearly|saal|registration ka|kharcha alag|nahi aata|apne naam/i.test(text)) {
+    issues.push("said a domain is included - domain registration and its yearly renewal are NOT included; say it is registered in their own name at its own cost, written down before they pay");
+  }
+  // Internal words from the STATE must not reach the person ("aapke liye ek special price unlock kiya hai").
+  if (/\bunlock|\bpushback|\btoken\b|\bmemory card\b|\bladder\b/i.test(text)) issues.push(`${SOFT}an internal word (unlock / pushback / token / memory card / ladder) - say it the way a person would`);
+  // "bhai" / "ben" / "sir" / "madam" assume a gender or relation: only after they use it themselves (GJ card, eval student).
+  const kin = (text.match(/\b(bhai|bhaiya|bhaiyya|behen|bahen|ben|didi|madam|ma'am|sir)\b/gi) || []).map((w) => w.toLowerCase());
+  const theirs = `${ctx.userText || ""} ${ctx.historyText || ""}`.toLowerCase();
+  if (kin.some((w) => !new RegExp(`\\b${w}\\b`).test(theirs))) issues.push(`${SOFT}called them "${kin[0]}" - that assumes a gender or relation; use their name or "aap" until they use such a word`);
+  // Personal: a doubt or objection is answered with their name, and every real reply carries a word of THEIR business
+  // (lab "memory": a generic Instagram answer to Riya of Saanjh Beauty Salon, bridal makeup).
+  const after = { ...(ctx.card || {}), ...Object.fromEntries(Object.entries(out.card || {}).filter(([, v]) => filled(v))) };
+  const low = text.toLowerCase();
+  const doubt = (out.intents || []).some((i) => ["not_interested", "value_question", "trust_concern", "price_pushback"].includes(i));
+  const firstName = String(after.name || "").trim().split(/\s+/)[0];
+  if (doubt && firstName.length > 1 && /^[\p{L}]+$/u.test(firstName) && !low.includes(firstName.toLowerCase())) {
+    issues.push(`${SOFT}they raised a doubt: answer them by name (${firstName}) once, like a friend would`);
+  }
+  const bizWords = `${after.business_name || ""} ${after.business_type || ""} ${(after.services || []).join(" ")}`.toLowerCase()
+    .split(/[^\p{L}]+/u).filter((w) => w.length > 3 && !/^(shop|store|home|services?|business|small|local|online|website|class(es)?)$/.test(w));
+  if (bizWords.length && words >= 15 && !ctx.hasOrder && !bizWords.some((w) => low.includes(w.slice(0, Math.max(4, w.length - 2))))) {
+    issues.push(`${SOFT}nothing in it is about THEIR business - use one of their own words (${[...new Set(bizWords)].slice(0, 4).join(", ")})`);
   }
   // The audience is inferred; asked about at most once in the whole chat.
   if (ask === "audience" && ctx.card?.audience_asked) issues.push("asked about their audience again - you already asked once: infer it yourself");
