@@ -310,8 +310,9 @@ const EXTRAS = {
 const EXTRAS_JP_FOOD = [["Gyoza (6)", 5], ["Karaage", 6], ["Rice / extra noodles", 2], ["Draft beer", 5]];
 const EXTRAS_SWEETS = [["Gift box (500 g)", 45], ["Farsan (250 g)", 12], ["Dry-fruit sweets (500 g)", 75], ["Sugar-free range (500 g)", 60]];
 const LADDER_SWEETS = [45, 70, 110, 150]; // per kg (farsan ... dry-fruit sweets)
-const HIGH = /bridal|wedding|package|complete|full|install|rewir|panel|board|whitening|implant|braces|crown|root canal|annual|year|party|catering|custom|collection|couture|premium|deluxe|course|platter|box|hamper|personal/;
-const LOW = /cut|trim|thread|consult|check|visit|day|single|basic|repair|clean|demo|class|small|kids|side|tea|snack|sample|starter|wash/;
+const LADDER_RAMEN = [9, 10, 12, 13.5]; // a bowl of ramen is a narrow band (about 1,000-1,500 yen)
+const HIGH = /bridal|wedding|package|complete|full|install|rewir|panel|board|whitening|implant|braces|crown|root canal|annual|year|party|catering|custom|collection|couture|premium|deluxe|course|platter|box|hamper|personal|measure|bespoke|lace|kaju|dry.?fruit|tsukemen|set\b/;
+const LOW = /cut|trim|thread|consult|check|visit|day|single|basic|repair|clean|demo|class|small|kids|side|tea|snack|sample|starter|wash|farsan|namkeen|khaman|gathiya|fault|print/;
 
 function nice(x, cur) {
   if (x <= 0) return 0;
@@ -445,7 +446,8 @@ function buildCtx(card, copy, m, density, family) {
   const city = String(card.city || "");
   const pics = photosFor(card, family, m.iso, copy);
   const level = LEVEL[m.cur] ?? 1;
-  const ladder = sweets ? LADDER_SWEETS : LADDER[family] || LADDER.services;
+  const ramen = family === "food" && /ramen|noodle|soba|udon/i.test([card.business_type, card.business_name].join(" "));
+  const ladder = sweets ? LADDER_SWEETS : ramen ? LADDER_RAMEN : LADDER[family] || LADDER.services;
   // Premium pages sell the top of the market: their sample prices sit about three times higher.
   const lift = density === "premium" ? 3 : 1;
   const list = (copy.services || []).slice(0, 4);
