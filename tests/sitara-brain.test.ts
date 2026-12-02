@@ -216,6 +216,14 @@ describe("brain checks", () => {
       .some((i: string) => i.includes("without a change"))).toBe(true);
   });
 
+  it("catches a Roman Hindi answer to an English message, not the other way round", () => {
+    const en = { ...ctx, userText: "Hi, saw your ad. I run a dental clinic in Pune. Can you do it in 2 days?" };
+    const lang = (t: string, c = en) => brain.check({ ...base, bubbles: [t] }, c).some((i: string) => i.includes("answer in English"));
+    expect(lang("Do din me poori site ready hona mushkil hai, kyunki hum design aur details aaram se theek karte hain.")).toBe(true);
+    expect(lang("A one-page site is ready in 2 working days once we have everything; send me the details and I will start.")).toBe(false);
+    expect(lang("Haan ji, ho jayega.", { ...ctx, userText: "kitne din me ban jayegi website?" })).toBe(false);
+  });
+
   it("fills tokens safely when called through .map (index as second argument)", () => {
     expect(["a {CALC_COSTS} b"].map(brain.fillTokens)).toEqual(["a {CALC_COSTS} b"]);
   });

@@ -388,6 +388,16 @@ const toAscii = (s) => [...String(s)].map((ch) => (ch in DIGITS ? String(DIGITS[
 
 const filled = (v) => v !== null && v !== undefined && v !== "" && !(Array.isArray(v) && v.length === 0);
 
+// Everyday Roman Hindi / Gujarati words that English never uses: their share of the words tells the two apart.
+const ROMAN_INDIC = new Set(("hai hain ho hoon hun tha thi ka ki ke ko mein mai aap aapka aapki aapke apna apni nahi nahin " +
+  "kya kyun kyunki kaise kitna kitne kab kahan yeh woh ye wo bhi toh se lekin aur jab tab sirf abhi pehle baad " +
+  "karna karte karti kar kijiye dijiye chahiye hota hoti hoga milta milega sakte sakti raha rahi rahe wala wali che chhe tame " +
+  "tamaru mate shu kem nathi hatu ane pan").split(" "));
+const romanIndic = (s) => {
+  const w = String(s || "").toLowerCase().replace(/\{[A-Z_]+\}/gi, " ").match(/[a-z]+/g) || [];
+  return w.length ? w.filter((x) => ROMAN_INDIC.has(x)).length / w.length : 0;
+};
+
 /** The reply says a preview is being made or sent ("bana rahi hoon", "sending a preview", Hindi / Gujarati script). */
 export const promisesPreview = (text) => /preview[^.!?।]{0,40}\b(bana rahi|banati|bana deti|bhej rahi|bhejti|bana ke bhej|sending|making|on its way|coming)|\b(bana rahi|bhej rahi|sending|making)\b[^.!?।]{0,30}preview|प्रीव्यू[^।.!?]{0,30}(बना रही|भेज रही)|પ્રિવ્યૂ[^।.!?]{0,30}(બનાવ|મોકલ)/i.test(String(text));
 
@@ -459,6 +469,10 @@ export function check(out, ctx) {
     const letters = Object.values(SCRIPTS).reduce((n, re) => n + (text.match(re) || []).length, 0);
     const mixedOk = theirs > 0 && theirs >= 0.25 * letters;
     if (got !== ctx.userScript && !mixedOk) issues.push(`wrote in ${got} script but the person writes in ${ctx.userScript} script`);
+  }
+  // English in, Roman Hindi / Gujarati out (lab en-in 2026-12-02, Gemini): both are Latin script, so the script check is blind.
+  if (ctx.userScript === "latin" && romanIndic(ctx.userText) < 0.04 && String(ctx.userText || "").split(/\s+/).length >= 4 && romanIndic(text) > 0.12) {
+    issues.push("they wrote in English but you answered in Roman Hindi / Gujarati - answer in English");
   }
   if (ctx.india === false && /(₹|\{(LAUNCH|BUSINESS)_(PRICE|SPLIT)\}|\brs\.?\s?\d|rupee)/i.test(text)) {
     issues.push("quoted an Indian price to a business outside India");
