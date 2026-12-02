@@ -79,6 +79,85 @@ class Chat:
         return [t.strip()[:300] for t in self.pg.locator(".bubble.is-in").all_inner_texts()[-k:]]
 
 
+OWNER_CHAT = 5589536490
+DB = r"E:\Temp\SiteBlitz\bots\sitara\data\sitara.db"
+
+
+def reset_chat(cid=OWNER_CHAT):
+    """Fresh customer state for the owner's test chat. Orders and messages are detached (chat_id = -id), never deleted:
+    order ids come from COUNT(*). The memory card, preview flag and price-talk state are cleared."""
+    import sqlite3
+    db = sqlite3.connect(DB, timeout=15)
+    db.execute("UPDATE orders SET chat_id = -chat_id WHERE chat_id = ?", (cid,))
+    db.execute("UPDATE messages SET chat_id = -chat_id WHERE chat_id = ?", (cid,))
+    db.execute("UPDATE people SET card = '{}', preview_sent = 0, voice_pref = 0, stopped = 0, paused = 0 WHERE chat_id = ?", (cid,))
+    db.execute("DELETE FROM kv WHERE key IN (?, ?)", (f"nego:{cid}", f"followup:{cid}"))
+    db.commit()
+    db.close()
+    log("reset owner chat (orders + messages detached, card cleared)")
+
+
+def latest_order(cid=OWNER_CHAT):
+    import sqlite3
+    db = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    row = db.execute("SELECT id FROM orders WHERE chat_id = ? ORDER BY created DESC LIMIT 1", (cid,)).fetchone()
+    db.close()
+    return row[0] if row else None
+
+
+FALLBACK = ("Aapka message mil gaya", "Got your message", "આપનો મેસેજ", "आपका मैसेज")
+
+
+def db_msgs(cid=OWNER_CHAT):
+    import sqlite3
+    db = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    rows = db.execute("SELECT role, text FROM messages WHERE chat_id = ? ORDER BY id", (cid,)).fetchall()
+    db.close()
+    return rows
+
+
+def wait_db(before, timeout=240, settle=6, want=None):
+    """Wait until Sitara stored a new real reply (not the fallback line) after `before` messages, then until nothing new
+    is stored for `settle` s. `want`: a substring the new assistant text must contain. Returns seconds."""
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        time.sleep(1.5)
+        new = [t for r, t in db_msgs()[before:] if r == "assistant" and not t.startswith(FALLBACK)]
+        if new and (not want or any(want in t for t in new)):
+            break
+    else:
+        raise TimeoutError("no stored reply")
+    n, quiet = len(db_msgs()), 0
+    while quiet < settle and time.time() - t0 < timeout:
+        time.sleep(1)
+        m = len(db_msgs())
+        quiet = quiet + 1 if m == n else 0
+        n = m
+    return round(time.time() - t0, 1)
+
+
+def say_db(c, text, **kw):
+    before = len(db_msgs())
+    c.send(text)
+    s = wait_db(before, **kw)
+    log(f"> {text!r}  stored reply after {s}s")
+    for r, t in db_msgs()[before:]:
+        log(f"   [{r}] {t[:500]}")
+    return s
+
+
+def tap_db(c, label, **kw):
+    btn = c.pg.locator(".reply-markup-button").filter(has_text=re.compile(re.escape(label), re.I)).last
+    btn.wait_for(timeout=30000)
+    before = len(db_msgs())
+    btn.click()
+    s = wait_db(before, **kw)
+    log(f"[tap] {label}  stored after {s}s")
+    for r, t in db_msgs()[before:]:
+        log(f"   [{r}] {t[:500]}")
+    return s
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bot", default="sitara_siteblitz_bot")
@@ -236,6 +315,66 @@ def main():
             if a.part == "accept":
                 c.tap("Accept", settle=8, timeout=120)
                 c.shot("quote-accepted")
+            if a.part in ("beast", "beast-in"):
+                # 2026-12-02 rebuild: Indian owner (Roman Hindi, Surat): style, Launch price + new inclusions, preview time.
+                reset_chat()
+                c.prefix = "beast-in-"
+                t0 = time.time()
+                before = len(db_msgs())
+                say_db(c, "Namaste! mera beauty parlour hai, Saanjh Beauty Salon, Adajan, Surat me. bridal makeup sabse zyada karte hai", settle=4)
+                c.shot("first-reply")
+                wait_db(before, timeout=300, settle=2, want="[sent the homepage preview")
+                log(f"PREVIEW stored after {round(time.time() - t0, 1)}s (from the first message)")
+                pg.wait_for_timeout(6000)
+                c.shot("preview")
+                say_db(c, "Launch package me kya kya milega aur price kya hai?", settle=6)
+                c.shot("launch-price")
+            if a.part in ("beast", "beast-ae"):
+                # Foreign owner (English, Dubai): US$ tier, no rupees, Confirm -> payment-link alert -> /paylink.
+                # Needs the bot started with SITARA_SELF_ALERTS=1 (the owner is admin and customer in one chat).
+                reset_chat()
+                c.prefix = "beast-ae-"
+                t0 = time.time()
+                before = len(db_msgs())
+                say_db(c, "Hi, I run a bakery called Crumb & Co in Dubai Marina. How much would a website cost?", settle=4)
+                c.shot("price")
+                txt = " ".join(t for r, t in db_msgs()[before:] if r == "assistant")
+                log("RUPEE FOUND" if "₹" in txt else "no rupees in the price reply")
+                try:
+                    wait_db(before, timeout=300, settle=2, want="[sent the homepage preview")
+                    log(f"preview stored after {round(time.time() - t0, 1)}s")
+                except TimeoutError:
+                    log("no preview (not promised)")
+                pg.wait_for_timeout(6000)
+                say_db(c, "/packages", settle=3, want="") if False else None
+                c.send("/packages")
+                pg.wait_for_timeout(6000)
+                c.shot("packages")
+                tap_db(c, "Launch", settle=3, want="[showed order summary")
+                c.shot("order-card")
+                tap_db(c, "Confirm", settle=6, want="[order ")
+                pg.wait_for_timeout(4000)
+                c.shot("confirmed-alert")
+                oid = latest_order()
+                log(f"order id {oid}")
+                if oid:
+                    before = len(db_msgs())
+                    c.send(f"/paylink {oid} https://example.com/test-link")
+                    wait_db(before, timeout=120, settle=3, want="[sent payment link")
+                    for r, t in db_msgs()[before:]:
+                        log(f"   [{r}] {t[:300]}")
+                    pg.wait_for_timeout(4000)
+                    c.shot("paylink")
+            if a.part in ("beast", "beast-st"):
+                # Founder status line via /st on the latest order -> Sitara relays it and answers a follow-up.
+                c.prefix = "beast-st-"
+                oid = latest_order()
+                log(f"order id {oid}")
+                if oid:
+                    say_db(c, f"/st {oid} Design direction will be ready tomorrow evening, we will share it here.", settle=6)
+                    c.shot("status-line")
+                    say_db(c, "Great, so when will I see the design and what do I need to send you?", settle=6)
+                    c.shot("status-followup")
             if a.part == "admin":
                 # Needs the bot started with SITARA_SELF_ALERTS=1 (the owner is admin and customer in one chat).
                 c.say("/orders", settle=4)

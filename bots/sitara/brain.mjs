@@ -818,6 +818,7 @@ async function callModel(messages, { think, capMs, format = SCHEMA }) {
  * Thinking on with a cap; past the cap, the same request without thinking (spec D22 row 8).
  * Server down or erroring: the same request to Gemini, so a customer still gets a real answer.
  */
+let qwenSlowUntil = 0;
 async function ask(messages, format = SCHEMA) {
   const t0 = Date.now();
   const viaGemini = async (why) => {
@@ -842,10 +843,17 @@ async function ask(messages, format = SCHEMA) {
   if (mode === "gemini") return viaGemini(new Error("forced"));
   if (mode === "qwen" || !geminiReady()) return viaQwen();
   if (mode === "qwen-first") {
+    // Breaker (live e2e 2026-12-02): while the shared server is saturated every reply waited out qwen's 25 s cap and then
+    // Gemini, and one hit the 70 s overall cap. After a qwen failure, Gemini goes first for 3 minutes.
+    if (Date.now() < qwenSlowUntil) {
+      try { return await viaGemini(new Error("qwen breaker")); } catch { /* Gemini down too: try qwen below */ }
+    }
     try {
       const out = await callModel(messages, { think: THINK, capMs: THINK_CAP_MS, format });
+      qwenSlowUntil = 0;
       return { out, ms: Date.now() - t0, mode: THINK ? "think" : "qwen" };
     } catch (e) {
+      qwenSlowUntil = Date.now() + 180_000;
       try { return await viaGemini(e); } catch {
         const out = await callModel(messages, { think: false, capMs: PLAIN_CAP_MS, format });
         return { out, ms: Date.now() - t0, mode: "plain-after-cap" };
