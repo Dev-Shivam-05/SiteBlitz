@@ -27,6 +27,7 @@ const NUM_CTX = Number(process.env.SITARA_NUM_CTX || 12288);
 // retry, must finish inside this budget. Each call gets what is left; a style-only retry is skipped when time is short.
 const REPLY_BUDGET_MS = Number(process.env.SITARA_REPLY_BUDGET_MS || 58_000);
 // A reply JSON (bubbles + spoken + card) is ~250-600 tokens; the cap stops a runaway generation from eating the budget.
+const FIRST_GRACE_MS = Number(process.env.SITARA_FIRST_GRACE_MS || 30_000);
 const NUM_PREDICT = Number(process.env.SITARA_NUM_PREDICT || 1100);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -1065,7 +1066,7 @@ export async function reply(p) {
   const calls = [];
   const t0 = Date.now();
   const deadline = t0 + REPLY_BUDGET_MS;
-  const askT = async (m) => { const r = await ask(m, SCHEMA, deadline); calls.push({ mode: r.mode, ms: r.ms, ...(r.out?._stats || {}) }); return r; };
+  const askT = async (m, until = deadline) => { const r = await ask(m, SCHEMA, until); calls.push({ mode: r.mode, ms: r.ms, ...(r.out?._stats || {}) }); return r; };
   const card = p.card || {};
   const userScript = p.kind === "voice" ? null : dominantScript(p.userText);
   let india = card.country ? isIndia(card.country) : undefined;
@@ -1173,7 +1174,9 @@ export async function reply(p) {
     quoteAmounts: p.order?.state === "quote" ? new Set(Object.values(of?.tokens || {}).flatMap((v) => (toAscii(v).match(/\d+/g) || []).map(Number))) : null });
 
   let messages = build(card, calc);
-  let res = await askT(messages);
+  // The first answer may run 30 s past the budget when the shared server's queue is long: a late real answer beats the
+  // fallback line (owner-lab run 3, 2026-12-02: 5 parallel requests + the eval queued past 58 s). Retries keep the budget.
+  let res = await askT(messages, deadline + FIRST_GRACE_MS);
   let cardBase = card;
   // Their first message names a foreign country (live e2e 2026-12-02: "bakery in Dubai Marina, how much?" got ₹7,999,
   // because the card had no country when the price tokens were filled): switch to that country's prices and write the
