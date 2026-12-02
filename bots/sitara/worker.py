@@ -109,60 +109,201 @@ async def render(html, out, width, height, dpr=1, full=False, transparent=False)
     return {"path": out}
 
 
-def ease_expr(hold, move, span):
-    """ffmpeg expression for the scroll offset: still for `hold` s, smoothstep over `move` s, then still."""
-    p = f"clip((t-{hold})/{move},0,1)"
-    return f"({span})*({p})*({p})*(3-2*({p}))"
+def smoother(p):
+    """ffmpeg expression: smootherstep of p (already clipped to 0..1), a soft ease-in-out for the scroll."""
+    return f"(({p})*({p})*({p})*(({p})*(({p})*6-15)+10))"
+
+
+def scroll_expr(stops, t0, move, hold):
+    """Scroll offset (px) over time: from 0 through each stop, easing `move` s and resting `hold` s at every stop."""
+    parts, prev = [], 0
+    for i, y in enumerate(stops):
+        start = t0 + i * (move + hold)
+        p = f"clip((t-{start:.3f})/{move:.3f},0,1)"
+        parts.append(f"{y - prev}*{smoother(p)}")
+        prev = y
+    return "+".join(parts) or "0"
+
+
+def pick_stops(tops, span, count=4):
+    """Scroll stops at section starts spread down the page, the last one the very bottom."""
+    if span <= 0:
+        return []
+    stops = []
+    for f in [i / count for i in range(1, count)]:
+        target = span * f
+        near = min(tops, key=lambda y: abs(y - target)) if tops else target
+        y = near if abs(near - target) < span * 0.16 else target
+        y = int(max(0, min(span, y)))
+        if not stops or y - stops[-1] > span * 0.12:
+            stops.append(y)
+    if not stops or span - stops[-1] > 40:
+        stops.append(span)
+    return stops
+
+
+async def _page(html, w, h, dpr):
+    b = await browser()
+    page = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=dpr)
+    await page.set_content(html, wait_until="load")
+    await page.evaluate("document.fonts.ready.then(() => 1)")
+    return page
 
 
 async def preview(msg):
-    """Homepage preview: crisp phone-screen slices for an album + a scrolling video inside a phone on the stage.
-    msg: page_html, stage_html, bezel_html, screen {x,y,w,h}, out_dir, stem."""
+    """Homepage preview: crisp phone-screen slices for an album + a 1080x1920 video.
+    msg: page_html, stage_html, bezel_html, screen {x,y,w,h}, out_dir, stem.
+    Video: title card (stage_html in data-mode=title) -> the phone on the stage with the page's hero entering (CSS
+    animations stepped frame by frame) -> eased stops at section starts down the page -> end card (data-mode=end).
+    The page's bottom action bar ([data-actbar]) is cut out once and laid over every screen, as on a real phone.
+    A page or stage without those hooks still works (no bar, the stage repeats as title and end)."""
     from PIL import Image
 
+    t_start = time.time()
+    tm = {}
     out_dir, stem, sc = msg["out_dir"], msg["stem"], msg["screen"]
+    tmp = tempfile.mkdtemp(prefix=stem + "-", dir=out_dir)
     page_png = os.path.join(out_dir, stem + "-page.png")
-    stage_png = os.path.join(out_dir, stem + "-stage.png")
-    bezel_png = os.path.join(out_dir, stem + "-bezel.png")
-    # The page at 2x (780 px wide); 844 CSS px is one phone screen.
-    await render(msg["page_html"], page_png, 390, 844, dpr=2, full=True)
-    await render(msg["stage_html"], stage_png, 1080, 1920)
-    await render(msg["bezel_html"], bezel_png, 1080, 1920, transparent=True)
+    bar_png = os.path.join(tmp, "bar.png")
+    stage_png, title_png, end_png = (os.path.join(tmp, f"{n}.png") for n in ("stage", "title", "end"))
+    bezel_png = os.path.join(tmp, "bezel.png")
 
+    # 1. The page at 2x (780 px wide; 844 CSS px is one phone screen), animations finished.
+    page = await _page(msg["page_html"], 390, 844, 2)
+    try:
+        await page.evaluate("document.getAnimations().forEach(a => a.finish())")
+        has_bar = await page.evaluate("!!document.querySelector('[data-actbar]')")
+        bar_h = 0
+        if has_bar:
+            bar = page.locator("[data-actbar]")
+            await bar.screenshot(path=bar_png)
+            bar_h = await page.evaluate("document.querySelector('[data-actbar]').getBoundingClientRect().height")
+            await page.evaluate("document.querySelector('[data-actbar]').style.display='none'")
+        tops = await page.evaluate(
+            "[...document.body.children].filter(e => e.offsetHeight > 140).map(e => e.getBoundingClientRect().top + scrollY)")
+        await page.screenshot(path=page_png, type="png", full_page=True)
+    finally:
+        await page.close()
+    tm["page"] = time.time() - t_start
+
+    # 2. Hero entrance frames at the exact screen size (dpr = screen width / 390).
+    fps = 30
+    dpr = sc["w"] / 390
+    vh = round(sc["h"] / dpr)
+    hero_secs = 2.0
+    page = await _page(msg["page_html"], 390, vh, dpr)
+    n_frames = 0
+    try:
+        has_anim = await page.evaluate("document.getAnimations().length")
+        if has_bar:
+            await page.evaluate("document.querySelector('[data-actbar]').style.display='none'")
+        steps = int(hero_secs * fps) if has_anim else 1
+        for i in range(steps):
+            ms = i * 1000 / fps
+            await page.evaluate(f"document.getAnimations().forEach(a => {{ a.pause(); a.currentTime = {ms}; }})")
+            await page.screenshot(path=os.path.join(tmp, f"h{i:03d}.jpg"), type="jpeg", quality=90)
+            n_frames += 1
+    finally:
+        await page.close()
+    tm["hero"] = time.time() - t_start
+
+    # 3. Stage, title card, end card (one page, three modes), and the transparent bezel.
+    b = await browser()
+    page = await b.new_page(viewport={"width": 1080, "height": 1920})
+    try:
+        await page.set_content(msg["stage_html"], wait_until="load")
+        await page.evaluate("document.fonts.ready.then(() => 1)")
+        await page.screenshot(path=stage_png, type="png")
+        for mode, out in (("title", title_png), ("end", end_png)):
+            await page.evaluate(f"document.documentElement.dataset.mode = '{mode}'")
+            await page.screenshot(path=out, type="png")
+    finally:
+        await page.close()
+    await render(msg["bezel_html"], bezel_png, 1080, 1920, transparent=True)
+    tm["stage"] = time.time() - t_start
+
+    # 4. Album: three phone screens starting at section tops, each with the action bar at its foot.
     img = Image.open(page_png).convert("RGB")
     w, h = img.size
     screen_h = 1688
+    bar_img = Image.open(bar_png).convert("RGB") if has_bar and os.path.exists(bar_png) else None
+    span_css = max(0, h / 2 - 844)
+    if h <= screen_h:
+        tops_px = [0]
+    else:
+        want = [0, span_css * 0.38, span_css * 0.72]
+        tops_px = []
+        for f in want:
+            near = min(tops, key=lambda y: abs(y - f)) if tops and f > 0 else f
+            y = near if abs(near - f) < 300 else f
+            tops_px.append(int(min(h - screen_h, max(0, y * 2))))
     slices = []
-    tops = [0] if h <= screen_h else [0, max(0, (h - screen_h) // 2), h - screen_h]
-    for i, top in enumerate(dict.fromkeys(tops)):
+    for i, top in enumerate(dict.fromkeys(tops_px)):
         part = os.path.join(out_dir, f"{stem}-s{i + 1}.jpg")
-        img.crop((0, top, w, min(h, top + screen_h))).save(part, "JPEG", quality=90)
+        shot = img.crop((0, top, w, min(h, top + screen_h)))
+        if bar_img is not None and shot.height == screen_h:
+            shot.paste(bar_img.resize((w, round(bar_img.height * w / bar_img.width))), (0, screen_h - round(bar_img.height * w / bar_img.width)))
+        shot.save(part, "JPEG", quality=90)
         slices.append(part)
+    tm["slices"] = time.time() - t_start
 
-    # Video: the page scaled to the screen width, scrolled top -> bottom with an ease, under the bezel.
+    # 5. Video.
     scaled_h = round(h * sc["w"] / w / 2) * 2
     span = max(0, scaled_h - sc["h"])
-    hold, move, total = 1.2, 6.4, 9.0
+    tops_scaled = [round(y * sc["w"] / 390) for y in tops]
+    stops = pick_stops(tops_scaled, span)
+    move, hold, t0 = 0.8, 0.95, 0.25
+    scroll_secs = t0 + len(stops) * (move + hold) + 0.2 if stops else 1.0
+    title_secs, end_secs, xf = 1.9, 2.0, 0.45
+    hero_len = n_frames / fps if n_frames > 1 else 0.6
+    seg_b = hero_len + scroll_secs
+    total = title_secs + seg_b + end_secs - 2 * xf
+    bar_vh = round(bar_h * sc["w"] / 390) if has_bar else 0
     video = os.path.join(out_dir, stem + ".mp4")
-    fc = (
-        f"[1:v]scale={sc['w']}:{scaled_h},crop={sc['w']}:{sc['h']}:0:'{ease_expr(hold, move, span)}'[s];"
-        f"[0:v][s]overlay={sc['x']}:{sc['y']}[v];[v][2:v]overlay=0:0,format=yuv420p[o]"
-    )
+    norm = f"fps={fps},format=yuv420p,setsar=1"
+    hero_in = ["-framerate", str(fps), "-i", os.path.join(tmp, "h%03d.jpg")] if n_frames > 1 else ["-loop", "1", "-framerate", str(fps), "-t", str(hero_len), "-i", os.path.join(tmp, "h000.jpg")]
+    fc = [
+        # A: title card, a slow push in, faded up from black.
+        f"[0:v]trim=duration={title_secs},fade=t=in:st=0:d=0.35,{norm}[A]",
+        # B: hero frames then the eased scroll, on the stage, under the bar and the bezel.
+        f"[4:v]scale={sc['w']}:{sc['h']},{norm},trim=duration={hero_len},setpts=PTS-STARTPTS[hero]",
+        f"[2:v]scale={sc['w']}:{scaled_h},crop={sc['w']}:{sc['h']}:0:'{scroll_expr(stops, t0, move, hold)}',{norm},trim=duration={scroll_secs},setpts=PTS-STARTPTS[scroll]",
+        "[hero][scroll]concat=n=2:v=1:a=0[screen]",
+        f"[1:v]trim=duration={seg_b},{norm}[stage]",
+        f"[stage][screen]overlay={sc['x']}:{sc['y']}:shortest=1[s1]",
+    ]
+    inputs = [
+        "-loop", "1", "-framerate", str(fps), "-t", str(title_secs + 0.5), "-i", title_png,
+        "-loop", "1", "-framerate", str(fps), "-t", str(seg_b + 0.5), "-i", stage_png,
+        "-loop", "1", "-framerate", str(fps), "-t", str(scroll_secs + 0.5), "-i", page_png,
+        "-loop", "1", "-framerate", str(fps), "-t", str(seg_b + 0.5), "-i", bezel_png,
+        *hero_in,
+        "-loop", "1", "-framerate", str(fps), "-t", str(end_secs + 0.5), "-i", end_png,
+    ]
+    if has_bar:
+        inputs += ["-loop", "1", "-framerate", str(fps), "-t", str(seg_b + 0.5), "-i", bar_png]
+        fc.append(f"[6:v]scale={sc['w']}:{bar_vh}[bar]")
+        fc.append(f"[s1][bar]overlay={sc['x']}:{sc['y'] + sc['h'] - bar_vh}:shortest=1[s2]")
+    else:
+        fc.append("[s1]null[s2]")
+    fc += [
+        f"[s2][3:v]overlay=0:0:shortest=1,{norm},trim=duration={seg_b}[B]",
+        f"[5:v]trim=duration={end_secs},{norm}[C]",
+        f"[A][B]xfade=transition=smoothup:duration={xf}:offset={title_secs - xf:.3f}[AB]",
+        f"[AB][C]xfade=transition=fade:duration={xf}:offset={title_secs + seg_b - 2 * xf:.3f},format=yuv420p[o]",
+    ]
     subprocess.run(
-        [FFMPEG, "-nostdin", "-y", "-loglevel", "error",
-         "-loop", "1", "-framerate", "30", "-i", stage_png,
-         "-loop", "1", "-framerate", "30", "-i", page_png,
-         "-loop", "1", "-framerate", "30", "-i", bezel_png,
-         "-filter_complex", fc, "-map", "[o]", "-t", str(total), "-r", "30",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-movflags", "+faststart", video],
+        [FFMPEG, "-nostdin", "-y", "-loglevel", "error", *inputs,
+         "-filter_complex", ";".join(fc), "-map", "[o]", "-t", f"{total:.3f}", "-r", str(fps),
+         "-c:v", "libx264", "-preset", "superfast", "-crf", "21", "-threads", "4", "-movflags", "+faststart", video],
         check=True, capture_output=True, stdin=subprocess.DEVNULL,
     )
-    for f in (stage_png, bezel_png):
-        try:
-            os.remove(f)
-        except OSError:
-            pass
-    return {"page": page_png, "slices": slices, "video": video, "height": h}
+    tm["video"] = time.time() - t_start
+    import shutil
+
+    shutil.rmtree(tmp, ignore_errors=True)
+    return {"page": page_png, "slices": slices, "video": video, "height": h, "seconds": round(total, 2),
+            "stops": stops, "timings": {k: round(v, 2) for k, v in tm.items()}}
 
 
 async def handle(msg):
