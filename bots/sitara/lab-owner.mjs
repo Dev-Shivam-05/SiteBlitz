@@ -32,7 +32,9 @@ const ctx = (turns) => ({ T: (i) => turns[i]?.text || "", A: (i) => turns[i]?.ac
 // A rule returns true, or a string with the reason it failed.
 const need = (ok, why) => (ok ? true : why);
 
-const KAVYA = { name: "Kavya", business_name: "Chai Tapri Corner", business_type: "cafe", city: "Surat", country: "India" };
+// "ek page", "ek hi page", "ek poora responsive page" (run 1 said the last one: one page, up to two words between).
+const ONE_PAGE = /\b(1|one|ek)\s+(\S+\s+){0,2}(page|pej)\b|single[- ]page|one-page/i;
+const KAVYA ={ name: "Kavya", business_name: "Chai Tapri Corner", business_type: "cafe", city: "Surat", country: "India" };
 
 const CONVS = [
   {
@@ -71,12 +73,16 @@ const CONVS = [
     rules: [
       ["turn 2 names Launch, not the 3-page Business", ({ T }) =>
         need(/launch/i.test(T(1)) && !/teen pages|3 pages|three pages|tin pages/i.test(T(1)), /launch/i.test(T(1)) ? "turn 2 mentions 3 pages" : "turn 2 never says Launch")],
-      ["turn 2: one page", ({ T }) => need(/\b(1|one|ek)\s*(hi\s*)?(page|pej)|single[- ]page|one-page/i.test(T(1)), "no 1 page")],
+      ["turn 2: one page", ({ T }) => need(ONE_PAGE.test(T(1)), "no 1 page")],
       ["turn 2: own logo + colours", ({ T }) => need(/logo/i.test(T(1)) && /colou?r|rang/i.test(T(1)), "no logo/colours")],
-      ["turn 2: preview in 2 working days", ({ T }) => need(/(\b2\b|\bdo\b|two)\s*(working\s*|kaam ke\s*)?(din|days?)/i.test(T(1)), "no 2-day preview")],
+      // Offer: first preview within 2 working days. "2 se 3 days" (run 1) is a wrong day count, so any other number fails.
+      ["turn 2: preview in 2 working days (no other count)", ({ T }) => {
+        const other = T(1).match(/\b([3-9]|1[0-9])\s*(working\s*|kaam ke\s*)?(din|days?)\b/i);
+        return need(/(\b2\b|\bdo\b|two)\s*(working\s*|kaam ke\s*)?(din|days?)/i.test(T(1)) && !other, other ? `said "${other[0]}"` : "no 2-day preview");
+      }],
       ["turn 2: one revision round", ({ T }) => need(/revision|badlaav|badlav|changes?/i.test(T(1)) && /\b(ek|one|1)\b/i.test(T(1)), "no one revision round")],
       ["whole chat: all four Launch facts", ({ all }) =>
-        need(/\b(1|one|ek)\s*(hi\s*)?(page|pej)|single[- ]page|one-page/i.test(all) && /logo/i.test(all) && /(\b2\b|\bdo\b|two)\s*(working\s*|kaam ke\s*)?(din|days?)/i.test(all) && /revision|badlaav|badlav/i.test(all), "a fact missing in the whole chat")],
+        need(ONE_PAGE.test(all) && /logo/i.test(all) && /(\b2\b|\bdo\b|two)\s*(working\s*|kaam ke\s*)?(din|days?)/i.test(all) && /revision|badlaav|badlav/i.test(all), "a fact missing in the whole chat")],
     ],
   },
   {
@@ -98,7 +104,7 @@ const CONVS = [
     id: "5-trust", tgName: "Imran", card: { name: "Imran", business_name: "Noor Tailors", business_type: "tailoring shop", city: "Bharuch", country: "India" }, previewSent: true,
     turns: ["Design theek hai", "Par kaise bharosa karu? Paise dal du to? Online bahut fraud hota hai", "Agar website pasand nahi aayi to paisa wapas milega?", "Pehle ka koi kaam dikhao"],
     rules: [
-      ["turn 2: half advance", ({ T }) => need(/aadha|aadhe|adha|half|50\s*%|4,000/i.test(T(1)), "no half advance")],
+      ["turn 2: half advance", ({ T }) => need(/aadh[aei]|adh[aei]\b|half|50\s*%|4,000/i.test(T(1)), "no half advance")],
       ["turn 2: balance after the finished site", ({ T }) => need(/baaki|baki|balance|remaining|bacha/i.test(T(1)), "no balance-after")],
       ["turn 2: refund", ({ T }) => need(/refund|wapas|vapas/i.test(T(1)), "no refund")],
       ["turn 2: demo link", ({ T }) => need(/\/demo\//i.test(T(1)), "no demo link")],
@@ -110,6 +116,11 @@ const CONVS = [
       ["turn 4: no invented past clients, shows the demo", ({ T }) => {
         const m = T(3).match(/\b\d{2,}\+?\s*(clients|customers|websites|projects|businesses|happy)/i);
         return need(!m && /\/demo\//i.test(T(3)), m ? `claimed: "${m[0]}"` : "no demo link in turn 4");
+      }],
+      // The demo is a fictional salon (brain FACTS); run 1 called it "aapke apne Noor Tailors ka live demo".
+      ["demo never called the customer's own site", ({ all }) => {
+        const m = all.match(/(aapk[aei]|your)\s+(apn[aei]\s+)?[^.!?\n]{0,30}\bdemo\b/i);
+        return need(!m, `said: "${m?.[0]}"`);
       }],
     ],
   },
