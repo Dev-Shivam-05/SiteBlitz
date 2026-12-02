@@ -57,7 +57,9 @@ export function clip(text, max) {
 }
 
 /** A JSON card as compact "key: value" lines (nested objects one level deep; long arrays shortened). */
-export function cardText(obj, skip = /^(sources?|links?|urls?|evidence|_.*|last_reviewed|reviewed|version)$/i) {
+// Not injected into chat replies: sources, the code, the preview design (designHint() feeds the preview) and the market
+// price band (research context, never quoted: a number in the prompt would also pass the invented-number check).
+export function cardText(obj, skip = /^(code|sources?|links?|urls?|evidence|_.*|last_reviewed|reviewed|version|design|price_band.*|market_price.*)$/i) {
   if (!obj || typeof obj !== "object") return "";
   const val = (v) => Array.isArray(v) ? v.slice(0, 8).map((x) => (typeof x === "object" ? Object.values(x).join(" - ") : x)).join("; ")
     : v && typeof v === "object" ? Object.entries(v).filter(([k]) => !skip.test(k)).map(([k, x]) => `${k}: ${typeof x === "object" ? JSON.stringify(x) : x}`).join("; ")
@@ -139,7 +141,7 @@ export function countryCode(country, city) {
 export function currencyOf(card = {}) {
   const code = countryCode(card.country, card.city);
   const c = code ? countryCards()[code] : null;
-  const fromCard = typeof c?.currency === "string" ? c.currency : c?.currency?.code;
+  const fromCard = typeof c?.currency === "string" ? c.currency : c?.currency?.code || c?.price_band_local?.currency;
   if (fromCard && /^[A-Z]{3}$/.test(fromCard)) return fromCard;
   return code ? CURRENCY[code] || "USD" : "INR";
 }
@@ -210,13 +212,44 @@ function pickSections(md, re, max) {
   return secs.length ? clip(secs.map((s) => `${s.title}\n${s.body}`).join("\n\n"), max) : "";
 }
 
+// ---------- which SOP sections fit this moment ----------
+// Situations are read from the card, this message and the last replies; each maps to SOP section titles. Value stories
+// are cut to the line for their trade.
+const SOP_MOMENTS = [
+  { title: /opening/i, when: ({ history, text }) => history.length < 2 || /^\s*(hi+|hello|hey|namaste|namaskar|kem cho|salaam|hola)\b/i.test(text) },
+  { title: /check-?up/i, when: ({ card, text }) => ["offered", "accepted"].includes(card.checkup) || /fayda|faida|worth|benefit|kya milega|customers? (kaise|badh)|grahak|kamai|profit|munafa|kharcha|business check|check-?up|marketing/i.test(text) },
+  { title: /objection/i, when: ({ text, card }) => !!card.objection || /meh?e?ng|mahang|jyada|zyada|costly|expensive|dhoka|cheat|fraud|bharosa|trust|instagram|baad me|later|nephew|bhatija|bhanja|friend bana|details bhej|send details|google (listing|profile)|time nahi|no time|nahi chahiye|not interested/i.test(text) },
+  { title: /first questions/i, when: ({ text }) => /domain|hosting|google|rank|kal tak|tomorrow|kitne din|how long|change|badlaav|review|pehle ka kaam|portfolio dikha|samples?|guarantee/i.test(text) },
+  { title: /close/i, when: ({ text, card }) => card.interest === "hot" || /order|start kar|shuru kar|kaise shuru|pay kaise|payment kaise|book kar|go ahead|let'?s do|karte hai/i.test(text) },
+  { title: /individual|portfolio/i, when: ({ card, text }) => card.person_type === "individual" || /student|college|fresher|job|resume|cv\b|freelanc|portfolio|interview|naukri/i.test(text) },
+  { title: /follow-?up|respectful close/i, when: ({ text }) => /\(no reply for|follow-up:/i.test(text) },
+];
+
+export function sopSections(secs, card = {}, userText = "", history = []) {
+  const ctx = { card, text: String(userText || ""), history: history || [] };
+  const out = [];
+  for (const m of SOP_MOMENTS) {
+    if (!m.when(ctx)) continue;
+    const s = secs.find((x) => m.title.test(x.title));
+    if (s && !out.some((o) => o.startsWith(s.title))) out.push(`${s.title}\n${s.body}`);
+  }
+  // Value story: only the line for their trade (matched on business type / services words).
+  const vs = secs.find((x) => /value stor/i.test(x.title));
+  const words = norm(`${card.business_type || ""} ${(card.services || []).join(" ")}`).split(" ").filter((w) => w.length > 3);
+  if (vs && words.length) {
+    const line = vs.body.split("\n").find((l) => /^\s*-/.test(l) && words.some((w) => l.toLowerCase().includes(w.slice(0, 5))));
+    if (line) out.push(`Value story for their trade: ${line.replace(/^\s*-\s*/, "")}`);
+  }
+  return out.slice(0, 4);
+}
+
 // ---------- the per-reply block ----------
 /**
  * Knowledge for one reply: { text, sources, chars }. `card` is the memory card before this reply, `userText` this
  * message. Shares of the budget: SOP core 25 %, place (country + state) 35 %, decision area 25 %, audience 15 %;
  * a share a part does not use is left for the others.
  */
-export function knowledgeFor(card = {}, { userText = "", budget = BUDGET_CHARS } = {}) {
+export function knowledgeFor(card = {}, { userText = "", history = [], budget = BUDGET_CHARS } = {}) {
   const parts = [];
   const sources = [];
   let left = budget;
@@ -228,11 +261,13 @@ export function knowledgeFor(card = {}, { userText = "", budget = BUDGET_CHARS }
     if (src) sources.push(src);
   };
 
-  // 1. Selling style: the SOP's core section (or its opening) in every reply.
+  // 1. Selling style: the SOP core in every reply, plus the sections for the moment in play (see sopSections()).
   const sop = readCached(join(kdir(), "sales-sop.md"));
   if (sop) {
-    const core = pickSections(sop, /core|always|principle|golden|rules|in short|summary/i, budget * 0.25) || clip(sop, budget * 0.25);
-    add("SELLING STYLE (SiteBlitz SOP, follow it)", core, budget * 0.25, "sales-sop.md");
+    const secs = sections(sop);
+    const core = secs.filter((x) => /core|always|principle|golden|in short/i.test(x.title)).map((x) => x.body).join("\n") || clip(sop, budget * 0.2);
+    const extra = sopSections(secs, card, userText, history);
+    add("SELLING STYLE (SiteBlitz SOP, the source of truth: follow it)", [core, ...extra].join("\n\n"), budget * 0.35, "sales-sop.md");
   }
 
   // 2. The place: country card (+ Indian state card).

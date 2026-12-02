@@ -10,6 +10,7 @@
 //   cost_per_client    material / product cost of one sale (variable cost)
 //   margin_pct         share of one sale that is profit before running costs, 0-100
 //   marketing_month    what they spend on marketing / listings today
+//   enquiries_month    enquiries (calls, DMs, walk-ins asking) in a month; bookings_month: how many of them book
 //   marketing_budget   a budget they want to split across channels
 //   cash               money in hand / savings, for the runway
 //   website_price      what a website costs them (filled by the brain from the package price for India)
@@ -157,13 +158,16 @@ export function computeAll(numbers = {}, { currency = "INR", channels = [], weig
   if (rw) put("CALC_RUNWAY_MONTHS", rw.months >= 10 ? count(rw.months) : (Math.floor(rw.months * 10) / 10).toString(), rw.basis === "loss" ? "months the cash lasts at the current monthly loss" : "months the cash covers the running costs");
   const split = marketingSplit(n.marketing_budget, channels, weights);
   if (split) for (const s of split) put(`CALC_SPLIT_${chanKey(s.channel)}`, m(s.amount), `share of the ${m(num(n.marketing_budget))} marketing budget for ${s.channel}${weights ? "" : " (equal split)"}`);
+  // Share of enquiries that book (SOP: "<n> bookings, matlab aadhe se zyada enquiries ban rahi hain").
+  const enq = num(n.enquiries_month), book = num(n.bookings_month);
+  if (enq && book !== null && book <= enq) put("CALC_CONVERSION_PCT", pct((book / enq) * 100), "share of their enquiries that turn into bookings");
   if (num(n.marketing_month) !== null && rev) put("CALC_MARKETING_SHARE", pct((num(n.marketing_month) / rev) * 100), "today's marketing spend as a share of monthly sales");
   return { tokens, lines };
 }
 
 /** Clean, merged figures: a new valid number wins, an old one stays, junk is dropped. */
 export const NUMBER_FIELDS = ["clients_per_month", "avg_ticket", "turnover_month", "costs_month", "cost_per_client", "margin_pct",
-  "marketing_month", "marketing_budget", "cash"];
+  "marketing_month", "marketing_budget", "cash", "enquiries_month", "bookings_month"];
 export function mergeNumbers(old = {}, next = {}) {
   const out = {};
   for (const f of NUMBER_FIELDS) {

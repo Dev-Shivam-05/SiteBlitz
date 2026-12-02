@@ -97,9 +97,10 @@ async function one(id, history, text, card, extra = {}) {
     const filled = r.out.bubbles.map(fillTokens);
     const row = { id, text, ms: r.ms, mode: r.mode, tries: r.tries, issues: r.issues, warnings: r.warnings, bubbles: filled, spoken: r.out.spoken,
       asks_for: r.out.asks_for, intents: r.out.intents, actions: r.out.actions, topic: r.out.topic, team_note: r.out.team_note, card: r.out.card,
-      knowledge: r.knowledge, calc: r.calc };
+      knowledge: r.knowledge, calc: r.calc, calls: r.calls };
     results.push(row);
-    console.log(`${id.padEnd(22)} ${String(r.ms).padStart(6)} ms ${r.mode.padEnd(15)} try${r.tries} ${r.issues.length ? "ISSUES: " + r.issues.join(" | ") : "ok"}${r.warnings?.length ? "  (style: " + r.warnings.join(" | ").slice(0, 160) + ")" : ""}\n   > ${filled.join(" / ")}`);
+    const pt = (r.calls || []).map((c) => c.prompt_tokens ? `${c.prompt_tokens}t/${c.prompt_ms}+${c.out_ms}${c.load_ms > 1000 ? `+load${c.load_ms}` : ""}` : c.mode).join(",");
+    console.log(`${id.padEnd(22)} ${String(r.ms).padStart(6)} ms ${r.mode.padEnd(15)} try${r.tries} [${pt}] ${r.issues.length ? "ISSUES: " + r.issues.join(" | ") : "ok"}${r.warnings?.length ? "  (style: " + r.warnings.join(" | ").slice(0, 160) + ")" : ""}\n   > ${filled.join(" / ")}`);
     return r;
   } catch (e) {
     results.push({ id, text, ms: Date.now() - t0, error: String(e.message || e) });

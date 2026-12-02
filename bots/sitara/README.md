@@ -17,6 +17,17 @@ the floor; `SPECIAL` in `brain.mjs`), then she holds it. Extra pages 2,500 each.
 details with the exact amount herself (`SITARA_UPI_ID`, `SITARA_UPI_NAME` in `.env`); the founders only confirm the
 money arrived (➡️ button), send status lines (`/st`) and price custom work (`/quote`).
 
+**2026-12-02 rebuild (owner: "a human friend, not AI or code"):** Sitara talks like a friend who knows small business,
+mirrors language and energy, never pitches twice in a row unprompted, and helps with every decision around going online
+(papers, digital dukaan, content, delivery, marketing, payments), not only the website. She reads her knowledge per reply
+(`knowledge.mjs`: the person's country + Indian state card, the sales SOP core + the section for the moment, the decision
+area in play, audience hints), infers their customers herself (asks at most once), offers a free **business check-up**
+(customers a month, average bill, running costs, margin, channels) and works out their numbers with `calc.mjs`
+(profit, break-even, website payback, margin, runway, enquiry conversion, budget split) - every result reaches the chat
+only as a `{CALC_*}` token. Students / freelancers / job seekers get an honest portfolio-site path. The Launch package
+now lists: own logo + custom colours, first design preview within 2 working days after their details, the changes they
+ask for after seeing it (one round), every problem told openly (`src/lib/offer.ts`).
+
 ## Try it
 - Customer: open https://t.me/sitara_siteblitz_bot, press START, write about your business (any language, or a voice
   note, or a photo of a shop board / visiting card).
@@ -53,19 +64,21 @@ The Ollama server comes from `AAZIKO_OLLAMA_URL` / `AAZIKO_OLLAMA_API_KEY` (user
 | Part | File | Notes |
 |---|---|---|
 | Telegram loop, flows, admin | `sitara.mjs` | long polling (no public URL), per-chat queue, typing indicator, 1-3 bubbles with pauses |
+| Knowledge | `knowledge.mjs` + `knowledge/` | per reply, at most ~8,000 chars: `sales-sop.md` core + the section for the moment (opening, check-up, objection, close, individuals, their trade's value story), `countries/<ISO2>.json` (+ `in-states/*.json`; `_default.json` or a built-in line when missing), the `decisions.md` area in play, `audience-inference.md` until the audience is known; price bands and design notes are never put in chat prompts (design notes feed the preview copy) |
+| Calculator | `calc.mjs` | figures on `card.numbers` -> `{CALC_*}` tokens in the person's currency; action `calculate` re-runs the reply with the results in view; unit tests in `tests/sitara-brain.test.ts` |
 | Brain | `brain.mjs` | qwen3.8:27b first (thinking, 25 s cap), Gemini only on error / cap; actions; order facts (`orderFacts`: paid so far, still to pay, ready-by date in Mon-Fri working days); facts as `{TOKENS}` from `src/lib/offer.ts`; code checks (numbers, script, odd words, "I build it") + one retry; fixed fallback |
 | Selling | `brain.mjs` SYSTEM | trade-specific value line, one step per reply, objection handling (price / trust / Instagram / later), one respectful zero-cost offer to a "no", then stop |
 | Follow-up | `sitara.mjs` `followUps` | ONE nudge per person, 20-30 h after their last message when Sitara spoke last, 10:00-20:00 IST; never after stop / said no / an order / take-over |
-| Memory | `store.mjs` | people (memory card), messages, orders + stage history |
+| Memory | `store.mjs` | people (memory card: also state, audience, person_type, role, numbers, channels, checkup; code-owned audience_asked, decision_area; `mergeCard` never erases), messages, orders + stage history |
 | Preview | `cards.mjs` + `worker.py` `preview` | a real 390 px homepage in 7 families (beauty, food, education, retail, health, fitness, services) with licensed stand-in photos only where they fit (`assets/CREDITS.md`), rendered at 2x → 3 phone-screen JPGs (album) + 1080×1920 video of it scrolling inside a phone (ffmpeg); ~45-55 s incl. the copy |
 | Images | `cards.mjs` | order card, status timeline — 1080×1350 PNG via headless Chrome |
 | Voice out | `brain.mjs` `speakGemini` | Gemini 3.8 flash TTS, voice **Kore** (owner picked "most human", 2026-12-01), 2 tries of 12 s max; edge-tts neural voice in the worker as fallback |
 | Media worker | `worker.py` | Chrome renders, preview video, edge-tts fallback, local whisper fallback; every ffmpeg call runs with `-nostdin` (it read the worker's command pipe and hung) |
 | Speech-to-text | `brain.mjs` `transcribeGemini` | `gemini-3.5-transcribe` first (2-7 s); local whisper `small` if Gemini fails (loads on first use, not at start) |
-| Checks | `lab.mjs` | 18 lab messages + 5 multi-turn cases through the real brain: `node bots/sitara/lab.mjs` (`SITARA_BRAIN=gemini` or `qwen` to force one) |
+| Checks | `lab.mjs` | 18 lab messages + multi-turn, order, price-ladder and 7 rebuild cases (check-up, portfolio, decisions, audience, Launch inclusions, Dubai numbers, short energy) through the real brain: `node bots/sitara/lab.mjs [--only id,id]` (`SITARA_BRAIN=gemini` or `qwen` to force one); each row shows prompt tokens and time per model call |
 | Telegram e2e | `e2e_tg.py` | drives the owner's Telegram Web: `py -3 -I bots/sitara/e2e_tg.py --part chat|order|voice|admin` |
 
-Env knobs: `SITARA_BRAIN` (qwen-first · hedge · qwen · gemini), `SITARA_THINK` (0 = no thinking pass), `SITARA_HEDGE_MS` (7000), `SITARA_THINK_CAP_MS` (25000), `SITARA_TTS_VOICE` (Kore),
+Env knobs: `SITARA_BRAIN` (qwen-first · hedge · qwen · gemini), `SITARA_NUM_CTX` (12288: 16384 timed out on the temporary server, and a change forces a ~20 s model reload), `SITARA_KNOWLEDGE_DIR`, `SITARA_KNOWLEDGE_CHARS` (8000), `SITARA_THINK` (0 = no thinking pass), `SITARA_HEDGE_MS` (7000), `SITARA_THINK_CAP_MS` (25000), `SITARA_TTS_VOICE` (Kore),
 `SITARA_GEMINI_MODELS`, `SITARA_WHISPER_MODEL`, `SITARA_DEMO_LINK`, `SITARA_REFUNDS_LINK`.
 
 ## Known limits

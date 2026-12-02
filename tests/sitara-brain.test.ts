@@ -61,6 +61,10 @@ describe("calc.mjs", () => {
     expect(w.map((s: { amount: number }) => s.amount)).toEqual([7500, 2500]);
   });
 
+  it("gives the share of enquiries that book", () => {
+    expect(calc.computeAll({ enquiries_month: 60, bookings_month: 35 }).tokens.CALC_CONVERSION_PCT).toBe("58%");
+  });
+
   it("gives nothing it cannot compute and merges figures without losing old ones", () => {
     expect(calc.computeAll({ clients_per_month: 50 }).lines).toEqual([]);
     expect(calc.mergeNumbers({ clients_per_month: 50, avg_ticket: 300 }, { avg_ticket: null, costs_month: "20,000", margin_pct: 140 }))
@@ -88,6 +92,14 @@ describe("knowledge.mjs", () => {
     expect(k.text).not.toContain("courier aggregator");
     expect(k.text).not.toContain("sources");
     expect(k.chars).toBeLessThanOrEqual(know.BUDGET_CHARS + 200);
+  });
+
+  it("adds the SOP sections for the moment: objections, individuals, their trade's value story", () => {
+    const secs = know.sections("## Core\nc\n\n## Objection playbook\nobj\n\n## Individuals: portfolio sites\nind\n\n## Value stories per trade\n- Salon / parlour: one link\n- Gym: plans");
+    const hist = [{ role: "user", text: "a" }, { role: "assistant", text: "b" }];
+    expect(know.sopSections(secs, { business_type: "beauty parlour" }, "bahut mehenga hai", hist).join(" ")).toMatch(/obj.*Salon/s);
+    expect(know.sopSections(secs, {}, "main student hoon, job chahiye", hist).join(" ")).toContain("ind");
+    expect(know.sopSections(secs, {}, "theek hai", hist)).toEqual([]);
   });
 
   it("falls back when a country has no card and works with no folder at all", () => {
@@ -127,6 +139,35 @@ describe("brain checks", () => {
 
   it("states the Launch inclusions the owner asked for", () => {
     expect(brain.TOKENS.LAUNCH_PREVIEW_DAYS).toBe("2");
+  });
+
+  it("catches invented thresholds and rates, allows the ones they or the knowledge gave", () => {
+    const gst = { ...base, intents: ["advice_request"], bubbles: ["GST sirf jab turnover 12 lakh se upar ho, rate 18% hai."] };
+    const hit = brain.check(gst, { ...ctx, userText: "GST zaruri hai?" }).find((i: string) => i.includes("figure nobody gave you"));
+    expect(hit).toContain("12 lakh");
+    expect(hit).toContain("18%");
+    expect(brain.check(gst, { ...ctx, userText: "GST zaruri hai?", historyText: "threshold 12 lakh; rate 18 %" })
+      .some((i: string) => i.includes("figure nobody gave you"))).toBe(false);
+  });
+
+  it("accepts the balance said as 'abhi X baaki hai' but not an advance typed as the balance", () => {
+    const tokens = { ORDER_ADVANCE: "₹9,000", ORDER_BALANCE: "₹8,999" };
+    const c2 = { ...ctx, userText: "kitna baaki?", tokens, historyText: "₹9,000 ₹8,999", hasOrder: true };
+    const ok = { ...base, bubbles: ["Total ₹17,999 hai, isliye abhi ₹8,999 baaki hai jo site ready hone ke baad dena hai."] };
+    const bad = { ...base, bubbles: ["Advance ₹8,999 dena hai."] };
+    expect(brain.check(ok, c2).some((i: string) => i.includes("typed an advance/balance"))).toBe(false);
+    expect(brain.check(bad, c2).some((i: string) => i.includes("typed an advance/balance"))).toBe(true);
+  });
+
+  it("flags an assumed gender but not a feminine noun", () => {
+    const g = (t: string) => brain.check({ ...base, bubbles: [t] }, ctx).some((i: string) => i.includes("assumed the customer"));
+    expect(g("Achha, toh aap abhi soch rahi hain.")).toBe(true);
+    expect(g("Achha, toh aap abhi soch rahe hain.")).toBe(false);
+    expect(g("Aapki website ready ho gayi hai.")).toBe(false);
+  });
+
+  it("fills tokens safely when called through .map (index as second argument)", () => {
+    expect(["a {CALC_COSTS} b"].map(brain.fillTokens)).toEqual(["a {CALC_COSTS} b"]);
   });
 
   it("does not double the currency a token already carries", () => {
