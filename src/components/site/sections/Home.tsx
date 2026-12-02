@@ -372,14 +372,17 @@ export function ClientWork() {
                   sizes="(min-width: 768px) 56vw, 92vw"
                   className="hidden h-auto w-full md:block"
                 />
-                <Image
-                  src={c.shots.mobile}
-                  alt={`Home page of the live ${c.client} website on a phone`}
-                  width={780}
-                  height={1624}
-                  sizes="92vw"
-                  className="block h-auto w-full md:hidden"
-                />
+                {/* phones: the top of the phone capture only (4:5), so the facts follow within one scroll */}
+                <div className="aspect-[4/5] md:hidden">
+                  <Image
+                    src={c.shots.mobile}
+                    alt={`Home page of the live ${c.client} website on a phone`}
+                    width={780}
+                    height={1624}
+                    sizes="92vw"
+                    className="block h-full w-full object-cover object-top"
+                  />
+                </div>
               </div>
               <div
                 aria-hidden

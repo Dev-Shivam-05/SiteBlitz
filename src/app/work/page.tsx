@@ -43,7 +43,7 @@ export default function WorkPage() {
       <PageHero
         crumbs={CRUMBS}
         kicker="Work · client site and concepts"
-        lines={["Work you can", <span key="o" className="serif text-volt">open and test.</span>]}
+        lines={["Work you", <span key="o" className="serif text-volt">can open and test.</span>]}
         lead={
           <p>
             {FIRST_CLIENT.client}, a {FIRST_CLIENT.trade.toLowerCase()}, is a real client website, live and open to test. The
