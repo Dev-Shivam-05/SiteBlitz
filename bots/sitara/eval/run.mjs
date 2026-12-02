@@ -20,8 +20,10 @@ if (args.includes("--help") || args.includes("-h")) {
 const arg = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
 const only = arg("--only", null)?.split(",");
 const N = Number(arg("--n", 999));
-const CONC = Math.max(1, Math.min(3, Number(arg("--concurrency", 3)))); // owner, 2026-12-02: 3 max (the PC ran out of RAM)
+// Default 2 (the PC ran out of RAM twice on 2026-12-02 with several chats open); the Director allowed 4 later that day.
+const CONC = Math.max(1, Math.min(6, Number(arg("--concurrency", 2))));
 const BRAIN = arg("--brain", "live");
+const LABEL = arg("--label", null); // e.g. "baseline (partial, 12 scenarios)": shown in the report title
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Only the Gemini keys from the bot's .env (no Telegram token, no UPI details in transcripts).
@@ -357,7 +359,7 @@ writeFileSync(join(dir, "scores.json"), JSON.stringify({ summary, results }, nul
 
 const worst = [...results].sort((a, c) => (a.pass - c.pass) || ((a.overall ?? -1) - (c.overall ?? -1)) || (c.hard_fails.length - a.hard_fails.length)).slice(0, 5);
 const md = [
-  `# Sitara scenario eval · ${stamp}`,
+  `# Sitara scenario eval · ${LABEL ? `${LABEL} · ` : ""}${stamp}`,
   ``,
   `**Pass: ${passN}/${results.length} = ${pct} %** (pass = overall ≥ ${PASS_OVERALL} and no hard fail) · mean overall ${summary.mean_overall}`,
   ``,

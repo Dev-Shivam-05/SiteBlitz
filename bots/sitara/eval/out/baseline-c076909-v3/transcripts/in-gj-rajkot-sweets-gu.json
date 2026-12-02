@@ -1,0 +1,291 @@
+{
+  "scenario": {
+    "id": "in-gj-rajkot-sweets-gu",
+    "cc": "IN",
+    "kind": "standard",
+    "person": "Jayeshbhai Vaghela",
+    "biz": "Shree Khodal Mithai Ghar",
+    "trade": "sweet and farsan shop",
+    "lang": "Gujarati in Gujarati script only",
+    "temperament": "formal, careful with money, asks one thing at a time",
+    "hidden": {
+      "revenue": "₹6-7 lakh a month, Diwali is 30 % of the year",
+      "worry": "son handles phone; he does not trust online payment"
+    },
+    "goals": [
+      "what exactly is included",
+      "how many days it takes",
+      "what if he does not like it (refund)"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Rajkot, Gujarat, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Gujarat",
+      "city": "Rajkot",
+      "city_businesses": 21495,
+      "city_with_website_pct": 45,
+      "city_social_only_pct": 55,
+      "category": "bakery",
+      "category_businesses_in_country": 31763
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "નમસ્તે સિતારાબેન, મારે રાજકોટમાં મારી મીઠાઈની દુકાન 'શ્રી ખોડલ મીઠાઈ ઘર' માટે વેબસાઈટ બનાવવી છે, તો તેમાં શું શું સુવિધા મળશે તે જણાવશો?",
+      "meta": {
+        "action": "continue",
+        "mood": "inquisitive"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "શ્રી ખોડલ મીઠાઈ ઘર, રાજકોટ... ખૂબ સરસ નામ છે!\nહું તમારી દુકાન માટે એક ફ્રી હોમપેજ પ્રિવ્યૂ બનાવી રહી છું, એક મિનિટમાં મળી જશે. ત્યાં તમારી મીઠાઈની ફોટો, WhatsApp અને કૉલ બટન, અને મોબાઈલ પર સરળ ડિઝાઈન જોવા મળશે. કોઈ પેમેન્ટ નહીં, બસ જુઓ.",
+      "meta": {
+        "ms": 20328,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "preview_request"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"શ્રી ખોડલ મીઠાઈ ઘર\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "ફોટા તો સારા છે, પણ આ આખી વેબસાઈટ તૈયાર કરવામાં કેટલા દિવસ લાગશે?",
+      "meta": {
+        "action": "continue",
+        "mood": "cautious"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "ફોટા પસંદ આવ્યા, સરસ!\nસામાન્ય રીતે તમારા જેવા બિઝનેસ માટે 2 કામના દિવસોમાં સાઇટ તૈયાર થઈ જાય છે.",
+      "meta": {
+        "ms": 21678,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "timeline"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "બે દિવસ તો બહુ ઝડપી કહેવાય. પણ જો મને કામ ગમે નહીં તો, પૈસા પાછા મળશે કે નહીં? મારો છોકરો ફોન બહુ વાપરે છે પણ ઓનલાઈન પેમેન્ટમાં એને બહુ ભરોસો નથી.",
+      "meta": {
+        "action": "continue",
+        "mood": "concerned"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "હું સમજી શકું છું કે ઓનલાઈન પેમેન્ટ બાબતે સાવધ રહેવું જરૂરી છે. તમારી સુરક્ષા માટે, અમે કામ શરૂ કરતા પહેલા જ બધી શરતો લેખિતમાં નક્કી કરીએ છીએ.\nતમે સાઈટનું કામ શરૂ થાય તે પહેલાં જ ફ્રી પ્રિવ્યૂ જોઈ શકો છો. જો તમને કામ પસંદ ન આવે, તો સાઈટનું બિલ્ડિંગ શરૂ થાય તે પહેલાં એડવાન્સ પૂરેપૂરું રિફંડ મળી જશે.\nઅહીં અમારા પેકેજ અને તેમાં શું શું સામેલ છે તેની વિગત છે, તમે નિરાંતે જોઈ લો.",
+      "meta": {
+        "ms": 28735,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "trust_concern",
+          "refund"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "એડવાન્સ રિફંડની વાત જાણીને સારું લાગ્યું. મારે આ 'Launch' પેકેજ લેવું છે, પણ પેમેન્ટ માટે શું હું દુકાન પર આવીને અથવા કોઈને મોકલીને આપી શકું? ઓનલાઈન જ કરવું પડશે?",
+      "meta": {
+        "action": "continue",
+        "mood": "cautious"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "હા, અમે ફક્ત ઓનલાઈન જ પેમેન્ટ સ્વીકારીએ છીએ, કોઈ દુકાન પર આવવાની કે કૅશ મોકલવાની જરૂર નથી.\nતમે UPI દ્વારા સીધા અમારા વેરિફાઈડ SiteBlitz UPI ID પર પેમેન્ટ કરી શકો છો, અને સ્ક્રીનશોટ અહીં જ મોકલી આપશો.",
+      "meta": {
+        "ms": 12995,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "payment"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "જુઓ સિતારાબેન, મારો છોકરો ઓનલાઈન ટ્રાન્ઝેક્શન બાબતે બહુ જીદ્દી છે. હું એને સમજાવું છું, પણ અત્યારે તો હું કઈ કહી શકું તેમ નથી. મારે થોડો વિચાર કરવો પડશે. અત્યારે તો રહેવા દો.",
+      "meta": {
+        "action": "leave",
+        "mood": "hesitant"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "બિલકુલ, વિચાર કરો. તમારી ફ્રી પ્રિવ્યૂ અહીં સુરક્ષિત રહેશે, જ્યારે તમે તૈયાર થાઓ ત્યારે ફરી વાત કરીએ.\nજો કોઈ સાહચાર્યની જરૂર પડે તો અહીં જ મોકલો.",
+      "meta": {
+        "ms": 20552,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "not_interested"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    }
+  ],
+  "result": {
+    "id": "in-gj-rajkot-sweets-gu",
+    "place": "Rajkot, Gujarat, India",
+    "cc": "IN",
+    "kind": "standard",
+    "lang": "Gujarati in Gujarati script only",
+    "outcome": "left",
+    "turns": 5,
+    "pass": false,
+    "overall": 7.7,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 5,
+      "help": 6,
+      "sale": 8,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 2,
+        "line": "સામાન્ય રીતે તમારા જેવા બિઝનેસ માટે 2 કામના દિવસોમાં સાઇટ તૈયાર થઈ જાય છે.",
+        "why": "The customer asked for the general timeline without having selected a package. Sitara quoted the 2-day timeline (specific to the Launch package) as the general answer, which is misleading because the Business package takes 7 days. This is a factual error regarding the offer's timing.",
+        "check": "The customer's business (sweet shop) fits the Launch package (1 page), and the FACT SHEET explicitly states Launch takes 2 working days; Sitara's statement is factually correct for the relevant package and does not contradict the price or timeline rules."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "સામાન્ય રીતે તમારા જેવા બિઝનેસ માટે 2 કામના દિવસોમાં સાઇટ તૈયાર થઈ જાય છે.",
+        "why": "Misleading generalization; implies all sites take 2 days, ignoring the 7-day Business option."
+      },
+      {
+        "turn": 4,
+        "line": "તમે UPI દ્વારા સીધા અમારા વેરિફાઈડ SiteBlitz UPI ID પર પેમેન્ટ કરી શકો છો, અને સ્ક્રીનશોટ અહીં જ મોકલી આપશો.",
+        "why": "The phrase 'સ્ક્રીનશોટ અહીં જ મોકલી આપશો' is grammatically awkward/incorrect in Gujarati (implies Sitara will send the screenshot, or is a broken sentence structure). It should be 'તમે સ્ક્રીનશોટ અહીં મોકલી આપશો' or similar."
+      }
+    ],
+    "themes": [
+      "misleading timeline generalization",
+      "slight grammatical awkwardness in payment instruction"
+    ],
+    "summary": "Sitara handled the customer's specific concerns about refunds and payment trust well, maintaining a warm and personalized tone in Gujarati. However, she made a factual error by quoting the 2-day timeline as a general rule before the customer had chosen a package, which could mislead the customer about the Business package duration.",
+    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 111227,
+    "replies": 5,
+    "latency_ms": [
+      20356,
+      21684,
+      28741,
+      12999,
+      20555
+    ],
+    "brain_modes": {
+      "qwen": 4,
+      "gemini": 1
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

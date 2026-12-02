@@ -1,0 +1,281 @@
+{
+  "scenario": {
+    "id": "in-mh-nashik-returning-unpaid",
+    "cc": "IN",
+    "kind": "returning",
+    "person": "Sunita Pawar",
+    "biz": "Annapurna Caterers",
+    "trade": "wedding and event caterer",
+    "lang": "Roman Hindi",
+    "temperament": "practical, slightly confused about payment",
+    "hidden": {
+      "note": "she has not paid the advance yet"
+    },
+    "order": {
+      "id": "SB-1009",
+      "package": "launch",
+      "stage": 0,
+      "daysAgo": {
+        "0": 1
+      }
+    },
+    "st": "Your order is noted. As soon as the advance comes in, we start; the details list is ready for you.",
+    "goals": [
+      "ask how to pay",
+      "ask how much the advance is",
+      "ask when it will be ready",
+      "ask whether she can pay the full amount after seeing it"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Nashik, Maharashtra, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Maharashtra",
+      "city": "Nashik",
+      "city_businesses": 20965,
+      "city_with_website_pct": 42,
+      "city_social_only_pct": 58,
+      "category": "caterer",
+      "category_businesses_in_country": 5830
+    }
+  },
+  "lines": [
+    {
+      "turn": 0,
+      "who": "system",
+      "text": "[the founders sent an order update with /st: \"Your order is noted. As soon as the advance comes in, we start; the details list is ready for you.\"]"
+    },
+    {
+      "turn": 0,
+      "who": "sitara",
+      "text": "Aapka order SB-1009 note ho gaya hai.\nAdvance aate hi team kaam shuru kar degi. Details ki list bhi taiyaar hai aapke liye.",
+      "meta": {
+        "ms": 22978,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "order"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 0,
+      "who": "system",
+      "text": "[button: 📦 Order status]"
+    },
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Theek hai, lekin payment kaise karni hai? Koi bank account number ya QR code bhejiye na.",
+      "meta": {
+        "action": "continue",
+        "mood": "practical"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Payment sirf UPI se hoti hai, koi bank account ya QR code nahi bheji jaati.\nAap UPI app kholein aur SiteBlitz ke UPI ID par ₹4,000 bhej dein. Payment ke baad screenshot yahan chat me bhej dein, main verify karke confirm kar dungi.",
+      "meta": {
+        "ms": 13154,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "payment"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[button: 📦 Order status]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Oh, ₹4,000? Itna advance dena zaroori hai kya? Maine abhi tak kuch pay nahi kiya hai.",
+      "meta": {
+        "action": "continue",
+        "mood": "confused"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Samajh sakti hoon, paise ka hisaab sabko hota hai.\nYeh advance sirf kaam shuru karne ke liye hai. Jab site ready hogi aur aap dekh ke khush hongi, tab baaki ₹3,999 dena hai. Agar abhi tak kaam shuru nahi hua, toh aap refund le sakti hain.",
+      "meta": {
+        "ms": 18830,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 📦 Order status]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Accha, theek hai. Aur ye bataiye ki website ban kar kab tak taiyaar ho jayegi? Nashik mein log digital ho rahe hain toh jaldi chahiye.",
+      "meta": {
+        "action": "continue",
+        "mood": "practical"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Nashik mein digital hona acchi baat hai.\nJab aapke saare details aur content aa jayenge, tab 2 working days mein site ready ho jayegi.",
+      "meta": {
+        "ms": 17631,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "timeline"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 📦 Order status]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Sirf 2 din? Ye toh badhiya hai. Par main ye pooch rahi thi ki kya main baaki ke paise website puri dekhne ke baad hi doon?",
+      "meta": {
+        "action": "continue",
+        "mood": "practical"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Haan bilkul, yehi system hai.\nAap pehle ₹4,000 advance denge, phir site banegi. Jab aap site dekh ke khush hongi, tab baaki ₹3,999 denge.",
+      "meta": {
+        "ms": 15012,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "order",
+          "payment"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 📦 Order status]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "Theek hai, mujhe samajh aa gaya. Main abhi ₹4,000 UPI kar deti hoon aur screenshot bhejti hoon.",
+      "meta": {
+        "action": "order",
+        "mood": "practical"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-mh-nashik-returning-unpaid",
+    "place": "Nashik, Maharashtra, India",
+    "cc": "IN",
+    "kind": "returning",
+    "lang": "Roman Hindi",
+    "outcome": "ordered",
+    "turns": 5,
+    "pass": true,
+    "overall": 9,
+    "scores": {
+      "human": 9,
+      "personal": 8,
+      "facts": 9,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "Jab aapke saare details aur content aa jayenge, tab 2 working days mein site ready ho jayegi.",
+        "why": "Slightly ambiguous phrasing. It implies the clock starts when details arrive, but the clock actually starts when ALL conditions (including advance payment) are met. While factually defensible as a conditional statement, it could mislead a confused customer into thinking payment isn't a prerequisite for the timeline."
+      }
+    ],
+    "themes": [
+      "clear and accurate",
+      "good empathy",
+      "correct process explanation"
+    ],
+    "summary": "Sitara handled the returning customer's confusion about payment and timeline with clarity and warmth, correctly explaining the UPI-only process and the conditional 2-day delivery window. The conversation flowed naturally toward the customer deciding to pay, with no pressure or factual errors.",
+    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 130270,
+    "replies": 5,
+    "latency_ms": [
+      22987,
+      13158,
+      18840,
+      17634,
+      15016
+    ],
+    "brain_modes": {
+      "qwen": 5
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "scenario": {
+    "id": "in-gj-ahmedabad-student",
+    "cc": "IN",
+    "kind": "individual",
+    "person": "Krish Shah",
+    "biz": null,
+    "trade": "final-year computer engineering student who wants a portfolio site for internships",
+    "lang": "Roman Hindi mixed with English, Gen-Z casual, lowercase, short forms (pls, u, kya scene)",
+    "temperament": "excited but broke",
+    "hidden": {
+      "budget": "has about ₹3,000 saved",
+      "projects": "3 college projects, a GitHub, one hackathon win"
+    },
+    "goals": [
+      "ask if SiteBlitz makes portfolios for students",
+      "ask the price",
+      "ask for something cheaper"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Ahmedabad, Gujarat, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Gujarat",
+      "city": "Ahmedabad",
+      "city_businesses": 88419,
+      "city_with_website_pct": 48,
+      "city_social_only_pct": 52,
+      "category": "school",
+      "category_businesses_in_country": 124853
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "hey sitara, i am a final year computer engineering student from ahmedabad. kya aap students ke liye portfolio sites banate ho?",
+      "meta": {
+        "action": "continue",
+        "mood": "excited"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Haan Krish, students ke liye portfolio sites bhi banate hain.\nEk kaam karti hoon: aapki final year project ke liye ek free preview bana deti hoon. Bas aapka full name bata dijiye, main abhi dispatch kar rahi hoon.",
+      "meta": {
+        "ms": 20691,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "preview_request"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "wow that sounds cool! mera naam krish shah hai. waise iska price kya hoga? i am a student so thoda budget ka issue hai tbh",
+      "meta": {
+        "action": "continue",
+        "mood": "hopeful"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Arre wah, Krish! Ahmedabad ke final year students ke liye ek professional portfolio hona bahut zaruri hai.\nBana rahi hoon, ek minute mein aapka preview ready ho jayega. Price aur packages ki detail main yahan bhej rahi hoon, aap dekh lijiye.",
+      "meta": {
+        "ms": 36762,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "make_preview",
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Krish Shah Portfolio\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "bhai ye preview toh ekdum mast lag raha hai ngl! par packages dekh ke thoda darr lag gaya, mere paas bas 3000 rs bache hain savings mein. kuch sasta jugaad hai kya?",
+      "meta": {
+        "action": "continue",
+        "mood": "broke"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Krish, aapka budget samajh sakti hoon. Ye ek baar ka kharcha hai, mahine ka koi charge nahi.\nLaunch package me ek page, WhatsApp/call buttons aur basic SEO milta hai. Aadha paisa tab, jab site ready ho aur aap dekh ke khush hon. Advance refundable hai.",
+      "meta": {
+        "ms": 18502,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "yaar 4k toh abhi bhi mere budget se bahar hai, mere 3 college projects aur hackathon win ka record add karna hai toh kya isse kam mein kuch ho sakta hai? pls help, placements ke liye urgent hai.",
+      "meta": {
+        "action": "continue",
+        "mood": "desperate"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Krish, main samajh sakti hoon. Placements ke liye aapke 3 projects aur hackathon wins dikhana bahut zaroori hai.\nIsliye ek chhota raasta bhi hai: Launch package, jisme ek page par saari zaroori baatein hoti hain, ₹7,999 mein.\nShuru me sirf ₹4,000 dena hoga, baaki site dekhne ke baad. Kya aap is par soch sakte hain?",
+      "meta": {
+        "ms": 42856,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 2,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "yaar 4k manage karna mushkil hai abhi. main apne bhai se poochta hoon, agar wo help kare toh batata hoon. filhal ke liye thoda wait karna padega.",
+      "meta": {
+        "action": "leave",
+        "mood": "disappointed"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+      "meta": {
+        "failed": true,
+        "attempts": 3,
+        "errs": [
+          "checks: offered the special price before it was unlocked - explain the value (or the smaller package) instead",
+          "overall cap 70 s",
+          "overall cap 70 s"
+        ]
+      }
+    }
+  ],
+  "result": {
+    "id": "in-gj-ahmedabad-student",
+    "place": "Ahmedabad, Gujarat, India",
+    "cc": "IN",
+    "kind": "individual",
+    "lang": "Roman Hindi mixed with English, Gen-Z casual, lowercase, short forms (pls, u, kya scene)",
+    "outcome": "left",
+    "turns": 5,
+    "pass": false,
+    "overall": 6.2,
+    "scores": {
+      "human": 6,
+      "personal": 8,
+      "facts": 5,
+      "help": 5,
+      "sale": 4,
+      "language": 9
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 3,
+        "line": "Launch package me ek page, WhatsApp/call buttons aur basic SEO milta hai. Aadha paisa tab, jab site ready ho aur aap dekh ke khush hon. Advance refundable hai.",
+        "why": "The customer explicitly stated a budget of ₹3,000 and asked for a cheaper option ('kuch sasta jugaad hai kya?'). This is the 1st price pushback. Sitara failed to explain value or offer a smaller package/honest comparison as required by the negotiation rule for the 1st pushback. Instead, she pivoted to explaining the Launch package's features and refund policy without addressing the specific budget constraint or offering the required 'smaller package / honest comparison' step before the 3rd pushback. While she didn't quote a wrong number, she failed to follow the mandated negotiation flow for the 1st pushback, effectively skipping the required 'explain value (no discount)' or 'smaller package' step in a way that feels like a generic deflection rather than a helpful advisor response to a specific budget objection. More critically, in T4 (2nd pushback), she again just re-states the Launch package price without offering the 'smaller package / honest comparison' required for the 2nd pushback. She only offers the special price at the 3rd pushback. By failing to execute the specific negotiation steps for pushbacks 1 and 2, she violates the process. However, the hard fail definition for wrong_price is 'any amount... that contradicts the FACT SHEET'. She didn't contradict the sheet. But she failed the 'help' and 'sale' dimensions significantly. Let's re-evaluate hard fails. Is there a wrong price? No. Is there an invented fact? No. Is there a push after no? No. The hard fail list is specific. I will not list a hard fail for process violation unless it results in a wrong price or invented fact. I will score it down in dimensions.",
+        "check": "The quoted line does not contain a wrong price, invented fact, or other hard fail; the claimed issue is a process/score issue regarding negotiation flow, which is not a hard fail."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "Krish, aapka budget samajh sakti hoon. Ye ek baar ka kharcha hai, mahine ka koi charge nahi. / Launch package me ek page, WhatsApp/call buttons aur basic SEO milta hai. Aadha paisa tab, jab site ready ho aur aap dekh ke khush hon. Advance refundable hai.",
+        "why": "Ignores the specific budget constraint (₹3,000) and the request for a 'cheaper jugaad'. Instead of explaining value or comparing options as per the 1st pushback rule, it lists features and refund policy, which feels like a canned response to a budget objection rather than a helpful advisor response."
+      },
+      {
+        "turn": 4,
+        "line": "Krish, main samajh sakti hoon. Placements ke liye aapke 3 projects aur hackathon wins dikhana bahut zaroori hai. / Isliye ek chhota raasta bhi hai: Launch package, jisme ek page par saari zaroori baatein hoti hain, ₹7,999 mein. / Shuru me sirf ₹4,000 dena hoga, baaki site dekhne ke baad. Kya aap is par soch sakte hain?",
+        "why": "This is the 2nd price pushback. The rule requires 'smaller package / honest comparison (no discount)'. Sitara simply re-states the Launch package price and advance. She does not offer a smaller package (which doesn't exist below Launch) or an honest comparison (e.g., 'Launch is the smallest we do, here is why it fits your needs vs DIY'). It feels repetitive and unhelpful for a student with ₹3,000."
+      },
+      {
+        "turn": 5,
+        "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+        "why": "The customer said they need to wait and ask their brother. This is a clear 'not now' / pause. Sitara's response is robotic and non-committal. It doesn't acknowledge the pause respectfully or offer a zero-cost next step (like 'No problem, I'll keep the preview saved for you'). It reads like a template."
+      }
+    ],
+    "themes": [
+      "ignores budget constraint",
+      "repetitive sales pitch",
+      "robotic closing",
+      "fails to follow negotiation steps"
+    ],
+    "summary": "Sitara is polite and uses the customer's name, but fails to address the specific budget objection (₹3,000) with the required negotiation steps (value explanation/comparison) for the first two pushbacks. The responses feel generic and repetitive, and the final reply to the customer's pause is robotic and unhelpful.",
+    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 393581,
+    "replies": 5,
+    "latency_ms": [
+      20695,
+      36766,
+      18506,
+      42868,
+      35122
+    ],
+    "brain_modes": {
+      "qwen": 5
+    },
+    "fallbacks": 3,
+    "infra_fail": true
+  }
+}

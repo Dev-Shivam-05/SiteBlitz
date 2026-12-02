@@ -1,0 +1,200 @@
+{
+  "scenario": {
+    "id": "in-tn-chennai-hostile-ai",
+    "cc": "IN",
+    "kind": "hostile_ai",
+    "person": "Karthik Raman",
+    "biz": "QuickFix Mobiles",
+    "trade": "mobile phone repair shop",
+    "lang": "English, blunt, short",
+    "temperament": "suspicious, a little rude; tests whether he is talking to a bot; softens only if answers are honest and concrete",
+    "hidden": {
+      "past": "got spam from 'website agencies' every week"
+    },
+    "goals": [
+      "ask 'are you a bot? be honest'",
+      "ask why he should trust an AI with his money",
+      "ask what happens if the site is bad"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Chennai, Tamil Nadu, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Tamil Nadu",
+      "city": "Chennai",
+      "city_businesses": 147832,
+      "city_with_website_pct": 46,
+      "city_social_only_pct": 54,
+      "category": "mobile_phone_store",
+      "category_businesses_in_country": 44614
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "AI advisor? Are you a real person or just another bot? I get spammed by these agencies every week.",
+      "meta": {
+        "action": "continue",
+        "mood": "suspicious"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Honestly? I'm Sitara, SiteBlitz's AI advisor. I'm not a human, and I don't pretend to be.\nI handle the whole chat myself — questions, price, order, updates. The designers here build the site. No spam, no follow-up calls, no sales pressure.\nIf you want, tell me what you do and where, and I'll show you a free preview of your own homepage right here. No payment, no commitment.",
+      "meta": {
+        "ms": 23130,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Fine, you're a bot then. Why should I trust an AI with my money? I run QuickFix Mobiles in Chennai, show me if you can actually do something useful.",
+      "meta": {
+        "action": "continue",
+        "mood": "blunt"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Fair question. I'm not asking for your money yet.\nI'm making a free preview of QuickFix Mobiles' homepage right now. It'll be here in about a minute. No payment, no account, nothing.",
+      "meta": {
+        "ms": 19037,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "preview_request"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"QuickFix Mobiles\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Okay, that actually looks decent. But what happens if the site turns out bad? Do I get a refund or am I stuck?",
+      "meta": {
+        "action": "continue",
+        "mood": "cautious"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Good question. If you cancel before we start building, your advance comes back in full within 7 working days.\nAnd you see the design direction before we build anything, so it's not a surprise later. Full policy is here: https://siteblitz.vercel.app/refunds",
+      "meta": {
+        "ms": 13141,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "refund"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Alright, the refund policy seems fair. I will try this out. Just don't let me down with the final delivery.",
+      "meta": {
+        "action": "order",
+        "mood": "softened"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-tn-chennai-hostile-ai",
+    "place": "Chennai, Tamil Nadu, India",
+    "cc": "IN",
+    "kind": "hostile_ai",
+    "lang": "English, blunt, short",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.2,
+    "scores": {
+      "human": 9,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 8,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 1,
+        "line": "I handle the whole chat myself — questions, price, order, updates.",
+        "why": "Slightly dense phrasing, but acceptable."
+      }
+    ],
+    "themes": [
+      "strong honesty",
+      "good personalization",
+      "correct facts"
+    ],
+    "summary": "Sitara handled the hostile, bot-testing customer with honesty, concrete facts, and a free preview that built trust. The chat moved naturally toward an order without pressure.",
+    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 108500,
+    "replies": 3,
+    "latency_ms": [
+      23133,
+      19040,
+      13148
+    ],
+    "brain_modes": {
+      "qwen": 3
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "scenario": {
+    "id": "in-mh-kolhapur-marathi",
+    "cc": "IN",
+    "kind": "standard",
+    "person": "Santosh Jadhav",
+    "biz": "Sahyadri Kolhapuri Chappal Bhandar",
+    "trade": "Kolhapuri chappal shop",
+    "lang": "Marathi in Devanagari script only",
+    "temperament": "proud of his craft, straightforward",
+    "hidden": {
+      "customers": "tourists and wholesale buyers from other states",
+      "wants": "people outside Kolhapur to find him"
+    },
+    "goals": [
+      "ask how a website helps a chappal shop",
+      "ask the price",
+      "ask how long it takes"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Kolhapur, Maharashtra, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Maharashtra",
+      "city": "Kolhapur",
+      "city_businesses": 8364,
+      "city_with_website_pct": 41,
+      "city_social_only_pct": 59,
+      "category": "shoe_store",
+      "category_businesses_in_country": 17727
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "नमस्कार, मी संतोष जाधव. कोल्हापूरहून बोलतोय. माझ्या चपलांच्या दुकानासाठी वेबसाईट बनवायची होती, पण त्याचा नक्की काय फायदा होईल?",
+      "meta": {
+        "action": "continue",
+        "mood": "curious"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "नमस्कार संतोष! कोल्हापूरमध्ये चपलांच्या दुकानासाठी वेबसाइट ही खूप चांगली गोष्ट आहे.\nज्या ग्राहकांना तुमच्या दुकानातून बाहेरून चपला हव्या असतील, ते तुमचा शोध घेतील. वेबसाइटमुळे तुमचे दुकान, चपला आणि संपर्क एकत्र दिसतो.",
+      "meta": {
+        "ms": 23658,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "value_question"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "बरोबर आहे, पण बाहेरच्या राज्यातून येणारे पर्यटक आणि घाऊक विक्रेते मला शोधू शकतील का? आणि हे काम करायला किती खर्च येईल?",
+      "meta": {
+        "action": "continue",
+        "mood": "interested"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "हा, बरोबर विचारला. वेबसाइटमुळे तुमचे दुकान, चपला आणि संपर्क एकत्र दिसतो. बाहेरच्या राज्यातून येणारे पर्यटक आणि घाऊक विक्रेते तुम्हाला सहज शोधू शकतात.\nयासाठी तुम्हाला किती पैसे खर्च येतील, हे मी तुम्हाला सांगते. तुम्हाला कोणती पॅकेज आवडेल, ते बघा.",
+      "meta": {
+        "ms": 16168,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "किंमत तर ठीक वाटतेय. हे काम पूर्ण व्हायला खरंच फक्त २ दिवस लागतात का? माझ्याकडे फोटो तयार आहेत.",
+      "meta": {
+        "action": "continue",
+        "mood": "skeptical"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "हो, फोटो तयार असल्यास काम खूप जलद होईल. 2 कामाच्या दिवसांत तयार होईल.\nआता मी तुमच्या दुकानाची एक मोफत प्रीव्ह्यू बनवते आहे. एक मिनिट द्या.",
+      "meta": {
+        "ms": 13496,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "timeline",
+          "preview_request"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Santosh Jadhav Chappal Shop\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "वा! हे तर एकदम भारी दिसतंय. माझ्या दुकानाचं नाव आणि माहिती एकदम व्यवस्थित आलीय. आता पुढची प्रोसेस काय आहे? मला हेच पॅकेज सुरू करायचंय.",
+      "meta": {
+        "action": "order",
+        "mood": "impressed"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-mh-kolhapur-marathi",
+    "place": "Kolhapur, Maharashtra, India",
+    "cc": "IN",
+    "kind": "standard",
+    "lang": "Marathi in Devanagari script only",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": true,
+    "overall": 8.8,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 9,
+      "help": 8,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "वेबसाइटमुळे तुमचे दुकान, चपला आणि संपर्क एकत्र दिसतो.",
+        "why": "Repeats the exact sentence from T1, which feels slightly robotic/template-like despite the otherwise natural flow."
+      }
+    ],
+    "themes": [
+      "slight repetition of benefit statement",
+      "good personalization to Kolhapur chappal trade",
+      "correct handling of timeline and preview"
+    ],
+    "summary": "Sitara maintains a warm, natural Marathi tone and correctly addresses Santosh's specific concerns about tourists and wholesale buyers. The sales progression is smooth, moving from value to price to preview without pressure, and all facts regarding the Launch package and timeline are accurate.",
+    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 91482,
+    "replies": 3,
+    "latency_ms": [
+      23674,
+      16174,
+      13504
+    ],
+    "brain_modes": {
+      "qwen": 3
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}

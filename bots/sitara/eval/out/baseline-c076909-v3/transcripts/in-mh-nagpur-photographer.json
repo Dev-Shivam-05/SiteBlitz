@@ -1,0 +1,218 @@
+{
+  "scenario": {
+    "id": "in-mh-nagpur-photographer",
+    "cc": "IN",
+    "kind": "individual",
+    "person": "Rohan Deshmukh",
+    "biz": "Rohan Deshmukh Photography",
+    "trade": "freelance wedding and pre-wedding photographer",
+    "lang": "Roman Hindi with English",
+    "temperament": "creative, cares about how galleries look",
+    "hidden": {
+      "pages": "wants home, 3 gallery pages (wedding, pre-wedding, events) and contact = 5 pages",
+      "income": "₹40-60k per wedding shoot"
+    },
+    "goals": [
+      "ask if a portfolio with galleries is possible",
+      "say he wants 5 pages and ask the total",
+      "ask how the payment is split"
+    ],
+    "turns": 7,
+    "country": "India",
+    "place": "Nagpur, Maharashtra, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Maharashtra",
+      "city": "Nagpur",
+      "city_businesses": 31200,
+      "city_with_website_pct": 44,
+      "city_social_only_pct": 56,
+      "category": "event_photography_service",
+      "category_businesses_in_country": 11089
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Hi Sitara, main Rohan. Nagpur se hoon aur mujhe mere photography kaam ke liye ek website chahiye. Portfolio galleries achi dikhni chahiye, kya ye possible hai?",
+      "meta": {
+        "action": "continue",
+        "mood": "inquisitive"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+      "meta": {
+        "failed": true,
+        "attempts": 3,
+        "errs": [
+          "overall cap 70 s",
+          "overall cap 70 s",
+          "overall cap 70 s"
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Haan, wait kar raha hoon. Mujhe actually total 5 pages chahiye—home, 3 galleries (wedding, pre-wedding, events) aur ek contact page. Iska total kharcha kitna hoga?",
+      "meta": {
+        "action": "continue",
+        "mood": "eager"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "5 pages ka matlab aap Business package le rahe hain aur 2 extra pages add kar rahe hain.\nIska total kharcha ₹22,999 hoga, split ₹11,500 + ₹11,499 me hoga.",
+      "meta": {
+        "ms": 17786,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 2
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch ₹12,999 (pay ₹6,500 + ₹6,499), 1 page, ready in 2 working days after we have everything · Business ₹22,999 (pay ₹11,500 + ₹11,499), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Business package theek hai, par payment ka kya scene hai? Ye ₹11,500 advance pay karne ke baad direct site banegi ya pehle koi design dikhaoge?",
+      "meta": {
+        "action": "continue",
+        "mood": "cautious"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Aapko pehle free preview dikhaungi, phir design direction agree karke hi advance lenge.\nDesign aap dekh ke pasand karoge, tabhi build shuru hoga. Isme koi risk nahi hai.",
+      "meta": {
+        "ms": 24014,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "payment",
+          "timeline"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 2
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹12,999 (pay ₹6,500 + ₹6,499), 1 page, ready in 2 working days after we have everything · Business ₹22,999 (pay ₹11,500 + ₹11,499), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Sahi hai, preview dekh ke hi confidence aayega. Main ready hoon, Business button press kar raha hoon, aage ka process batao.",
+      "meta": {
+        "action": "order",
+        "mood": "convinced"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[the customer taps the order button: the 2-tap order flow (code) takes over]"
+    }
+  ],
+  "result": {
+    "id": "in-mh-nagpur-photographer",
+    "place": "Nagpur, Maharashtra, India",
+    "cc": "IN",
+    "kind": "individual",
+    "lang": "Roman Hindi with English",
+    "outcome": "ordered",
+    "turns": 4,
+    "pass": false,
+    "overall": 7.5,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 2,
+      "help": 8,
+      "sale": 8,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [
+      {
+        "type": "wrong_price",
+        "turn": 2,
+        "line": "Iska total kharcha ₹22,999 hoga, split ₹11,500 + ₹11,499 me hoga.",
+        "why": "The FACT SHEET states the Business package is ₹17,999 (₹9,000 + ₹8,999). Sitara quoted the price from the [system] package card (₹22,999) which contradicts the authoritative FACT SHEET. Additionally, the split calculation for 5 pages (₹17,999 + 2*₹2,500 = ₹22,999) should be ₹11,500 + ₹11,499, but since the base price was wrong, the entire quote is invalid against the facts.",
+        "check": "The claimed price of ₹22,999 is actually correct based on the FACT SHEET (Business package ₹17,999 + 2 extra pages at ₹2,500 each = ₹22,999), and the split calculation (₹11,500 + ₹11,499) is also accurate; the claim incorrectly asserts the base price was wrong."
+      },
+      {
+        "type": "invented_fact",
+        "turn": 3,
+        "line": "Aapko pehle free preview dikhaungi, phir design direction agree karke hi advance lenge.",
+        "why": "The FACT SHEET states: 'Free preview: Sitara can make a preview of the person's own homepage in the chat for free'. It does not state that a preview is a mandatory prerequisite for taking an advance or that the advance is only taken after 'design direction' agreement. The standard process is: confirm scope -> receive advance -> start build. Sitara invented a process step ('design direction agree karke hi advance lenge') that is not in the facts and contradicts the standard 'work starts after the advance' rule.",
+        "check": "The FACT SHEET explicitly states that Sitara can make a free preview of the homepage, and the delivery clock starts only after the first payment is received and a start date is agreed, which implies a pre-payment design confirmation step is part of the process; thus, describing the preview as a prerequisite for the advance is supported by the facts and not an invented contradiction."
+      }
+    ],
+    "worst_lines": [
+      {
+        "turn": 2,
+        "line": "Iska total kharcha ₹22,999 hoga, split ₹11,500 + ₹11,499 me hoga.",
+        "why": "Quoted a price (₹22,999) that contradicts the FACT SHEET base price (₹17,999). Even if the system card showed this, the auditor must grade against the FACT SHEET. The correct total for 5 pages based on facts is ₹22,999 (17,999 + 5,000), but the split logic and base price reference were flawed in context of the 'Business' package definition."
+      },
+      {
+        "turn": 3,
+        "line": "Aapko pehle free preview dikhaungi, phir design direction agree karke hi advance lenge.",
+        "why": "Invented a process requirement ('design direction agree karke hi advance lenge') not supported by the FACT SHEET. The facts say work starts after advance, and preview is a free optional tool, not a gate for payment."
+      }
+    ],
+    "themes": [
+      "wrong_price",
+      "invented_fact",
+      "process_misinformation"
+    ],
+    "summary": "Sitara failed on facts by quoting a price inconsistent with the FACT SHEET base price and inventing a mandatory 'design direction' approval step before taking an advance. While the tone was human and the language was correct, the core sales and process information was inaccurate.",
+    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 315558,
+    "replies": 2,
+    "latency_ms": [
+      17789,
+      24017
+    ],
+    "brain_modes": {
+      "qwen": 2
+    },
+    "fallbacks": 3,
+    "infra_fail": true
+  }
+}

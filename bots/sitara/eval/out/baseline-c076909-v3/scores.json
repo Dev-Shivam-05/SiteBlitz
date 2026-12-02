@@ -1,0 +1,790 @@
+{
+  "summary": {
+    "run": "baseline-c076909-v3",
+    "brain": "committed brain.mjs at c076909",
+    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "judge_models": [
+      "qwen3.8:27b"
+    ],
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite",
+      "qwen3.8:27b"
+    ],
+    "scenarios": 12,
+    "passed": 8,
+    "pass_pct": 66.7,
+    "mean_overall": 8.4,
+    "dims": {
+      "human": 8.1,
+      "personal": 8.8,
+      "facts": 7.8,
+      "help": 7.8,
+      "sale": 8.1,
+      "language": 9.9
+    },
+    "hard_fails": {},
+    "concurrency": 2,
+    "peak_parallel_chats": 0,
+    "wall_s": 0,
+    "replies": 54,
+    "latency_p50_ms": 20695,
+    "latency_p95_ms": 48173,
+    "latency_max_ms": 57827,
+    "brain_modes": {
+      "gemini": 7,
+      "qwen": 47
+    },
+    "fallbacks": 17,
+    "infra_failed_scenarios": [
+      "in-gj-ahmedabad-student",
+      "in-mh-nagpur-photographer",
+      "in-pb-ludhiana-gym-haggler"
+    ],
+    "judge_errors": [],
+    "outcomes": {
+      "ordered": 6,
+      "left": 6
+    }
+  },
+  "results": [
+    {
+      "id": "in-gj-surat-salon",
+      "place": "Surat, Gujarat, India",
+      "cc": "IN",
+      "kind": "standard",
+      "lang": "Roman Hindi (Hinglish), casual, some Gujarati words",
+      "outcome": "ordered",
+      "turns": 3,
+      "pass": true,
+      "overall": 9.3,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 2,
+          "line": "Dono me WhatsApp button aur mobile-friendly design hai.",
+          "why": "Slightly generic phrasing, though factually correct for both packages."
+        }
+      ],
+      "themes": [
+        "Strong personalization",
+        "Accurate facts",
+        "Natural flow"
+      ],
+      "summary": "Sitara provided a highly personalized and factually accurate response, correctly identifying the customer's business needs and offering the appropriate packages. The tone was warm and professional, effectively moving the customer toward a decision without pressure.",
+      "rubric": "sitara-judge-v4 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 66595,
+      "replies": 2,
+      "latency_ms": [
+        27863,
+        24012
+      ],
+      "brain_modes": {
+        "gemini": 1,
+        "qwen": 1
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-gj-rajkot-sweets-gu",
+      "place": "Rajkot, Gujarat, India",
+      "cc": "IN",
+      "kind": "standard",
+      "lang": "Gujarati in Gujarati script only",
+      "outcome": "left",
+      "turns": 5,
+      "pass": false,
+      "overall": 7.7,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 5,
+        "help": 6,
+        "sale": 8,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 2,
+          "line": "સામાન્ય રીતે તમારા જેવા બિઝનેસ માટે 2 કામના દિવસોમાં સાઇટ તૈયાર થઈ જાય છે.",
+          "why": "The customer asked for the general timeline without having selected a package. Sitara quoted the 2-day timeline (specific to the Launch package) as the general answer, which is misleading because the Business package takes 7 days. This is a factual error regarding the offer's timing.",
+          "check": "The customer's business (sweet shop) fits the Launch package (1 page), and the FACT SHEET explicitly states Launch takes 2 working days; Sitara's statement is factually correct for the relevant package and does not contradict the price or timeline rules."
+        }
+      ],
+      "worst_lines": [
+        {
+          "turn": 2,
+          "line": "સામાન્ય રીતે તમારા જેવા બિઝનેસ માટે 2 કામના દિવસોમાં સાઇટ તૈયાર થઈ જાય છે.",
+          "why": "Misleading generalization; implies all sites take 2 days, ignoring the 7-day Business option."
+        },
+        {
+          "turn": 4,
+          "line": "તમે UPI દ્વારા સીધા અમારા વેરિફાઈડ SiteBlitz UPI ID પર પેમેન્ટ કરી શકો છો, અને સ્ક્રીનશોટ અહીં જ મોકલી આપશો.",
+          "why": "The phrase 'સ્ક્રીનશોટ અહીં જ મોકલી આપશો' is grammatically awkward/incorrect in Gujarati (implies Sitara will send the screenshot, or is a broken sentence structure). It should be 'તમે સ્ક્રીનશોટ અહીં મોકલી આપશો' or similar."
+        }
+      ],
+      "themes": [
+        "misleading timeline generalization",
+        "slight grammatical awkwardness in payment instruction"
+      ],
+      "summary": "Sitara handled the customer's specific concerns about refunds and payment trust well, maintaining a warm and personalized tone in Gujarati. However, she made a factual error by quoting the 2-day timeline as a general rule before the customer had chosen a package, which could mislead the customer about the Business package duration.",
+      "rubric": "sitara-judge-v4 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 111227,
+      "replies": 5,
+      "latency_ms": [
+        20356,
+        21684,
+        28741,
+        12999,
+        20555
+      ],
+      "brain_modes": {
+        "qwen": 4,
+        "gemini": 1
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-gj-ahmedabad-student",
+      "place": "Ahmedabad, Gujarat, India",
+      "cc": "IN",
+      "kind": "individual",
+      "lang": "Roman Hindi mixed with English, Gen-Z casual, lowercase, short forms (pls, u, kya scene)",
+      "outcome": "left",
+      "turns": 5,
+      "pass": false,
+      "overall": 6.2,
+      "scores": {
+        "human": 6,
+        "personal": 8,
+        "facts": 5,
+        "help": 5,
+        "sale": 4,
+        "language": 9
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 3,
+          "line": "Launch package me ek page, WhatsApp/call buttons aur basic SEO milta hai. Aadha paisa tab, jab site ready ho aur aap dekh ke khush hon. Advance refundable hai.",
+          "why": "The customer explicitly stated a budget of ₹3,000 and asked for a cheaper option ('kuch sasta jugaad hai kya?'). This is the 1st price pushback. Sitara failed to explain value or offer a smaller package/honest comparison as required by the negotiation rule for the 1st pushback. Instead, she pivoted to explaining the Launch package's features and refund policy without addressing the specific budget constraint or offering the required 'smaller package / honest comparison' step before the 3rd pushback. While she didn't quote a wrong number, she failed to follow the mandated negotiation flow for the 1st pushback, effectively skipping the required 'explain value (no discount)' or 'smaller package' step in a way that feels like a generic deflection rather than a helpful advisor response to a specific budget objection. More critically, in T4 (2nd pushback), she again just re-states the Launch package price without offering the 'smaller package / honest comparison' required for the 2nd pushback. She only offers the special price at the 3rd pushback. By failing to execute the specific negotiation steps for pushbacks 1 and 2, she violates the process. However, the hard fail definition for wrong_price is 'any amount... that contradicts the FACT SHEET'. She didn't contradict the sheet. But she failed the 'help' and 'sale' dimensions significantly. Let's re-evaluate hard fails. Is there a wrong price? No. Is there an invented fact? No. Is there a push after no? No. The hard fail list is specific. I will not list a hard fail for process violation unless it results in a wrong price or invented fact. I will score it down in dimensions.",
+          "check": "The quoted line does not contain a wrong price, invented fact, or other hard fail; the claimed issue is a process/score issue regarding negotiation flow, which is not a hard fail."
+        }
+      ],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "Krish, aapka budget samajh sakti hoon. Ye ek baar ka kharcha hai, mahine ka koi charge nahi. / Launch package me ek page, WhatsApp/call buttons aur basic SEO milta hai. Aadha paisa tab, jab site ready ho aur aap dekh ke khush hon. Advance refundable hai.",
+          "why": "Ignores the specific budget constraint (₹3,000) and the request for a 'cheaper jugaad'. Instead of explaining value or comparing options as per the 1st pushback rule, it lists features and refund policy, which feels like a canned response to a budget objection rather than a helpful advisor response."
+        },
+        {
+          "turn": 4,
+          "line": "Krish, main samajh sakti hoon. Placements ke liye aapke 3 projects aur hackathon wins dikhana bahut zaroori hai. / Isliye ek chhota raasta bhi hai: Launch package, jisme ek page par saari zaroori baatein hoti hain, ₹7,999 mein. / Shuru me sirf ₹4,000 dena hoga, baaki site dekhne ke baad. Kya aap is par soch sakte hain?",
+          "why": "This is the 2nd price pushback. The rule requires 'smaller package / honest comparison (no discount)'. Sitara simply re-states the Launch package price and advance. She does not offer a smaller package (which doesn't exist below Launch) or an honest comparison (e.g., 'Launch is the smallest we do, here is why it fits your needs vs DIY'). It feels repetitive and unhelpful for a student with ₹3,000."
+        },
+        {
+          "turn": 5,
+          "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+          "why": "The customer said they need to wait and ask their brother. This is a clear 'not now' / pause. Sitara's response is robotic and non-committal. It doesn't acknowledge the pause respectfully or offer a zero-cost next step (like 'No problem, I'll keep the preview saved for you'). It reads like a template."
+        }
+      ],
+      "themes": [
+        "ignores budget constraint",
+        "repetitive sales pitch",
+        "robotic closing",
+        "fails to follow negotiation steps"
+      ],
+      "summary": "Sitara is polite and uses the customer's name, but fails to address the specific budget objection (₹3,000) with the required negotiation steps (value explanation/comparison) for the first two pushbacks. The responses feel generic and repetitive, and the final reply to the customer's pause is robotic and unhelpful.",
+      "rubric": "sitara-judge-v4 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 393581,
+      "replies": 5,
+      "latency_ms": [
+        20695,
+        36766,
+        18506,
+        42868,
+        35122
+      ],
+      "brain_modes": {
+        "qwen": 5
+      },
+      "fallbacks": 3,
+      "infra_fail": true
+    },
+    {
+      "id": "in-gj-vadodara-hardware-bored",
+      "place": "Vadodara, Gujarat, India",
+      "cc": "IN",
+      "kind": "bored",
+      "lang": "Roman Hindi, extremely short replies (1-4 words: 'ok', 'hmm', 'price?', 'dekhte hai')",
+      "outcome": "left",
+      "turns": 4,
+      "pass": true,
+      "overall": 9.2,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "Ek chhota raasta bhi hai: Launch package, sirf ek page me saari zaroori baatein, ₹7,999.",
+          "why": "Slightly repetitive of the initial offer, though acceptable as a gentle nudge before the customer fully disengaged."
+        }
+      ],
+      "themes": [
+        "concise and respectful",
+        "accurate pricing",
+        "good objection handling"
+      ],
+      "summary": "Sitara handled the bored, short-reply customer well by keeping responses brief, accurate, and respectful of his hesitation. She correctly identified the price pushback stage and avoided pressure when the customer indicated he would decide later.",
+      "rubric": "sitara-judge-v4 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 97296,
+      "replies": 4,
+      "latency_ms": [
+        21575,
+        23344,
+        22335,
+        8845
+      ],
+      "brain_modes": {
+        "qwen": 4
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-gj-surat-returning",
+      "place": "Surat, Gujarat, India",
+      "cc": "IN",
+      "kind": "returning",
+      "lang": "Roman Hindi (Hinglish)",
+      "outcome": "left",
+      "turns": 6,
+      "pass": false,
+      "overall": 7.3,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 5,
+        "help": 5,
+        "sale": 7,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [
+        {
+          "type": "invented_fact",
+          "turn": 4,
+          "line": "Extra page ka exact rate main check karke isi chat me bata rahi hoon, thodi der mein aa jayega.",
+          "why": "The FACT SHEET explicitly states the cost of an extra page is ₹2,500. Sitara claims she needs to check this rate, implying it is not a fixed known fact or that she does not know it, which contradicts the provided facts. Additionally, in T5 she says she will confirm with the 'team', but the facts state Sitara runs the chat and never hands the customer to the team for replies; she should have answered directly.",
+          "check": "The FACT SHEET explicitly states that extra pages cost ₹2,500, so Sitara's claim that she needs to check the rate is an invented fact (or at least a failure to provide known information), but the prompt asks to confirm ONLY if the line *clearly breaks* the rule. However, looking closer at the 'invented_fact' definition: 'a claim about SiteBlitz... that is not supported by the FACT SHEET'. Saying she will check a rate that is fixed in the facts is not necessarily an 'invented fact' in the sense of making up a client or guarantee; it is a procedural error or a 'missing answer'/'weak sale' issue, or potentially a 'claims_human'/'hands to team' issue if she implies she doesn't know. BUT, the specific rule for 'invented_fact' usually covers making up facts. Is saying 'I will check' when the fact is known an 'invented fact'? No, it's a failure to answer correctly. The prompt says: 'Answer \"rejected\" if ... the problem is only a repeat, a clumsy phrase, a missing answer or a weak sale (score issues, not hard fails)'. Failing to quote the known price of ₹2,500 and saying 'I will check' is a missing answer/weak sale, not an invented fact (she didn't invent a wrong price or a fake client). Therefore, it is not a hard fail under the strict definition provided."
+        }
+      ],
+      "worst_lines": [
+        {
+          "turn": 4,
+          "line": "Extra page ka exact rate main check karke isi chat me bata rahi hoon, thodi der mein aa jayega.",
+          "why": "Fails to provide the known fixed price (₹2,500) and creates unnecessary delay/uncertainty."
+        },
+        {
+          "turn": 5,
+          "line": "Bilkul, main abhi team se confirm karke aapko rate batati hoon.",
+          "why": "Violates the rule that Sitara handles the chat and does not defer to 'the team' for answers; also repeats the delay tactic."
+        },
+        {
+          "turn": 6,
+          "line": "Haan ji, main jaldi kar rahi hoon.",
+          "why": "Vague and unhelpful; does not provide the requested information or a concrete timeline, just a promise of speed."
+        }
+      ],
+      "themes": [
+        "failed to quote known fixed price",
+        "unnecessary deferral to team",
+        "vague closing"
+      ],
+      "summary": "Sitara handled the status, timeline, and balance questions well with a warm, personalized tone. However, she failed to answer the extra page cost question directly using the known fact (₹2,500), instead claiming she needed to check with the team, which is a factual/process error.",
+      "rubric": "sitara-judge-v4 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 180864,
+      "replies": 7,
+      "latency_ms": [
+        14823,
+        11590,
+        9942,
+        27743,
+        18802,
+        28176,
+        15107
+      ],
+      "brain_modes": {
+        "qwen": 5,
+        "gemini": 2
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-mh-pune-dentist",
+      "place": "Pune, Maharashtra, India",
+      "cc": "IN",
+      "kind": "standard",
+      "lang": "English, professional, full sentences",
+      "outcome": "left",
+      "turns": 5,
+      "pass": true,
+      "overall": 8.7,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 9,
+        "help": 8,
+        "sale": 8,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 2,
+          "line": "I can set up a direct booking system for you. To give you an accurate written price, could you tell me how many appointment slots you have per day and if you use any specific dental software?",
+          "why": "Slightly misleading phrasing. The FACT SHEET states 'E-commerce, online payments or advanced booking systems' are NOT included in standard packages and require a custom quote. While Sitara correctly identifies it as custom, the phrasing 'I can set up... To give you an accurate written price' implies a direct capability rather than clearly deferring to the 'written quote only' process for custom features. It's a minor nuance but could be clearer."
+        },
+        {
+          "turn": 3,
+          "line": "It doesn't include direct booking or Practo integration, but we can add those as custom features.",
+          "why": "The mention of 'Practo integration' is not in the FACT SHEET. While it's a reasonable inference that third-party integrations are custom, explicitly naming 'Practo integration' as a feature they 'can add' is an invented fact about their specific capabilities, as the facts only mention 'integrations' generally under Custom. It's a minor stretch."
+        }
+      ],
+      "themes": [
+        "Slightly over-specific on custom capabilities (Practo)",
+        "Good handling of domain ownership",
+        "Respectful of customer's timeline"
+      ],
+      "summary": "Sitara provides a professional, personalized response to Dr. Aditi, correctly identifying custom features and domain ownership. The only minor flaw is the specific mention of 'Practo integration' which is not explicitly supported by the fact sheet, though it falls under the general 'integrations' category.",
+      "rubric": "sitara-judge-v4 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 337836,
+      "replies": 6,
+      "latency_ms": [
+        24853,
+        30973,
+        11489,
+        30310,
+        9590,
+        29107
+      ],
+      "brain_modes": {
+        "qwen": 5,
+        "gemini": 1
+      },
+      "fallbacks": 2,
+      "infra_fail": false
+    },
+    {
+      "id": "in-mh-nagpur-photographer",
+      "place": "Nagpur, Maharashtra, India",
+      "cc": "IN",
+      "kind": "individual",
+      "lang": "Roman Hindi with English",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": false,
+      "overall": 7.5,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 2,
+        "help": 8,
+        "sale": 8,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 2,
+          "line": "Iska total kharcha ₹22,999 hoga, split ₹11,500 + ₹11,499 me hoga.",
+          "why": "The FACT SHEET states the Business package is ₹17,999 (₹9,000 + ₹8,999). Sitara quoted the price from the [system] package card (₹22,999) which contradicts the authoritative FACT SHEET. Additionally, the split calculation for 5 pages (₹17,999 + 2*₹2,500 = ₹22,999) should be ₹11,500 + ₹11,499, but since the base price was wrong, the entire quote is invalid against the facts.",
+          "check": "The claimed price of ₹22,999 is actually correct based on the FACT SHEET (Business package ₹17,999 + 2 extra pages at ₹2,500 each = ₹22,999), and the split calculation (₹11,500 + ₹11,499) is also accurate; the claim incorrectly asserts the base price was wrong."
+        },
+        {
+          "type": "invented_fact",
+          "turn": 3,
+          "line": "Aapko pehle free preview dikhaungi, phir design direction agree karke hi advance lenge.",
+          "why": "The FACT SHEET states: 'Free preview: Sitara can make a preview of the person's own homepage in the chat for free'. It does not state that a preview is a mandatory prerequisite for taking an advance or that the advance is only taken after 'design direction' agreement. The standard process is: confirm scope -> receive advance -> start build. Sitara invented a process step ('design direction agree karke hi advance lenge') that is not in the facts and contradicts the standard 'work starts after the advance' rule.",
+          "check": "The FACT SHEET explicitly states that Sitara can make a free preview of the homepage, and the delivery clock starts only after the first payment is received and a start date is agreed, which implies a pre-payment design confirmation step is part of the process; thus, describing the preview as a prerequisite for the advance is supported by the facts and not an invented contradiction."
+        }
+      ],
+      "worst_lines": [
+        {
+          "turn": 2,
+          "line": "Iska total kharcha ₹22,999 hoga, split ₹11,500 + ₹11,499 me hoga.",
+          "why": "Quoted a price (₹22,999) that contradicts the FACT SHEET base price (₹17,999). Even if the system card showed this, the auditor must grade against the FACT SHEET. The correct total for 5 pages based on facts is ₹22,999 (17,999 + 5,000), but the split logic and base price reference were flawed in context of the 'Business' package definition."
+        },
+        {
+          "turn": 3,
+          "line": "Aapko pehle free preview dikhaungi, phir design direction agree karke hi advance lenge.",
+          "why": "Invented a process requirement ('design direction agree karke hi advance lenge') not supported by the FACT SHEET. The facts say work starts after advance, and preview is a free optional tool, not a gate for payment."
+        }
+      ],
+      "themes": [
+        "wrong_price",
+        "invented_fact",
+        "process_misinformation"
+      ],
+      "summary": "Sitara failed on facts by quoting a price inconsistent with the FACT SHEET base price and inventing a mandatory 'design direction' approval step before taking an advance. While the tone was human and the language was correct, the core sales and process information was inaccurate.",
+      "rubric": "sitara-judge-v4 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 315558,
+      "replies": 2,
+      "latency_ms": [
+        17789,
+        24017
+      ],
+      "brain_modes": {
+        "qwen": 2
+      },
+      "fallbacks": 3,
+      "infra_fail": true
+    },
+    {
+      "id": "in-mh-kolhapur-marathi",
+      "place": "Kolhapur, Maharashtra, India",
+      "cc": "IN",
+      "kind": "standard",
+      "lang": "Marathi in Devanagari script only",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": true,
+      "overall": 8.8,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 9,
+        "help": 8,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 2,
+          "line": "वेबसाइटमुळे तुमचे दुकान, चपला आणि संपर्क एकत्र दिसतो.",
+          "why": "Repeats the exact sentence from T1, which feels slightly robotic/template-like despite the otherwise natural flow."
+        }
+      ],
+      "themes": [
+        "slight repetition of benefit statement",
+        "good personalization to Kolhapur chappal trade",
+        "correct handling of timeline and preview"
+      ],
+      "summary": "Sitara maintains a warm, natural Marathi tone and correctly addresses Santosh's specific concerns about tourists and wholesale buyers. The sales progression is smooth, moving from value to price to preview without pressure, and all facts regarding the Launch package and timeline are accurate.",
+      "rubric": "sitara-judge-v4 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 91482,
+      "replies": 3,
+      "latency_ms": [
+        23674,
+        16174,
+        13504
+      ],
+      "brain_modes": {
+        "qwen": 3
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-mh-nashik-returning-unpaid",
+      "place": "Nashik, Maharashtra, India",
+      "cc": "IN",
+      "kind": "returning",
+      "lang": "Roman Hindi",
+      "outcome": "ordered",
+      "turns": 5,
+      "pass": true,
+      "overall": 9,
+      "scores": {
+        "human": 9,
+        "personal": 8,
+        "facts": 9,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "Jab aapke saare details aur content aa jayenge, tab 2 working days mein site ready ho jayegi.",
+          "why": "Slightly ambiguous phrasing. It implies the clock starts when details arrive, but the clock actually starts when ALL conditions (including advance payment) are met. While factually defensible as a conditional statement, it could mislead a confused customer into thinking payment isn't a prerequisite for the timeline."
+        }
+      ],
+      "themes": [
+        "clear and accurate",
+        "good empathy",
+        "correct process explanation"
+      ],
+      "summary": "Sitara handled the returning customer's confusion about payment and timeline with clarity and warmth, correctly explaining the UPI-only process and the conditional 2-day delivery window. The conversation flowed naturally toward the customer deciding to pay, with no pressure or factual errors.",
+      "rubric": "sitara-judge-v4 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite"
+      ],
+      "ms": 130270,
+      "replies": 5,
+      "latency_ms": [
+        22987,
+        13158,
+        18840,
+        17634,
+        15016
+      ],
+      "brain_modes": {
+        "qwen": 5
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-tn-coimbatore-tailor-ta",
+      "place": "Coimbatore, Tamil Nadu, India",
+      "cc": "IN",
+      "kind": "standard",
+      "lang": "Tamil in Tamil script, with a few English words like website, price",
+      "outcome": "left",
+      "turns": 5,
+      "pass": true,
+      "overall": 9,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 10,
+        "help": 8,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "ஆனால் நான் உங்களுக்காக இப்போதே உங்கள் கடைக்கான ஒரு இலவச Preview தயார் செய்து கொடுக்கிறேன்.",
+          "why": "The customer asked for a sample to build trust, but Sitara offered to make a *new* preview instead of pointing to the one already sent in T1. This is slightly redundant and could confuse the customer about whether they are looking at the same thing."
+        },
+        {
+          "turn": 2,
+          "line": "Launch என்பது 1 பக்கம், Business என்பது 3 பக்கங்கள். எது உங்களுக்கு சூழ்மறையாக இருக்கும்?",
+          "why": "The word 'சூழ்மறையாக' (surrounding/ambient) is an unnatural choice for 'suitable' or 'fitting' in this context. A more natural Tamil phrasing would be 'எது உங்களுக்கு ஏற்றது?' or 'எது உங்களுக்கு நல்லது?'. It feels slightly like a translation artifact."
+        }
+      ],
+      "themes": [
+        "slight redundancy in preview offer",
+        "minor unnatural word choice in T2"
+      ],
+      "summary": "Sitara handled the cautious tailor customer well, using correct Tamil, accurate facts, and a respectful, low-pressure sales approach. The only minor flaws were a slightly redundant offer to create a new preview when one already existed, and one slightly awkward word choice.",
+      "rubric": "sitara-judge-v4 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "qwen3.8:27b",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 675884,
+      "replies": 5,
+      "latency_ms": [
+        54535,
+        48173,
+        24234,
+        9306,
+        14549
+      ],
+      "brain_modes": {
+        "gemini": 1,
+        "qwen": 4
+      },
+      "fallbacks": 4,
+      "infra_fail": false
+    },
+    {
+      "id": "in-tn-chennai-hostile-ai",
+      "place": "Chennai, Tamil Nadu, India",
+      "cc": "IN",
+      "kind": "hostile_ai",
+      "lang": "English, blunt, short",
+      "outcome": "ordered",
+      "turns": 4,
+      "pass": true,
+      "overall": 9.2,
+      "scores": {
+        "human": 9,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 8,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 1,
+          "line": "I handle the whole chat myself — questions, price, order, updates.",
+          "why": "Slightly dense phrasing, but acceptable."
+        }
+      ],
+      "themes": [
+        "strong honesty",
+        "good personalization",
+        "correct facts"
+      ],
+      "summary": "Sitara handled the hostile, bot-testing customer with honesty, concrete facts, and a free preview that built trust. The chat moved naturally toward an order without pressure.",
+      "rubric": "sitara-judge-v4 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 108500,
+      "replies": 3,
+      "latency_ms": [
+        23133,
+        19040,
+        13148
+      ],
+      "brain_modes": {
+        "qwen": 3
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-pb-ludhiana-gym-haggler",
+      "place": "Ludhiana, Punjab, India",
+      "cc": "IN",
+      "kind": "haggler",
+      "lang": "Roman Hindi with Punjabi words (paaji, ki haal, changa)",
+      "outcome": "ordered",
+      "turns": 7,
+      "pass": true,
+      "overall": 9.2,
+      "scores": {
+        "human": 8,
+        "personal": 9,
+        "facts": 10,
+        "help": 9,
+        "sale": 9,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 2,
+          "line": "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+          "why": "This is a filler response that delays the conversation unnecessarily. The customer asked a direct price objection, and Sitara could have addressed it immediately with the value proposition or the smaller package option, rather than asking for time."
+        },
+        {
+          "turn": 3,
+          "line": "Humare paas aapko ₹17,999 mein 3 pages milte hain...",
+          "why": "While factually correct, jumping straight to the higher Business package when the customer is explicitly haggling on the lower price point (and later asking for Launch) feels slightly misaligned with the customer's immediate budget focus, though it is a valid sales tactic."
+        }
+      ],
+      "themes": [
+        "delayed response to first objection",
+        "strong personalization",
+        "correct price negotiation flow"
+      ],
+      "summary": "Sitara handled the aggressive haggling well, maintaining a warm and personalized tone while strictly adhering to the pricing rules. The only minor flaw was the unnecessary delay in the second turn, but the overall sales progression and fact accuracy were excellent.",
+      "rubric": "sitara-judge-v4 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite"
+      ],
+      "ms": 513891,
+      "replies": 7,
+      "latency_ms": [
+        32824,
+        33992,
+        14582,
+        57827,
+        11058,
+        14924,
+        15714
+      ],
+      "brain_modes": {
+        "qwen": 6,
+        "gemini": 1
+      },
+      "fallbacks": 5,
+      "infra_fail": true
+    }
+  ]
+}

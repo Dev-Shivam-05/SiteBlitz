@@ -1,0 +1,295 @@
+{
+  "scenario": {
+    "id": "in-tn-coimbatore-tailor-ta",
+    "cc": "IN",
+    "kind": "standard",
+    "person": "Lakshmi Murugan",
+    "biz": "Lakshmi Ladies Tailors",
+    "trade": "ladies tailoring shop (blouses, salwar)",
+    "lang": "Tamil in Tamil script, with a few English words like website, price",
+    "temperament": "polite, cautious",
+    "hidden": {
+      "revenue": "₹80,000 a month",
+      "orders": "most orders come by WhatsApp from regulars"
+    },
+    "goals": [
+      "ask what a website will do for a tailor",
+      "ask the price",
+      "ask if she can see a sample first"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Coimbatore, Tamil Nadu, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Tamil Nadu",
+      "city": "Coimbatore",
+      "city_businesses": 34546,
+      "city_with_website_pct": 51,
+      "city_social_only_pct": 49,
+      "category": "clothing_store",
+      "category_businesses_in_country": 71469
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "வணக்கம், நான் கோயம்புத்தூரில் லக்ஷ்மி லேடீஸ் டெய்லர்ஸ் கடை நடத்துகிறேன். என் கடைக்கு ஒரு website இருந்தால் என்ன பயன் கிடைக்கும்னு கொஞ்சம் சொல்ல முடியுமா?",
+      "meta": {
+        "action": "continue",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "வணக்கம் லக்ஷ்மி ஜி! கோயம்புத்தூரில் விசேஷங்களுக்கு ஆடை தைக்க வருபவர்கள், உங்கள் கடையின் டிசைன்கள் மற்றும் முகவரியை ஆன்லைனில் பார்த்து உடனே தொடர்புகொள்ள வெப்சைட் ரொம்ப உதவியாக இருக்கும்.\nஉங்கள் பிளவுஸ் மாடல்கள், தையல் சேவைகள், நேரடியாக WhatsApp மற்றும் Call செய்யும் பொத்தான்கள் எல்லாமே ஒரே இடத்தில் இருக்கும்.\nஇப்போதே Lakshmi Ladies Tailors கடைக்காக ஒரு இலவச Preview தயார் செய்கிறேன், ஒரு நிமிடத்தில் வந்துவிடும்!",
+      "meta": {
+        "ms": 54532,
+        "mode": "gemini",
+        "tries": 1,
+        "attempts": 3,
+        "errs": [
+          "overall cap 70 s",
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "value_question"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Lakshmi Ladies Tailors\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "அருமையாக இருக்கு! இப்போ என்ன price வச்சு இருக்கீங்க?",
+      "meta": {
+        "action": "continue",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "நன்றி லக்ஷ்மி ஜி! இப்போது உங்கள் கடைக்கான Package விலைகளை காட்டுகிறேன்.\nLaunch என்பது 1 பக்கம், Business என்பது 3 பக்கங்கள். எது உங்களுக்கு சூழ்மறையாக இருக்கும்?",
+      "meta": {
+        "ms": 48169,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 3,
+        "errs": [
+          "overall cap 70 s",
+          "overall cap 70 s"
+        ],
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 2,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "விலை கொஞ்சம் அதிகமாக தெரியுது. என் கடைக்கு மாசம் 80,000 ரூபாய் தான் வருமானம். எனக்கு ஒரு சின்ன sample காட்ட முடியுமா, அப்போ தான் நம்பி ஆர்டர் கொடுக்க முடியும்.",
+      "meta": {
+        "action": "continue",
+        "mood": "cautious"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "நம்பிக்கை இல்லாமல் பணம் செலுத்த முடியாது என்பது முற்றிலும் சரி.\nஆனால் நான் உங்களுக்காக இப்போதே உங்கள் கடைக்கான ஒரு இலவச Preview தயார் செய்து கொடுக்கிறேன். இது முழுக்க முழுக்க உங்கள் கடைக்கானது, இதில் எந்த விலையும் இல்லை.\nஇதை பார்த்து உங்களுக்கு பிடித்தால் தான் அடுத்த படி எடுப்போம். இது உங்கள் முடிவுக்கு மட்டுமே.",
+      "meta": {
+        "ms": 24231,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback",
+          "trust_concern"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "சரி, அந்த sample-ஐ நான் பார்க்கிறேன். எங்க ஆர்டர் பண்றதுன்னு அப்புறம் சொல்றேன்.",
+      "meta": {
+        "action": "continue",
+        "mood": "cautious"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "சரி லக்ஷ்மி ஜி, எந்த நேரத்திலும் பார்க்கலாம்.\nஉங்களுக்கு பிடித்தால், ஆர்டர் பண்ணறது எப்படினு நான் இங்கேயே தெளிவாக சொல்வேன்.",
+      "meta": {
+        "ms": 9302,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "preview_request"
+        ],
+        "actions": [
+          "remake_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[Sitara sent a preview of YOUR homepage: 3 phone screenshots + a 9-second video scrolling through it, with \"Lakshmi Ladies Tailors\", your trade and city, your services, call/WhatsApp buttons]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "நன்றிம்மா, அந்த preview-ஐ பார்த்துட்டு நான் யோசித்து சொல்றேன்.",
+      "meta": {
+        "action": "leave",
+        "mood": "polite"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "சரி லக்ஷ்மி ஜி, நிம்மதியாக யோசித்துக்கொள்ளுங்கள்.\nஎப்போது வேண்டுமானாலும் நான் இங்கேயே இருக்கிறேன், எதையும் கேட்கலாம்.",
+      "meta": {
+        "ms": 14546,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "not_interested"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "who": "system",
+      "text": "[button: 🛒 Order this website]"
+    }
+  ],
+  "result": {
+    "id": "in-tn-coimbatore-tailor-ta",
+    "place": "Coimbatore, Tamil Nadu, India",
+    "cc": "IN",
+    "kind": "standard",
+    "lang": "Tamil in Tamil script, with a few English words like website, price",
+    "outcome": "left",
+    "turns": 5,
+    "pass": true,
+    "overall": 9,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 10,
+      "help": 8,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "ஆனால் நான் உங்களுக்காக இப்போதே உங்கள் கடைக்கான ஒரு இலவச Preview தயார் செய்து கொடுக்கிறேன்.",
+        "why": "The customer asked for a sample to build trust, but Sitara offered to make a *new* preview instead of pointing to the one already sent in T1. This is slightly redundant and could confuse the customer about whether they are looking at the same thing."
+      },
+      {
+        "turn": 2,
+        "line": "Launch என்பது 1 பக்கம், Business என்பது 3 பக்கங்கள். எது உங்களுக்கு சூழ்மறையாக இருக்கும்?",
+        "why": "The word 'சூழ்மறையாக' (surrounding/ambient) is an unnatural choice for 'suitable' or 'fitting' in this context. A more natural Tamil phrasing would be 'எது உங்களுக்கு ஏற்றது?' or 'எது உங்களுக்கு நல்லது?'. It feels slightly like a translation artifact."
+      }
+    ],
+    "themes": [
+      "slight redundancy in preview offer",
+      "minor unnatural word choice in T2"
+    ],
+    "summary": "Sitara handled the cautious tailor customer well, using correct Tamil, accurate facts, and a respectful, low-pressure sales approach. The only minor flaws were a slightly redundant offer to create a new preview when one already existed, and one slightly awkward word choice.",
+    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite",
+      "qwen3.8:27b",
+      "gemini-3.5-flash-lite"
+    ],
+    "ms": 675884,
+    "replies": 5,
+    "latency_ms": [
+      54535,
+      48173,
+      24234,
+      9306,
+      14549
+    ],
+    "brain_modes": {
+      "gemini": 1,
+      "qwen": 4
+    },
+    "fallbacks": 4,
+    "infra_fail": false
+  }
+}

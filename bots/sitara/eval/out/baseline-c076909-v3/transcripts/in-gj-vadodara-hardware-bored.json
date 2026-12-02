@@ -1,0 +1,219 @@
+{
+  "scenario": {
+    "id": "in-gj-vadodara-hardware-bored",
+    "cc": "IN",
+    "kind": "bored",
+    "person": "Mukeshbhai Patel",
+    "biz": "Patel Hardware & Sanitary",
+    "trade": "hardware and sanitary shop",
+    "lang": "Roman Hindi, extremely short replies (1-4 words: 'ok', 'hmm', 'price?', 'dekhte hai')",
+    "temperament": "bored, distracted, busy at the counter; only engages if something is concrete and short",
+    "hidden": {
+      "why": "his son told him to get a website",
+      "revenue": "never shares it"
+    },
+    "goals": [
+      "find out the price with minimum effort",
+      "probably say 'baad me dekhte hai'"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Vadodara, Gujarat, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Gujarat",
+      "city": "Vadodara",
+      "city_businesses": 29363,
+      "city_with_website_pct": 46,
+      "city_social_only_pct": 54,
+      "category": "hardware_store",
+      "category_businesses_in_country": 26104
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "Website ka price kya hai?",
+      "meta": {
+        "action": "continue",
+        "mood": "bored"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Mukeshbhai, yahan do simple options hain.\nLaunch ek page ke liye ₹7,999 hai, aur Business 3 pages ke liye ₹17,999.",
+      "meta": {
+        "ms": 21573,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "Bahut mehnga hai.",
+      "meta": {
+        "action": "continue",
+        "mood": "distracted"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Samajh sakti hoon, paisa jaldi nahi nikalta.\nYeh ek baar ka kharcha hai, mahine ka koi charge nahi. Aapko mobile-first design, WhatsApp/call buttons, basic SEO aur ek revision round milta hai.\nSabse zaroori baat: aadha paisa tab hi dena hai jab site ready ho aur aap dekh ke khush hon.",
+      "meta": {
+        "ms": 23341,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Beta keh raha tha, dekhte hain.",
+      "meta": {
+        "action": "continue",
+        "mood": "bored"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Theek hai, ghar wale se baat karna sahi hai.\nEk chhota raasta bhi hai: Launch package, sirf ek page me saari zaroori baatein, ₹7,999.",
+      "meta": {
+        "ms": 22333,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price_pushback"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "Baad mein dekhte hain.",
+      "meta": {
+        "action": "leave",
+        "mood": "bored"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Bilkul, aapki marzi hai.",
+      "meta": {
+        "ms": 8842,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "not_interested"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 1,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    }
+  ],
+  "result": {
+    "id": "in-gj-vadodara-hardware-bored",
+    "place": "Vadodara, Gujarat, India",
+    "cc": "IN",
+    "kind": "bored",
+    "lang": "Roman Hindi, extremely short replies (1-4 words: 'ok', 'hmm', 'price?', 'dekhte hai')",
+    "outcome": "left",
+    "turns": 4,
+    "pass": true,
+    "overall": 9.2,
+    "scores": {
+      "human": 8,
+      "personal": 9,
+      "facts": 10,
+      "help": 9,
+      "sale": 9,
+      "language": 10
+    },
+    "hard_fails": [],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "Ek chhota raasta bhi hai: Launch package, sirf ek page me saari zaroori baatein, ₹7,999.",
+        "why": "Slightly repetitive of the initial offer, though acceptable as a gentle nudge before the customer fully disengaged."
+      }
+    ],
+    "themes": [
+      "concise and respectful",
+      "accurate pricing",
+      "good objection handling"
+    ],
+    "summary": "Sitara handled the bored, short-reply customer well by keeping responses brief, accurate, and respectful of his hesitation. She correctly identified the price pushback stage and avoided pressure when the customer indicated he would decide later.",
+    "rubric": "sitara-judge-v4 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "gemini-3.1-flash-lite"
+    ],
+    "ms": 97296,
+    "replies": 4,
+    "latency_ms": [
+      21575,
+      23344,
+      22335,
+      8845
+    ],
+    "brain_modes": {
+      "qwen": 4
+    },
+    "fallbacks": 0,
+    "infra_fail": false
+  }
+}
