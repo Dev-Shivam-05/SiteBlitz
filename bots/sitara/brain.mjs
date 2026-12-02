@@ -85,7 +85,11 @@ export function termsFor(pkgId, nego = {}, code = "IN") {
 
 /** Every price token for this person's country and deal (special price, extra pages, local-currency hints). */
 export function personTokens(nego = {}, code = "IN") {
-  return priceTokens(code, nego);
+  const t = priceTokens(code, nego);
+  // The local hint goes into replies in every language: "≈ AED 1,100", not the English "about AED 1,100" (lab
+  // sharjah-booking-ar wrote "تقريباً about AED 1,100").
+  for (const k of Object.keys(t)) if (k.endsWith("_LOCAL") && t[k]) t[k] = t[k].replace(/^about\s+/i, "≈ ");
+  return t;
 }
 
 /** India unless the card names another country. The model has stored "in" (ISO code) as the country (2026-12-01). */
@@ -890,7 +894,7 @@ export async function reply(p) {
   const code = codeOf(card);
   const price = priceFor(code);
   // The "about AED 1,100" hint is said once per chat.
-  const localGiven = /\babout [A-Z]{3} [\d,]+/.test((p.history || []).filter((m) => m.role !== "user").map((m) => m.text).join(" "));
+  const localGiven = /(\babout |≈ ?)[A-Z]{3} [\d,]+/.test((p.history || []).filter((m) => m.role !== "user").map((m) => m.text).join(" "));
   const of = orderFacts(p.order);
   const nego = { pushes: 0, special: false, extra_pages: 0, ...(p.nego || {}) };
   const baseTokens = { ...personTokens(nego, code), ...(of?.tokens || {}) };

@@ -257,7 +257,7 @@ describe("international pricing in the brain (offer.ts INTL_TIERS via pricing.mj
     expect(brain.specialNumbers("IN")).toEqual([6999, 15999, 3499]);
   });
 
-  it.each([["AE", "A", "United Arab Emirates", "US$299", /^about AED/], ["MY", "B", "Malaysia", "US$199", /^about MYR/], ["NG", "C", "Nigeria", "US$109", /^about NGN/]])(
+  it.each([["AE", "A", "United Arab Emirates", "US$299", /^≈ AED/], ["MY", "B", "Malaysia", "US$199", /^≈ MYR/], ["NG", "C", "Nigeria", "US$109", /^≈ NGN/]])(
     "%s pays tier %s in US dollars with a local hint", (code, tier, country, launch, hint) => {
       expect(brain.codeOf({ country })).toBe(code);
       const t = brain.personTokens({}, code);
