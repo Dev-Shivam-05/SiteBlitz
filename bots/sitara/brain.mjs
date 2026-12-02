@@ -1035,6 +1035,8 @@ export async function reply(p) {
       // Code-computed script of THIS message: the long Roman-Hindi price examples pulled Hindi / Marathi / Bengali
       // replies into Latin letters (lab 2026-12-01).
       userScript && userScript !== "latin" && userScript !== "none" ? `THEY WROTE THIS MESSAGE IN ${userScript.toUpperCase()} SCRIPT: every bubble you write must be in ${userScript} script (only brand names like SiteBlitz, Launch, Business stay in Latin letters).` : "",
+      // Live 2026-12-02 10:58: an English message in a chat that was Hinglish before got Roman Hindi twice (rejected, fallback).
+      userScript === "latin" && romanIndic(p.userText) < 0.04 && String(p.userText || "").trim().split(/\s+/).length >= 4 ? "THEY WROTE THIS MESSAGE IN ENGLISH: reply in English, even if earlier messages were in another language." : "",
       of ? "" : fillTokens(priceTalk, baseTokens),
       extrasLine && !of ? fillTokens(extrasLine, baseTokens) : "",
       c.audience_asked ? "You already asked about their audience once: never again; infer it." : "",

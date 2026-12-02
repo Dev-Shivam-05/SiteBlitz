@@ -839,6 +839,8 @@ async function adminCommand(chatId, text) {
     if (!list.length) return tg("sendMessage", { chat_id: chatId, text: "No open orders." });
     for (const o of list.slice(0, 10)) {
       const p = store.getPerson(o.chat_id);
+      // Test orders detached from a chat (chat_id = -id) have no person: skip them (live crash 2026-12-02 11:00).
+      if (!p) continue;
       await alertAdmins(p, `${o.id} · ${o.package} · ${o.state === "quote" ? "quote requested" : STAGES[o.stage].title}`, "", o);
     }
     return;
