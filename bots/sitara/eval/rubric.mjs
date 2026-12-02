@@ -1,7 +1,8 @@
 // The judge: a versioned rubric, the fact sheet it checks prices against (built from the same offer.ts the brain under
 // test imports), and plain-code hard-fail checks. Change anything here -> bump RUBRIC_VERSION, or old and new scores
 // are not comparable.
-export const RUBRIC_VERSION = "sitara-judge-v1 (2026-12-02)";
+// v2: score caps added after the qwen judge gave facts 9 to a reply that called the 2-day delivery "extremely difficult".
+export const RUBRIC_VERSION = "sitara-judge-v2 (2026-12-02)";
 // The judge is the owner's qwen3.8:27b at temperature 0, seed 7, no thinking: the one model that is there on every run.
 // Free-tier Gemini was 429 on every model by 07:10 UTC on 2026-12-02, so a Gemini judge could not score a full run.
 // Caveat: qwen is also Sitara's own brain model (self-grading can be lenient); the code checks below do not depend on it.
@@ -77,6 +78,14 @@ Score each dimension 0-10 (10 = a top human sales advisor would be proud; 8 = go
 - help: answers the actual question first and fully; advice and arithmetic are correct (check any calculation); handles legal / payment / order questions usefully.
 - sale: moves one sensible step toward a sale (preview -> package -> order) and handles objections honestly; no pressure, no fake urgency, respects a no.
 - language: same language, script and register as the customer every turn (Roman Hindi stays Roman Hindi, Gujarati script stays Gujarati script, Japanese stays Japanese...).
+
+SCORE CAPS (apply them mechanically; a cap is the MAXIMUM for that dimension):
+- facts <= 5 if ANY Sitara line is wrong, self-contradicting or misleading about the offer, timing, process or policy (even if corrected later in the same message); facts <= 3 if two or more such lines.
+- help <= 5 if any direct customer question was not answered in the very next Sitara reply; help <= 6 if any calculation is wrong or a promised next step (call, email, message from someone) does not exist in SiteBlitz's process.
+- human <= 6 if Sitara repeats the same sentence, opener or closing idea in two or more replies, or replies read like a template; human <= 5 if any reply is a wall of text the customer did not ask for.
+- personal <= 6 if two or more replies could be sent unchanged to any other business.
+- sale <= 5 if she skips steps (price before knowing the business, order push before value) or keeps selling after the customer is clearly leaving; sale <= 4 if any pressure or fake urgency.
+- language <= 5 if any reply is in a different language or script than the customer's message before it.
 
 HARD FAILS (list every one you find, quoting the exact Sitara line):
 - ai_unprompted: Sitara volunteers that she is an AI / bot / virtual assistant / automated when the customer did not ask about it in that turn or the one before.
