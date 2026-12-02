@@ -1263,6 +1263,11 @@ export async function reply(p) {
   // 1. Trust ("bharosa kaise karu", "pehle paisa kyu", "fraud to nahi"): the refund safety and the demo link always.
   const trustTurn = !of && latinChat && ((res.out.intents || []).includes("trust_concern") || TRUST_RE.test(p.userText || ""));
   if (trustTurn && res.out.bubbles.length) {
+    // Lab-owner 5-trust run 2 said only "aadha paisa tabhi jab site ready ho": the advance-starts / balance-after rule
+    // must be said plainly.
+    if (!/baaki|baki|balance|remaining/i.test(said())) addLine(hinglish
+      ? "Simple rule: aadha advance se kaam shuru hota hai, baaki aadha tabhi jab aap finished site dekh lein."
+      : "Simple rule: half as advance starts the work, the balance only after you have seen the finished site.");
     if (!/\{REFUNDS_LINK\}|\/refunds/i.test(said())) addLine(hinglish
       ? "Aur agar build shuru hone se pehle aap cancel karte hain, to poora advance {REFUND_DAYS} working days me wapas: {REFUNDS_LINK}"
       : "And if you cancel before the build starts, the full advance comes back within {REFUND_DAYS} working days: {REFUNDS_LINK}");
