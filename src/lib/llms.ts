@@ -6,6 +6,7 @@ import { PAGES, servicePages, industryPages, guidePages } from "./routes";
 import { DEEP_SERVICES } from "@/content";
 import { STUDY, num, pct } from "./research";
 import { INDIA } from "./researchIndia";
+import { CLIENT_PROJECTS } from "./clientWork";
 
 /**
  * llms.txt (https://llmstxt.org) and llms-full.txt, generated from the same sources as the pages. The old static
@@ -35,7 +36,7 @@ export function llmsTxt(): string {
     line("Home", "/"),
     line(PAGES.services.label, PAGES.services.path, "what SiteBlitz builds and the starting price of each service"),
     line(PAGES.pricing.label, PAGES.pricing.path, "package prices, payment stages, inclusions, exclusions and terms"),
-    line(PAGES.work.label, PAGES.work.path, "concept studies and working demo websites (fictional businesses, labelled)"),
+    line(PAGES.work.label, PAGES.work.path, `client work (${CLIENT_PROJECTS.map((c) => `${c.client}, a ${c.trade.toLowerCase()}: ${c.url}`).join("; ")}), plus concept studies and working demo websites (fictional businesses, labelled)`),
     line(PAGES.process.label, PAGES.process.path, "the four steps from first WhatsApp message to launch"),
     line(PAGES.about.label, PAGES.about.path, "who runs SiteBlitz and how it works"),
     line(PAGES.faq.label, PAGES.faq.path, "direct answers to the questions buyers ask"),

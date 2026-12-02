@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { DEMOS, DEMO_LIST } from "@/lib/demos";
+import { CLIENT_PROJECTS } from "@/lib/clientWork";
 import { PHOTOS, type PhotoId } from "@/lib/photos";
 import { PROCESS_STEPS, SITE } from "@/lib/site";
 import { PAGES } from "@/lib/pages";
@@ -336,6 +337,88 @@ export function ConceptWall({ allLink = true }: { allLink?: boolean }) {
             ))}
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** 05b — The real client work (src/lib/clientWork.ts, the list Sitara reads too): a screenshot of the live site and its
+ *  checkable facts. Unlike the concepts above, this one is a real business; every fact is on the live site or in the
+ *  project's repo, and the speed line is our own measurement. Used on the home page and first on /work. */
+export function ClientWork() {
+  return (
+    <section id="client-work" data-wa="client" aria-labelledby="client-title" className="scroll-mt-20 border-t border-line bg-void py-[12vh]">
+      <div className="mx-auto max-w-[1440px] px-4 md:px-8">
+        <p className="kicker text-volt">Client project · live</p>
+        <h2 id="client-title" className="display mt-4 text-[clamp(32px,8vw,44px)] md:text-[clamp(44px,3.8vw,68px)]">
+          Real work, <span className="serif text-volt">live now.</span>
+        </h2>
+        {CLIENT_PROJECTS.map((c) => (
+          <article key={c.slug} id={c.slug} className="mt-10 grid gap-8 md:mt-14 md:grid-cols-[1.45fr_1fr] md:items-start md:gap-12 [&>*]:min-w-0">
+            <a
+              href={c.url}
+              target="_blank"
+              rel="noopener"
+              data-track={`client_open_${c.slug}`}
+              className="group relative block"
+              aria-label={`Open the live ${c.client} website (opens in a new tab)`}
+            >
+              <div className="overflow-hidden rounded-2xl border border-line transition-[border-color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:border-volt/40">
+                <Image
+                  src={c.shots.desktop}
+                  alt={`Home page of the live ${c.client} website on a laptop screen`}
+                  width={1440}
+                  height={900}
+                  sizes="(min-width: 768px) 56vw, 92vw"
+                  className="hidden h-auto w-full md:block"
+                />
+                <Image
+                  src={c.shots.mobile}
+                  alt={`Home page of the live ${c.client} website on a phone`}
+                  width={780}
+                  height={1624}
+                  sizes="92vw"
+                  className="block h-auto w-full md:hidden"
+                />
+              </div>
+              <div
+                aria-hidden
+                className="absolute -bottom-6 right-6 hidden w-[22%] overflow-hidden rounded-[18px] border border-line bg-void shadow-2xl md:block"
+              >
+                <Image src={c.shots.mobile} alt="" width={780} height={1624} sizes="13vw" className="block h-auto w-full" />
+              </div>
+            </a>
+            <div>
+              <p className="kicker text-faint">
+                {c.trade} · built {c.built}
+              </p>
+              <h3 className="display mt-3 text-[clamp(28px,7vw,36px)] md:text-[clamp(32px,2.6vw,48px)]">{c.client}</h3>
+              <p className="mt-4 text-base leading-relaxed text-muted">{c.summary}</p>
+              <dl className="mt-6 divide-y divide-line border-y border-line">
+                {c.facts.map((f) => (
+                  <div key={f.label} className="grid grid-cols-[7.5rem_1fr] gap-4 py-3 text-sm">
+                    <dt className="kicker pt-0.5 text-faint">{f.label}</dt>
+                    <dd className="text-ink/85">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <a
+                href={c.url}
+                target="_blank"
+                rel="noopener"
+                data-track={`client_live_${c.slug}`}
+                className="btn-line mt-7 inline-flex h-[52px] items-center justify-center gap-2 rounded-full px-7 text-base font-semibold"
+              >
+                Open the live site <span aria-hidden>↗</span>
+              </a>
+              {c.notes.map((n) => (
+                <p key={n} className="mt-4 text-xs text-faint">
+                  {n}
+                </p>
+              ))}
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

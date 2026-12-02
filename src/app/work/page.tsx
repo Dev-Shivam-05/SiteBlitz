@@ -3,16 +3,17 @@ import { Shell } from "@/components/site/Shell";
 import { HeroFigure, PageHero } from "@/components/site/PageHero";
 import { JsonLd } from "@/components/site/JsonLd";
 import { ConceptFrame } from "@/components/site/ConceptFrame";
-import { Close, ConceptWall } from "@/components/site/sections/Home";
+import { ClientWork, Close, ConceptWall } from "@/components/site/sections/Home";
 import { WORK_ITEMS } from "@/lib/site";
+import { CLIENT_PROJECTS, FIRST_CLIENT } from "@/lib/clientWork";
 import { DEMO_LIST } from "@/lib/demos";
 import { PAGES } from "@/lib/pages";
 import { absUrl, breadcrumbNode, graph, pageMeta, webPageNode, type Crumb } from "@/lib/seo";
 
 const PATH = PAGES.work.path;
-const TITLE = "Website Design Concepts & Live Demos";
+const TITLE = "Website Work: Client Site, Live Demos & Concepts";
 const DESCRIPTION =
-  "Open three working demo websites and four concept studies for restaurants, clinics, boutiques and law firms. Every concept is fictional, not a client project.";
+  "A live client website for a self-drive car rental, three working demo websites and four concept studies. Demos and concepts are fictional and labelled.";
 const CRUMBS: Crumb[] = [{ name: "Work", path: PATH }];
 
 export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH });
@@ -23,29 +24,31 @@ const ld = graph(
   {
     "@type": "ItemList",
     "@id": `${absUrl(PATH)}#concepts`,
-    name: "SiteBlitz website concepts (fictional businesses)",
+    name: "SiteBlitz work: client websites, demo websites and concept studies",
     itemListElement: [
+      ...CLIENT_PROJECTS.map((c) => ({ name: `${c.client} website (${c.trade.toLowerCase()}, client project)`, url: c.url })),
       ...DEMO_LIST.map((d) => ({ name: `${d.vertical} demo website (${d.brand}, fictional)`, url: absUrl(`/demo/${d.id}`) })),
       ...WORK_ITEMS.map((w) => ({ name: `${w.title} (concept study)`, url: absUrl(`${PATH}#${w.slug}`) })),
     ].map((item, i) => ({ "@type": "ListItem", position: i + 1, ...item })),
   }
 );
 
-/** /work (SEO-3): the three live demo sites on the concept wall (its hold-and-rise scene is the page's moment), then
- *  the four concept studies. Nothing here is a client project, and every card says so. */
+/** /work (SEO-3): the real client site first (src/lib/clientWork.ts, added 2026-12-02 at the owner's request), then the
+ *  three live demo sites on the concept wall (its hold-and-rise scene is the page's moment) and the four concept
+ *  studies. The demos and studies are fictional, and every one of those cards says so. */
 export default function WorkPage() {
   return (
     <Shell>
       <JsonLd data={ld} />
       <PageHero
         crumbs={CRUMBS}
-        kicker="Work · concept studies"
-        lines={["Website concepts", <span key="o" className="serif text-volt">you can open.</span>]}
+        kicker="Work · client site and concepts"
+        lines={["Work you can", <span key="o" className="serif text-volt">open and test.</span>]}
         lead={
           <p>
-            Three working demo websites and four concept studies show how we build for different kinds of business. They
-            are fictional: we publish a client case study only with permission and numbers we can show. The one live build
-            you can inspect is this site, and{" "}
+            {FIRST_CLIENT.client}, a {FIRST_CLIENT.trade.toLowerCase()}, is a real client website, live and open to test. The
+            three demo websites and four concept studies show how we build for other trades; those businesses are fictional
+            and labelled. We publish client work only with permission and facts we can show. This site is live too, and{" "}
             <Link href={PAGES.proof.path} className="text-ink underline underline-offset-4 hover:text-volt">
               its own speed data is public
             </Link>
@@ -55,13 +58,16 @@ export default function WorkPage() {
         aside={
           <HeroFigure
             rows={[
+              { value: String(CLIENT_PROJECTS.length), label: CLIENT_PROJECTS.length === 1 ? "Live client site" : "Live client sites" },
               { value: String(DEMO_LIST.length), label: "Live demo sites" },
               { value: String(WORK_ITEMS.length), label: "Concept studies" },
             ]}
-            caption="Fictional businesses, labelled as such on every page."
+            caption="Demos and studies are fictional businesses, labelled on every page."
           />
         }
       />
+
+      <ClientWork />
 
       <ConceptWall allLink={false} />
 

@@ -2,6 +2,7 @@ import { Shell } from "@/components/site/Shell";
 import {
   Close,
   ConceptPromise,
+  ClientWork,
   ConceptWall,
   DriftCollage,
   GiantPrice,
@@ -35,13 +36,14 @@ export default function HomePage() {
     <Shell>
       <JsonLd data={ld} />
       {/* Redesign v4 scene order (docs/spec/redesign-v4-showcase.md): particle hero that becomes a concept phone ->
-          the promise -> the price -> drifting concept captures -> the concept wall -> packages track -> steps ->
+          the promise -> the price -> drifting concept captures -> the concept wall -> the real client site -> packages track -> steps ->
           concept promise -> questions -> close. */}
       <HomeHero />
       <Statement />
       <GiantPrice />
       <DriftCollage />
       <ConceptWall />
+      <ClientWork />
       <Packages />
       <Process />
       <ConceptPromise />

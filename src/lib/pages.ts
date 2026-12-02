@@ -26,8 +26,8 @@ const p = (path: string, label: string, updated: string, priority: number, freq:
 });
 
 export const PAGES = {
-  home: p("/", "Home", "2026-11-11", 1.0, "weekly"),
-  work: p("/work", "Work", "2026-11-11", 0.8),
+  home: p("/", "Home", "2026-12-02", 1.0, "weekly"),
+  work: p("/work", "Work", "2026-12-02", 0.8),
   services: p("/services", "Services", "2026-11-11", 0.9),
   pricing: p("/pricing", "Pricing", "2026-11-11", 0.9),
   process: p("/process", "Process", "2026-11-11", 0.7),

@@ -1,4 +1,5 @@
 import { EXCLUSIONS, FROM_PRICE, READY_TO_BUILD, businessPkg, inr, launchPkg } from "./offer";
+import { FIRST_CLIENT } from "./clientWork";
 
 export const SITE = {
   name: "SiteBlitz",
@@ -93,7 +94,7 @@ export const FAQS = [
   },
   {
     q: "Do you have client reviews?",
-    a: "We are building our client portfolio and will not show reviews or results we can't prove. Instead you can open our working demos, review a concept for your own business and get the full scope in writing before you pay.",
+    a: `Not yet. We are building our client portfolio: the first client website, ${FIRST_CLIENT.client} (${FIRST_CLIENT.trade.toLowerCase()}), is live and linked on our Work page. We will not show reviews or results we can't prove. You can open that site and our working demos, review a concept for your own business and get the full scope in writing before you pay.`,
   },
 ] as const;
 
@@ -152,7 +153,7 @@ export const FAQ_GROUPS: readonly { id: string; title: string; items: readonly Q
       faq("What if I don't like the concept?"),
       {
         q: "Can I see examples before I pay?",
-        a: "Yes. Open the working demo websites for a salon, a coaching class and a showroom. They are fictional businesses built to show what you get, and they are labelled as such. For suitable projects you can also review one homepage concept for your own business before paying.",
+        a: `Yes. Open the live client website we built for ${FIRST_CLIENT.client}, a ${FIRST_CLIENT.trade.toLowerCase()}, and the working demo websites for a salon, a coaching class and a showroom. The demos are fictional businesses built to show what you get, and they are labelled as such. For suitable projects you can also review one homepage concept for your own business before paying.`,
       },
       {
         q: "Do you build online stores or booking systems?",
@@ -189,9 +190,9 @@ export const FAQ_GROUPS: readonly { id: string; title: string; items: readonly Q
 ];
 
 /**
- * Concept studies — how SiteBlitz would build for a sector. NOT client projects: SiteBlitz has no
- * client case study with recorded evidence and permission yet (docs/audit/claims-register.md).
- * Publish a real case study here only with the client's permission and numbers that can be shown.
+ * Concept studies — how SiteBlitz would build for a sector. NOT client projects. Real client work lives in
+ * src/lib/clientWork.ts (since 2026-12-02: SS Rentals), which Sitara reads too; publish one there only with the
+ * client's permission and facts that can be shown (docs/audit/claims-register.md).
  */
 export const WORK_ITEMS = [
   {
