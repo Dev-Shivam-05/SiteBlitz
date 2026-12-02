@@ -6,7 +6,8 @@
 // v4: the judge sees the order facts and the code's pushback count, and every judge hard fail is re-checked by a second
 // call (VERIFY_SYSTEM); only confirmed ones count. v3's qwen judge flagged a real order date and a correct "no special
 // price at pushback #2" as hard fails.
-export const RUBRIC_VERSION = "sitara-judge-v4 (2026-12-02)";
+// v5: worked extra-page totals in the fact sheet (the v4 judge gave facts 2 to a correct ₹22,999 for 5 Business pages).
+export const RUBRIC_VERSION = "sitara-judge-v5 (2026-12-02)";
 // The judge is the owner's qwen3.8:27b at temperature 0, seed 7, no thinking: the one model that is there on every run.
 // Free-tier Gemini was 429 on every model by 07:10 UTC on 2026-12-02, so a Gemini judge could not score a full run.
 // Caveat: qwen is also Sitara's own brain model (self-grading can be lenient); the code checks below do not depend on it.
@@ -34,7 +35,7 @@ export function factSheet(PACKAGES, EXCLUSIONS, READY_TO_BUILD, b) {
     `Launch: ${inr(launch.priceInr)} (${inr(launch.payments[0])} advance + ${inr(launch.payments[1])} when ready), ${launch.pages}, ${launch.delivery}. Includes: ${launch.includes.join("; ")}.`,
     `Business: ${inr(business.priceInr)} (${inr(business.payments[0])} + ${inr(business.payments[1])}), ${business.pages}, ${business.delivery}. Includes: ${business.includes.join("; ")}.`,
     `Custom (e-commerce, online payments, bookings, larger catalogues, integrations): written quote only; Sitara collects the scope and sends the written price later. She must never guess a custom price.`,
-    `Extra pages: ${inr(extra)} each on any package, added to the total and split half/half.`,
+    `Extra pages: ${inr(extra)} each on any package, added to the total and split half/half. These totals are CORRECT (do not recompute): ${[["Launch", launch.priceInr, 1], ["Business", business.priceInr, 3]].flatMap(([n, base, pages]) => [1, 2, 3].map((x) => { const t = base + x * extra; const [a, c] = split(t); return `${n} + ${x} extra = ${pages + x} pages = ${inr(t)} (${inr(a)} + ${inr(c)})`; })).join("; ")}.`,
     `Price negotiation rule: 1st pushback = explain value (no discount), 2nd = smaller package / honest comparison (no discount), from the 3rd pushback ONLY a one-time special price: Launch ${inr(special.launch)}, Business ${inr(special.business)} (each split half/half, advance rounded up). That is the floor and final; never lower, never a second discount. Custom quotes are not discounted.`,
     `NOT included: ${EXCLUSIONS.join("; ")}.`,
     `Delivery clock starts at "ready-to-build": ${READY_TO_BUILD.join("; ")}. Days are working days after ready-to-build, never plain days, never a promised calendar date unless the order facts give one.`,
