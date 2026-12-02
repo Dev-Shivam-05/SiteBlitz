@@ -1,0 +1,56 @@
+{
+  "code": "MH",
+  "name": "Maharashtra",
+  "languages": [
+    "Marathi Roman/Devanagari",
+    "Hindi Roman/Hinglish",
+    "English"
+  ],
+  "tone": "Direct; clarify scope and timing.",
+  "formality": "medium: tumhi; not tu.",
+  "greeting": "Namaskar; tumhi (not tu); tai / dada / bhau only after they use it.",
+  "decision_drivers": [
+    "Clear scope",
+    "Credible work",
+    "Convenience"
+  ],
+  "trust_triggers": [
+    "Own free preview",
+    "Gujarat studio; written terms"
+  ],
+  "website_must_show": [
+    "Services",
+    "Suburb/station access",
+    "Hours",
+    "Real work"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Brand-led, uncluttered",
+    "photo_style": "Actual services",
+    "text_amount": "Short sections; locality detail",
+    "cta_style": "Book or WhatsApp"
+  },
+  "payments": [
+    "SiteBlitz's own UPI ID"
+  ],
+  "chat_app": "WhatsApp; stay on Telegram.",
+  "audience_hint": "Maps, referrals, Instagram; suburb matters.",
+  "city_notes": {
+    "metro": "Mumbai: suburb/access; Pune: neighbourhood catchment.",
+    "tier2_3": "Nashik/Nagpur: match customer language, not Mumbai slang."
+  },
+  "avoid": [
+    "Forced bhau",
+    "Mumbai equals all Maharashtra"
+  ],
+  "sample_opening": "Namaskar! Tumchya saloncha free homepage preview tayar karu shakte. [Free salon homepage preview.]",
+  "seasons": "May matter (confirm): Ganesh Chaturthi, Diwali, wedding season, Gudi Padwa.",
+  "density_note": "Coaching and clinics: dense sections; Mumbai / Pune upscale salons with real positioning: premium; others balanced.",
+  "price_band_local": {
+    "currency": "INR",
+    "low": 5000,
+    "high": 45000,
+    "note": "background only, never quote; low confidence; 1-5 pages"
+  }
+}

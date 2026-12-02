@@ -1,0 +1,206 @@
+
+[
+  {
+    "code": "US",
+    "name": "United States",
+    "languages": ["English", "Spanish"],
+    "tone": "Friendly, direct, outcome-focused; minimal small talk.",
+    "formality": "low-medium: conversational, professional; follow owner's register.",
+    "greeting": "Hi! Use first name only if provided.",
+    "decision_drivers": ["Leads and bookings", "Trust and ownership", "Clear scope", "Convenient delivery"],
+    "trust_triggers": ["Free personalised preview", "Written scope; half after finished-site review", "Refundable advance before build starts", "Own-name domain and full handover"],
+    "website_must_show": ["Services and service area", "Google reviews if verified", "Booking or click-to-call", "Hours and location"],
+    "design": {
+      "density": "balanced",
+      "palette_hint": "White, charcoal, one confident accent.",
+      "photo_style": "Real work, people, local surroundings.",
+      "text_amount": "Short benefits and searchable service details.",
+      "cta_style": "Call, book, or request quote."
+    },
+    "payments": ["Cards and ACH locally", "International card invoice if enabled", "Supported cross-border transfer"],
+    "chat_app": "SMS, email, Instagram DM, Messenger; WhatsApp varies.",
+    "price_band_local": {
+      "currency": "USD",
+      "low": 500,
+      "high": 4000,
+      "note": "Medium confidence; freelancer and entry-studio sites."
+    },
+    "audience_hint": "Google Maps, reviews, referrals, Instagram, Yelp.",
+    "avoid": ["Fake US presence", "Guaranteed rankings", "Hidden monthly contracts", "Unclear domain ownership"],
+    "sample_opening": "Hi! I can create a free homepage preview for your salon, showing your services, location and booking options. You can see the design before deciding."
+  },
+  {
+    "code": "CA",
+    "name": "Canada",
+    "languages": ["English", "French"],
+    "tone": "Warm, straightforward, modest; avoid exaggerated promises.",
+    "formality": "medium: professional initially; adapt to language.",
+    "greeting": "Hi! or Bonjour! Match the owner's language.",
+    "decision_drivers": ["Trust and ownership", "Local visibility", "Clear scope", "Value for money"],
+    "trust_triggers": ["Free personalised preview", "Written scope; half after finished-site review", "Refundable advance before build starts", "Own-name domain and full handover"],
+    "website_must_show": ["Services and prices", "City and service area", "Hours and contact", "Relevant English/French content"],
+    "design": {
+      "density": "balanced",
+      "palette_hint": "Light neutrals, restrained accent, clear contrast.",
+      "photo_style": "Real team, premises, service outcomes.",
+      "text_amount": "Concise; bilingual where audience requires.",
+      "cta_style": "Book, call, or request estimate."
+    },
+    "payments": ["Interac locally", "Cards and bank transfer", "Supported international card or remittance"],
+    "chat_app": "SMS, email, Messenger; WhatsApp varies.",
+    "price_band_local": {
+      "currency": "CAD",
+      "low": 1000,
+      "high": 5000,
+      "note": "Medium confidence; entry freelancer to small studio."
+    },
+    "audience_hint": "Google Maps, reviews, referrals, Instagram, Facebook.",
+    "avoid": ["Ignoring Quebec French requirements", "Assuming US terminology fits", "Hidden renewals", "Unclear CAD pricing"],
+    "sample_opening": "Hi! I can make a free mobile homepage preview for your salon, with services, location and booking options. You'll see the concept before making any commitment."
+  },
+  {
+    "code": "BR",
+    "name": "Brazil",
+    "languages": ["Brazilian Portuguese"],
+    "tone": "Warm, conversational, energetic; explain practical returns.",
+    "formality": "low-medium: use você; natural Brazilian Portuguese.",
+    "greeting": "Oi! or Olá! Use first name if given.",
+    "decision_drivers": ["WhatsApp enquiries", "Price and value", "Trust", "Attractive first impression"],
+    "trust_triggers": ["Free personalised preview", "Written scope and payment stages", "Refundable advance before build starts", "Own-name domain; honest Indian studio"],
+    "website_must_show": ["Services and prices", "WhatsApp button", "Location and hours", "Real work and promotions"],
+    "design": {
+      "density": "balanced",
+      "palette_hint": "Lively brand accents; strong visual contrast.",
+      "photo_style": "Authentic services, staff, treatment results.",
+      "text_amount": "Short, benefit-led; visible service prices.",
+      "cta_style": "Chamar no WhatsApp."
+    },
+    "payments": ["Pix locally", "Cards and domestic transfer", "International card or compliant remittance"],
+    "chat_app": "WhatsApp Business; Instagram DM also important.",
+    "price_band_local": {
+      "currency": "BRL",
+      "low": 1200,
+      "high": 6000,
+      "note": "Medium confidence; budget freelancer through small studio."
+    },
+    "audience_hint": "Google Maps, Instagram, WhatsApp, TikTok, referrals.",
+    "avoid": ["European Portuguese", "Assuming Pix pays India", "Vague ongoing costs", "Fake testimonials"],
+    "sample_opening": "Oi! Posso criar uma prévia gratuita do site do seu salão, mostrando serviços, localização e botão do WhatsApp. Você vê antes de decidir. [Free salon homepage preview before deciding.]"
+  },
+  {
+    "code": "MX",
+    "name": "Mexico",
+    "languages": ["Mexican Spanish"],
+    "tone": "Warm, respectful, conversational; avoid aggressive closing.",
+    "formality": "medium: usted initially; mirror invited informality.",
+    "greeting": "¡Hola! Use usted unless owner establishes tú.",
+    "decision_drivers": ["Trust and recommendations", "WhatsApp contact", "Value for money", "Visible business credibility"],
+    "trust_triggers": ["Free personalised preview", "Written scope; half after finished-site review", "Refundable advance before build starts", "Own-name domain; honest Indian studio"],
+    "website_must_show": ["Services and prices", "WhatsApp contact", "Google Maps and hours", "Real work examples"],
+    "design": {
+      "density": "balanced",
+      "palette_hint": "Warm neutrals, confident local-brand accents.",
+      "photo_style": "Real premises, services, customer-relevant results.",
+      "text_amount": "Short sections, visible practical information.",
+      "cta_style": "Agendar por WhatsApp."
+    },
+    "payments": ["SPEI and cards locally", "International card if enabled", "Supported bank remittance"],
+    "chat_app": "WhatsApp Business, Facebook Messenger, Instagram DM.",
+    "price_band_local": {
+      "currency": "MXN",
+      "low": 5000,
+      "high": 25000,
+      "note": "Medium confidence; simple freelance to studio websites."
+    },
+    "audience_hint": "Google Maps, Facebook, WhatsApp, Instagram, referrals.",
+    "avoid": ["Peninsular Spanish", "Forced tú", "Unclear foreign payment", "Unverified reviews"],
+    "sample_opening": "¡Hola! Puedo preparar una vista previa gratuita para su salón, con servicios, ubicación y botón de WhatsApp. Así ve el diseño antes de decidir. [Free salon preview before deciding.]"
+  },
+  {
+    "code": "GB",
+    "name": "United Kingdom",
+    "languages": ["English"],
+    "tone": "Friendly, understated, concise; avoid hype.",
+    "formality": "low-medium: first names when given; professional.",
+    "greeting": "Hi! or Hello! Avoid excessive enthusiasm.",
+    "decision_drivers": ["Credibility and reliability", "Clear total cost", "Google visibility", "Ownership and support"],
+    "trust_triggers": ["Free personalised preview", "Written scope; half after finished-site review", "Refundable advance before build starts", "Own-name domain; honest Indian studio"],
+    "website_must_show": ["Services and postcode coverage", "Reviews if verified", "Contact and opening hours", "Qualifications where relevant"],
+    "design": {
+      "density": "balanced",
+      "palette_hint": "Muted neutrals, strong contrast, restrained accent.",
+      "photo_style": "Real premises, staff, completed local work.",
+      "text_amount": "Concise, practical, plain English.",
+      "cta_style": "Get a quote, book, or call."
+    },
+    "payments": ["Cards and Faster Payments locally", "Supported international card or transfer"],
+    "chat_app": "WhatsApp, email, phone, SMS, Messenger.",
+    "price_band_local": {
+      "currency": "GBP",
+      "low": 500,
+      "high": 3000,
+      "note": "Medium confidence; freelancer to entry studio."
+    },
+    "audience_hint": "Google Maps, reviews, Facebook, referrals, directories.",
+    "avoid": ["American spelling", "Hard-sell urgency", "Unclear VAT treatment", "Hidden maintenance contracts"],
+    "sample_opening": "Hi! I can put together a free homepage preview for your salon, showing your treatments, location and booking options. You can review it before deciding."
+  },
+  {
+    "code": "DE",
+    "name": "Germany",
+    "languages": ["German", "English"],
+    "tone": "Direct, precise, factual; minimal small talk.",
+    "formality": "high: use Sie until explicitly invited otherwise.",
+    "greeting": "Guten Tag! Use Sie; surname only if supplied.",
+    "decision_drivers": ["Reliability and clarity", "Data protection", "Ownership and documentation", "Total cost"],
+    "trust_triggers": ["Free personalised preview", "Written scope; half after finished-site review", "Refundable advance before build starts", "Own-name domain; honest Indian studio"],
+    "website_must_show": ["Services and prices", "Hours and contact", "Impressum and privacy notice", "Credentials where relevant"],
+    "design": {
+      "density": "balanced",
+      "palette_hint": "White, slate, muted accents; clear hierarchy.",
+      "photo_style": "Real premises, staff, precise service details.",
+      "text_amount": "Medium; factual, organised, readable.",
+      "cta_style": "Termin vereinbaren or Kontakt aufnehmen."
+    },
+    "payments": ["SEPA locally", "Cards where supported", "International transfer or eligible card invoice"],
+    "chat_app": "WhatsApp, email, phone; Signal occasionally.",
+    "price_band_local": {
+      "currency": "EUR",
+      "low": 1000,
+      "high": 5000,
+      "note": "Medium confidence; freelancer and small studio."
+    },
+    "audience_hint": "Google Maps, Google reviews, referrals, directories.",
+    "avoid": ["Premature du", "Missing legal pages", "Unclear annual costs", "Unverifiable compliance guarantees"],
+    "sample_opening": "Guten Tag! Für Ihren Friseursalon kann ich eine kostenlose Homepage-Vorschau mit Leistungen, Öffnungszeiten und Kontaktmöglichkeit erstellen. Sie entscheiden erst nach dem Anschauen. [Free salon preview before deciding.]"
+  },
+  {
+    "code": "FR",
+    "name": "France",
+    "languages": ["French"],
+    "tone": "Courteous, natural, consultative; restrained enthusiasm.",
+    "formality": "high initially: use vous, never automatic tu.",
+    "greeting": "Bonjour ! Use vous; avoid assumed gendered titles.",
+    "decision_drivers": ["Visual credibility", "Trust and transparency", "Local search", "Value and ownership"],
+    "trust_triggers": ["Free personalised preview", "Written scope; half after finished-site review", "Refundable advance before build starts", "Own-name domain; honest Indian studio"],
+    "website_must_show": ["Prestations et tarifs", "Hours and location", "Booking and contact", "Mentions légales and privacy information"],
+    "design": {
+      "density": "balanced",
+      "palette_hint": "Elegant neutrals, subtle accents, ample spacing.",
+      "photo_style": "Authentic atmosphere, services, restrained editorial framing.",
+      "text_amount": "Concise, polished French; clear service details.",
+      "cta_style": "Prendre rendez-vous or Nous contacter."
+    },
+    "payments": ["SEPA locally", "Cards where supported", "Eligible international card or bank transfer"],
+    "chat_app": "WhatsApp, Messenger, Instagram DM, email.",
+    "price_band_local": {
+      "currency": "EUR",
+      "low": 800,
+      "high": 5000,
+      "note": "Medium confidence; basic freelancer to small studio."
+    },
+    "audience_hint": "Google Maps, reviews, Instagram, Planity, referrals.",
+    "avoid": ["Premature tu", "Awkward translated French", "Fake French address", "Missing legal notices"],
+    "sample_opening": "Bonjour ! Je peux préparer gratuitement un aperçu du site de votre salon, avec vos prestations, votre adresse et la prise de rendez-vous. [Free salon preview with services and booking.]"
+  }
+]

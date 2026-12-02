@@ -1,0 +1,56 @@
+{
+  "code": "TN",
+  "name": "Tamil Nadu",
+  "languages": [
+    "Tamil Roman/Tanglish",
+    "Tamil script",
+    "English"
+  ],
+  "tone": "Practical; use natural Tamil-English.",
+  "formality": "medium: neenga; not nee.",
+  "greeting": "Vanakkam; neenga (not nee); anna / akka only after they use it.",
+  "decision_drivers": [
+    "Clear scope",
+    "Useful enquiries",
+    "Total cost"
+  ],
+  "trust_triggers": [
+    "Own free preview",
+    "Gujarat studio; written terms"
+  ],
+  "website_must_show": [
+    "Services",
+    "Prices",
+    "Landmark",
+    "Contact"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Brand-led; clear labels",
+    "photo_style": "Real services",
+    "text_amount": "Short Tamil; no tiny text",
+    "cta_style": "Call or WhatsApp"
+  },
+  "payments": [
+    "SiteBlitz's own UPI ID"
+  ],
+  "chat_app": "WhatsApp; stay on Telegram.",
+  "audience_hint": "Maps, referrals, Instagram; Tamil/English varies.",
+  "city_notes": {
+    "metro": "Chennai: neighbourhood; Coimbatore: retail/industrial buyer split.",
+    "tier2_3": "Madurai/Salem: landmark-led access; match owner's script."
+  },
+  "avoid": [
+    "Hindi by default",
+    "Forced kinship"
+  ],
+  "sample_opening": "Vanakkam! Unga salonukku free homepage preview seydhu kaattalaam. [Free salon homepage preview.]",
+  "seasons": "May matter (confirm): Pongal, Deepavali, Tamil New Year, wedding muhurtham months.",
+  "density_note": "Coimbatore industrial suppliers: dense specs; clinics and coaching: dense; others balanced.",
+  "price_band_local": {
+    "currency": "INR",
+    "low": 5000,
+    "high": 30000,
+    "note": "background only, never quote; low confidence; 1-5 pages"
+  }
+}

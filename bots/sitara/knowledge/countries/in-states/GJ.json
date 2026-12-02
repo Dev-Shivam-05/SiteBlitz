@@ -1,0 +1,57 @@
+{
+  "code": "GJ",
+  "name": "Gujarat",
+  "languages": [
+    "Gujarati Roman/Gujlish",
+    "Gujarati script",
+    "Hindi Roman/Hinglish",
+    "English"
+  ],
+  "tone": "Warm; explain enquiry value.",
+  "formality": "medium: tame, not tu.",
+  "greeting": "Namaste; tame (not tu); bhai / ben only after they use it.",
+  "decision_drivers": [
+    "Useful enquiries",
+    "Clear total",
+    "Ownership"
+  ],
+  "trust_triggers": [
+    "Own free preview",
+    "Gujarat studio; written terms"
+  ],
+  "website_must_show": [
+    "Services/products",
+    "Locality",
+    "Real work",
+    "Contact"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Neutral; brand accent",
+    "photo_style": "Actual work",
+    "text_amount": "Short hero; details below",
+    "cta_style": "WhatsApp enquiry"
+  },
+  "payments": [
+    "SiteBlitz's own UPI ID"
+  ],
+  "chat_app": "WhatsApp; stay on Telegram.",
+  "audience_hint": "Maps/referrals; trade buyers need specs.",
+  "city_notes": {
+    "metro": "Ahmedabad: trade/service split; Surat: retail versus wholesale.",
+    "tier2_3": "Rajkot/Jamnagar: product buyers may need technical specifications."
+  },
+  "avoid": [
+    "Forced bhai/ben",
+    "Trader stereotype"
+  ],
+  "sample_opening": "Namaste! Tamara salon mate free homepage preview banavi shaku chhu. Pehla joi lo, pachhi nakki karjo.",
+  "seasons": "May matter (confirm): Navratri and Diwali rush, wedding season, Uttarayan in January.",
+  "density_note": "Traders, wholesale, industrial suppliers (Rajkot, Surat, Ahmedabad): dense catalogue and specs; neighbourhood salons and shops: balanced.",
+  "price_band_local": {
+    "currency": "INR",
+    "low": 5000,
+    "high": 30000,
+    "note": "background only, never quote; low confidence; 1-5 pages"
+  }
+}

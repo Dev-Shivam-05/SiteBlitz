@@ -1,0 +1,57 @@
+{
+  "code": "DL",
+  "name": "Delhi NCR",
+  "languages": [
+    "Hindi Roman/Hinglish",
+    "English",
+    "Hindi Devanagari",
+    "Punjabi Roman/Gurmukhi"
+  ],
+  "tone": "Direct; answer price and inclusions.",
+  "formality": "medium: aap; optional ji.",
+  "greeting": "Namaste; aap, ji is fine; bhai / saab only after they use it.",
+  "decision_drivers": [
+    "Own preview",
+    "Clear total",
+    "Service fit"
+  ],
+  "trust_triggers": [
+    "Own free preview",
+    "Gujarat studio; written terms"
+  ],
+  "website_must_show": [
+    "Services",
+    "Sector/locality",
+    "Prices if confirmed",
+    "Access"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "No automatic gold",
+    "photo_style": "Real premises",
+    "text_amount": "Quick summary; detailed services",
+    "cta_style": "Book or WhatsApp"
+  },
+  "payments": [
+    "SiteBlitz's own UPI ID"
+  ],
+  "chat_app": "WhatsApp; stay on Telegram.",
+  "audience_hint": "Maps, Instagram, society referrals.",
+  "city_notes": {
+    "metro": "Delhi: locality; Gurugram: sector; Noida: sector/society.",
+    "tier2_3": "Outer NCR: confirm service radius; avoid metro-wide claims."
+  },
+  "avoid": [
+    "Fake Delhi office",
+    "All NCR customers affluent"
+  ],
+  "sample_opening": "Namaste! Aapke salon ka free homepage preview bana sakti hoon. [Free salon homepage preview.]",
+  "seasons": "May matter (confirm): Diwali, wedding season (Nov-Feb), Karva Chauth for beauty trades.",
+  "density_note": "Demonstrably upscale Gurugram / South Delhi salons and studios: premium; coaching: dense; others balanced.",
+  "price_band_local": {
+    "currency": "INR",
+    "low": 5000,
+    "high": 40000,
+    "note": "background only, never quote; low confidence; 1-5 pages"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "code": "KL",
+  "name": "Kerala",
+  "languages": [
+    "Malayalam Roman/Manglish",
+    "Malayalam script",
+    "English"
+  ],
+  "tone": "Measured; explain renewals.",
+  "formality": "medium: respectful; no kinship.",
+  "greeting": "Namaskaram; respectful neutral sentences; chechi / chetta only after they use it.",
+  "decision_drivers": [
+    "Clear terms",
+    "Credible details",
+    "Ownership"
+  ],
+  "trust_triggers": [
+    "Own free preview",
+    "Gujarat studio; written terms"
+  ],
+  "website_must_show": [
+    "Services",
+    "Credentials if verified",
+    "Hours",
+    "Access"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Brand-led; clear contrast",
+    "photo_style": "Real premises",
+    "text_amount": "Detailed services; readable Malayalam",
+    "cta_style": "Call or appointment enquiry"
+  },
+  "payments": [
+    "SiteBlitz's own UPI ID"
+  ],
+  "chat_app": "WhatsApp; stay on Telegram.",
+  "audience_hint": "Maps/referrals; local versus visitor audience.",
+  "city_notes": {
+    "metro": "Kochi: local/visitor split; Thiruvananthapuram: neighbourhood.",
+    "tier2_3": "Thrissur/Kannur: don't presume overseas customers."
+  },
+  "avoid": [
+    "Everyone is an NRI",
+    "Forced chechi/chetta"
+  ],
+  "sample_opening": "Namaskaram! Ningalude saloninu free homepage preview thayyarakkam. [Free salon homepage preview.]",
+  "seasons": "May matter (confirm): Onam, Vishu, Christmas, Eid; tourist season for homestays.",
+  "density_note": "Multi-doctor clinics: dense; homestays and boutique hospitality: premium if positioned so; others balanced.",
+  "price_band_local": {
+    "currency": "INR",
+    "low": 5000,
+    "high": 50000,
+    "note": "background only, never quote; low confidence; 1-5 pages"
+  }
+}

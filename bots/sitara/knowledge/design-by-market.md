@@ -49,8 +49,19 @@ The preview may show the button, but never as a live integration that has not be
 Map the card's `palette_hint` to the renderer's accents (rose, amber, emerald, sky, violet, lime, orange, teal):
 beauty -> rose or violet; food -> amber or orange; health -> sky or teal; education -> sky or violet; fitness -> lime
 or orange; retail -> amber or teal; services -> sky or emerald. Premium uses the muted end and a dark or warm-neutral
-base. Avoid in previews: black-and-white mourning palettes for celebrations in South and East Asia, and white-only
-schemes for weddings in India; in the Gulf, modest imagery and no alcohol or nightlife photos.
+base. There is no defensible country- or state-wide colour blacklist: keep the brand's colours unless the owner asks
+(no automatic gold for Punjab or Delhi, black-and-gold for the Gulf, palaces for Rajasthan, festival art for Bengal).
+Never add unasked religious images, deities as decoration, political or caste symbols, flags or disputed maps, or
+"regional costume" stock photos. People photos in Gulf previews only when the owner approves them.
+
+## India: density by the customer's decision, not by state
+Wholesale traders and industrial suppliers (Rajkot, Surat, Ludhiana, Coimbatore, Howrah): dense catalogue, grades,
+minimum order, dispatch, quote button. Coaching (Kota, Lucknow, Hyderabad): dense courses, batches, fees, faculty; never
+invented ranks. Multi-doctor clinics: dense; single-doctor clinics: balanced. Upscale salons and studios with real
+positioning (Bengaluru, Delhi NCR, Mumbai): premium, still showing location, services and booking. Neighbourhood salon,
+bakery, tutor, tradesperson: balanced. One narrow offer: minimal. Dense means more useful information, never smaller
+type. The chat language is not the page language: a Gujlish chat can lead to an English industrial catalogue, a
+Tanglish chat to a Tamil-script page for Tamil customers.
 
 ## Language and direction
 The page language follows the customers, not the owner: English by default for Indian city businesses, the local

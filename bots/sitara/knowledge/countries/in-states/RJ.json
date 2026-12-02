@@ -1,0 +1,57 @@
+{
+  "code": "RJ",
+  "name": "Rajasthan",
+  "languages": [
+    "Hindi Roman/Hinglish",
+    "Hindi Devanagari",
+    "English",
+    "Rajasthani: Roman/Devanagari"
+  ],
+  "tone": "Respectful; explain value.",
+  "formality": "medium: aap; optional ji.",
+  "greeting": "Namaste / Khamma ghani if they use it; aap; saab only after they use it.",
+  "decision_drivers": [
+    "Useful enquiries",
+    "Clear scope",
+    "Total cost"
+  ],
+  "trust_triggers": [
+    "Own free preview",
+    "Gujarat studio; written terms"
+  ],
+  "website_must_show": [
+    "Services",
+    "Catalogue/course details",
+    "Location",
+    "Contact"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Brand-led; no palace default",
+    "photo_style": "Actual products/work",
+    "text_amount": "Short hero; detailed comparisons",
+    "cta_style": "WhatsApp or enquiry"
+  },
+  "payments": [
+    "SiteBlitz's own UPI ID"
+  ],
+  "chat_app": "WhatsApp; stay on Telegram.",
+  "audience_hint": "Maps/referrals; buyer type varies.",
+  "city_notes": {
+    "metro": "Jaipur: trade/service split; tourism may need languages.",
+    "tier2_3": "Kota: course details; Udaipur: local/visitor split."
+  },
+  "avoid": [
+    "Forced Marwari",
+    "Royal imagery everywhere"
+  ],
+  "sample_opening": "Namaste! Aapke salon ka free homepage preview bana sakti hoon. [Free salon homepage preview.]",
+  "seasons": "May matter (confirm): wedding season, tourist season (Oct-Mar), Diwali; Kota admission season.",
+  "density_note": "Kota coaching: dense; Jaipur / Udaipur hospitality and crafts: premium if positioned so; traders: dense; others balanced.",
+  "price_band_local": {
+    "currency": "INR",
+    "low": 3000,
+    "high": 30000,
+    "note": "background only, never quote; low confidence; 1-5 pages"
+  }
+}

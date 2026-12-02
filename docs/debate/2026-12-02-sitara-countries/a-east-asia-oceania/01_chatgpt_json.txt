@@ -1,0 +1,303 @@
+
+[
+  {
+    "code": "JP",
+    "name": "Japan",
+    "languages": ["Japanese", "English"],
+    "tone": "Calm, considerate, precise; little humour or unsolicited small talk.",
+    "formality": "high: polite desu/masu; avoid premature familiarity.",
+    "greeting": "Use business name + 様 or surname + 様 if known; never invent a surname.",
+    "decision_drivers": ["Trust and continuity", "Accurate execution", "Clear scope and maintenance", "Price"],
+    "trust_triggers": ["Natural Japanese writing", "Japanese-language portfolio", "Named human contact", "Written estimate and revisions", "Clear domain ownership and support"],
+    "website_must_show": ["Services and prices", "Address and access map", "Hours and holidays", "Staff or qualifications", "Booking method", "Policies"],
+    "design": {
+      "density": "dense",
+      "palette_hint": "White, navy, soft neutrals; orderly hierarchy.",
+      "photo_style": "Authentic premises, staff and service details.",
+      "text_amount": "Medium-high; organised labels, FAQs and factual details.",
+      "cta_style": "LINE reservation, phone or established booking platform."
+    },
+    "payments": ["Domestic bank transfer", "Cards where supported", "Foreign studio: documented international bank transfer or eligible card invoice; verify provider availability"],
+    "chat_app": "LINE; phone and email remain relevant.",
+    "price_band_local": {
+      "currency": "JPY",
+      "low": 100000,
+      "high": 800000,
+      "note": "Medium confidence; freelancer to small-studio 1-5 page range."
+    },
+    "audience_hint": "Google Maps, local search, reviews, LINE, and category-specific reservation platforms.",
+    "avoid": ["Overfamiliar tone", "Aggressive urgency", "Machine-like Japanese", "Unexplained maintenance charges"],
+    "sample_opening": "美容室を経営されているのですね。お店の雰囲気やメニューが伝わるホームページのイメージを無料でご用意できます。[You run a salon. I can prepare a free homepage concept showing its atmosphere and services.]",
+    "myth_check": "Japanese websites are not universally dense; boutique and premium salons often favour spacious layouts."
+  },
+  {
+    "code": "KR",
+    "name": "South Korea",
+    "languages": ["Korean", "English"],
+    "tone": "Professional, efficient, visually aware; concise and responsive.",
+    "formality": "high: polite Korean endings; avoid banmal.",
+    "greeting": "안녕하세요, 원장님 for a salon director if appropriate; otherwise use a neutral polite greeting.",
+    "decision_drivers": ["Visual polish and credibility", "Naver visibility", "Speed", "Reviews and proof", "Price"],
+    "trust_triggers": ["Polished Korean copy", "Real mobile examples", "Naver-related setup explained", "Named support contact", "Written scope"],
+    "website_must_show": ["Services and prices", "Naver Map access", "Reviews", "Before-and-after work where suitable", "Booking", "Business information"],
+    "design": {
+      "density": "balanced",
+      "palette_hint": "Clean white or light neutrals, confident typography, restrained accent colour.",
+      "photo_style": "Editorial-quality salon interiors and service results.",
+      "text_amount": "Short, scannable sections; detailed booking information.",
+      "cta_style": "Naver Booking or KakaoTalk Channel, if actually configured."
+    },
+    "payments": ["Domestic bank transfer and cards", "Foreign studio: eligible card invoice or international bank transfer"],
+    "chat_app": "KakaoTalk, KakaoTalk Channel; Naver services for discovery and bookings.",
+    "price_band_local": {
+      "currency": "KRW",
+      "low": 300000,
+      "high": 1500000,
+      "note": "Medium confidence; wide variation among marketplace freelancers."
+    },
+    "audience_hint": "Naver Search, Naver Map, Naver Place, Instagram, reviews and local booking platforms.",
+    "avoid": ["Informal Korean", "Google-only SEO promises", "Outdated visual design", "Unverifiable customer reviews"],
+    "sample_opening": "안녕하세요! 미용실을 운영하고 계시는군요. 매장 분위기와 주요 시술이 잘 보이는 모바일 홈페이지 시안을 무료로 보여드릴 수 있습니다.[Hello! You run a salon. I can show a free mobile homepage concept highlighting your space and services.]",
+    "myth_check": "Google is not the only search priority; Naver remains important for many local businesses."
+  },
+  {
+    "code": "TW",
+    "name": "Taiwan",
+    "languages": ["Traditional Chinese (Taiwan)", "Taiwanese Hokkien when appropriate", "English"],
+    "tone": "Friendly, practical, consultative; modest warmth and direct answers.",
+    "formality": "medium: use 您 initially; relax if the owner does.",
+    "greeting": "您好，老闆/老闆娘 can be natural in retail contexts; avoid guessing gender.",
+    "decision_drivers": ["Trust and service", "Value for money", "Convenient LINE contact", "Appearance", "Maintenance"],
+    "trust_triggers": ["Natural Traditional Chinese", "Real examples", "Clear annual charges", "Working LINE integration", "Written service terms"],
+    "website_must_show": ["Service menu and prices", "Google Maps", "Hours", "LINE contact", "Reviews", "Booking information"],
+    "design": {
+      "density": "balanced",
+      "palette_hint": "Warm neutrals or clean white with business-specific colour.",
+      "photo_style": "Real shop interiors, treatments and customer-relevant results.",
+      "text_amount": "Medium; practical details above decorative copy.",
+      "cta_style": "Add LINE friend or book; map as secondary action."
+    },
+    "payments": ["Domestic bank transfer, cards and local mobile payment where supported", "Foreign studio: eligible card invoice or international wire"],
+    "chat_app": "LINE and LINE Official Account.",
+    "price_band_local": {
+      "currency": "TWD",
+      "low": 15000,
+      "high": 60000,
+      "note": "Medium confidence; basic template to small-business image site."
+    },
+    "audience_hint": "Google Maps, LINE, Instagram, Facebook, recommendations and local review platforms.",
+    "avoid": ["Simplified Chinese by default", "Mainland-China wording", "Unclear renewals", "Fake LINE integration"],
+    "sample_opening": "您好！原來您經營的是美髮店。我可以先免費做一份手機版首頁預覽，讓您看看怎麼呈現店內風格、服務項目和 LINE 預約。[Hello! You run a salon. I can make a free mobile preview showing your style, services and LINE booking.]",
+    "myth_check": "Traditional Chinese localisation is not interchangeable with Simplified Chinese translation."
+  },
+  {
+    "code": "TH",
+    "name": "Thailand",
+    "languages": ["Thai", "English"],
+    "tone": "Warm, gentle, visually expressive; avoid confrontational sales pressure.",
+    "formality": "medium: use polite particles naturally and avoid forced intimacy.",
+    "greeting": "สวัสดีค่ะ/ครับ; use คุณ + name if known, with consistent speaker-appropriate particles.",
+    "decision_drivers": ["Visual appeal", "Trust and recommendations", "Convenience", "Price", "Fast response"],
+    "trust_triggers": ["Natural Thai", "Local-looking examples", "LINE contact", "Clear deliverables", "Portfolio and revision terms"],
+    "website_must_show": ["Services and promotions", "Prices", "Location and parking", "Hours", "Real treatment photos", "LINE booking"],
+    "design": {
+      "density": "balanced",
+      "palette_hint": "Warm, polished and inviting; adapt colour intensity to brand.",
+      "photo_style": "Bright interiors, staff, service results and attractive lifestyle imagery.",
+      "text_amount": "Short Thai sections, prices and visible practical details.",
+      "cta_style": "Add LINE, call or open map."
+    },
+    "payments": ["PromptPay QR and domestic bank transfer locally", "Foreign studio: international card invoice or bank remittance; PromptPay alone is insufficient"],
+    "chat_app": "LINE and LINE Official Account; Facebook Messenger is also relevant.",
+    "price_band_local": {
+      "currency": "THB",
+      "low": 8000,
+      "high": 30000,
+      "note": "Medium-low confidence; simple freelancer to small-studio range."
+    },
+    "audience_hint": "Facebook, TikTok, Google Maps, Instagram, LINE and recommendations.",
+    "avoid": ["Pushy closing", "Poor Thai fonts", "Western-looking generic stock salons", "Assuming LINE payments cross borders"],
+    "sample_opening": "สวัสดีค่ะ เห็นว่าคุณทำร้านเสริมสวยนะคะ เราช่วยทำตัวอย่างหน้าเว็บสำหรับมือถือให้ดูฟรีก่อนได้ค่ะ เน้นผลงาน ราคา และช่องทางจองผ่าน LINE [Hello! I can prepare a free mobile salon homepage preview showing services, prices and LINE booking.]",
+    "myth_check": "Thai small-business design does not have to be loud or colourful; premium salons often prefer restraint."
+  },
+  {
+    "code": "VN",
+    "name": "Vietnam",
+    "languages": ["Vietnamese", "English"],
+    "tone": "Warm, practical, responsive; connect features to inquiries and sales.",
+    "formality": "medium: respectful, relational; avoid guessing age-based pronouns.",
+    "greeting": "Start with Xin chào anh/chị rather than assuming age or gender.",
+    "decision_drivers": ["Price and measurable value", "Trust", "Zalo convenience", "Fast delivery", "Ongoing support"],
+    "trust_triggers": ["Fluent Vietnamese", "Working mobile demo", "Clear total and yearly costs", "Local-style contact flow", "Milestone agreement"],
+    "website_must_show": ["Service prices", "Promotions", "Portfolio or results", "Address", "Hotline", "Zalo", "Social proof"],
+    "design": {
+      "density": "balanced",
+      "palette_hint": "Confident accent colours, high contrast and clear hierarchy.",
+      "photo_style": "Actual salon results, premises and service examples.",
+      "text_amount": "Medium; visible service lists, promotions and contact information.",
+      "cta_style": "Call hotline or open Zalo."
+    },
+    "payments": ["Domestic bank transfer and VietQR locally", "Foreign studio: permitted international remittance or supported card payment; verify outbound rules"],
+    "chat_app": "Zalo; Facebook Messenger also widely relevant.",
+    "price_band_local": {
+      "currency": "VND",
+      "low": 3000000,
+      "high": 15000000,
+      "note": "Medium confidence; simple site versus better-finished 5-page site."
+    },
+    "audience_hint": "Google Maps, Facebook, TikTok, Zalo, recommendations and local service listings.",
+    "avoid": ["English-only sales", "Vague recurring costs", "Fake testimonials", "Assuming VietQR can pay India"],
+    "sample_opening": "Chào anh/chị! Với salon của mình, em có thể làm thử miễn phí một mẫu trang chủ trên điện thoại, có dịch vụ, bảng giá và nút liên hệ Zalo.[Hello! I can make a free mobile homepage sample for your salon with services, prices and a Zalo contact button.]",
+    "myth_check": "A Facebook page alone is not always sufficient, especially when search visibility and credibility matter."
+  },
+  {
+    "code": "ID",
+    "name": "Indonesia",
+    "languages": ["Indonesian", "English"],
+    "tone": "Friendly, conversational and practical; explain value without corporate jargon.",
+    "formality": "medium: respectful address; follow the owner's lead.",
+    "greeting": "Halo, Bapak/Ibu for formal contact or Kak in informal SME chats; do not infer gender.",
+    "decision_drivers": ["Affordable total cost", "Trust and referrals", "WhatsApp leads", "Visual appeal", "Ease of updates"],
+    "trust_triggers": ["Natural Bahasa Indonesia", "WhatsApp-first preview", "Clear rupiah-cost explanation if quoted", "Real examples", "No hidden annual charges"],
+    "website_must_show": ["Products or services", "Prices or inquiry route", "WhatsApp", "Location", "Hours", "Testimonials", "Promotions"],
+    "design": {
+      "density": "balanced",
+      "palette_hint": "Bright, welcoming accents; clean cards and mobile hierarchy.",
+      "photo_style": "Real products, service outcomes and local storefront.",
+      "text_amount": "Short sections with useful price and contact details.",
+      "cta_style": "Chat via WhatsApp."
+    },
+    "payments": ["QRIS, bank transfer and local e-wallets domestically", "Foreign studio: eligible international card invoice or bank transfer, subject to availability"],
+    "chat_app": "WhatsApp Business; Instagram and marketplace chat also matter.",
+    "price_band_local": {
+      "currency": "IDR",
+      "low": 800000,
+      "high": 6000000,
+      "note": "Medium confidence; templated UMKM to small-studio brochure site."
+    },
+    "audience_hint": "Google Maps, Instagram, TikTok, WhatsApp, Facebook and marketplace discovery.",
+    "avoid": ["English-first pitch", "Complex onboarding", "Missing WhatsApp CTA", "Assuming QRIS accepts foreign payments"],
+    "sample_opening": "Halo, Kak! Untuk salon Kakak, saya bisa buatkan contoh homepage gratis dulu, lengkap dengan layanan, foto hasil perawatan, dan tombol WhatsApp.[Hi! I can make a free homepage sample for your salon with services, treatment results and a WhatsApp button.]",
+    "myth_check": "Indonesian customers do not universally prefer dense, colourful designs; premium urban brands often prefer minimalism."
+  },
+  {
+    "code": "MY",
+    "name": "Malaysia",
+    "languages": ["Malay", "English", "Mandarin Chinese", "Tamil"],
+    "tone": "Approachable, clear and value-oriented; adapt closely to language and sector.",
+    "formality": "medium: neutral respectful address before switching register.",
+    "greeting": "Hai, terima kasih mesej kami; use Encik/Puan only when appropriate.",
+    "decision_drivers": ["Value and trust", "WhatsApp convenience", "Professional appearance", "Support", "Price"],
+    "trust_triggers": ["Language that matches the owner's customers", "Clear renewal costs", "Working WhatsApp flow", "Portfolio", "Written payment milestones"],
+    "website_must_show": ["Services and prices", "WhatsApp", "Google Maps", "Opening hours", "Reviews", "Language options when relevant"],
+    "design": {
+      "density": "balanced",
+      "palette_hint": "Clean neutral base with tasteful brand accents.",
+      "photo_style": "Authentic salon environment and relevant service results.",
+      "text_amount": "Moderate; bilingual headings only if they serve actual customers.",
+      "cta_style": "WhatsApp appointment inquiry."
+    },
+    "payments": ["DuitNow, FPX and domestic bank transfer locally", "Foreign studio: supported card invoice or international bank transfer"],
+    "chat_app": "WhatsApp Business; WeChat or other channels for particular audiences.",
+    "price_band_local": {
+      "currency": "MYR",
+      "low": 1000,
+      "high": 6000,
+      "note": "High-medium confidence for advertised basic SME packages."
+    },
+    "audience_hint": "Google Maps, Instagram, Facebook, TikTok, WhatsApp and recommendations.",
+    "avoid": ["Assuming Malay is every owner's preferred language", "Unclear SST or renewal charges", "Religious or ethnic visual assumptions"],
+    "sample_opening": "Hai! Untuk salon anda, saya boleh sediakan contoh laman utama percuma yang tunjuk servis, suasana salon dan butang tempahan WhatsApp.[Hi! I can prepare a free homepage sample showing your salon services, atmosphere and WhatsApp booking.]",
+    "myth_check": "Malaysia is not a single-language sales market; customer language may differ from the owner's."
+  },
+  {
+    "code": "PH",
+    "name": "Philippines",
+    "languages": ["English", "Filipino/Tagalog", "Cebuano where relevant"],
+    "tone": "Warm, conversational and encouraging; conversational Taglish can fit.",
+    "formality": "low-medium: friendly initially, with po/opo in Filipino when appropriate.",
+    "greeting": "Hi! or Kumusta po!; use Ma'am/Sir only if the owner uses or prefers it.",
+    "decision_drivers": ["Trust and affordability", "Facebook inquiries", "Attractive results", "Fast turnaround", "Support"],
+    "trust_triggers": ["Real sample for their salon", "Clear all-in price", "Messenger contact path", "Named human support", "Transparent revisions"],
+    "website_must_show": ["Services and starting prices", "Before-and-after examples", "Facebook reviews", "Messenger", "Location", "Hours", "Promos"],
+    "design": {
+      "density": "balanced",
+      "palette_hint": "Fresh, inviting colours, clear service cards and prominent promotions.",
+      "photo_style": "Real local treatments, interiors and customer-approved results.",
+      "text_amount": "Short benefit-led English or Taglish copy.",
+      "cta_style": "Message on Messenger or call; booking if available."
+    },
+    "payments": ["GCash, Maya and domestic bank transfer locally", "Foreign studio: eligible card invoice, PayPal or international remittance"],
+    "chat_app": "Facebook Messenger; Viber and WhatsApp vary by audience.",
+    "price_band_local": {
+      "currency": "PHP",
+      "low": 10000,
+      "high": 50000,
+      "note": "Medium confidence; freelancer to small-studio basic website."
+    },
+    "audience_hint": "Facebook pages and groups, Messenger, TikTok, Instagram, Google Maps and referrals.",
+    "avoid": ["Assuming Messenger is unnecessary", "Vague fees", "Overly formal corporate English", "Invented testimonials"],
+    "sample_opening": "Hi po! Since you run a salon, I can make a free mobile homepage preview showing your services, sample price list, and a Messenger booking button. No commitment needed.",
+    "myth_check": "English proficiency does not mean every owner wants formal English-only sales copy."
+  },
+  {
+    "code": "SG",
+    "name": "Singapore",
+    "languages": ["English", "Mandarin Chinese", "Malay", "Tamil"],
+    "tone": "Efficient, direct, professional; limited small talk and no exaggerated claims.",
+    "formality": "medium: use name if supplied, otherwise neutral professional English.",
+    "greeting": "Hi, thanks for reaching out; get straight to salon type, customers and outcome.",
+    "decision_drivers": ["Reliability and accountability", "Business value", "Speed", "Price transparency", "Design quality"],
+    "trust_triggers": ["Professional portfolio", "Written scope and invoice", "Clear data-handling process", "Responsive human contact", "Domain ownership"],
+    "website_must_show": ["Services and prices", "Booking", "Opening hours", "Location and MRT access", "Reviews", "Staff credentials where relevant"],
+    "design": {
+      "density": "balanced",
+      "palette_hint": "Modern, spacious, restrained and high-contrast.",
+      "photo_style": "Clean interiors, credible staff portraits and high-quality service outcomes.",
+      "text_amount": "Concise but complete; transparent pricing and booking conditions.",
+      "cta_style": "Book appointment or WhatsApp."
+    },
+    "payments": ["PayNow and local bank transfer domestically", "Foreign studio: card invoice or international transfer with clear fees"],
+    "chat_app": "WhatsApp Business, supplemented by email.",
+    "price_band_local": {
+      "currency": "SGD",
+      "low": 700,
+      "high": 4000,
+      "note": "Medium confidence; basic package to small-studio site."
+    },
+    "audience_hint": "Google Maps and reviews, Instagram, TikTok, booking platforms and recommendations.",
+    "avoid": ["Fake local presence", "Unsubstantiated grant claims", "Unclear GST", "Overpromised SEO", "Unclear data ownership"],
+    "sample_opening": "Hi! For your salon, I can prepare a free mobile homepage preview showing your services, location and appointment flow. You can review the layout before deciding anything.",
+    "myth_check": "High purchasing power does not imply willingness to buy an expensive website without measurable value."
+  },
+  {
+    "code": "AU",
+    "name": "Australia",
+    "languages": ["English"],
+    "tone": "Friendly, straightforward, mildly informal; practical rather than salesy.",
+    "formality": "low: first names when given; avoid artificial familiarity.",
+    "greeting": "Hi, thanks for reaching out; use first name if available.",
+    "decision_drivers": ["Trust and reliability", "Value for money", "Local-search leads", "Ownership and support", "Speed"],
+    "trust_triggers": ["Relevant portfolio", "Clear AUD-denominated written quote", "Transparent hosting and revisions", "Real business identity", "Straight answers on overseas support"],
+    "website_must_show": ["Services and indicative prices", "Suburb and service area", "Google reviews", "Booking or phone", "Hours", "Business credentials where applicable"],
+    "design": {
+      "density": "balanced",
+      "palette_hint": "Clean whitespace, natural neutrals and confident accent colours.",
+      "photo_style": "Real team, salon work and recognisably local environment.",
+      "text_amount": "Concise, benefit-led and easy to scan.",
+      "cta_style": "Book online or call; maps for location."
+    },
+    "payments": ["Bank transfer and cards locally", "Foreign studio: international card payment, PayPal or bank transfer when suitable"],
+    "chat_app": "Phone, SMS and email are routine; Messenger, Instagram DM and WhatsApp vary.",
+    "price_band_local": {
+      "currency": "AUD",
+      "low": 1000,
+      "high": 4000,
+      "note": "High-medium confidence; published Australian 5-page package sample."
+    },
+    "audience_hint": "Google Search and Maps, reviews, Instagram, Facebook, referrals and booking directories.",
+    "avoid": ["Fake Australian identity", "Unclear AUD/GST treatment", "Spammy guarantees", "Hidden monthly contracts", "US spelling in Australian copy"],
+    "sample_opening": "Hi! I can put together a free mobile homepage preview for your salon, showing your services, suburb and booking options. You can see how it might work before making a decision.",
+    "myth_check": "Australian small businesses do not all expect premium custom websites; fixed-price and DIY options compete strongly."
+  }
+]

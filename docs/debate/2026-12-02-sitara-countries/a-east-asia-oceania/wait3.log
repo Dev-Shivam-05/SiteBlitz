@@ -1,0 +1,4 @@
+[wait] 5s, generating=True, turns=2
+[shot] E:\Temp\SiteBlitz\docs\debate\2026-12-02-sitara-countries\a-east-asia-oceania\shots\cg_after_reply.png
+[reply] 20987 chars -> 03_chatgpt.md
+exit 0

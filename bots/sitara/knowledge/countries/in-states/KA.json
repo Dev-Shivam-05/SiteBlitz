@@ -1,0 +1,56 @@
+{
+  "code": "KA",
+  "name": "Karnataka",
+  "languages": [
+    "Kannada Roman/Kannada script",
+    "English",
+    "Hindi Roman/Hinglish"
+  ],
+  "tone": "Clear; explain booking and ownership.",
+  "formality": "medium: neevu; no assumed sir.",
+  "greeting": "Namaskara; neevu forms; anna / akka only after they use it.",
+  "decision_drivers": [
+    "Useful booking flow",
+    "Ownership",
+    "Clear scope"
+  ],
+  "trust_triggers": [
+    "Own free preview",
+    "Gujarat studio; written terms"
+  ],
+  "website_must_show": [
+    "Services",
+    "Neighbourhood",
+    "Hours",
+    "Contact"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Brand-led; readable",
+    "photo_style": "Actual work",
+    "text_amount": "Brief hero; useful details",
+    "cta_style": "Book or WhatsApp"
+  },
+  "payments": [
+    "SiteBlitz's own UPI ID"
+  ],
+  "chat_app": "WhatsApp; stay on Telegram.",
+  "audience_hint": "Maps, Instagram, referrals; language varies.",
+  "city_notes": {
+    "metro": "Bengaluru: customer language and neighbourhood first.",
+    "tier2_3": "Mysuru/Mangaluru: distinguish residents from visitors."
+  },
+  "avoid": [
+    "Bengaluru equals English",
+    "Forced anna/akka"
+  ],
+  "sample_opening": "Namaskara! Nimma salon-ge free homepage preview maadi torisabahudu. [Free salon homepage preview.]",
+  "seasons": "May matter (confirm): Dasara, Ugadi, Deepavali.",
+  "density_note": "Bengaluru premium salons and studios with real positioning: premium; clinics and coaching: dense; others balanced.",
+  "price_band_local": {
+    "currency": "INR",
+    "low": 7000,
+    "high": 40000,
+    "note": "background only, never quote; low confidence; 1-5 pages"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "code": "PB",
+  "name": "Punjab",
+  "languages": [
+    "Punjabi Roman/Gurmukhi",
+    "Hindi Roman/Hinglish",
+    "English"
+  ],
+  "tone": "Warm; clear offers, no caricature.",
+  "formality": "medium: tusi; optional ji.",
+  "greeting": "Hello ji / Sat Sri Akal if they use it; tusi; paaji only after they use it.",
+  "decision_drivers": [
+    "Own preview",
+    "Useful enquiries",
+    "Total cost"
+  ],
+  "trust_triggers": [
+    "Own free preview",
+    "Gujarat studio; written terms"
+  ],
+  "website_must_show": [
+    "Services",
+    "Actual work",
+    "Locality",
+    "Contact"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Brand-led; no automatic gold",
+    "photo_style": "Work, not stock glamour",
+    "text_amount": "Short sections; package detail",
+    "cta_style": "WhatsApp enquiry"
+  },
+  "payments": [
+    "SiteBlitz's own UPI ID"
+  ],
+  "chat_app": "WhatsApp; stay on Telegram.",
+  "audience_hint": "Referrals, Instagram, Maps; buyer type matters.",
+  "city_notes": {
+    "metro": "Ludhiana: retail/industrial split; Mohali: neighbourhood.",
+    "tier2_3": "Amritsar: local/visitor split; smaller towns: confirm reach."
+  },
+  "avoid": [
+    "Forced paaji",
+    "All buyers are NRIs"
+  ],
+  "sample_opening": "Hello ji! Tuhade salon layi free homepage preview bana sakdi haan. [Free salon homepage preview.]",
+  "seasons": "May matter (confirm): Lohri, Baisakhi, wedding season; NRI visits in winter.",
+  "density_note": "Ludhiana industrial suppliers: dense specs; bridal and boutique with real positioning: premium; others balanced.",
+  "price_band_local": {
+    "currency": "INR",
+    "low": 5000,
+    "high": 30000,
+    "note": "background only, never quote; low confidence; 1-5 pages"
+  }
+}

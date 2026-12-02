@@ -1,0 +1,12 @@
+ROUND 3: INDIA (NATIONAL), SOUTH ASIA, GULF AND AFRICA (same JSON format and the same corrections (a) to (c) as round 2)
+
+Context for India: SiteBlitz's published prices are Launch (1 page) Rs 7,999 and Business (3 pages) Rs 17,999, one time, no monthly fee for the website itself (domain and hosting renewals are separate and written down). Half before the build (Rs 4,000 for Launch), half after the customer sees the finished site; the advance is refundable before the build starts. UPI to SiteBlitz's own UPI ID. For India, price_band_local should describe the local market (freelancer and small-studio prices for a 1 to 5 page site), as background only.
+
+Point 1: JSON profiles (one fenced json array) for IN India (national default; states come next round), NP Nepal, BD Bangladesh, LK Sri Lanka, AE United Arab Emirates, SA Saudi Arabia, NG Nigeria, KE Kenya.
+Point 2: The owner's example "India = price-sensitive, wants it to look good at first glance, minimal; Japan = pays more but wants information-dense pages": true, half-true or wrong? Give the evidence, and the better rule for India.
+Point 3: Arabic right-to-left previews, Ramadan and prayer times, Friday weekends in the Gulf, and India-Pakistan or India-Bangladesh political sensitivity: what Sitara must never say, and how an Indian studio should present itself in AE, SA, BD, NP, LK.
+Point 4: Audience inference: give 15 worked examples, mixed across India and abroad (for example a bridal salon in Vadodara, a coaching class in Kota, a cloud kitchen in Bengaluru, a dentist in Dubai, a tailor in Nairobi, a bakery in Lagos, a homestay in Kerala, a freelancer graphic designer, a CA firm in Ahmedabad, a pet groomer in Toronto, a spice exporter in Kochi, a gym in Riyadh, a tuition teacher in Dhaka, a phone repair shop in Kathmandu, a yoga studio in London). For each: business + place -> who the customers most likely are (one line), how they find such a business, what the website must show them, and whether Sitara can infer it or must ask (and if she asks, the ONE question, warm and short, in the language she would use).
+Point 5: The rule for the one-time audience question: when it is worth asking, how to phrase it so it feels like help and not a form, and what to do if they do not answer.
+Point 6: Paying an Indian studio from NP, BD, LK, AE, SA, NG, KE: what works and what stops the sale (no fees, no invented rules).
+
+End with the list of points still open.

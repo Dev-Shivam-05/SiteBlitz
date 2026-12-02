@@ -1,0 +1,57 @@
+{
+  "code": "WB",
+  "name": "West Bengal",
+  "languages": [
+    "Bengali Roman/Benglish",
+    "Bengali script",
+    "English",
+    "Hindi Roman/Hinglish"
+  ],
+  "tone": "Warm; explain without sales pressure.",
+  "formality": "medium: apni; not tumi.",
+  "greeting": "Nomoshkar; apni (not tumi); dada / didi only after they use it.",
+  "decision_drivers": [
+    "Trust",
+    "Useful enquiries",
+    "Clear total"
+  ],
+  "trust_triggers": [
+    "Own free preview",
+    "Gujarat studio; written terms"
+  ],
+  "website_must_show": [
+    "Services",
+    "Prices",
+    "Landmark",
+    "Hours"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Brand-led; no festival default",
+    "photo_style": "Actual work",
+    "text_amount": "Short Bengali; service detail",
+    "cta_style": "Call or WhatsApp"
+  },
+  "payments": [
+    "SiteBlitz's own UPI ID"
+  ],
+  "chat_app": "WhatsApp; stay on Telegram.",
+  "audience_hint": "Maps, Facebook, referrals; language varies.",
+  "city_notes": {
+    "metro": "Kolkata: neighbourhood; Howrah: retail/industrial split.",
+    "tier2_3": "Siliguri: local/transit audiences; Darjeeling: language override."
+  },
+  "avoid": [
+    "Forced dada/didi",
+    "Durga imagery by default"
+  ],
+  "sample_opening": "Nomoshkar! Apnar salon-er free homepage preview baniye dite pari. [Free salon homepage preview.]",
+  "seasons": "May matter (confirm): Durga Puja (finish approvals before it), Poila Baishakh, wedding season.",
+  "density_note": "Howrah / Kolkata industrial and wholesale: dense; others balanced.",
+  "price_band_local": {
+    "currency": "INR",
+    "low": 5000,
+    "high": 30000,
+    "note": "background only, never quote; low confidence; 1-5 pages"
+  }
+}

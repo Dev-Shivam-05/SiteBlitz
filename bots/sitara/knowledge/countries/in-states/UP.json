@@ -1,0 +1,57 @@
+{
+  "code": "UP",
+  "name": "Uttar Pradesh",
+  "languages": [
+    "Hindi Roman/Hinglish",
+    "Hindi Devanagari",
+    "Urdu Roman/Urdu script",
+    "English"
+  ],
+  "tone": "Respectful; explain scope.",
+  "formality": "medium: aap; optional ji.",
+  "greeting": "Namaste / Adaab as they greet; aap, ji is fine; no invented titles.",
+  "decision_drivers": [
+    "Trust",
+    "Clear total",
+    "Useful enquiries"
+  ],
+  "trust_triggers": [
+    "Own free preview",
+    "Gujarat studio; written terms"
+  ],
+  "website_must_show": [
+    "Services",
+    "Fees if relevant",
+    "Landmark",
+    "Contact"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Brand-led; no political colours",
+    "photo_style": "Real premises",
+    "text_amount": "Short Hindi; detail when needed",
+    "cta_style": "Call or WhatsApp"
+  },
+  "payments": [
+    "SiteBlitz's own UPI ID"
+  ],
+  "chat_app": "WhatsApp; stay on Telegram.",
+  "audience_hint": "Referrals, Maps, Facebook; catchment matters.",
+  "city_notes": {
+    "metro": "Noida uses DL; Lucknow/Kanpur need locality targeting.",
+    "tier2_3": "Varanasi: local/visitor split; towns: landmarks"
+  },
+  "avoid": [
+    "Forced regional dialect",
+    "Guaranteed coaching results"
+  ],
+  "sample_opening": "Namaste! Aapke salon ka free homepage preview bana sakti hoon. [Free salon homepage preview.]",
+  "seasons": "May matter (confirm): Diwali, Holi, Eid, wedding season, exam and admission season.",
+  "density_note": "Coaching (Lucknow, Kanpur, Prayagraj): dense course and batch details; Noida follows Delhi NCR; others balanced.",
+  "price_band_local": {
+    "currency": "INR",
+    "low": 3000,
+    "high": 30000,
+    "note": "background only, never quote; low confidence; 1-5 pages"
+  }
+}

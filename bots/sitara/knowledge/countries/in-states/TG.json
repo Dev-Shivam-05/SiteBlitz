@@ -1,0 +1,57 @@
+{
+  "code": "TG",
+  "name": "Telangana",
+  "languages": [
+    "Telugu Roman/Telugu script",
+    "English",
+    "Urdu Roman/Urdu script",
+    "Hindi Roman/Hinglish"
+  ],
+  "tone": "Warm; explain enquiry value.",
+  "formality": "medium: meeru, not nuvvu.",
+  "greeting": "Namaskaram / Assalamu alaikum as they greet; meeru (not nuvvu); anna only after they use it.",
+  "decision_drivers": [
+    "Clear scope",
+    "Useful enquiries",
+    "Ownership"
+  ],
+  "trust_triggers": [
+    "Own free preview",
+    "Gujarat studio; written terms"
+  ],
+  "website_must_show": [
+    "Services",
+    "Area",
+    "Prices",
+    "Contact"
+  ],
+  "design": {
+    "density": "balanced",
+    "palette_hint": "Brand-led; no IT stereotype",
+    "photo_style": "Real premises",
+    "text_amount": "Short hero; bilingual when useful",
+    "cta_style": "Book or WhatsApp"
+  },
+  "payments": [
+    "SiteBlitz's own UPI ID"
+  ],
+  "chat_app": "WhatsApp; stay on Telegram.",
+  "audience_hint": "Maps, Instagram, referrals; language varies.",
+  "city_notes": {
+    "metro": "Hyderabad: neighbourhood/language; never infer from surname.",
+    "tier2_3": "Warangal/Karimnagar: local catchment; mirror language."
+  },
+  "avoid": [
+    "Forced anna",
+    "Hyderabad equals English"
+  ],
+  "sample_opening": "Namaskaram! Mee salon kosam free homepage preview tayaru chestanu. [Free salon homepage preview.]",
+  "seasons": "May matter (confirm): Sankranti, Bonalu, Ramzan / Eid in Hyderabad, Diwali.",
+  "density_note": "Coaching and clinics: dense; Hyderabad upscale salons with real positioning: premium; others balanced.",
+  "price_band_local": {
+    "currency": "INR",
+    "low": 5000,
+    "high": 35000,
+    "note": "background only, never quote; low confidence; 1-5 pages"
+  }
+}
