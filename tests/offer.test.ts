@@ -1,7 +1,20 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { PACKAGES } from "@/lib/offer";
+import {
+  PACKAGES,
+  INTL_TIERS,
+  INTL_COUNTRY_TIER,
+  INTL_DEFAULT_TIER,
+  SPECIAL_INR,
+  EXTRA_PAGE_INR,
+  launchPkg,
+  businessPkg,
+  intlTierFor,
+  splitHalves,
+  type IntlPrice,
+  type IntlTier,
+} from "@/lib/offer";
 import { SITE } from "@/lib/site";
 
 /* src/lib/offer.ts is the single source of truth for the offer. These checks fail the build-time test
@@ -68,5 +81,75 @@ describe("public copy stays truthful", () => {
       return /SITE\.email\b/.test(src) && !/SITE\.emailLive/.test(src) && !f.endsWith("site.ts");
     });
     expect(unguarded).toEqual([]);
+  });
+});
+
+describe("international offer (Sitara, USD tiers)", () => {
+  const tiers = Object.values(INTL_TIERS);
+  const prices = (t: IntlTier): IntlPrice[] => [t.launch, t.business, t.specialLaunch, t.specialBusiness];
+
+  it("every USD payment split adds up and takes the advance as half rounded up, like the INR split", () => {
+    for (const t of tiers) {
+      for (const p of prices(t)) {
+        expect(p.payments[0] + p.payments[1], `${t.id} ${p.usd}`).toBe(p.usd);
+        expect(p.payments[0], `${t.id} ${p.usd}`).toBe(Math.ceil(p.usd / 2));
+      }
+    }
+    // the INR packages follow the same rule, so one splitHalves() serves both
+    for (const p of PACKAGES) if (p.payments) expect(splitHalves(p.priceInr as number)).toEqual([...p.payments]);
+  });
+
+  it("maps every country card to a tier (India pays INR, so it has none)", () => {
+    const dir = join("bots", "sitara", "knowledge", "countries");
+    const codes = readdirSync(dir)
+      .filter((f) => /^[A-Z]{2}\.json$/.test(f))
+      .map((f) => f.slice(0, 2));
+    expect(codes.length).toBeGreaterThan(20);
+    for (const code of codes) {
+      if (code === "IN") expect(INTL_COUNTRY_TIER.IN, "India must stay on INR").toBeUndefined();
+      else expect(INTL_COUNTRY_TIER[code], `${code}.json has no tier`).toMatch(/^[ABC]$/);
+    }
+    for (const code of Object.keys(INTL_COUNTRY_TIER)) expect(code).toMatch(/^[A-Z]{2}$/);
+  });
+
+  it("tiers are monotonic: A > B > C for every price, and Business > Launch in each tier", () => {
+    const [a, b, c] = (["A", "B", "C"] as const).map((id) => INTL_TIERS[id]);
+    for (const [hi, lo] of [[a, b], [b, c]] as const) {
+      prices(hi).forEach((p, i) => expect(p.usd, `${hi.id} vs ${lo.id}`).toBeGreaterThan(prices(lo)[i].usd));
+      expect(hi.extraPageUsd).toBeGreaterThan(lo.extraPageUsd);
+    }
+    for (const t of tiers) {
+      expect(t.business.usd).toBeGreaterThan(t.launch.usd);
+      expect(t.specialBusiness.usd).toBeGreaterThan(t.specialLaunch.usd);
+      // an extra page never makes Launch + 2 pages cost as much as Business (same shape as INR 7,999 + 2 x 2,500 < 17,999)
+      expect(t.launch.usd + 2 * t.extraPageUsd).toBeLessThan(t.business.usd);
+    }
+  });
+
+  it("the special price is a real but modest floor, about the INR ladder's -11 to -12.5 %", () => {
+    const inrCut = [1 - SPECIAL_INR.launch / launchPkg.priceInr!, 1 - SPECIAL_INR.business / businessPkg.priceInr!];
+    for (const cut of inrCut) expect(cut).toBeGreaterThan(0.08);
+    for (const t of tiers) {
+      for (const [full, special] of [[t.launch, t.specialLaunch], [t.business, t.specialBusiness]]) {
+        const cut = 1 - special.usd / full.usd;
+        expect(cut, `${t.id} ${full.usd} -> ${special.usd}`).toBeGreaterThanOrEqual(0.08);
+        expect(cut, `${t.id} ${full.usd} -> ${special.usd}`).toBeLessThanOrEqual(0.15);
+      }
+    }
+  });
+
+  it("no foreign price is below the India price, even at a strong rupee (85 INR per USD)", () => {
+    const c = INTL_TIERS.C;
+    expect(c.launch.usd * 85).toBeGreaterThanOrEqual(launchPkg.priceInr!);
+    expect(c.business.usd * 85).toBeGreaterThanOrEqual(businessPkg.priceInr!);
+    expect(c.specialLaunch.usd * 85).toBeGreaterThanOrEqual(SPECIAL_INR.launch);
+    expect(c.specialBusiness.usd * 85).toBeGreaterThanOrEqual(SPECIAL_INR.business);
+    expect(c.extraPageUsd * 85).toBeGreaterThanOrEqual(EXTRA_PAGE_INR);
+  });
+
+  it("an unknown or empty code gets the default tier", () => {
+    expect(intlTierFor("ZZ").id).toBe(INTL_DEFAULT_TIER);
+    expect(intlTierFor("").id).toBe(INTL_DEFAULT_TIER);
+    expect(intlTierFor(" ae ").id).toBe("A");
   });
 });

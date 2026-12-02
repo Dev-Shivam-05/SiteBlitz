@@ -107,6 +107,104 @@ export const EXCLUSIONS = [
   "Unlimited redesigns, content writing or ongoing edits",
 ] as const;
 
+/** Sitara's one-time special price in India (the floor, from the 3rd price pushback) and the flat extra-page price.
+ *  Founder D25 (2026-12-01). bots/sitara/brain.mjs still keeps its own copy (SPECIAL, EXTRA_PAGE_INR); a test fails
+ *  if the two drift, until brain.mjs imports these. */
+export const SPECIAL_INR = { launch: 6999, business: 15999 } as const;
+export const EXTRA_PAGE_INR = 2500;
+
+/* ---------- International prices (Sitara, chat only; not shown on the website) ----------
+   Owner 2026-12-02: "set it yourself for now, but keep the best suitable pricing". Reviewed in
+   docs/debate/2026-12-02-sitara-international-pricing/RESULT.md. Outside India every price is in US dollars, in three
+   tiers by country. Each tier sits clearly under the local freelancer-to-studio band in the country cards
+   (bots/sitara/knowledge/countries/*.json, price_band_local) without looking suspiciously cheap, and tier C never goes
+   below the India price. The special price is the same one-time floor as the INR ladder (about -10 to -13 %).
+   Same packages, scope, delivery and half/half terms as PACKAGES; only the currency and the amounts differ. */
+
+export type IntlTierId = "A" | "B" | "C";
+
+export interface IntlPrice {
+  /** total in USD */
+  usd: number;
+  /** advance + balance in USD: the advance is half rounded up, like the INR split */
+  payments: readonly [number, number];
+}
+
+export interface IntlTier {
+  id: IntlTierId;
+  label: string;
+  launch: IntlPrice;
+  business: IntlPrice;
+  /** one-time special price (the floor), given only from the 3rd price pushback */
+  specialLaunch: IntlPrice;
+  specialBusiness: IntlPrice;
+  /** each page beyond the package, like the INR extra page */
+  extraPageUsd: number;
+}
+
+/** Advance = half rounded up, balance = the rest (7,999 -> 4,000 + 3,999; 299 -> 150 + 149). */
+export const splitHalves = (total: number): [number, number] => [Math.ceil(total / 2), total - Math.ceil(total / 2)];
+
+const intlPrice = (usd: number): IntlPrice => ({ usd, payments: splitHalves(usd) });
+
+export const INTL_TIERS: Readonly<Record<IntlTierId, IntlTier>> = {
+  A: {
+    id: "A",
+    label: "High-income markets",
+    launch: intlPrice(299),
+    business: intlPrice(649),
+    specialLaunch: intlPrice(259),
+    specialBusiness: intlPrice(579),
+    extraPageUsd: 90,
+  },
+  B: {
+    id: "B",
+    label: "Middle-income markets (and any country not listed)",
+    launch: intlPrice(199),
+    business: intlPrice(449),
+    specialLaunch: intlPrice(179),
+    specialBusiness: intlPrice(399),
+    extraPageUsd: 60,
+  },
+  C: {
+    id: "C",
+    label: "Lower-income markets",
+    launch: intlPrice(99),
+    business: intlPrice(229),
+    specialLaunch: intlPrice(89),
+    specialBusiness: intlPrice(199),
+    extraPageUsd: 30,
+  },
+};
+
+/** A country with no entry below pays tier B. India is not here: it pays the INR prices in PACKAGES. */
+export const INTL_DEFAULT_TIER: IntlTierId = "B";
+
+const tierOf = (tier: IntlTierId, codes: string) => Object.fromEntries(codes.split(" ").map((c) => [c, tier]));
+
+/** ISO 3166-1 alpha-2 -> tier. Every country card in bots/sitara/knowledge/countries must be listed (tests). */
+export const INTL_COUNTRY_TIER: Readonly<Record<string, IntlTierId>> = {
+  ...tierOf(
+    "A",
+    // North America, UK and Ireland, EU / EEA and Switzerland, Australia and New Zealand, the rich East Asian and Gulf markets
+    "US CA GB IE DE FR NL BE LU AT CH LI MC DK SE NO FI IS IT ES PT GR CY MT SI HR CZ SK PL HU EE LV LT " +
+      "AU NZ JP KR TW SG HK MO IL AE SA QA KW BH OM BN"
+  ),
+  ...tierOf(
+    "B",
+    "MY TH BR MX CN TR ZA AR CL CO PE UY PA CR DO EC MV KZ RO BG RS BA ME MK AL GE AM AZ MU BW NA JM TT IQ JO"
+  ),
+  ...tierOf(
+    "C",
+    "NP BD LK PK AF BT MM KH LA MN PH ID VN UZ KG TJ UA BO HN NI GT SV HT PG " +
+      "NG KE GH ET TZ UG RW ZM ZW MZ MW SN CI CM EG MA TN DZ LB SD YE NE ML BF BJ TG CD AO SL LR MG"
+  ),
+};
+
+/** The tier for an ISO2 code (any case); unknown codes get the default tier. */
+export const intlTierFor = (iso2: string): IntlTier =>
+  INTL_TIERS[INTL_COUNTRY_TIER[String(iso2 || "").trim().toUpperCase()] ?? INTL_DEFAULT_TIER];
+
 /** When the delivery clock starts (the "ready-to-build" definition). */
 export const READY_TO_BUILD = [
   "The pages and features are confirmed in writing",
