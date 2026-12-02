@@ -81,7 +81,9 @@ export async function qwenJson(contents, { system, schema, temperature = 0, seed
     ...contents.map((c) => ({ role: c.role === "model" ? "assistant" : "user", content: c.parts.map((p) => p.text).join("\n") }))];
   const res = await fetch(`${url}/api/chat`, {
     method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-    body: JSON.stringify({ model: "qwen3.8:27b", stream: false, think: false, format: schema, options: { temperature, seed, num_ctx: 16384 }, messages }),
+    // Same num_ctx as the brain (and the live bot): a different value makes Ollama reload the model on every switch,
+    // measured 2026-12-02 as 55.6 s of load time in a 57.7 s trivial call while the eval ran.
+    body: JSON.stringify({ model: "qwen3.8:27b", stream: false, think: false, format: schema, options: { temperature, seed, num_ctx: Number(process.env.SITARA_NUM_CTX || 12288) }, messages }),
     signal: AbortSignal.timeout(capMs),
   });
   const j = await res.json();
