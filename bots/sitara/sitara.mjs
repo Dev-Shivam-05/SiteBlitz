@@ -307,16 +307,28 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   // System texts like "(their written custom price is ready)" say nothing about the person's language: keep theirs.
   const key = event || /^\(.*\)$/.test(String(text).trim()) ? keyOf(person) : langKey(person, text) || keyOf(person);
   const stop = busy(chatId, "typing");
-  let res = null, err = null;
+  let res = null, err = null, holdingSent = false;
+  // Live 2026-12-02 10:29:55: qwen timed out (25 s), Gemini failed, qwen's plain pass ran on, the 70 s cap fired and the
+  // real answer was thrown away and asked again (filler + 85 s more). Now the same answer is awaited: no filler for a
+  // slow-but-normal reply up to 95 s; past that one short holding line, and the SAME answer is sent when it lands
+  // (up to 180 s in all) - no second model call.
+  const brainP = brainReply({
+    userText: text, kind, imageB64, card: person.card, history, tgName: person.tg_user?.first_name, isFirst, event,
+    order: store.latestOrder(chatId), previewSent: !!person.preview_sent, voicePref: !!person.voice_pref,
+    nego: store.nego(chatId),
+  });
+  brainP.catch(() => {}); // a late rejection after the cap must not become an unhandled rejection
   try {
-    res = await Promise.race([
-      brainReply({
-        userText: text, kind, imageB64, card: person.card, history, tgName: person.tg_user?.first_name, isFirst, event,
-        order: store.latestOrder(chatId), previewSent: !!person.preview_sent, voicePref: !!person.voice_pref,
-        nego: store.nego(chatId),
-      }),
-      sleep(70_000).then(() => { throw new Error("overall cap 70 s"); }),
-    ]);
+    res = await Promise.race([brainP, sleep(95_000).then(() => null)]);
+    if (res === null) {
+      if (!retry) {
+        holdingSent = true;
+        log("slow", chatId, "holding line at 95 s, still waiting for the same answer");
+        store.addMessage(chatId, "assistant", pick(COPY.fallback, key));
+        await tg("sendMessage", { chat_id: chatId, text: pick(COPY.fallback, key) });
+      }
+      res = await Promise.race([brainP, sleep(85_000).then(() => { throw new Error("overall cap 180 s"); })]);
+    }
   } catch (e) { err = String(e.message || e); }
   stop();
 
@@ -324,8 +336,10 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
     log("fallback", chatId, err || res.issues);
     if (!retry) {
       // D25: no person picks this up, so Sitara tries the same message once more herself after a short wait.
-      store.addMessage(chatId, "assistant", pick(COPY.fallback, key));
-      await tg("sendMessage", { chat_id: chatId, text: pick(COPY.fallback, key) });
+      if (!holdingSent) {
+        store.addMessage(chatId, "assistant", pick(COPY.fallback, key));
+        await tg("sendMessage", { chat_id: chatId, text: pick(COPY.fallback, key) });
+      }
       await sleep(20_000);
       return converse(store.getPerson(chatId), chatId, { text, kind, imageB64, event, retry: true });
     }
