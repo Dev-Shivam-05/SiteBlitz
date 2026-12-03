@@ -412,7 +412,7 @@ def main():
                     c.shot(f"t{len(timings)}")
                     # The preview record is stored as an assistant row too: wait for it, so the next message's reply
                     # is not mistaken for this one (first run 2026-12-03 sent the trust question early).
-                    if any("[sent the homepage preview" not in t and "preview" in t.lower() for r, t in db_msgs()[before:] if r == "assistant") \
+                    if any(re.search(r"preview[^.!?]{0,40}(bana rahi|bhej rahi|aa jayega|on its way)", t, re.I) for r, t in db_msgs()[before:] if r == "assistant") \
                             and not any(t.startswith("[sent the homepage preview") for r, t in db_msgs()[before:]):
                         try:
                             wait_db(before, timeout=150, settle=2, want="[sent the homepage preview")
