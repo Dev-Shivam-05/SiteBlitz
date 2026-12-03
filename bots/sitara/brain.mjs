@@ -485,6 +485,11 @@ export const claimsLookUp = (s) => CLAIM_RE.test(String(s || ""));
 export const hasLookUpFacts = (s) => /LOOKED UP \(fetched|SEARCHED THE WEB/.test(String(s || ""));
 // Annoyed / confused, and the restate + yes / no that answers it.
 const MOOD_RE = /samajh (hi )?nahi (rahe|rahi|pa rahe|aaya|aa raha)|samjha nahi|kitni baar|kitni bar|bola na|galat samjh|kya matlab|confus|you('re| are) not (listening|understanding|getting)|i (already|just) (said|told)|i don'?t understand|नहीं समझ|समझ नहीं|कितनी बार|સમજતા નથી|સમજાયું નહીં|કેટલી વાર/i;
+// "kuch samajh nahi aa raha" (overwhelmed) and "samajh nahi aa raha ki website banau ya app" (cannot decide) are about
+// their own situation, not her words: they need empathy or a way to decide, not "sahi samjhi?". Friend-cases baseline
+// (emotional, rambling-voice): both drafts were rejected for the missing restate and fell to the code answer.
+const ABOUT_THEM_RE = /(kuch|kuchh)\s+(bhi\s+)?samajh nahi aa raha|samajh nahi aa raha\s+(hai\s+)?(ki|ke|kya karu|kahan|kaha|kaise|kis)\b|कुछ (भी )?समझ नहीं आ रहा|समझ नहीं आ रहा (है )?(कि|कहाँ|कहां|क्या करूँ|कैसे)/gi;
+export const moodAboutHer = (t) => MOOD_RE.test(String(t || "").replace(ABOUT_THEM_RE, " "));
 const CONFIRM_RE = /(sahi|theek|thik)\s+(samjh[ia]|hai|na)\s*[?？]|\b(sahi|na|right|correct|haina|hai na)\s*[?？]|got (that|it) right\s*[?？]|सही\s*(समझी|है)?\s*[?？]|ना\s*[?？]|બરાબર\s*(સમજી|ને)?\s*[?？]/i;
 // A price objection, in their words or the model's label; and giving up on it.
 const PRICE_TALK_RE = /price_pushback|mehe?ng|mahe?ng|jyada|zyada|costly|expensive|too much|budget|afford|सस्त|महंग|મોંઘ/i;
@@ -810,7 +815,7 @@ export function check(out, ctx) {
   }
   // Director review 2026-12-03 (owner-cases "annoyed"): an annoyed or confused message gets, at the end, a short restate of
   // what she understood and a yes / no ("Aapko bas Google pe dikhna hai, sahi samjhi?").
-  if (MOOD_RE.test(ctx.userText || "") && !CONFIRM_RE.test(text)) {
+  if (moodAboutHer(ctx.userText) && !CONFIRM_RE.test(text)) {
     issues.push("they are annoyed / confused: end with one short line that says back what you understood in their words and asks yes / no (\"Aapko bas Google pe dikhna hai, sahi samjhi?\")");
   }
   if (hasPromise(text)) issues.push("promised to check / look / update later - you cannot act after this message: say what you can see right now (this chat, the ORDER facts) and ask for the ONE smallest thing you need (a payment screenshot, a screenshot of their site), or answer now from what you know");

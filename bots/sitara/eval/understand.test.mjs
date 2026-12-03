@@ -120,6 +120,15 @@ test("tidyAddress: the Telegram display name goes unless they wrote it or the ca
   assert.equal(onCard.bubbles[0], "Shivam ji, aapka portfolio taiyaar hai.");
 });
 
+test("moodAboutHer: overwhelmed or undecided is not 'confused by her' (friend-cases emotional / rambling-voice fell to code)", async () => {
+  const { moodAboutHer } = await import("../brain.mjs");
+  assert.equal(moodAboutHer("business band hone wala hai, ghar me sab pareshan hain, kuch samajh nahi aa raha"), false);
+  assert.equal(moodAboutHer("mujhe samajh nahi aa raha ki website banau ya app"), false);
+  assert.equal(moodAboutHer("aap kya bol rahe ho, samajh nahi aa raha"), true);
+  assert.equal(moodAboutHer("kitni baar bolu, samajh nahi aa raha kya?"), true);
+  assert.equal(moodAboutHer("kya matlab?"), true);
+});
+
 const EVENT = `LOOKED UP (fetched by the code just now): https://example.com/, HTTP 200, answered in 0.2 s, HTML 40 KB.
 Title (what Google shows): "Shivam | Developer" (18 characters). Meta description: MISSING.
 Contact: phone link none; phone in the text none; WhatsApp link NONE; email none; contact form none; action buttons "Hire me".`;

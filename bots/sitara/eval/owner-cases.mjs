@@ -105,6 +105,8 @@ for (const c of list) {
   rows.push({ id: c.id, note: c.note, pass: !fails.length, fails, ms, path: r?.path, mode: r?.mode, bubbles, why: r?.why });
   console.log(`${fails.length ? "FAIL" : "PASS"} live  ${c.id.padEnd(26)} ${String(ms).padStart(6)} ms ${String(r?.path).padEnd(7)} ${r?.mode || ""} ${fails.join("; ")}`);
   for (const b of bubbles) console.log(`   > ${b}`);
+  // Why the model drafts were rejected (rescue / code path), so a fall-back can be traced to its check.
+  if (r?.path !== "primary" && r?.why) for (const w of [].concat(r.why)) console.log(`   why: ${String(w).slice(0, 300)}`);
 }
 const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
 const dir = new URL("./out/", import.meta.url);
