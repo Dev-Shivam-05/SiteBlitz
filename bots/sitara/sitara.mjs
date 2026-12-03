@@ -312,11 +312,14 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   const stop = busy(chatId, "typing");
   let res;
   try {
-    res = await replyBounded({
+    // look_up (research.mjs): a link in their message, or action "look_up" on a name, is looked up in this same turn and
+    // the reply is written with the facts (owner 2026-12-03: "main abhi aapki website dekh rahi hoon" and then nothing).
+    const { withLookUp } = await import("./research.mjs");
+    res = await withLookUp({
       userText: text, kind, imageB64, card: person.card, history, tgName: person.tg_user?.first_name, isFirst, event,
       order: store.latestOrder(chatId), previewSent: !!person.preview_sent, voicePref: !!person.voice_pref,
       nego: store.nego(chatId),
-    });
+    }, replyBounded, { log: (k, d) => log(k, chatId, d) });
   } finally { stop(); }
   if (res.path !== "primary") log("rescue", chatId, { path: res.path, totalMs: res.totalMs, why: res.why });
   if (res.path === "code") {

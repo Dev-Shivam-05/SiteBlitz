@@ -178,7 +178,8 @@ export function extractFacts(html, pageUrl = "") {
   const title = textOf((/<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(h) || [])[1] || "");
   const words = visible ? visible.split(/\s+/).length : 0;
   const ctaRe = /\b(book|call|contact|enquir|inquir|order|buy|get (a )?quote|whatsapp|hire|appointment|schedule|let'?s talk|sampark|sampark karein)\b/i;
-  const buttons = uniq(links.filter((l) => ctaRe.test(l.text) || /^(tel|mailto):|wa\.me/i.test(l.href)).map((l) => l.text || l.href)).slice(0, 6);
+  // With the target, so the model does not call a "Hire me" that only scrolls to #contact missing, or a real one fine.
+  const buttons = uniq(links.filter((l) => l.text.length <= 30 && (ctaRe.test(l.text) || /^(tel|mailto):|wa\.me/i.test(l.href))).map((l) => `${l.text || "(icon)"} -> ${l.href.slice(0, 50) || "no link"}`)).slice(0, 6);
   return {
     url: pageUrl, https: /^https:/i.test(pageUrl), title, titleLength: title.length,
     description: metaContent(h, "description") || "", ogTitle: metaContent(h, "og:title") || "", ogImage: !!metaContent(h, "og:image"),
@@ -289,11 +290,13 @@ export function checklistFill(facts, dir = join(HERE, "knowledge")) {
     for (const point of points) {
       const hit = CHECK_KEYS.find(([re]) => re.test(point));
       const val = hit && hit[1](facts);
-      if (val) filled.push(`${point} -> ${val}`);
-      if (filled.length >= 8) break;
+      if (val) filled.push([point, val]);
     }
   }
-  return uniq(filled);
+  // Points that get the same value are listed together ("What they sell / Field / target role -> ...").
+  const byVal = new Map();
+  for (const [point, val] of filled) byVal.set(val, [...(byVal.get(val) || []), point]);
+  return [...byVal].slice(0, 6).map(([val, points]) => `${uniq(points).join(" / ")} -> ${val}`);
 }
 
 // ---------- the facts block that goes to the model ----------
