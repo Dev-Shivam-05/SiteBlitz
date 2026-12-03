@@ -7,7 +7,7 @@ import { spawn } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PACKAGES } from "../../src/lib/offer.ts";
-import { openStore } from "./store.mjs";
+import { openStore, silenceDue, markSilence, silenceEvent } from "./store.mjs";
 import { replyBounded, previewCopy, statusLine, fillTokens, dominantScript, TOKENS, transcribeGemini, geminiReady, speakGemini, termsFor, splitOf, codeOf, moneyOf } from "./brain.mjs";
 import { priceFor, usd, tiers } from "./pricing.mjs";
 import { knowledgeSummary } from "./knowledge.mjs";
@@ -298,7 +298,7 @@ async function hello(person, chatId, text) {
   return key;
 }
 
-async function converse(person, chatId, { text, kind = "text", imageB64 = null, event = null }) {
+async function converse(person, chatId, { text, kind = "text", imageB64 = null, event = null, checkIn = false }) {
   const isFirst = store.countMessages(chatId) <= 1 && !event;
   // The current message is passed separately: drop it from the history when the caller already stored it. Old holding
   // lines in the stored history are left out, so the model never copies them.
@@ -343,6 +343,8 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
     return;
   }
 
+  // A silence check-in only asks how they are: no preview, no packages, no order buttons, one bubble.
+  if (checkIn) { out.actions = []; out.wants_order = false; out.bubbles = out.bubbles.slice(0, 1); }
   const acts = new Set(out.actions || []);
   if (acts.has("voice_on") && !person.voice_pref) store.setFlag(chatId, "voice_pref", 1);
   if (acts.has("voice_off") && person.voice_pref) store.setFlag(chatId, "voice_pref", 0);
@@ -919,6 +921,21 @@ async function followUps() {
   }
 }
 
+// ---------- silence check-in (owner 2026-12-03) ----------
+// Mid-conversation, Sitara spoke last and they went quiet SITARA_SILENCE_MIN minutes (default 3; 0 = off): ONE warm
+// model-written check-in ("kya hua, meri kisi baat ka bura laga?"). Rules and state: silenceDue() in store.mjs.
+const SILENCE_MIN = Number(process.env.SITARA_SILENCE_MIN ?? 3);
+async function silenceCheckIns(now = Date.now()) {
+  // A chat whose reply / preview is still being made is not silent: skip it this round.
+  for (const d of silenceDue(store, { now, minutes: SILENCE_MIN, skip: new Set(queues.keys()) })) {
+    markSilence(store, d.chat_id, d.user_id, now);
+    log("silence check-in", d.chat_id, Math.round(d.quietMin), "min");
+    enqueue(d.chat_id, () => converse(store.getPerson(d.chat_id), d.chat_id, {
+      text: "(quiet for a few minutes)", event: silenceEvent(d.quietMin, d.name), checkIn: true,
+    }));
+  }
+}
+
 // ---------- per-chat queue so one person's messages are answered in order ----------
 const queues = new Map();
 function enqueue(chatId, fn) {
@@ -945,6 +962,7 @@ async function main() {
   await tg("setMyShortDescription", { short_description: "Sitara from SiteBlitz. Your own website preview, free, in your language." });
   await tg("setMyDescription", { description: "Hi, I'm Sitara from SiteBlitz. I handle everything here: your questions, prices, your order and its updates (the SiteBlitz founders can read this chat). Tell me about your business, in any language, by text or voice note, and I'll show you a free preview of your own website. Ordering takes 2 taps." });
   setInterval(() => followUps().catch((e) => log("follow-up error", String(e?.message || e))), 10 * 60_000);
+  setInterval(() => silenceCheckIns().catch((e) => log("silence error", String(e?.message || e))), 45_000);
   let offset = Number(store.get("offset") || 0);
   for (;;) {
     let updates;

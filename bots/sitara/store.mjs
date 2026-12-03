@@ -158,3 +158,70 @@ export function mergeCard(old = {}, next = {}, fields = []) {
   if (Array.isArray(merged.facts)) merged.facts = [...new Set(merged.facts.map((x) => String(x).trim()).filter(Boolean))].slice(-12);
   return merged;
 }
+
+// ---------- silence check-in (owner 2026-12-03: "kya hua Shivam ji, aapne baat karna band kar diya - meri kisi baat ka
+// bura laga?") ----------
+// When Sitara spoke last mid-conversation and the person has gone quiet for a few minutes, she checks in ONCE, warmly.
+// The state lives in kv (`silence:<chat>` = { user_id, day, n }), so a restart loses nothing; sitara.mjs polls every 45 s.
+const IST_MS = 330 * 60_000; // India has no daylight saving: IST is always UTC+5:30.
+export const istHour = (ms) => new Date(ms + IST_MS).getUTCHours();
+export const istDay = (ms) => new Date(ms + IST_MS).toISOString().slice(0, 10);
+// Their last message closed the talk for now ("bye", "baad me baat karte", "thanks"): a "kya hua?" would be odd then.
+const CLOSING = /\b(bye|good ?night|gn|tc|take care|later|baad me(in)?|phir baat|kal baat|thank(s| you)|thanku|dhanyavaad|dhanyavad|shukriya|aavjo|pachhi vaat)\b|धन्यवाद|शुक्रिया|बाद में|आभार/i;
+
+/**
+ * Chats that are due ONE silence check-in at `now` (ms). Rules: Sitara's message is the last one (not a founder's
+ * `[team]` line), the person has been quiet at least `minutes` since it and wrote within `maxMinutes` (mid-conversation;
+ * the 20-30 h nudge covers older silences), one check-in per silence (keyed on their last message id, so it resets when
+ * they write again), at most `perDay` per chat per IST day, none 21:00-09:00 IST, never after stop / take-over (paused) /
+ * "said no" / an order, never after a closing line of theirs, never while the chat is busy (`skip`). Read only: the caller
+ * records a sent check-in with markSilence().
+ */
+export function silenceDue(store, { now = Date.now(), minutes = 3, maxMinutes = 45, perDay = 2, skip = new Set() } = {}) {
+  if (!(minutes > 0)) return [];
+  const h = istHour(now);
+  if (h < 9 || h >= 21) return [];
+  const rows = store.db.prepare(`
+    SELECT p.chat_id, p.card,
+      (SELECT id FROM messages m WHERE m.chat_id = p.chat_id AND m.role = 'user' ORDER BY id DESC LIMIT 1) AS user_id,
+      (SELECT ts FROM messages m WHERE m.chat_id = p.chat_id AND m.role = 'user' ORDER BY id DESC LIMIT 1) AS user_ts,
+      (SELECT text FROM messages m WHERE m.chat_id = p.chat_id AND m.role = 'user' ORDER BY id DESC LIMIT 1) AS user_text,
+      (SELECT role FROM messages m WHERE m.chat_id = p.chat_id ORDER BY id DESC LIMIT 1) AS last_role,
+      (SELECT ts FROM messages m WHERE m.chat_id = p.chat_id ORDER BY id DESC LIMIT 1) AS last_ts,
+      (SELECT text FROM messages m WHERE m.chat_id = p.chat_id ORDER BY id DESC LIMIT 1) AS last_text
+    FROM people p WHERE COALESCE(p.stopped, 0) = 0 AND COALESCE(p.paused, 0) = 0`).all();
+  const due = [];
+  for (const r of rows) {
+    if (!r.user_id || r.last_role !== "assistant" || skip.has(r.chat_id)) continue;
+    if (String(r.last_text || "").startsWith("[team]")) continue;
+    const quietMin = (now - Date.parse(r.last_ts)) / 60_000;
+    const sinceUserMin = (now - Date.parse(r.user_ts)) / 60_000;
+    if (!(quietMin >= minutes) || !(sinceUserMin <= maxMinutes)) continue;
+    if (CLOSING.test(String(r.user_text || ""))) continue;
+    let st = {};
+    try { st = JSON.parse(store.get(`silence:${r.chat_id}`) || "{}"); } catch {}
+    if (st.user_id === r.user_id) continue; // already checked in on this silence
+    if (st.day === istDay(now) && (st.n || 0) >= perDay) continue;
+    let card = {};
+    try { card = JSON.parse(r.card || "{}"); } catch {}
+    if (card.interest === "said_no") continue;
+    const order = store.latestOrder(r.chat_id);
+    if (order && order.state !== "draft") continue;
+    due.push({ chat_id: r.chat_id, user_id: r.user_id, quietMin, name: card.name || null });
+  }
+  return due;
+}
+
+/** Records a sent check-in: one per silence (their last message id), counted per IST day. */
+export function markSilence(store, chatId, userId, now = Date.now()) {
+  let st = {};
+  try { st = JSON.parse(store.get(`silence:${chatId}`) || "{}"); } catch {}
+  const day = istDay(now);
+  store.set(`silence:${chatId}`, JSON.stringify({ user_id: userId, day, n: st.day === day ? (st.n || 0) + 1 : 1, at: new Date(now).toISOString() }));
+}
+
+/** The event prompt for the model (converse() in sitara.mjs): one short warm check-in, written by the model. */
+export function silenceEvent(minutes, name) {
+  const who = name ? `Their name is ${name}: use it the way they would like ("${name} ji" in Hindi / Gujarati).` : "You do not know their real name: do not use the Telegram name, do not ask for it now.";
+  return `SILENCE CHECK-IN: you spoke last and they have not replied for about ${Math.round(minutes)} minutes, in the middle of the conversation. Write ONE short, warm check-in (1-2 lines, one bubble) in exactly their language and script, the way a caring friend would: pick up the open thread (your last question, their preview, their worry), and gently ask whether something you said bothered them or was unclear, so they feel you would truly miss them if they left (e.g. in Hindi: "Kya hua, aapne baat karna band kar diya - meri kisi baat ka bura laga?"). ${who} Make it easy to answer in one word. No pitch, no price, no new question about the business, no guilt trip, no "just checking in", no actions. This is the only check-in for this silence.`;
+}
