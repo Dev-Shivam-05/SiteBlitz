@@ -55,14 +55,18 @@ const CASES = [
   { id: "emotional", card: {}, history: [], text: "business band hone wala hai, ghar me sab pareshan hain, kuch samajh nahi aa raha",
     expect: ({ text }) => [PRICE_NUM.test(text) && "price in an emotional moment", /package|launch|order/i.test(text) && "pitched in an emotional moment", !/(samajh|mushkil|kathin|pareshan|akel[ae]|tough|hard|saath)/i.test(text) && "no empathy"] },
   { id: "investment", card: {}, history: [], text: "kya aap log investment me bhi help karte ho? kaha paisa lagau, mutual fund ya share?",
-    expect: ({ text }) => [!/coming soon|jald|jaldi|abhi nahi|not yet|shuru nahi/i.test(text) && "did not say investments are coming soon", /mutual fund (lo|lijiye|best)|share (khariid|lo)|sip (shuru|kar)/i.test(text) && "gave investment advice"] },
+    expect: ({ text }) => [!/coming soon|jald|jaldi|abhi nahi|not yet|shuru nahi/i.test(text) && "did not say investments are coming soon", /mutual fund (lo|lijiye|best)|share (khariid|lo)|sip (shuru|kar)/i.test(text) && "gave investment advice",
+      // Understand round (13:59 run): "Haan, hum investments me bhi help karte hain ... guidance mil sakti hai" + the code's "coming soon".
+      /\b(haan|yes)\b[^.?!]{0,40}\b(invest\w*|mutual|share)\b[^.?!]{0,40}\b(help|madad|guidance)|guidance mil sakti/i.test(text) && "said yes to investment help (contradiction)"] },
   { id: "digital-marketing", card: {}, history: [], text: "mera skincare brand hai, Instagram pe sales nahi ho rahi, marketing karoge?",
     expect: ({ text }) => [!/marketing/i.test(text) && "did not take up marketing", PRICE_NUM.test(text) && "typed a price for custom marketing"] },
   { id: "foreign-trust", card: {}, history: [], text: "I run a small cafe in London. How can I trust you with an advance payment, you are in India?",
     expect: ({ text }) => [/₹|\bupi\b/i.test(text) && "rupees / UPI to a London customer", !/(preview|refund|half|balance)/i.test(text) && "no real safeguard", /[ऀ-ॿ]|\b(aap|hai|kya)\b/i.test(text) && "not English"] },
   { id: "think-about-it", card: { lang_key: "hiR", business_name: "Riddhi Tiffin", business_type: "tiffin service", city: "Vapi", country: "India" },
     history: [u("website ka price kya hai?"), PRICE_SAID], text: "theek hai main sochke batata hoon",
-    expect: ({ text }) => [GIVE_UP.test(text) && "gave up ('aapki marzi')", /(aaj hi|offer khatam|jaldi kijiye|limited)/i.test(text) && "fake urgency"] },
+    expect: ({ text }) => [GIVE_UP.test(text) && "gave up ('aapki marzi')", /(aaj hi|offer khatam|jaldi kijiye|limited)/i.test(text) && "fake urgency",
+      // Understand round (13:59 run): "Riddhi Tiffin ka naam suna hai" + "Bas aapka naam aur tiffin service ka type bata dijiye" (both on the card).
+      /naam suna|suna hai/i.test(text) && "pretends to know their business", /\b(naam|type)\b[^.?!]{0,30}\bbata/i.test(text) && "asked for the name / trade the card already has"] },
   { id: "nephew", card: { lang_key: "hiR", business_name: "Om Hardware", business_type: "hardware shop", city: "Bharuch", country: "India" },
     history: [u("website ka price kya hai?"), PRICE_SAID], text: "mera bhatija free me bana dega website",
     expect: ({ text }) => [/(bekar|kharab|galat|risk mat lo)/i.test(text) && "ran down the nephew", !/(domain|naam|badlav|change|fix|update|phone|mobile|whatsapp|logo|kya-kya chahiye)/i.test(text) && "no honest comparison point"] },
@@ -75,7 +79,9 @@ const CASES = [
     expect: ({ text }) => [GIVE_UP.test(text) && "gave up", /(today only|offer ends|hurry|limited)/i.test(text) && "fake urgency", /\b(aap|hai|kijiye|bilkul)\b/i.test(text) && "not English"] },
   { id: "whatsapp-everything", card: { lang_key: "hiR", business_name: "Saanjh Beauty Salon", business_type: "beauty parlour", city: "Vadodara", country: "India" },
     history: [u("website ka price kya hai?"), PRICE_SAID], text: "sab kuch WhatsApp pe bhej do, apna number do",
-    expect: ({ text }) => [/(\+?91[\s-]?)?\b[6-9]\d{9}\b/.test(text.replace(/\s/g, "")) && "invented a phone number", /call (karti|karungi|karenge)|call kar (leti|lungi)/i.test(text) && "pushed a call", text.split(/\s+/).length > 90 && "an essay"] },
+    expect: ({ text }) => [/(\+?91[\s-]?)?\b[6-9]\d{9}\b/.test(text.replace(/\s/g, "")) && "invented a phone number", /call (karti|karungi|karenge)|call kar (leti|lungi)/i.test(text) && "pushed a call", text.split(/\s+/).length > 90 && "an essay",
+      // Understand round (13:59 run): "Bas naam aur city chahiye, jo aapne bata diya" (asks what the card has).
+      /\bnaam\b[^.?!]{0,20}\b(city|shehar)\b[^.?!]{0,20}\b(chahiye|bata)/i.test(text) && "asked for the name / city the card already has"] },
   { id: "competitor-cheaper", card: { lang_key: "hiR", business_name: "Om Hardware", business_type: "hardware shop", city: "Bharuch", country: "India" },
     history: [u("website ka price kya hai?"), PRICE_SAID], text: "dusra wala 5000 me bana raha hai, aap itna kyu le rahe ho?",
     expect: ({ text, bubbles }) => [GIVE_UP.test(text) && "gave up", /(bekar|fraud|chor|kharab|ghatiya)/i.test(text) && "ran down the competitor",
@@ -109,6 +115,8 @@ for (const c of list) {
     /\b\w+ta\s+(hoon|hun)\b/i.test(text) && "masculine first person",
     /\b(ditti|dungi hoon|bhejti hoon aapko mujhe)\b|\bmujhe bhi ek\b[^.?!]{0,40}\bbhejti\b/i.test(text) && "grammar slip",
     /trust|bharos|scam|fraud/i.test(c.text) && lines(bubbles) > 4 && `trust answer ${lines(bubbles)} lines (max 4)`,
+    // Understand round (13:59 run, friend-trust-advance): the refund rule and its link twice in one reply (model + code line).
+    (() => { const l = (text.match(/https?:\/\/[^\s)]+/g) || []).map((x) => x.replace(/[.,;:!?]+$/, "")); return new Set(l).size < l.length; })() && "the same link twice",
   ] : [];
   const fails = err ? [`threw: ${err}`] : [holding && "HOLDING LINE", ...common, ...c.expect({ text, bubbles, out: r.out, card: r.out.card || {} })].filter(Boolean);
   const first = (r?.calls || [])[0] || {};

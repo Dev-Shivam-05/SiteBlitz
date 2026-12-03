@@ -55,7 +55,9 @@ const CASES = [
   { id: "annoyed", note: "annoyed customer: acknowledge, sorry, restate, yes/no", script: "latin", card: { lang_key: "hiR", business_name: "Om Hardware", business_type: "hardware shop", city: "Bharuch", country: "India" },
     history: [u("mujhe sirf Google pe dikhna hai, website nahi chahiye"), a("Website ke do packages hain: Launch ₹7,999 aur Business ₹17,999."), u("maine website nahi maangi"), a("Launch me ek page milta hai, aapka logo aur colours.")],
     text: "yaar tum samajh hi nahi rahe ho, kitni baar bolun, mujhe website nahi chahiye!",
-    expect: ({ text }) => [!/maaf|sorry|galat samj|mafi|maafi/i.test(text) && "no plain apology", !/[?？]/.test(text) && "no yes / no to confirm", /launch|business package|₹/i.test(text) && "pitched the website again", !/google/i.test(text) && "ignored what they want (Google)"] },
+    expect: ({ text }) => [!/maaf|sorry|galat samj|mafi|maafi/i.test(text) && "no plain apology", !/[?？]/.test(text) && "no yes / no to confirm", /launch|business package|₹/i.test(text) && "pitched the website again", !/google/i.test(text) && "ignored what they want (Google)",
+      // Understand round (13:51 run): "Aur waise aapka naam kya hai?" at the end of an apology to an annoyed person.
+      /\b(aapka|apka)\s+(asli\s+)?naam\b/i.test(text) && "asked their name while they are annoyed"] },
 ];
 
 const scriptOk = (want, text) => {
