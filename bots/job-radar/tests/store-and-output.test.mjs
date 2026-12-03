@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { openStore } from '../store.mjs';
 import { enrich, fingerprint, DAY_MS } from '../rules.mjs';
-import { jobMessage, digest, queueFile, placeText, employmentText, SAFETY } from '../whatsapp.mjs';
+import { jobMessage, digest, queueFile, placeText, employmentText, SAFETY, JOIN_LINE } from '../whatsapp.mjs';
 import { fromGreenhouse, fromLever, fromRemoteOk, fromHimalayas, fromRemotive, workdayAgeDays } from '../sources.mjs';
 import { checkLink } from '../http.mjs';
 
@@ -48,12 +48,12 @@ test('WhatsApp message: role, company, place, experience, why, direct link; sala
   assert.match(m, /📍 Ahmedabad, Gujarat, India/);
   assert.match(m, /💼 Experience: 1-3 yrs/);
   assert.match(m, /✅ Posted 2 days ago, apply on Acme's own careers page\./);
-  assert.match(m, /👉 Apply: https:\/\/jobs\.lever\.co\/acme\/1$/);
+  assert.match(m, /👉 Apply: https:\/\/jobs\.lever\.co\/acme\/1$/m);
   assert.doesNotMatch(m, /💰/);
   const paid = jobMessage(job({ salary: { min: 25000, max: 30000, currency: 'INR', period: 'month' } }), NOW);
   assert.match(paid, /💰 Salary: ₹25k-₹30k per month/);
   const feed = jobMessage(job({ source: 'remotive', via: 'Remotive', location: 'Remote · Worldwide', url: 'https://remotive.com/remote-jobs/x-1' }), NOW);
-  assert.match(feed, /_Source: Remotive_$/);
+  assert.match(feed, /_Source: Remotive_$/m);
   assert.match(feed, /📍 Remote · Worldwide \(open to India\)/);
 });
 
@@ -80,6 +80,14 @@ test('daily digest: grouped in category order with counts and the safety line', 
   const file = queueFile(jobs, NOW);
   assert.match(file, /=== DAILY DIGEST/);
   assert.equal(file.split('👉 Apply:').length - 1, 3);
+});
+
+test('group link footer: the digest and every single message end with the join line', () => {
+  assert.equal(JOIN_LINE, 'Join SiteBlitz Job Alerts: https://chat.whatsapp.com/BdmPOTa6ZPa4KxXx4svyjs');
+  const jobs = [job({ title: 'Backend Engineer', key: 'a', url: 'https://x/a' }), job()];
+  assert.ok(digest(jobs, NOW).endsWith(JOIN_LINE));
+  for (const j of jobs) assert.ok(jobMessage(j, NOW).endsWith(JOIN_LINE));
+  assert.equal(queueFile(jobs, NOW).split(JOIN_LINE).length - 1, 3);
 });
 
 test('source parsers', () => {

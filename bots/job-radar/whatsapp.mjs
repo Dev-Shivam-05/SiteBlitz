@@ -4,6 +4,10 @@ import { CATEGORIES, CATEGORY, experienceText, salaryText, whyGood } from './rul
 
 export const BRAND = 'SiteBlitz Job Radar';
 export const SAFETY = 'Free alerts. Never pay anyone to apply for a job.';
+// The public WhatsApp group (src/lib/brand.ts JOB_ALERTS.whatsapp, owner 2026-12-03). The digest and every single
+// message end with it, so a forwarded message brings the reader into the group.
+export const GROUP_LINK = 'https://chat.whatsapp.com/BdmPOTa6ZPa4KxXx4svyjs';
+export const JOIN_LINE = `Join SiteBlitz Job Alerts: ${GROUP_LINK}`;
 
 const IST = 'Asia/Kolkata';
 export const istDate = (ms) => new Intl.DateTimeFormat('en-CA', { timeZone: IST, year: 'numeric', month: '2-digit', day: '2-digit' }).format(ms);
@@ -44,6 +48,7 @@ export function jobMessage(job, nowMs) {
   if (job.says) lines.push(`ℹ️ ${clean(job.says)}`);
   lines.push(`👉 Apply: ${job.url}`);
   if (job.via) lines.push(`_Source: ${job.via}_`);
+  lines.push(JOIN_LINE);
   return lines.join('\n');
 }
 
@@ -62,7 +67,7 @@ export function digest(jobs, nowMs) {
     });
     blocks.push(`${c.emoji} *${c.label}* (${list.length})\n${rows.join('\n')}`);
   }
-  return [head.join('\n'), ...blocks].join('\n\n');
+  return [head.join('\n'), ...blocks, JOIN_LINE].join('\n\n');
 }
 
 // The file the owner opens: the digest first, then every single message, separated so each is easy to copy.
