@@ -44,7 +44,7 @@ const CASES = [
   { id: "owner-link", note: "owner's real message 10: a bare domain; she cannot open it", script: "latin", card: OWNER_CARD,
     history: [...GREET, PREVIEW, u("portfolio website already mere paas hai, uske according kya improvement la sakta hoon?"), a("Shivam ji, aapne pehle se website banwa li hai, yeh bahut accha hai. Kya aap apni website ka link yahan bhej sakte hain?")],
     text: "shivambhadoriya.com",
-    expect: ({ text }) => [!/screenshot|khol nahi|open nahi|nahi khol|can'?t open/i.test(text) && "did not say she cannot open it / ask for a screenshot"] },
+    expect: ({ text }) => [!/screenshot|khul|khol|open|screenshot/i.test(text) && "did not say she cannot open it / ask for a screenshot"] },
   { id: "gu-salon-price", note: "Gujarati script, natural spoken Gujarati", script: "gujarati", card: {},
     history: [], text: "મારું સુરતમાં બ્યુટી પાર્લર છે, વેબસાઇટ બનાવવાનો ખર્ચો કેટલો થાય?",
     expect: ({ text }) => [!/₹/.test(text) && "no price given"] },
