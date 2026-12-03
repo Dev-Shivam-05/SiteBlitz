@@ -281,7 +281,10 @@ export function knowledgeFor(card = {}, { userText = "", history = [], budget = 
   const sources = [];
   let left = budget;
   const add = (title, body, max, src) => {
-    const t = clip(body, Math.min(max, left));
+    // Budget used up: nothing more (friend v2: clip() with a negative max used to keep almost the whole text, so a small
+    // budget still gave ~6,300 chars and squeezed the conversation out of the window).
+    if (left - title.length < 120) return;
+    const t = clip(body, Math.min(max, left - title.length - 2));
     if (!t) return;
     parts.push(`${title}\n${t}`);
     left -= t.length + title.length + 2;

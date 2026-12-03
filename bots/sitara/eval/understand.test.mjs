@@ -68,6 +68,19 @@ test("lookUpPoints: real gaps from a look-up, nothing without one", () => {
   assert.deepEqual(lookUpPoints("LOOK-UP FAILED just now", "en"), []);
 });
 
+test("lastResort: a sad message gets empathy and no services list (friend-cases baseline 'emotional')", () => {
+  const r = lastResort({ userText: "business band hone wala hai, ghar me sab pareshan hain, kuch samajh nahi aa raha", card: {}, history: [] });
+  assert.equal(r.lastResortTopic, "sad");
+  assert.doesNotMatch(r.out.bubbles.join(" "), /website|app|marketing|preview|₹/i);
+});
+
+test("lastResort: 'Google पे सर्च करके check' in a voice note is about his site, not a career pitch (live 13:24)", () => {
+  const r = lastResort({ userText: "पोर्टफोलियो वेबसाइट ऑलरेडी मेरे पास है, आप चेक कर सकते है शिवम Google पे सर्च करके। क्या इम्प्रूवमेंट ला सकता हूं?", kind: "voice",
+    card: { lang_key: "hiR", person_type: "individual" }, history: [u("Kese ho kya chal raha hai koi update")] });
+  assert.equal(r.lastResortTopic, "link");
+  assert.doesNotMatch(r.out.bubbles.join(" "), /job alerts|career/i);
+});
+
 test("lastResort: 'advance ka kya hua? aur website dekh ke batao' answers both (live 14:12)", () => {
   const r = lastResort({ userText: "Mera advance diya tha uska kya hua? Aur meri website shivambhadoriya.com dekh ke batao kya improve karu", card: { lang_key: "hiR" }, history: [u("Kese ho kya chal raha hai")], event: EVENT });
   const t = r.out.bubbles.join(" ");

@@ -1862,7 +1862,10 @@ const BUILD_RE = /\b(app|apps|android|ios|iphone|chat\s?bot|bot|crm|ai|automatio
 const PAID_RE = /\b(advance|payment|paise?|paisa|money|upi)\b[^.?!]{0,40}\b(diya|diye|de diya|bheja|bheje|bhej diya|kiya|kar diya|ho gaya|paid|sent|transferred)\b|\b(maine|mene|i)\b[^.?!]{0,20}\b(paid|sent|pay kiya|payment kiya|advance diya)\b|एडवांस[^।?]{0,25}(दिया|दे\s*दिया|भेजा)|पेमेंट\s*(किया|कर\s*दिया|भेजा)|पैसे\s*(भेजे|दिए)|એડવાન્સ[^.?]{0,25}(આપ્યું|આપ્યા|મોકલ્યું|મોકલ્યા)|પેમેન્ટ\s*(કર્યું|કરી\s*દીધું)|પૈસા\s*(મોકલ્યા|આપ્યા)/i;
 const ANNOYED_RE = /samajh (hi )?nahi (rahe|rahi|pa rahe)|kitni baar|kitni bar|bola na|bol to raha|galat samjh|you('re| are) not (listening|understanding|getting)|i (already|just) (said|told)|नहीं समझ रह|कितनी बार|સમજતા નથી|કેટલી વાર/i;
 const HELLO_RE = /^\s*(hi+|hello|hey|namaste|namaskar|kem chho|kaise ho|kese ho|kaisi ho|kesi ho|kya haal|how are you|कैसे हो|कैसी हो|કેમ છો)(?=[\s?!,.]|$)/i;
-const LINK_RE = /https?:\/\/\S+|\bwww\.\S+|\b[a-z0-9][a-z0-9-]{1,60}\.(com|in|co\.in|net|org|io|me|site|store|online|shop|dev|app)\b|google\s+(pe|par|me|mein)\s+search|गूगल\s*(पे|पर)\s*सर्च/i;
+// A voice transcript mixes scripts ("Google पे सर्च करके", understand-cases baseline: it got the career answer).
+const LINK_RE = /https?:\/\/\S+|\bwww\.\S+|\b[a-z0-9][a-z0-9-]{1,60}\.(com|in|co\.in|net|org|io|me|site|store|online|shop|dev|app)\b|(google|गूगल)\s*(pe|par|me|mein|पे|पर|में)\s*(search|सर्च)/i;
+// Sad / stressed (friend-cases baseline: "business band hone wala hai, ghar me sab pareshan" got a services list).
+const SAD_RE = /pareshan|tension|dukhi|stress|band hone|band ho (gaya|raha)|loss me|nuksaan|depress|akela|samajh nahi aa raha kya karu|परेशान|टेंशन|दुखी|बंद होने|नुकसान|ચિંતા|પરેશાન|નુકસાન/i;
 const PRICE_ASK_RE = /price|kitna|kitne|cost|charge|rate|fees?|kharch|how much|कितना|कीमत|ખર્ચ|કેટલા|કિંમત/i;
 
 /** Up to two concrete gaps from a successful page look-up (the EVENT text of research.mjs factsText), in Roman Hindi or English. */
@@ -1902,6 +1905,7 @@ export function lastResort(p = {}) {
   let topic = "other";
   // Owner's live chat 2026-12-03: "maine jo advance diya tha uska kya hua?" with no order here, and a link to his own site.
   if (ANNOYED_RE.test(text)) topic = "annoyed";
+  else if (SAD_RE.test(text) && !PRICE_ASK_RE.test(text)) topic = "sad";
   else if (!of && PAID_RE.test(text)) topic = "paid";
   else if (LINK_RE.test(text)) topic = "link";
   else if (HELLO_RE.test(text) && text.trim().split(/\s+/).length <= 8 && !PRICE_ASK_RE.test(text)) topic = "hello";
@@ -2023,6 +2027,13 @@ export function lastResort(p = {}) {
     hi: ["माफ़ कीजिए, मैंने आपकी बात ठीक से नहीं पकड़ी।", `आप कह रहे हैं: "${snip}"। अब सिर्फ़ उसी पर बात करें, सही समझी?`],
     gu: ["માફ કરજો, મેં તમારી વાત બરાબર ન પકડી.", `તમે કહો છો: "${snip}". હવે ફક્ત એના પર જ વાત કરીએ, બરાબર સમજી?`],
   };
+  // Human first, no sales (SYSTEM: SAD / STRESSED).
+  L.sad = {
+    hiR: ["Yeh sunke sach me bura laga. Aisa waqt bahut bhaari hota hai, aur jab ghar me sab pareshan hon to aur bhi.", "Business ki baat baad me. Abhi sabse zyada kis cheez ki chinta hai: paison ki, customers ki, ya kuch aur?"],
+    en: ["I'm really sorry, that sounds heavy, especially with the family worried too.", "Business talk can wait. What worries you most right now: money, customers, or something else?"],
+    hi: ["यह सुनकर सच में बुरा लगा। ऐसा वक्त बहुत भारी होता है, और जब घर में सब परेशान हों तो और भी।", "बिज़नेस की बात बाद में। अभी सबसे ज़्यादा किस बात की चिंता है: पैसों की, ग्राहकों की, या कुछ और?"],
+    gu: ["આ સાંભળીને ખરેખર દુઃખ થયું. આવો સમય બહુ ભારે હોય છે, અને ઘરમાં બધા પરેશાન હોય તો વધારે.", "બિઝનેસની વાત પછી. હમણાં સૌથી વધુ શેની ચિંતા છે: પૈસાની, ગ્રાહકોની, કે બીજું કંઈ?"],
+  };
   L.hello = {
     hiR: ["Main badhiya hoon, aap sunaiye!", p.previewSent ? "Aapka preview upar aa chuka hai: usme kya achha laga, aur kya badalna chahenge?" : biz && card.person_type !== "individual" ? `${biz} me aajkal kya chal raha hai?` : "Aaj kis cheez me madad karun?"],
     en: ["I'm good, how about you?", p.previewSent ? "Your preview is just above: what do you like in it, and what would you change?" : biz && card.person_type !== "individual" ? `How are things at ${biz} these days?` : "What can I help you with today?"],
@@ -2067,7 +2078,7 @@ export function lastResort(p = {}) {
     bubbles[0] = lang === "hiR" || lang === "hi" ? `${name} ji, ${rest}` : `${name}, ${rest}`;
   }
   const spoken = bubbles.join(" ").replace(/https?:\/\/\S+/g, "").trim();
-  const intents = { trust: ["trust_concern"], pushback: ["price_pushback"], price: ["price"], job: ["portfolio"], build: ["out_of_scope_feature"], work: ["detail_request"], work2: ["detail_request"], paid: ["payment"], link: ["advice_request"], annoyed: ["other"], hello: ["greeting"], other: ["other"] }[pickT] || ["other"];
+  const intents = { trust: ["trust_concern"], pushback: ["price_pushback"], price: ["price"], job: ["portfolio"], build: ["out_of_scope_feature"], work: ["detail_request"], work2: ["detail_request"], paid: ["payment"], link: ["advice_request"], annoyed: ["other"], hello: ["greeting"], sad: ["small_talk"], other: ["other"] }[pickT] || ["other"];
   return {
     out: { bubbles, spoken, card: { ...card }, intents, actions: topic === "price" && placeKnown ? ["show_packages"] : [], team_note: null, extra_pages: null,
       asks_for: null, topic: "none", voice: lang === "en" ? (card.voice || "en-IN") : lang === "gu" ? "gu-IN" : "hi-IN",
