@@ -32,9 +32,9 @@ const face = (fam, file, weight, style = "normal") => {
 };
 
 const STAGE_TEXT = {
-  hiR: { title: ["Aapki website,", "aisi dikhegi."], card: "Aapki website ka preview", end: ["Pasand aaya?", "Neeche “Order” dabaiye, ya likhiye kya badalna hai."], tag: "photos, prices = sample" },
-  hi: { title: ["आपकी वेबसाइट,", "ऐसी दिखेगी।"], card: "आपकी वेबसाइट का प्रीव्यू", end: ["पसंद आया?", "नीचे “ऑर्डर” दबाइए, या लिखिए क्या बदलना है।"], tag: "photos, prices = sample" },
-  gu: { title: ["તમારી વેબસાઇટ,", "આવી દેખાશે."], card: "તમારી વેબસાઇટનો પ્રિવ્યૂ", end: ["ગમ્યું?", "નીચે “ઓર્ડર” દબાવો, અથવા લખો શું બદલવું છે."], tag: "photos, prices = sample" },
+  hiR: { title: ["Aapki website,", "aisi dikhegi."], card: "Aapki website ka preview", end: ["Pasand aaya?", "Neeche “Order” dabaiye, ya likhiye kya badalna hai."], tag: "photos, daam = sample" },
+  hi: { title: ["आपकी वेबसाइट,", "ऐसी दिखेगी।"], card: "आपकी वेबसाइट का प्रीव्यू", end: ["पसंद आया?", "नीचे “ऑर्डर” दबाइए, या लिखिए क्या बदलना है।"], tag: "फ़ोटो, दाम = सैंपल" },
+  gu: { title: ["તમારી વેબસાઇટ,", "આવી દેખાશે."], card: "તમારી વેબસાઇટનો પ્રિવ્યૂ", end: ["ગમ્યું?", "નીચે “ઓર્ડર” દબાવો, અથવા લખો શું બદલવું છે."], tag: "ફોટો, ભાવ = સેમ્પલ" },
   en: { title: ["Your website,", "already started."], card: "Your website preview", end: ["Like it?", "Tap “Order” below, or tell me what to change."], tag: "photos, prices = sample" },
   ja: { title: ["あなたのウェブサイト、", "もう始まっています。"], card: "ウェブサイトのプレビュー", end: ["いかがですか？", "下のボタンでご注文、または変えたい所を教えてください。"], tag: "写真・価格はサンプル" },
   de: { title: ["Ihre Website,", "schon begonnen."], card: "Vorschau Ihrer Website", end: ["Gefällt es Ihnen?", "Tippen Sie unten auf „Order“ oder sagen Sie mir, was ich ändern soll."], tag: "Fotos, Preise = Beispiele" },

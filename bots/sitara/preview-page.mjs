@@ -134,8 +134,30 @@ const ASK_LOOK = [["minimal", /\b(simple|minimal|clean|saaf|sada|halka)\b/i], ["
 const POSITIONING = /\b(luxury|bridal studio|premium|signature|fine dining|boutique|couture|atelier|maison)\b/i;
 const DENSE_TRADES = /\b(clinic|dentist|dental|doctor|hospital|diagnostic|coaching|tuition|classes|school|academy|chartered accountant|\bca\b|legal|lawyer|advocate|wholesale|wholesaler|manufacturer|distributor)\b/i;
 
+/** A personal portfolio (student, job seeker, freelancer) rather than a shop: no prices, hours or map on it. */
+export function isPortfolio(card = {}) {
+  return card.person_type === "individual" || /\b(recruiter|hiring|employer|hr team|clients? for my work)\b/i.test(String(card.audience || ""))
+    || /\b(portfolio|resume|cv)\b/i.test(String(card.wants || ""));
+}
+/** Their own style asked for "maximal" (rich colour, pattern, everything on show). */
+export const isMaximal = (card = {}) => /^max|rich|colou?rful|bold|festive/.test(String(card.style || "").toLowerCase());
+// A light state motif on a maximal page (a pattern band, never a fake photo): Gujarat / Rajasthan bandhani dots, the north
+// a jaali lattice, the south kolam dots, else bandhani.
+const MOTIF = { GJ: "bandhani", RJ: "bandhani", DL: "jaali", UP: "jaali", PB: "jaali", MH: "jaali", TN: "kolam", KL: "kolam", KA: "kolam", TG: "kolam", WB: "kolam" };
+function motifCss(kind, accent, light) {
+  if (kind === "jaali") return `background:${accent};background-image:repeating-linear-gradient(45deg,${light} 0 2px,transparent 2px 12px),repeating-linear-gradient(-45deg,${light} 0 2px,transparent 2px 12px)`;
+  if (kind === "kolam") return `background:${accent};background-image:radial-gradient(circle,${light} 1.6px,transparent 2.2px),radial-gradient(circle,transparent 4px,${light} 4.6px,transparent 5.4px);background-size:14px 14px,28px 28px`;
+  return `background:${accent};background-image:radial-gradient(circle,${light} 2px,transparent 2.7px),radial-gradient(circle,${light} 1.2px,transparent 1.8px);background-size:13px 13px,13px 13px;background-position:0 0,6.5px 6.5px`;
+}
+
 /** The density family for this card in this market (design-by-market.md rules 1-4). */
 export function chooseDensity(card = {}, m = marketFor(card)) {
+  // Owner 2026-12-03: the page follows the PERSON. Their own style (card.style, asked at most once) wins; a portfolio for
+  // recruiters / clients is always the quiet one-column page.
+  const style = String(card.style || "").toLowerCase();
+  if (/^min|simple|clean/.test(style)) return { density: "minimal", why: "their style" };
+  if (/^max|rich|colou?rful|bold|festive/.test(style)) return { density: "dense", why: "their style (maximal)" };
+  if (isPortfolio(card)) return { density: "minimal", why: "portfolio" };
   const notes = String(card.preview_notes || "");
   for (const [d, re] of ASK_LOOK) if (re.test(notes)) return { density: d, why: "owner asked" };
   const who = [card.business_type, card.business_name, card.wants, ...(card.facts || [])].join(" ");
@@ -196,15 +218,36 @@ const FONT_FILES = {
   dm: [join(here, "..", "..", "src", "fonts", "dm-sans-400-600.woff2"), "DM Sans", "400 600", "normal"],
   mona: [join(here, "..", "..", "src", "fonts", "mona-sans-600-800.woff2"), "Mona Sans", "600 800", "normal"],
 };
+// Devanagari + Gujarati (owner 2026-12-03: Hindi / Gujarati pages). Noto Sans / Serif Devanagari and Gujarati, SIL Open
+// Font License 1.1 (Google Fonts, script subsets, variable weight 400-700). They are added UNDER each Latin family's own
+// name with a unicode-range, so "Fraunces" headlines get Noto Serif for Hindi words and "DM Sans" text gets Noto Sans,
+// with no change to any template's font stack. Without them a Linux server would draw tofu boxes.
+const INDIC = {
+  serif: { deva: join(here, "assets", "fonts", "noto-serif-devanagari.woff2"), gujr: join(here, "assets", "fonts", "noto-serif-gujarati.woff2") },
+  sans: { deva: join(here, "assets", "fonts", "noto-sans-devanagari.woff2"), gujr: join(here, "assets", "fonts", "noto-sans-gujarati.woff2") },
+};
+const RANGE = { deva: "U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A830-A839,U+A8E0-A8FF", gujr: "U+0A80-0AFF,U+200C-200D,U+25CC,U+A830-A839" };
+// Which scripts the page being rendered uses (set by previewPageHtml from the card and the copy).
+let SCRIPTS_USED = { deva: false, gujr: false };
 const fontCache = new Map();
+const b64 = (file) => { if (!fontCache.has(file)) fontCache.set(file, existsSync(file) ? readFileSync(file).toString("base64") : ""); return fontCache.get(file); };
+function indicFaces(family, kind) {
+  return Object.entries(RANGE).filter(([s]) => SCRIPTS_USED[s]).map(([s, range]) => {
+    const data = b64(INDIC[kind][s]);
+    return data ? `@font-face{font-family:"${family}";src:url(data:font/woff2;base64,${data}) format("woff2");font-weight:400 800;font-style:normal;font-stretch:50% 200%;unicode-range:${range};font-display:block}` : "";
+  }).join("\n");
+}
 function fontFaces(ids) {
+  const families = [...new Set(ids.map((id) => FONT_FILES[id]).filter(Boolean).map((f) => f[1]))];
+  const indic = families.map((fam) => indicFaces(fam, /Fraunces|Instrument/.test(fam) ? "serif" : "sans")).join("\n");
+  // Indic faces come AFTER the Latin ones: the later face is tried first for a character inside its range.
   return ids.map((id) => {
     const f = FONT_FILES[id];
     if (!f || !existsSync(f[0])) return "";
     if (!fontCache.has(id)) fontCache.set(id, readFileSync(f[0]).toString("base64"));
     const stretch = id === "mona" ? "font-stretch:100% 125%;" : "";
     return `@font-face{font-family:"${f[1]}";src:url(data:font/woff2;base64,${fontCache.get(id)}) format("woff2");font-weight:${f[2]};font-style:${f[3]};${stretch}font-display:block}`;
-  }).join("\n");
+  }).join("\n") + "\n" + indic;
 }
 // Script fallbacks so Devanagari, Gujarati, Arabic and Japanese never fall to a tofu box.
 const SCRIPTS = `"Nirmala UI","Yu Gothic UI","Yu Gothic","Meiryo","Dubai","Segoe UI",system-ui,sans-serif`;
@@ -274,6 +317,10 @@ export function photosFor(card, family, iso, copy = {}) {
   if (["NG", "GH", "KE"].includes(iso) && family === "retail") land.add("ankara");
   if (iso === "IN" && family === "beauty") land.add("india");
   if (family === "beauty") typeTags.add("salon");
+  // "textile" / "fabric" also tags West African prints: an Indian saree or textile shop showed ankara photos (lab
+  // 2026-12-03). In India the tag stays only when they really sell African prints.
+  const african = /ankara|aso ?ebi|wax print|african/.test(norm([card.business_type, card.business_name, ...(card.services || [])].join(" ")));
+  if (iso === "IN" && !african) { typeTags.delete("ankara"); svcTags.delete("ankara"); }
   const all = new Set([...typeTags, ...svcTags, ...land]);
   const scored = photos()
     .filter((p) => p.family === family && (!NEEDS[p.id] || NEEDS[p.id].some((x) => all.has(x))) && !(AVOID[p.id] || []).some((x) => all.has(x)))
@@ -448,13 +495,18 @@ const LANG_CODES = [["ja", /japanese|日本語/i], ["de", /german|deutsch/i], ["
   ["ar", /arabic/i], ["ko", /korean/i], ["zh", /chinese|mandarin|cantonese/i], ["th", /\bthai\b/i], ["vi", /vietnamese/i], ["id", /indonesian|bahasa indonesia/i],
   ["ms", /malay/i], ["it", /italian/i], ["nl", /dutch/i], ["tr", /turkish/i], ["tl", /tagalog|filipino/i], ["en", /english/i]];
 export const LANG_NAMES = { en: "English", ja: "Japanese", de: "German", pt: "Brazilian Portuguese", es: "Spanish", fr: "French", ar: "Arabic", ko: "Korean",
-  zh: "Chinese", th: "Thai", vi: "Vietnamese", id: "Indonesian", ms: "Malay", it: "Italian", nl: "Dutch", tr: "Turkish", tl: "Filipino" };
+  zh: "Chinese", th: "Thai", vi: "Vietnamese", id: "Indonesian", ms: "Malay", it: "Italian", nl: "Dutch", tr: "Turkish", tl: "Filipino",
+  hi: "Hindi (Devanagari script, everyday words a local customer uses)", gu: "Gujarati (Gujarati script, everyday words a local customer uses)" };
 const ENGLISH_PAGE = new Set(["IN", "AE", "SA", "QA", "KW", "BH", "OM", "NG", "GH", "KE", "ZA", "PK", "BD", "NP", "LK", "SG", "MY", "PH", "US", "GB", "CA", "AU", "NZ", "IE"]);
 
 /** { code, name, local } for the page: code = page language, local = what copy.local_line should be written in (null = page language). */
 export function pageLanguage(card = {}) {
   const iso = isoOf(card.country, card.city) || (IN_PLACES.test(`${card.city} ${card.area}`) ? "IN" : null);
   const chat = /^(gu)$/.test(card.lang_key) ? "gu" : /^(hi|hiR)$/.test(card.lang_key) ? "hi" : String(card.voice || "").slice(0, 2).toLowerCase() || null;
+  // India (owner 2026-12-03): a Hindi or Gujarati chat (Roman Hindi included) gets the whole page in Devanagari / Gujarati,
+  // not an English page with one local line. Other Indian languages keep the English page with a line in their language
+  // until their UI words exist here.
+  if (iso === "IN" && (chat === "hi" || chat === "gu")) return { code: chat, name: LANG_NAMES[chat], local: null, iso };
   if (iso && ENGLISH_PAGE.has(iso)) {
     const local = iso === "IN" ? (chat === "gu" ? "Gujarati in Gujarati script" : chat && chat !== "en" ? "Hindi in Devanagari" : "Hindi in Devanagari")
       : ["AE", "SA", "QA", "KW", "BH", "OM"].includes(iso) ? "Arabic" : null;
@@ -469,6 +521,8 @@ export function pageLanguage(card = {}) {
 }
 
 const DAYS = {
+  hi: { "Mon – Sat": "सोम – शनि", "Mon – Fri": "सोम – शुक्र", Sunday: "रविवार", Saturday: "शनिवार", "Every day": "रोज़", Lunch: "दोपहर", Dinner: "रात", Closed: "बंद", Wednesday: "बुधवार" },
+  gu: { "Mon – Sat": "સોમ – શનિ", "Mon – Fri": "સોમ – શુક્ર", Sunday: "રવિવાર", Saturday: "શનિવાર", "Every day": "રોજ", Lunch: "બપોરે", Dinner: "રાત્રે", Closed: "બંધ", Wednesday: "બુધવાર" },
   ja: { "Mon – Sat": "月〜土", "Mon – Fri": "月〜金", Sunday: "日曜", Saturday: "土曜", "Every day": "毎日", Lunch: "ランチ", Dinner: "ディナー", Closed: "定休日", Wednesday: "水曜日" },
   de: { "Mon – Sat": "Mo – Sa", "Mon – Fri": "Mo – Fr", Sunday: "Sonntag", Saturday: "Samstag", "Every day": "Täglich", Lunch: "Mittag", Dinner: "Abend", Closed: "Ruhetag", Wednesday: "Mittwoch" },
   pt: { "Mon – Sat": "Seg – Sáb", "Mon – Fri": "Seg – Sex", Sunday: "Domingo", Saturday: "Sábado", "Every day": "Todos os dias", Lunch: "Almoço", Dinner: "Jantar", Closed: "Fechado", Wednesday: "Quarta-feira" },
@@ -476,6 +530,7 @@ const DAYS = {
   fr: { "Mon – Sat": "Lun – Sam", "Mon – Fri": "Lun – Ven", Sunday: "Dimanche", Saturday: "Samedi", "Every day": "Tous les jours", Lunch: "Midi", Dinner: "Soir", Closed: "Fermé", Wednesday: "Mercredi" },
 };
 const PAYW = {
+  hi: { Cards: "कार्ड", Cash: "कैश" }, gu: { Cards: "કાર્ડ", Cash: "રોકડ" },
   ja: { Cash: "現金", Cards: "カード", "IC / QR": "IC・QR" }, de: { "EC card": "EC-Karte", Cash: "Bar", Invoice: "Rechnung", Cards: "Karte", Transfer: "Überweisung" },
   pt: { Cards: "Cartão", Cash: "Dinheiro", Transfer: "Transferência" }, es: { Cards: "Tarjeta", Cash: "Efectivo", Transfer: "Transferencia" }, fr: { Cards: "Carte", Cash: "Espèces", Transfer: "Virement" },
 };
@@ -487,7 +542,28 @@ const UI = {
     inX: (x) => `In ${x}`, talkToday: "Talk to us today", comeSee: "Come and see us", visitUs: "Visit us", theKind: { retail: "collection", food: "menu", other: "services" },
     tiles: { hours: "Hours", access: "Access", reserve: "Reserve", book: "Book", takeout: "Takeout", shop: "Shop", payment: "Payment" },
     table: { payment: "Payment", area: "Area", booking: "Booking" },
-    cta: { whatsapp: "WhatsApp us", line: "Reserve on LINE", book: "Book online", call: "Call us", form: "Send an enquiry" } },
+    cta: { whatsapp: "WhatsApp us", line: "Reserve on LINE", book: "Book online", call: "Call us", form: "Send an enquiry" },
+    ribbon: (x) => `Preview for ${x} · designed by SiteBlitz` },
+  // Owner 2026-12-03: a Hindi / Gujarati chat gets the WHOLE page in that script (he got an English headline with one
+  // Hindi line). Brand names (WhatsApp, UPI, SiteBlitz) stay as they are written in India.
+  hi: { from: "", fromSuffix: "", samplePrices: "ये सैंपल दाम हैं। यहाँ आपकी अपनी लिस्ट आएगी।", sampleHours: "सैंपल समय।", sampleHoursPay: "सैंपल समय और पेमेंट के तरीके।",
+    samplePhoto: "सैंपल फ़ोटो", popular: "सबसे पसंदीदा", footer: "फ़ोटो, दाम, समय और बटन सैंपल हैं।", call: "कॉल करें", directions: "रास्ता", message: "मैसेज",
+    phone: "फ़ोन", book: "बुक करें", orCall: "या हमें कॉल करें", orMessage: "या मैसेज भेजें", whatWeDo: "हमारी सेवाएँ", whatWeServe: "हमारा मेन्यू", onTheMenu: "मेन्यू",
+    whatYoullFind: "हमारे यहाँ क्या मिलेगा", whatWeCanDo: "हम आपके लिए क्या कर सकते हैं", threeSteps: "तीन आसान कदम", findUsIn: (x) => `${x} में हमसे मिलें`, findUs: "हमसे मिलें",
+    inX: (x) => `${x} में`, talkToday: "आज ही बात करें", comeSee: "आइए, हमसे मिलिए", visitUs: "हमसे मिलें", theKind: { retail: "कलेक्शन", food: "मेन्यू", other: "सेवाएँ" },
+    tiles: { hours: "समय", access: "पता", reserve: "टेबल बुक", book: "बुकिंग", takeout: "पार्सल", shop: "दुकान", payment: "पेमेंट" },
+    table: { payment: "पेमेंट", area: "इलाका", booking: "बुकिंग" },
+    cta: { whatsapp: "WhatsApp पर बात करें", line: "LINE पर बुक करें", book: "ऑनलाइन बुक करें", call: "कॉल करें", form: "पूछताछ भेजें" },
+    ribbon: (x) => `${x} के लिए प्रीव्यू · डिज़ाइन: SiteBlitz` },
+  gu: { from: "", fromSuffix: "", samplePrices: "આ સેમ્પલ ભાવ છે. અહીં તમારી પોતાની યાદી આવશે.", sampleHours: "સેમ્પલ સમય.", sampleHoursPay: "સેમ્પલ સમય અને પેમેન્ટની રીતો.",
+    samplePhoto: "સેમ્પલ ફોટો", popular: "સૌથી પ્રિય", footer: "ફોટો, ભાવ, સમય અને બટન સેમ્પલ છે.", call: "કૉલ કરો", directions: "રસ્તો", message: "મેસેજ",
+    phone: "ફોન", book: "બુક કરો", orCall: "અથવા અમને કૉલ કરો", orMessage: "અથવા મેસેજ મોકલો", whatWeDo: "અમારી સેવાઓ", whatWeServe: "અમારું મેનુ", onTheMenu: "મેનુ",
+    whatYoullFind: "અમારે ત્યાં શું મળશે", whatWeCanDo: "અમે તમારા માટે શું કરી શકીએ", threeSteps: "ત્રણ સરળ પગલાં", findUsIn: (x) => `${x}માં અમને મળો`, findUs: "અમને મળો",
+    inX: (x) => `${x}માં`, talkToday: "આજે જ વાત કરો", comeSee: "આવો, અમને મળો", visitUs: "અમને મળો", theKind: { retail: "કલેક્શન", food: "મેનુ", other: "સેવાઓ" },
+    tiles: { hours: "સમય", access: "સરનામું", reserve: "ટેબલ બુક", book: "બુકિંગ", takeout: "પાર્સલ", shop: "દુકાન", payment: "પેમેન્ટ" },
+    table: { payment: "પેમેન્ટ", area: "વિસ્તાર", booking: "બુકિંગ" },
+    cta: { whatsapp: "WhatsApp પર વાત કરો", line: "LINE પર બુક કરો", book: "ઓનલાઇન બુક કરો", call: "કૉલ કરો", form: "પૂછપરછ મોકલો" },
+    ribbon: (x) => `${x} માટે પ્રીવ્યૂ · ડિઝાઇન: SiteBlitz` },
   ja: { from: "", fromSuffix: "〜", samplePrices: "価格はサンプルです。実際のメニューに差し替えます。", sampleHours: "営業時間はサンプルです。", sampleHoursPay: "営業時間・お支払い方法はサンプルです。",
     samplePhoto: "サンプル写真", popular: "人気", footer: "写真・価格・営業時間・ボタンはサンプルです。", call: "電話", directions: "地図", message: "メッセージ",
     phone: "電話", book: "予約", orCall: "お電話でもどうぞ", orMessage: "メッセージでもどうぞ", whatWeDo: "サービス", whatWeServe: "お品書き", onTheMenu: "メニュー",
@@ -529,6 +605,15 @@ const UI = {
     table: { payment: "Paiement", area: "Quartier", booking: "Réservation" },
     cta: { whatsapp: "Écrire sur WhatsApp", line: "Réserver sur LINE", book: "Prendre rendez-vous", call: "Appelez-nous", form: "Envoyer une demande" } },
 };
+// Portfolio words (student / job seeker / freelancer page): work, contact links, no prices or opening hours.
+const PF = {
+  en: { why: "How I work", about: "About me", work: "Selected work", workH: "Projects and skills", reach: "Contact", reachH: "Let's talk", cv: "Download my CV", sample: "Sample links. Your own email, LinkedIn and CV go here.",
+    links: [["Email", "you@example.com"], ["LinkedIn", "/in/your-name"], ["CV", "PDF, 1 page"]] },
+  hi: { why: "मेरा तरीका", about: "मेरे बारे में", work: "मेरा काम", workH: "प्रोजेक्ट और स्किल्स", reach: "संपर्क", reachH: "बात करते हैं", cv: "मेरा CV डाउनलोड करें", sample: "सैंपल लिंक। यहाँ आपका ईमेल, LinkedIn और CV आएगा।",
+    links: [["ईमेल", "you@example.com"], ["LinkedIn", "/in/your-name"], ["CV", "PDF, 1 पेज"]] },
+  gu: { why: "મારી રીત", about: "મારા વિશે", work: "મારું કામ", workH: "પ્રોજેક્ટ અને સ્કિલ્સ", reach: "સંપર્ક", reachH: "વાત કરીએ", cv: "મારું CV ડાઉનલોડ કરો", sample: "સેમ્પલ લિંક. અહીં તમારું ઇમેઇલ, LinkedIn અને CV આવશે.",
+    links: [["ઇમેઇલ", "you@example.com"], ["LinkedIn", "/in/your-name"], ["CV", "PDF, 1 પેજ"]] },
+};
 // The page being rendered (rendering is synchronous, one page at a time).
 let T = UI.en;
 let TL = "en";
@@ -543,7 +628,8 @@ function buildCtx(card, copy, m, density, family) {
   const sweets = family === "food" && /sweet|mithai|mithaa?i|kaju|halwai|ladd?oo|barfi|farsan|namkeen|bakery|cake/i.test([card.business_type, card.business_name, ...(card.services || [])].join(" "));
   const area = card.area && card.area !== card.city ? String(card.area) : "";
   const city = String(card.city || "");
-  const pics = photosFor(card, family, m.iso, copy);
+  // A portfolio never borrows a shop photo (an electrician's board on a developer's page): the type hero instead.
+  const pics = isPortfolio(card) ? [] : photosFor(card, family, m.iso, copy);
   const level = LEVEL[m.cur] ?? 1;
   const ramen = family === "food" && /ramen|noodle|soba|udon|ラーメン|らーめん|麺|そば|うどん/i.test([card.business_type, card.business_name].join(" "));
   const ladder = sweets ? LADDER_SWEETS : ramen ? LADDER_RAMEN : LADDER[family] || LADDER.services;
@@ -597,11 +683,19 @@ function buildCtx(card, copy, m, density, family) {
     fitness: [["Can I see the gym first?", `Yes. Message us on ${app} and come for a look around.`], ["Do you have trainers?", "Ask us about personal sessions and their timings."], ["What should I bring?", "Training shoes, a towel and a water bottle."]],
     services: [["How fast can you come?", "Call us with the job and we will give you the earliest slot."], ["Will I know the price first?", "Yes, you get a clear price before any work starts."], ["Do you work weekends?", "Ask us; Saturday slots are often possible."]],
   };
-  const pal = paletteFor(density, family, copy, m);
+  let pal = paletteFor(density, family, copy, m);
+  // Their style (owner 2026-12-03): a maximal page is warm and colourful with the state's motif band; a portfolio has no
+  // prices, hours or map (isPortfolio).
+  const maximal = isMaximal(card) && !pal.dark;
+  const state = (String(m.source || "").match(/in-states\/([A-Z]{2})\.json/) || [])[1] || null;
+  if (maximal) pal = { ...pal, bg: mix("#fff6e8", pal.accent, 0.07), card: "#ffffff", line: mix("#ead9bd", pal.accent, 0.18), soft: mix("#fff6e8", pal.accent, 0.18) };
+  const motif = maximal ? motifCss(MOTIF[state] || "bandhani", pal.accent, mix(pal.accent, "#ffffff", 0.78)) : "";
+  const portfolio = isPortfolio(card);
+  if (portfolio) for (const x of svc) x.price = "";
   return {
     // The model writes steps and FAQ in the page language (previewCopy); the English set is the fallback for English pages.
     faq: Array.isArray(copy.faq) && copy.faq.length ? copy.faq.slice(0, 3).map((f) => [f.q, f.a]) : TL === "en" ? FAQ[family] || FAQ.services : [],
-    card, copy, m, density, family, sweets, pal, name, area, city,
+    card, copy, m, density, family, sweets, pal, name, area, city, maximal, motif, portfolio, state,
     place: [area, city].filter(Boolean).join(", ") || String(card.country || ""),
     initial: name.replace(/^(the|shree|shri|sri|maison|elektro)\s+/i, "").charAt(0).toUpperCase() || "S",
     pics, svc, extras, why: (copy.why || []).slice(0, 3), hours: hoursFor(family, m, sweets).map(([d, t]) => [day(d), day(t)]), pay: (PAY[m.iso] || ["Cards", "Cash", "Transfer"]).map(payWord),
@@ -612,10 +706,12 @@ function buildCtx(card, copy, m, density, family) {
 // Shared bits ----------------------------------------------------------------------------------------------------------
 const label = (c, k, cls = "kick") => {
   const l = c.L(k);
+  const pf = c.portfolio && (PF[TL] || PF.en)[k];
+  if (pf) return `<div class="${cls}"><span>${esc(pf)}</span></div>`;
   if (TL !== "en" && TL !== "ja" && LABELS[k][TL]) return `<div class="${cls}"><span>${esc(LABELS[k][TL])}</span></div>`;
   return `<div class="${cls}"><span>${esc(l.en)}</span>${l.loc ? `<span class="loc" dir="${l.dir}">${esc(l.loc)}</span>` : ""}</div>`;
 };
-const ribbon = (c) => `<div class="ribbon">Preview for ${esc(c.name)} · designed by SiteBlitz</div>`;
+const ribbon = (c) => `<div class="ribbon">${esc((T.ribbon || UI.en.ribbon)(c.name))}</div>${c.motif ? `<div class="motif" style="height:14px;${c.motif}"></div>` : ""}`;
 const chip = () => `<span class="sample">${esc(T.samplePhoto)}</span>`;
 const img = (p, cls = "", extra = "") => p ? `<figure class="ph ${cls}" ${extra}><img src="${p.src}" alt="" style="object-position:${p.focus}">${chip()}</figure>` : "";
 
@@ -674,6 +770,10 @@ function baseCss(c, fonts) {
   [data-in="settle"]{animation:settle 1.9s cubic-bezier(.2,.7,.2,1) both}
   [data-in="grow"]{animation-name:grow;transform-origin:left}
   :lang(ja) h1,:lang(ja) h2,:lang(ja) p,:lang(ja) b{word-break:auto-phrase;line-break:strict}
+  /* Devanagari / Gujarati: letter-spacing breaks conjuncts, a tight line-height clips the vowel signs, no fake italics */
+  :lang(hi) *,:lang(gu) *{letter-spacing:0!important}
+  :lang(hi) h1,:lang(gu) h1,:lang(hi) h2,:lang(gu) h2{line-height:1.28!important}
+  :lang(hi) .local,:lang(gu) .local{font-style:normal!important}
   `;
 }
 
@@ -685,7 +785,7 @@ function actbar(c, style) {
   const p = c.pal;
   const primary = `<span class="ab1">${c.cta.icon}<b>${esc(c.cta.short)}</b></span>`;
   const second = `<span class="ab2">${c.ctaKind === "call" ? I.chat : I.phone}<b>${esc(c.cta.second)}</b></span>`;
-  const dir = `<span class="ab2">${I.pin}<b>${esc(T.directions)}</b></span>`;
+  const dir = c.portfolio ? `<span class="ab2">${I.list}<b>CV</b></span>` : `<span class="ab2">${I.pin}<b>${esc(T.directions)}</b></span>`;
   return `<div data-actbar class="actbar ${style}">${second}${dir}${primary}</div>
   <style>.actbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px;padding:10px 12px 14px;background:${p.dark ? mix(p.bg, "#000000", 0.2) + "f2" : p.bg + "f2"};backdrop-filter:blur(10px);border-top:1px solid ${p.line}}
   .actbar span{display:flex;align-items:center;justify-content:center;gap:7px;height:46px;border-radius:${style === "sharp" ? "6px" : style === "pill" ? "999px" : "12px"};font:700 14px/1 "DM Sans",${SCRIPTS}}
@@ -751,22 +851,25 @@ function minimal(c) {
     ${k.local_line ? `<div class="local" data-in style="--d:.4">${esc(k.local_line)}</div>` : ""}
     <p class="sub" data-in style="--d:.5">${esc(k.sub)}</p>
     <div class="btn" data-in style="--d:.65">${c.cta.icon}${esc(c.cta.label)}</div>
-    <span class="alt" data-in="fade" style="--d:.8">${esc(c.ctaKind === "call" ? T.orMessage : T.orCall)}</span>
+    <span class="alt" data-in="fade" style="--d:.8">${esc(c.portfolio ? (PF[TL] || PF.en).cv : c.ctaKind === "call" ? T.orMessage : T.orCall)}</span>
   </div>
-  <section class="rule">${label(c, "services")}<h2>${esc(c.sweets && TL === "en" ? "Sweets and farsan" : c.family === "food" ? T.whatWeServe : T.whatWeDo)}</h2>
-    ${c.svc.map((s) => `<div class="row"><b>${esc(s.title)}</b><em>${T.from ? `<small>${esc(T.from)}</small>` : ""}${esc(s.price)}</em><span>${esc(s.line)}</span></div>`).join("")}
-    <div class="samplenote">${esc(T.samplePrices)}</div></section>
+  <section class="rule">${c.portfolio ? `<div class="kick"><span>${esc((PF[TL] || PF.en).work)}</span></div>` : label(c, "services")}<h2>${esc(c.portfolio ? (PF[TL] || PF.en).workH : c.sweets && TL === "en" ? "Sweets and farsan" : c.family === "food" ? T.whatWeServe : T.whatWeDo)}</h2>
+    ${c.svc.map((s) => `<div class="row"><b>${esc(s.title)}</b>${s.price ? `<em>${T.from ? `<small>${esc(T.from)}</small>` : ""}${esc(s.price)}</em>` : ""}<span>${esc(s.line)}</span></div>`).join("")}
+    ${c.portfolio ? "" : `<div class="samplenote">${esc(T.samplePrices)}</div>`}</section>
   ${d1 ? img(d1, "wide") : ""}
   ${c.why.length ? `<section>${label(c, "why")}<ol class="why">${c.why.map((w, i) => `<li><i>0${i + 1}</i>${esc(w)}</li>`).join("")}</ol></section>` : ""}
   <section class="rule about">${label(c, "about")}<p>${esc(k.about)}</p></section>
   ${d2 ? img(d2, "wide") : ""}
-  <section>${label(c, "visit")}<h2>${esc(c.area ? T.findUsIn(c.area) : c.city ? T.findUsIn(c.city) : T.findUs)}</h2>
+  ${c.portfolio ? `<section class="rule"><div class="kick"><span>${esc((PF[TL] || PF.en).reach)}</span></div><h2>${esc((PF[TL] || PF.en).reachH)}</h2>
+    <div class="hours">${(PF[TL] || PF.en).links.map(([d, t]) => `<div><span>${esc(d)}</span><b>${esc(t)}</b></div>`).join("")}</div>
+    ${c.place ? `<div class="addr">${I.pin}${esc(c.place)}</div>` : ""}
+    <div class="samplenote">${esc((PF[TL] || PF.en).sample)}</div></section>` : `<section>${label(c, "visit")}<h2>${esc(c.area ? T.findUsIn(c.area) : c.city ? T.findUsIn(c.city) : T.findUs)}</h2>
     ${mapBlock(c, 190)}
     <div class="addr">${I.pin}${esc(c.place || c.name)}</div>
     <div class="hours">${c.hours.map(([d, t]) => `<div><span>${esc(d)}</span><b>${esc(t)}</b></div>`).join("")}</div>
-    <div class="samplenote">${esc(T.sampleHours)}</div></section>
+    <div class="samplenote">${esc(T.sampleHours)}</div></section>`}
   <div class="closing"><h2>${esc(k.cta && k.cta.length < 26 ? k.cta : T.comeSee)}</h2>${k.local_line ? `<div class="local">${esc(k.local_line)}</div>` : ""}<div class="btn">${c.cta.icon}${esc(c.cta.label)}</div></div>
-  <footer><b>${esc(c.name)}</b>${c.place ? " · " + esc(c.place) : ""}<br>Preview for ${esc(c.name)} · designed by SiteBlitz<br>${esc(T.footer)}</footer>
+  <footer><b>${esc(c.name)}</b>${c.place ? " · " + esc(c.place) : ""}<br>${esc((T.ribbon || UI.en.ribbon)(c.name))}<br>${esc(T.footer)}</footer>
   ${actbar(c, "pill")}`;
   return doc(c, css, body);
 }
@@ -860,7 +963,7 @@ function balanced(c) {
   <section class="about">${label(c, "about")}<p>${esc(k.about)}</p></section>
   ${d3 ? `<div class="pair" style="grid-template-columns:1fr;margin-bottom:30px">${img(d3)}</div>` : ""}
   <div class="band"><h2>${esc(k.cta && k.cta.length < 24 ? k.cta : T.talkToday)}</h2><p>${esc(k.sub)}</p><div class="btns" style="grid-template-columns:1fr"><span class="b1">${c.cta.icon}${esc(c.cta.label)}</span></div></div>
-  <footer><b>${esc(c.name)}</b>${c.place ? " · " + esc(c.place) : ""}<br>Preview for ${esc(c.name)} · designed by SiteBlitz<br>${esc(T.footer)}</footer>
+  <footer><b>${esc(c.name)}</b>${c.place ? " · " + esc(c.place) : ""}<br>${esc((T.ribbon || UI.en.ribbon)(c.name))}<br>${esc(T.footer)}</footer>
   ${actbar(c, "rounded")}`;
   return doc(c, css, body);
 }
@@ -950,12 +1053,12 @@ function dense(c) {
     [I.list, TL === "en" ? c.L("services").en : T.onTheMenu, TL === "en" ? c.L("services").loc : null], [I.clock, T.tiles.hours, TL === "en" ? c.L("hours").loc : null], [I.pin, T.tiles.access, TL === "en" ? c.L("visit").loc : null],
     [I.cal, c.family === "food" ? T.tiles.reserve : T.tiles.book, TL === "en" && c.L("contact").loc ? c.L("contact").loc.split("・")[0] : null], [I.bag, c.family === "food" ? T.tiles.takeout : T.tiles.shop, TL === "en" && c.lang === "ja" ? (c.family === "food" ? "テイクアウト" : "ショップ") : null], [I.card, T.tiles.payment, TL === "en" && c.lang === "ja" ? "お支払い" : null],
   ];
-  const H = (k2, big) => { const l = c.L(k2); return `<div class="hd"><b>${esc(big || l.en)}</b>${l.loc ? `<span dir="${l.dir}">${esc(l.loc)}</span>` : ""}</div>`; };
+  const H = (k2, big) => { const l = c.L(k2); const own = TL !== "en" && TL !== "ja" && LABELS[k2]?.[TL]; if (own) return `<div class="hd"><b>${esc(own)}</b></div>`; return `<div class="hd"><b>${esc(big || l.en)}</b>${l.loc ? `<span dir="${l.dir}">${esc(l.loc)}</span>` : ""}</div>`; };
   const menuPics = [d1, d2, d3, d4].filter(Boolean);
   const top = c.svc[0];
   const body = `${ribbon(c)}
   <div class="bar"><span>${esc(c.hours.map(([d, t]) => `${d} ${t}`).slice(0, 2).join(" / "))}</span>${c.city ? `<span>${esc(c.city)}</span>` : ""}</div>
-  <div class="nav"><span class="mono">${esc(c.initial)}</span><b>${esc(c.name)}</b><div class="r"><span>${I.phone}TEL</span><span>${c.cta.icon}${esc(c.cta.short.toUpperCase())}</span></div></div>
+  <div class="nav"><span class="mono">${esc(c.initial)}</span><b>${esc(c.name)}</b><div class="r"><span>${I.phone}${esc(TL === "en" || TL === "ja" ? "TEL" : T.phone)}</span><span>${c.cta.icon}${esc(TL === "en" && c.cta.short.length < 8 ? c.cta.short.toUpperCase() : c.cta.short)}</span></div></div>
   <div class="hero">${hero ? `<figure class="ph"><img data-in="settle" src="${hero.src}" alt="" style="object-position:${hero.focus}">${chip()}</figure>` : `<div class="typebg"></div>`}</div>
   <div class="tbox" data-in style="--d:.1">
     ${c.place ? `<div class="where">${I.pin}${esc(c.place)}</div>` : ""}
@@ -986,7 +1089,7 @@ function dense(c) {
   ${c.faq.length ? `<section class="faq" style="padding-top:0">${H("faq", "FAQ")}${c.faq.map(([q, a]) => `<div><b>${esc(q)}</b><p>${esc(a)}</p></div>`).join("")}</section>` : ""}
   <section class="about" style="padding-top:0">${H("about", "About")}<p>${esc(k.about)}</p></section>
   <div class="res">${H("contact", c.family === "food" ? "Reserve" : "Contact")}<p>${esc(k.sub)}</p><div class="btns"><span class="b1">${c.cta.icon}${esc(c.cta.label)}</span><span class="b2">${I.phone}${esc(T.call)}</span></div></div>
-  <footer><b>${esc(c.name)}</b>${c.place ? " · " + esc(c.place) : ""}<br>Preview for ${esc(c.name)} · designed by SiteBlitz · ${esc(T.footer)}</footer>
+  <footer><b>${esc(c.name)}</b>${c.place ? " · " + esc(c.place) : ""}<br>${esc((T.ribbon || UI.en.ribbon)(c.name))} · ${esc(T.footer)}</footer>
   ${actbar(c, "sharp")}`;
   return doc(c, css, body);
 }
@@ -1069,7 +1172,7 @@ function premium(c) {
     <div class="hrs">${c.hours.map(([d, t]) => `<div>${esc(d)} · <b>${esc(t)}</b></div>`).join("")}</div>
     <div class="samplenote">${esc(T.sampleHours)}</div></section>
   <div class="close">${label(c, "contact")}<h2>${esc(k.cta && k.cta.length < 26 ? k.cta : T.visitUs)}</h2>${k.local_line ? `<div class="local" style="font:400 21px/1.4 'Instrument Serif',${SCRIPTS};color:${p.accent}">${esc(k.local_line)}</div>` : ""}<span class="b1">${c.cta.icon}${esc(c.cta.label)}</span></div>
-  <footer><b>${esc(c.name)}</b><br>${esc(c.place)}<br>Preview for ${esc(c.name)} · designed by SiteBlitz · ${esc(T.footer)}</footer>
+  <footer><b>${esc(c.name)}</b><br>${esc(c.place)}<br>${esc((T.ribbon || UI.en.ribbon)(c.name))} · ${esc(T.footer)}</footer>
   ${actbar(c, "sharp")}`;
   return doc(c, css, body);
 }
@@ -1081,9 +1184,14 @@ const TEMPLATES = { minimal, balanced, dense, premium };
  * opts (optional): { density, market } — density overrides the market's; market is marketFor(card) by default.
  */
 export function previewPageHtml(card = {}, copy = {}, opts = {}) {
-  const m = opts.market || marketFor(card);
+  let m = opts.market || marketFor(card);
+  // A portfolio's button is "message / email me", never a booking or a shop's WhatsApp order; maximal pages are vivid.
+  if (isPortfolio(card)) m = { ...m, cta: "form" };
+  if (isMaximal(card)) m = { ...m, vivid: true };
   TL = UI[copy.lang] ? copy.lang : "en";
   T = UI[TL];
+  const text = JSON.stringify([card.business_name, card.area, card.city, copy]);
+  SCRIPTS_USED = { deva: TL === "hi" || /[ऀ-ॿ]/.test(text), gujr: TL === "gu" || /[઀-૿]/.test(text) };
   const density = DENSITIES.includes(opts.density) ? opts.density : densityOf(card, copy, m).density;
   const family = FAMILIES.includes(copy.family) ? copy.family : "services";
   return TEMPLATES[density](buildCtx(card, copy, m, density, family));

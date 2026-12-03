@@ -3,6 +3,7 @@
 //   node bots/sitara/preview-lab.mjs                    all samples
 //   node bots/sitara/preview-lab.mjs --only jp,ae       some samples (ids below)
 //   node bots/sitara/preview-lab.mjs --density dense    force one density on every sample (to compare)
+//   node bots/sitara/preview-lab.mjs --only p- --out E:/tmp/sitara-preview-check   the 3 "follows the person" pages (language, style, audience)
 //   node bots/sitara/preview-lab.mjs --live             END TO END: the real previewCopy (model) for PERSONAS, then the
 //                                                       exact render call sitara.mjs makes; times copy + render
 // Output: bots/sitara/data/preview-lab/<timestamp>/ (gitignored): <id>-s1..3.jpg, <id>.mp4, frames, sheet.png, report.json.
@@ -101,6 +102,44 @@ export const SAMPLES = [
       services: [{ title: "Class 8-10 maths", line: "Concepts first, then practice and weekly tests" }, { title: "Class 11-12 science", line: "Physics, chemistry and biology for boards" }, { title: "Board exam prep", line: "Past papers, timed tests and revision plans" }, { title: "Doubt sessions", line: "Weekend sessions for one-to-one help" }],
       why: ["Small batches", "Weekly tests with feedback", "Parents get progress updates"] },
   },
+  // Owner 2026-12-03: the page follows the PERSON - their chat language (whole page in that script), their style
+  // (card.style minimal / maximal), their state and their audience. `auto`: the rules pick the density, not `want`.
+  {
+    id: "p-min-hi", key: "hiR", want: "minimal", auto: true,
+    card: { business_name: "Noor Hair & Beauty Studio", business_type: "beauty salon", area: "Lajpat Nagar", city: "Delhi", state: "Delhi", country: "India", lang_key: "hiR", style: "minimal",
+      audience: "working women and brides in South Delhi", services: ["haircut", "hair colour", "facial", "bridal makeup"] },
+    copy: { lang: "hi", family: "beauty", accent: "rose", icon: "💇‍♀️", cta: "WhatsApp पर बुक करें",
+      headline: "लाजपत नगर में बाल, स्किन और ब्राइडल लुक", sub: "कट, कलर और फ़ेशियल, अपॉइंटमेंट से, बिना लंबे इंतज़ार के।",
+      local_line: "हर लुक में आपकी अपनी चमक", about: "Noor एक शांत, साफ़-सुथरा सैलून है, रोज़ के कट से लेकर शादी के लुक तक। आप बताइए क्या चाहिए, हम पहले साथ बैठकर प्लान करते हैं।",
+      services: [{ title: "हेयरकट और स्टाइलिंग", line: "वॉश, कट और ब्लो-ड्राई, आपके चेहरे के हिसाब से" }, { title: "हेयर कलर", line: "ग्लोबल कलर, हाइलाइट्स और रूट टच-अप" }, { title: "फ़ेशियल", line: "हर स्किन के लिए क्लीन-अप और ग्लो फ़ेशियल" }, { title: "ब्राइडल मेकअप", line: "ट्रायल, सगाई और शादी के दिन का लुक" }],
+      why: ["WhatsApp पर एक मिनट में बुकिंग", "हर क्लाइंट के लिए साफ़ औज़ार", "पहले आपसे लुक पर बात"],
+      steps: ["WhatsApp पर मैसेज करें", "सर्विस और समय चुनें", "आइए, हम तैयार हैं"],
+      faq: [{ q: "क्या बुकिंग ज़रूरी है?", a: "बुकिंग से इंतज़ार नहीं करना पड़ता; कुर्सी खाली हो तो सीधे भी आ सकते हैं।" }, { q: "कौन से प्रोडक्ट इस्तेमाल होते हैं?", a: "बुक करने से पहले WhatsApp पर पूछ लीजिए।" }, { q: "क्या घर पर आते हैं?", a: "अपनी तारीख़ और इलाका WhatsApp पर बताइए।" }] },
+  },
+  {
+    id: "p-max-gu", key: "gu", want: "dense", auto: true,
+    card: { business_name: "Rangrez Saree Centre", business_type: "saree and dress material shop (textile)", area: "Ring Road", city: "Surat", state: "Gujarat", country: "India", lang_key: "gu", style: "maximal",
+      audience: "families buying for weddings and festivals, resellers", services: ["sarees", "dress material", "bandhani", "wholesale orders"] },
+    copy: { lang: "gu", family: "retail", accent: "rose", icon: "🥻", cta: "WhatsApp પર ઓર્ડર કરો",
+      headline: "સુરતની સાડીઓ, દરેક પ્રસંગ માટે", sub: "સાડી, ડ્રેસ મટીરિયલ અને બાંધણી, છૂટક અને જથ્થાબંધ.",
+      local_line: "દરેક પ્રસંગે નવો રંગ", about: "Rangrez Saree Centre રિંગ રોડ પર લગ્ન અને તહેવારની ખરીદી માટે સાડી અને ડ્રેસ મટીરિયલ રાખે છે. તમારો રંગ કહો, અમે વિકલ્પો મોકલીશું.",
+      services: [{ title: "સાડીઓ", line: "રોજની, પાર્ટી અને લગ્નની સાડીઓ" }, { title: "ડ્રેસ મટીરિયલ", line: "કોટન, સિલ્ક અને જ્યોર્જેટ સેટ" }, { title: "બાંધણી", line: "હાથની બાંધણી દુપટ્ટા અને સાડી" }, { title: "જથ્થાબંધ ઓર્ડર", line: "રિસેલર અને પ્રસંગ માટે ખાસ ભાવ" }],
+      why: ["WhatsApp પર ફોટો સાથે ઓર્ડર", "લગ્ન માટે રંગ મેચિંગ", "છૂટક અને જથ્થાબંધ બંને"],
+      steps: ["WhatsApp પર પસંદગી મોકલો", "અમે ફોટો અને ભાવ મોકલીએ", "દુકાને આવો અથવા ડિલિવરી પૂછો"],
+      faq: [{ q: "શું WhatsApp પર ઓર્ડર થાય?", a: "હા, પસંદગી મોકલો, અમે ફોટો અને ભાવ મોકલીશું." }, { q: "ડિલિવરી થાય છે?", a: "તમારા વિસ્તાર માટે અમને પૂછો." }, { q: "જથ્થાબંધ ભાવ મળે?", a: "જથ્થો કહો, અમે ભાવ જણાવીશું." }] },
+  },
+  {
+    id: "p-portfolio-en", key: "en", want: "minimal", auto: true,
+    card: { business_name: "Kabir Sethi", business_type: "frontend developer (React)", city: "Pune", country: "India", lang_key: "en", person_type: "individual",
+      role: "final-year B.Tech student looking for a frontend job", audience: "recruiters and hiring managers", wants: "portfolio site", services: ["React apps", "UI from Figma", "performance fixes"] },
+    copy: { lang: "en", family: "services", accent: "sky", icon: "💻", cta: "Email me",
+      headline: "Frontend developer who ships fast pages", sub: "React and TypeScript, from a Figma file to a page that loads in a second.",
+      local_line: "Open to frontend roles from June 2027.", about: "I am a final-year B.Tech student in Pune who builds React interfaces. I like turning a design into clean, fast, accessible pages and I explain my choices in plain words.",
+      services: [{ title: "React apps", line: "Dashboards and forms with React and TypeScript" }, { title: "Figma to code", line: "Pixel-true pages from a design file" }, { title: "Speed fixes", line: "Smaller bundles, faster first paint" }, { title: "Accessibility", line: "Keyboard and screen-reader friendly pages" }],
+      why: ["Clean code with tests", "Clear notes on every choice", "Answers within a day"],
+      steps: ["Email me the role", "We talk for 20 minutes", "I share code samples"],
+      faq: [] },
+  },
 ];
 
 // Cards as Sitara's memory holds them after a short chat (her card fields only; the copy comes from the real model).
@@ -117,7 +156,9 @@ export const PERSONAS = [
 ];
 
 function startWorker() {
-  const worker = spawn("py", ["-3", "-I", join(here, "worker.py")], { stdio: ["pipe", "pipe", "inherit"] });
+  // SITARA_PY=<python.exe> when the "py" launcher is not on PATH (Git Bash on this PC).
+  const py = process.env.SITARA_PY;
+  const worker = spawn(py || "py", [...(py ? [] : ["-3"]), "-I", join(here, "worker.py")], { stdio: ["pipe", "pipe", "inherit"] });
   worker.stdout.setEncoding("utf8");
   let buf = ""; const waits = new Map(); let seq = 0;
   worker.stdout.on("data", (d) => {
@@ -145,16 +186,17 @@ async function main() {
     }
     ({ previewCopy } = await import("./brain.mjs"));
   }
-  const list = (live ? PERSONAS : SAMPLES).filter((s) => (only.length ? only.some((o) => s.id.startsWith(o)) : true));
+  const list = (live ? PERSONAS : SAMPLES).filter((s) => (only.length ? only.some((o) => s.id.startsWith(o)) : !s.auto || process.argv.includes("--people")));
   const stamp = new Date().toISOString().replace(/[:T]/g, "-").slice(0, 16);
-  const out = join(here, "data", "preview-lab", stamp + (force ? `-${force}` : "") + (process.argv.includes("--live") ? "-live" : ""));
+  // --out <dir>: write there instead (e.g. E:/tmp/sitara-preview-check, outside the repo).
+  const out = arg("out") || join(here, "data", "preview-lab", stamp + (force ? `-${force}` : "") + (process.argv.includes("--live") ? "-live" : ""));
   mkdirSync(out, { recursive: true });
   const { work, close } = startWorker();
   const report = [];
   try {
     for (const s of list) {
       // The grid shows every density family (the sample's `want`); --auto lets the market rules choose instead.
-      const opts = force ? { density: force } : process.argv.includes("--auto") || live ? {} : { density: s.want };
+      const opts = force ? { density: force } : process.argv.includes("--auto") || live || s.auto ? {} : { density: s.want };
       const t0 = Date.now();
       let copyMs = 0;
       if (live) {
