@@ -407,6 +407,22 @@ const HANDOVER = [
 ];
 // Style problems: worth one retry, but a reply that still has only these is sent (a fallback "wait" message is worse).
 const SOFT = "style: ";
+// Placeholder lines that answer nothing (owner 2026-12-03: "Aapka message mil gaya, ek minute..." made her feel like a bot).
+export const HOLDING = [
+  /\bek\s+(minute|min|minat|second|sec|pal)\b[^.!?।]{0,60}\b(dekh|bata|jawab|reply|check)/i,
+  /\b(give|allow)\s+me\s+(a|one)\s+(minute|moment|sec|second)\b/i, /\bgot your message\b/i, /\bmessage mil gaya\b/i,
+  /\b(main|mai|me)\s+(abhi\s+)?(dekh|check)\s*(ke|kar(ke)?)\s+(batati|bataungi|jawab deti)\b/i,
+  /\bi('ll| will) (get back to you|look (into|at) (it|this) and (reply|answer|get back))\b/i,
+  /एक मिनट[^।]{0,40}(जवाब|बताती)/, /મેસેજ મળી ગયો|એક મિનિટ/,
+];
+// A price objection, in their words or the model's label; and giving up on it.
+const PRICE_TALK_RE = /price_pushback|mehe?ng|mahe?ng|jyada|zyada|costly|expensive|too much|budget|afford|सस्त|महंग|મોંઘ/i;
+const GIVE_UP = [
+  // "tension mat lijiye" (do not worry) is warm, not giving up.
+  /(?<!\b(tension|stress|chinta|pressure|pareshani|load)\s+)\bmat\s+(lijiye|lo|lena|banwaiye|banvaiye|karwaiye)\b/i, /\baap\s*ki\s+marzi\b|\baapki\s+marzi\b|\bjaisi\s+aapki\s+(marzi|ichha)\b/i,
+  /\b(it'?s|its) (totally |entirely )?your (choice|call|decision)\b/i, /\bno (problem|worries),? (then|if you don'?t)\b/i,
+  /\b(koi baat nahi|no problem)[^.!?।]{0,30}\b(mat|don'?t|nahi chahiye|not interested)\b/i, /मत लीजिए|आपकी मर्ज़ी|आपकी मर्जी/,
+];
 // A price pushback in the scripts seen so far; other scripts trust the model's label alone.
 // English grew with the USD tiers (lab lagos-push 2026-12-02: "I really can't pay that, please reduce it" was not counted).
 const PUSH_RE = /mehe?ng|mahe?ng|mahang|jyada|zyada|jada|kam\b|kam kar|kam me|kam mein|sasta|saste|cheap|discount|budget|costly|expensive|too much|too high|afford|bargain|less|lower|reduce|pricey|can'?t pay|cannot pay|can not pay|best price|negotiat|any offer|better deal|out of (my )?budget|महंग|मेहंग|ज़्यादा|ज्यादा|जादा|कम|सस्त|बजट|डिस्काउंट|મોંઘ|વધારે|ઓછ|સસ્ત|બજેટ/i;
@@ -634,6 +650,12 @@ export function check(out, ctx) {
   if (HANDOVER.some((re) => re.test(text) || re.test(out.spoken || ""))) {
     issues.push("handed over to the team - you handle it yourself; nobody else replies here");
   }
+  // Owner 2026-12-03: a "wait, I'll answer in a minute" line is not an answer (the old holding line felt like a bot).
+  if (HOLDING.some((re) => re.test(text))) issues.push("a holding line ('ek minute / give me a minute / main dekh ke batati hoon') is not an answer - answer what they asked now");
+  // Owner 2026-12-03 (the friend's chat): a price objection never ends in "theek hai, mat lijiye / aapki marzi".
+  if (PRICE_TALK_RE.test(`${ctx.userText || ""} ${(out.intents || []).join(" ")}`) && GIVE_UP.some((re) => re.test(text))) {
+    issues.push("gave up on a price objection ('mat lijiye / aapki marzi / your choice') - stay with them: value, the smaller package, half now and half after they see it, or the free preview, and end with one easy question");
+  }
   // The special price only exists from the Nth pushback on (code counts them, the model cannot unlock it early).
   // Typed amounts count too: the special totals and the Launch special balance appear nowhere else in the offer.
   const usedSpecial = offersSpecial(out, ctx.code || "IN", new Set(toAscii(ctx.userText || "").match(/\d+/g) || []));
@@ -759,7 +781,9 @@ export function check(out, ctx) {
   if (/\badvance\b[^.!?।]{0,50}\b(tab|only|sirf|tabhi|after|baad)\b[^.!?।]{0,40}\b(khush|happy|pasand|satisf|like the design|approve)/i.test(text)
     || /\b(khush|happy|pasand|satisf)\w*[^.!?।]{0,40}\b(tab|then|tabhi|only then)\b[^.!?।]{0,20}\badvance\b/i.test(text)
     // Owner report 2026-12-02: "design dekhne ke baad aadha paisa" (half paid only after seeing the design) is the same lie.
-    || WRONG_HALF_AFTER_DESIGN.some((re) => re.test(text))) {
+    // Lab 2026-12-03 (obj-price): "Pehle design aap dekhengi, tab baaki paisa" is TRUE (the balance waits): a match
+    // that names the balance ("baaki", "remaining") is not this lie.
+    || WRONG_HALF_AFTER_DESIGN.some((re) => { const m = text.match(re); return m && !/\b(baa?ki|bachaa?\w*|balance|remaining|rest)\b/i.test(m[0]); })) {
     issues.push("said the advance is paid only after they like the design - false: the advance (half) starts the work; the BALANCE is paid after they see the finished site");
   }
   // The demo is a fictional salon: never "aapki demo site" / "your demo" (lab-owner 5-trust run 1).
@@ -978,7 +1002,7 @@ async function callModel(messages, { think, capMs, format = SCHEMA, signal }) {
  */
 // Gemini keys answered 429 (quota) recently: do not spend a reply's time on them.
 let geminiLimitedUntil = 0;
-async function ask(messages, format = SCHEMA, deadline = 0) {
+async function ask(messages, format = SCHEMA, deadline = 0, forceMode = null) {
   const t0 = Date.now();
   // Without a deadline (preview copy, status lines) the old caps apply; with one, no call outlives the reply budget.
   const left = () => (deadline ? deadline - Date.now() : Infinity);
@@ -1007,7 +1031,8 @@ async function ask(messages, format = SCHEMA, deadline = 0) {
   };
   // Default (owner, 2026-12-01): the owner's model answers every message; Gemini only steps in when the server errors,
   // is unreachable, or has not answered within the thinking cap. The old 7 s hedge let Gemini win most replies.
-  const mode = process.env.SITARA_BRAIN || "qwen-first";
+  // forceMode "gemini": the rescue pass of replyBounded() (qwen was too slow or its answer failed the checks).
+  const mode = forceMode || process.env.SITARA_BRAIN || "qwen-first";
   if (mode === "gemini") return viaGemini(new Error("forced"));
   if (mode === "qwen" || !geminiReady()) return viaQwen();
   if (mode === "qwen-first") {
@@ -1069,12 +1094,13 @@ const ASKED_SALES_RE = /price|kitna|kitne|cost|package|preview|order|book|kharch
  * Returns { out, ms, mode, issues, warnings, tries, nego, knowledge, calc } or throws when no model is reachable (the
  * caller sends the fallback). out.card is the merged memory card to store; issues non-empty = do not send.
  */
-export async function reply(p) {
+export async function reply(p, o = {}) {
   // Every model call of this reply with its timing and prompt size (for the log, the lab and the eval).
   const calls = [];
   const t0 = Date.now();
-  const deadline = t0 + REPLY_BUDGET_MS;
-  const askT = async (m, until = deadline) => { const r = await ask(m, SCHEMA, until); calls.push({ mode: r.mode, ms: r.ms, ...(r.out?._stats || {}) }); return r; };
+  // o.budgetMs / o.mode: the rescue pass (replyBounded) runs the same reply on Gemini with what is left of the outer cap.
+  const deadline = t0 + (o.budgetMs || REPLY_BUDGET_MS);
+  const askT = async (m, until = deadline) => { const r = await ask(m, SCHEMA, until, o.mode || null); calls.push({ mode: r.mode, ms: r.ms, ...(r.out?._stats || {}) }); return r; };
   const card = p.card || {};
   const userScript = p.kind === "voice" ? null : dominantScript(p.userText);
   let india = card.country ? isIndia(card.country) : undefined;
@@ -1184,7 +1210,7 @@ export async function reply(p) {
   let messages = build(card, calc);
   // The first answer may run 30 s past the budget when the shared server's queue is long: a late real answer beats the
   // fallback line (owner-lab run 3, 2026-12-02: 5 parallel requests + the eval queued past 58 s). Retries keep the budget.
-  let res = await askT(messages, deadline + FIRST_GRACE_MS);
+  let res = await askT(messages, o.mode ? deadline : deadline + FIRST_GRACE_MS);
   let cardBase = card;
   // Their first message names a foreign country (live e2e 2026-12-02: "bakery in Dubai Marina, how much?" got ₹7,999,
   // because the card had no country when the price tokens were filled): switch to that country's prices and write the
@@ -1408,4 +1434,163 @@ export async function statusLine(card, stage, language) {
   ];
   const { out } = await ask(messages, format);
   return out;
+}
+
+// ---------- bounded reply: never a placeholder, never an endless wait (owner 2026-12-03) ----------
+// The old bot sent "Aapka message mil gaya 🙏 Ek minute..." when qwen was slow or its answer failed the checks, then
+// tried again 20 s later (up to ~6 min in all). Now: qwen (with Gemini beside it, see ask()) answers; when it fails or
+// is still busy at RESCUE_AFTER_MS, the same reply runs on Gemini (the rescue); the first clean answer wins. At the
+// outer cap, or when both failed, a code-written answer for what they asked goes out (lastResort): never a holding line.
+export const OUTER_CAP_MS = Number(process.env.SITARA_OUTER_CAP_MS || 120_000);
+const RESCUE_AFTER_MS = Number(process.env.SITARA_RESCUE_AFTER_MS || 70_000);
+
+/**
+ * reply() with a hard wall-clock cap. Always resolves (never throws) within capMs plus a few ms, with a sendable answer:
+ * { out, issues: [], mode, ms, totalMs, path: "primary" | "rescue" | "code", why? }.
+ * `primary` / `rescue` / `last` are injectable for the bounded test (eval/bounded.test.mjs).
+ */
+export async function replyBounded(p, { capMs = OUTER_CAP_MS, rescueAfterMs = RESCUE_AFTER_MS, primary = reply, rescue = null, last = lastResort } = {}) {
+  const t0 = Date.now();
+  const why = [];
+  const clean = (r) => r && r.out && Array.isArray(r.out.bubbles) && r.out.bubbles.length && !(r.issues || []).length;
+  const rescueFn = rescue || ((q, ms) => reply(q, { mode: "gemini", budgetMs: ms }));
+  const pP = Promise.resolve().then(() => primary(p)).then((r) => {
+    if (clean(r)) return { ...r, path: "primary" };
+    throw new Error(`checks: ${(r?.issues || ["empty"]).join("; ")}`);
+  });
+  let open;
+  const gate = new Promise((r) => { open = r; });
+  const gateTimer = setTimeout(open, rescueAfterMs);
+  pP.catch((e) => { why.push(`primary: ${String(e?.message || e).slice(0, 200)}`); open(); });
+  const rP = gate.then(() => {
+    const left = capMs - (Date.now() - t0) - 1500;
+    if (left < 6000) throw new Error("no time left for the rescue");
+    return rescueFn(p, left);
+  }).then((r) => {
+    if (clean(r)) return { ...r, path: "rescue" };
+    throw new Error(`checks: ${(r?.issues || ["empty"]).join("; ")}`);
+  });
+  rP.catch((e) => why.push(`rescue: ${String(e?.message || e).slice(0, 200)}`));
+  let capTimer;
+  const cap = new Promise((r) => { capTimer = setTimeout(() => r(null), capMs); });
+  try {
+    const won = await Promise.race([Promise.any([pP, rP]).catch(() => null), cap]);
+    if (won) return { ...won, totalMs: Date.now() - t0 };
+  } finally {
+    clearTimeout(gateTimer);
+    clearTimeout(capTimer);
+  }
+  const lr = last(p);
+  return { ...lr, path: "code", why: why.length ? why : [`outer cap ${capMs} ms`], totalMs: Date.now() - t0 };
+}
+
+const JOB_RE = /\b(job|jobs|naukri|naukari|resume|cv|fresher|career|interview|placement|hiring|vacanc\w*|linkedin)\b|नौकरी|જોબ|નોકરી/i;
+const BUILD_RE = /\b(app|apps|android|ios|iphone|chat\s?bot|bot|crm|ai|automation|software|marketing|ads|instagram growth|seo)\b|ऐप|એપ/i;
+const PRICE_ASK_RE = /price|kitna|kitne|cost|charge|rate|fees?|kharch|how much|कितना|कीमत|ખર્ચ|કેટલા|કિંમત/i;
+
+/**
+ * The last resort when no model gave a clean answer in time: a real, code-written answer to what they asked (trust,
+ * price pushback, price, career, apps / bots / marketing, or a warm question back), in their language, every fact a
+ * token from offer.ts / clientWork.ts. Never a "wait a minute" line.
+ */
+export function lastResort(p = {}) {
+  const card = p.card || {};
+  const text = String(p.userText || "");
+  const script = dominantScript(text);
+  const theirs = [...(p.history || []).filter((m) => m.role === "user").map((m) => m.text), text].join(" ");
+  const lang = script === "devanagari" ? "hi" : script === "gujarati" ? "gu"
+    : romanIndic(theirs) >= 0.04 || ["hiR"].includes(card.lang_key) ? "hiR" : "en";
+  const nego = { pushes: 0, special: false, extra_pages: 0, ...(p.nego || {}) };
+  const code = codeOf(card);
+  const of = orderFacts(p.order);
+  const tokens = { ...personTokens(nego, code), ...(of?.tokens || {}) };
+  const biz = card.business_name || "";
+  const placeKnown = !!(card.country || card.city) || script !== "latin" || /₹|\bupi\b|rupee|lakh/i.test(theirs) || romanIndic(theirs) >= 0.04;
+  let topic = "other";
+  if (TRUST_RE.test(text) || /भरोसा|विश्वास|धोखा|फ्रॉड|पहले पैसा|ભરોસો|વિશ્વાસ|છેતર|પહેલાં પૈસા/.test(text)) topic = "trust";
+  else if (PUSH_RE.test(text) && (PRICE_ASK_RE.test(theirs) || nego.pushes > 0 || /mehe?ng|mahang|jyada|zyada|expensive|costly|too much|budget|afford|महंग|મોંઘ/i.test(text))) topic = "pushback";
+  else if (PRICE_ASK_RE.test(text)) topic = "price";
+  else if (JOB_RE.test(text) || card.person_type === "individual") topic = "job";
+  else if (BUILD_RE.test(text)) topic = "build";
+  const L = {
+    trust: {
+      hiR: ["Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle yeh poochna hi chahiye.",
+        "Isliye tareeka aisa rakha hai: pehle aapka free preview yahin, bina ek rupaya diye. Phir pages, price aur time likhit me order card pe. Aadha advance se kaam shuru, baaki aadha tabhi jab aap finished site dekh lein. Build shuru hone se pehle cancel kiya to poora advance {REFUND_DAYS} working days me wapas: {REFUNDS_LINK}",
+        "Hamara ek live client kaam yahan dekh lijiye: {CLIENT_WORK_LINK}. Aap kis kaam ke liye soch rahe hain, uska free preview bana ke dikhaun?"],
+      en: ["Fair question, everyone should ask it before paying someone new.",
+        "So here is how it works: first a free preview of your own homepage, right here, before you pay anything. Then pages, price and timeline in writing on an order card. Half as advance starts the work, the balance only after you have seen the finished site. Cancel before the build starts and the full advance comes back within {REFUND_DAYS} working days: {REFUNDS_LINK}",
+        "You can open a live client site we built: {CLIENT_WORK_LINK}. What would you like the free preview for?"],
+      hi: ["बिल्कुल सही सवाल है, किसी नए को पैसे देने से पहले यह पूछना ही चाहिए।",
+        "इसलिए तरीका ऐसा है: पहले आपका फ्री प्रीव्यू यहीं, बिना एक रुपया दिए। फिर पेज, प्राइस और समय लिखित में ऑर्डर कार्ड पर। आधा एडवांस से काम शुरू, बाकी आधा तभी जब आप तैयार साइट देख लें। बिल्ड शुरू होने से पहले कैंसल किया तो पूरा एडवांस {REFUND_DAYS} वर्किंग डेज़ में वापस: {REFUNDS_LINK}",
+        "हमारा एक लाइव क्लाइंट काम यहाँ देखिए: {CLIENT_WORK_LINK}. आप किस काम के लिए सोच रहे हैं?"],
+      gu: ["બિલકુલ સાચો સવાલ છે, કોઈ નવાને પૈસા આપતા પહેલાં આ પૂછવું જ જોઈએ.",
+        "એટલે રીત આવી છે: પહેલાં તમારો ફ્રી પ્રિવ્યૂ અહીં જ, એક રૂપિયો આપ્યા વગર. પછી પેજ, પ્રાઇસ અને સમય લેખિતમાં ઓર્ડર કાર્ડ પર. અડધું એડવાન્સ આપો ત્યારે કામ શરૂ, બાકીનું અડધું તૈયાર સાઇટ જોયા પછી જ. બિલ્ડ શરૂ થાય તે પહેલાં કેન્સલ કરો તો આખું એડવાન્સ {REFUND_DAYS} વર્કિંગ ડેમાં પાછું: {REFUNDS_LINK}",
+        "અમારું એક લાઇવ ક્લાયન્ટ કામ અહીં જુઓ: {CLIENT_WORK_LINK}. તમે શેના માટે વિચારો છો?"],
+    },
+    pushback: {
+      hiR: [nego.special ? "Samajh sakti hoon. Aapke liye jo special price rakha tha, woh abhi bhi aapke liye hi hai: Launch {SPECIAL_LAUNCH_PRICE} ({SPECIAL_LAUNCH_SPLIT})." : "Samajh sakti hoon, paisa soch samajh ke hi lagana chahiye.",
+        "Yeh ek baar ka kharcha hai, mahine ka koi charge nahi, aur shuru me sirf aadha dena hota hai, baaki site dekhne ke baad. Budget tight ho to Launch se shuru kar sakte hain: ek page me saari zaroori cheezein, {LAUNCH_PRICE} ({LAUNCH_SPLIT}).",
+        "Aap kitne tak ka soch ke chal rahe the? Usi hisaab se sabse sahi raasta milke nikaalte hain."],
+      en: [nego.special ? "I get it. The special price I gave you is still kept for you: Launch {SPECIAL_LAUNCH_PRICE} ({SPECIAL_LAUNCH_SPLIT})." : "I get it, money like this should be spent with thought.",
+        "It is a one-time fee with no monthly charge, and you pay only half to start, the rest after you see the site. If the budget is tight, Launch is the smaller start: one page with everything essential, {LAUNCH_PRICE} ({LAUNCH_SPLIT}).",
+        "What amount did you have in mind? Let's find the right way for you from there."],
+      hi: ["समझ सकती हूँ, पैसा सोच-समझकर ही लगाना चाहिए।",
+        "यह एक बार का खर्चा है, महीने का कोई चार्ज नहीं, और शुरू में सिर्फ आधा देना होता है, बाकी साइट देखने के बाद। बजट टाइट हो तो Launch से शुरू कर सकते हैं: एक पेज, {LAUNCH_PRICE} ({LAUNCH_SPLIT})।",
+        "आप कितने तक का सोचकर चल रहे थे? उसी हिसाब से सही रास्ता निकालते हैं।"],
+      gu: ["સમજી શકું છું, પૈસા વિચારીને જ ખર્ચવા જોઈએ.",
+        "આ એક વખતનો ખર્ચ છે, મહિનાનો કોઈ ચાર્જ નહીં, અને શરૂઆતમાં ફક્ત અડધું આપવાનું, બાકી સાઇટ જોયા પછી. બજેટ ટાઇટ હોય તો Launch થી શરૂ કરી શકાય: એક પેજ, {LAUNCH_PRICE} ({LAUNCH_SPLIT}).",
+        "તમે કેટલા સુધીનું વિચારતા હતા? એ પ્રમાણે સાચો રસ્તો કાઢીએ."],
+    },
+    price: {
+      hiR: placeKnown ? [`Website ke do ready packages hain: Launch {LAUNCH_PRICE} (1 page) aur Business {BUSINESS_PRICE} (3 pages). Dono me aadha advance se kaam shuru, baaki site dekhne ke baad.`,
+        biz ? `${biz} ka free preview pehle yahin dekh lijiye, paisa baad ki baat hai.` : "Pehle aapke business ka free preview yahin bana deti hoon: bas naam, kaam aur shehar bata dijiye."]
+        : ["Price aapke shehar / desh ke hisaab se hota hai: aapka business kis shehar me hai?"],
+      en: placeKnown ? ["There are two ready website packages: Launch {LAUNCH_PRICE} (1 page) and Business {BUSINESS_PRICE} (3 pages). Half as advance starts the work, the rest after you see the site.",
+        biz ? `Take a look at the free preview for ${biz} first; payment comes later.` : "I can make a free preview of your own homepage first: just tell me the name, what you do and the city."]
+        : ["Prices depend on where the business is: which city and country are you in?"],
+      hi: ["वेबसाइट के दो रेडी पैकेज हैं: Launch {LAUNCH_PRICE} (1 पेज) और Business {BUSINESS_PRICE} (3 पेज)। आधा एडवांस से काम शुरू, बाकी साइट देखने के बाद।",
+        "पहले आपके बिज़नेस का फ्री प्रीव्यू यहीं बना देती हूँ: बस नाम, काम और शहर बता दीजिए।"],
+      gu: ["વેબસાઇટના બે તૈયાર પેકેજ છે: Launch {LAUNCH_PRICE} (1 પેજ) અને Business {BUSINESS_PRICE} (3 પેજ). અડધું એડવાન્સ આપો ત્યારે કામ શરૂ, બાકી સાઇટ જોયા પછી.",
+        "પહેલાં તમારા બિઝનેસનો ફ્રી પ્રિવ્યૂ અહીં બનાવી દઉં: નામ, કામ અને શહેર કહો."],
+    },
+    job: {
+      hiR: ["Career me bhi hum saath dete hain: better job opportunities, job alerts, aur aisa resume / portfolio jo recruiter ko ek nazar me samajh aaye.",
+        "Aap abhi kis field me hain, fresher ya experienced, aur kaisi job dhoondh rahe hain?"],
+      en: ["We help with careers too: better job opportunities, job alerts, and a resume / portfolio a recruiter understands at a glance.",
+        "Which field are you in, fresher or experienced, and what kind of job are you looking for?"],
+      hi: ["करियर में भी हम साथ देते हैं: बेहतर जॉब के मौके, जॉब अलर्ट, और ऐसा रिज़्यूमे / पोर्टफोलियो जो रिक्रूटर को एक नज़र में समझ आए।",
+        "आप किस फ़ील्ड में हैं, फ्रेशर या एक्सपीरियंस्ड, और कैसी जॉब ढूँढ रहे हैं?"],
+      gu: ["કરિયરમાં પણ અમે સાથ આપીએ છીએ: સારી જોબની તકો, જોબ અલર્ટ, અને એવું રિઝ્યુમ / પોર્ટફોલિયો જે રિક્રૂટરને એક નજરમાં સમજાય.",
+        "તમે કયા ફીલ્ડમાં છો, ફ્રેશર કે અનુભવી, અને કેવી જોબ શોધો છો?"],
+    },
+    build: {
+      hiR: ["Haan, yeh bhi hum banate hain: Android / iOS apps, chatbots, CRM, AI tools aur digital marketing. Yeh custom kaam hai, scope samajh ke likhit quote milta hai.",
+        "Thoda bataiye: yeh kiske liye chahiye, aur sabse pehle isse kaunsa kaam hona chahiye?"],
+      en: ["Yes, we build that too: Android / iOS apps, chatbots, CRM, AI tools and digital marketing. It is custom work, with a written quote once the scope is clear.",
+        "Tell me a little: who is it for, and what is the first thing it must do?"],
+      hi: ["हाँ, यह भी हम बनाते हैं: Android / iOS ऐप, चैटबॉट, CRM, AI टूल और डिजिटल मार्केटिंग। यह कस्टम काम है, स्कोप समझकर लिखित कोट मिलता है।",
+        "थोड़ा बताइए: यह किसके लिए चाहिए, और सबसे पहले इससे कौन सा काम होना चाहिए?"],
+      gu: ["હા, આ પણ અમે બનાવીએ છીએ: Android / iOS એપ, ચેટબોટ, CRM, AI ટૂલ અને ડિજિટલ માર્કેટિંગ. આ કસ્ટમ કામ છે, સ્કોપ સમજીને લેખિત ક્વોટ મળે છે.",
+        "થોડું કહો: આ કોના માટે જોઈએ, અને સૌથી પહેલાં એનાથી કયું કામ થવું જોઈએ?"],
+    },
+    other: {
+      hiR: biz ? [`${biz} ke liye abhi sabse zyada kis cheez me madad chahiye: naye customers, online pehchaan, ya kuch aur?`]
+        : ["Hum logon aur businesses ko aage badhne me madad karte hain: website, app, marketing se lekar job dhoondhne tak.", "Aap kya karte hain, aur abhi kis cheez me madad chahiye?"],
+      en: biz ? [`What would help ${biz} most right now: more customers, a stronger online presence, or something else?`]
+        : ["We help people and businesses grow: websites, apps and marketing, and career help too.", "What do you do, and what would you like help with right now?"],
+      hi: biz ? [`${biz} के लिए अभी सबसे ज़्यादा किस चीज़ में मदद चाहिए: नए ग्राहक, ऑनलाइन पहचान, या कुछ और?`]
+        : ["हम लोगों और बिज़नेस को आगे बढ़ने में मदद करते हैं: वेबसाइट, ऐप, मार्केटिंग से लेकर नौकरी ढूँढने तक।", "आप क्या करते हैं, और अभी किस चीज़ में मदद चाहिए?"],
+      gu: biz ? [`${biz} માટે હમણાં સૌથી વધુ શેમાં મદદ જોઈએ: નવા ગ્રાહકો, ઓનલાઇન ઓળખ, કે બીજું કંઈ?`]
+        : ["અમે લોકો અને બિઝનેસને આગળ વધવામાં મદદ કરીએ છીએ: વેબસાઇટ, એપ, માર્કેટિંગથી લઈને નોકરી શોધવા સુધી.", "તમે શું કરો છો, અને હમણાં શેમાં મદદ જોઈએ?"],
+    },
+  };
+  const bubbles = (L[topic][lang] || L[topic].en).map((b) => fillTokens(b, tokens));
+  const spoken = bubbles.join(" ").replace(/https?:\/\/\S+/g, "").trim();
+  const intents = { trust: ["trust_concern"], pushback: ["price_pushback"], price: ["price"], job: ["portfolio"], build: ["out_of_scope_feature"], other: ["other"] }[topic];
+  return {
+    out: { bubbles, spoken, card: { ...card }, intents, actions: topic === "price" && placeKnown ? ["show_packages"] : [], team_note: null, extra_pages: null,
+      asks_for: null, topic: "none", voice: lang === "en" ? (card.voice || "en-IN") : lang === "gu" ? "gu-IN" : "hi-IN",
+      wants_order: false, ready_for_preview: false, needs_human: false },
+    issues: [], warnings: [], tries: 0, nego, mode: "code", ms: 0, lastResortTopic: topic,
+  };
 }

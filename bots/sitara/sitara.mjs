@@ -8,7 +8,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PACKAGES } from "../../src/lib/offer.ts";
 import { openStore } from "./store.mjs";
-import { reply as brainReply, previewCopy, statusLine, fillTokens, dominantScript, TOKENS, transcribeGemini, geminiReady, speakGemini, termsFor, splitOf, codeOf, moneyOf } from "./brain.mjs";
+import { replyBounded, previewCopy, statusLine, fillTokens, dominantScript, TOKENS, transcribeGemini, geminiReady, speakGemini, termsFor, splitOf, codeOf, moneyOf } from "./brain.mjs";
 import { priceFor, usd, tiers } from "./pricing.mjs";
 import { knowledgeSummary } from "./knowledge.mjs";
 import { FAMILIES, DENSITIES } from "./preview-page.mjs";
@@ -148,6 +148,13 @@ function voiceFor(locale) {
   return hit ? VOICES[hit] : "en-US-AvaMultilingualNeural";
 }
 
+// The holding lines the bot sent until 2026-12-03 (never sent now): still in old chats' history, filtered out of it.
+const OLD_HOLDING = [
+  "Aapka message mil gaya 🙏 Ek minute, main dhyaan se dekh ke yahin jawab deti hoon.",
+  "आपका मैसेज मिल गया 🙏 एक मिनट, मैं ध्यान से देखकर यहीं जवाब देती हूँ।",
+  "તમારો મેસેજ મળી ગયો 🙏 એક મિનિટ, હું ધ્યાનથી જોઈને અહીં જ જવાબ આપું છું.",
+  "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
+];
 // ---------- small fixed copy (code-owned; the model never writes these) ----------
 function langKey(person, text) {
   const s = dominantScript(text || "");
@@ -170,12 +177,6 @@ const COPY = {
     hi: "अपने बिज़नेस के बारे में बताइए — नाम, क्या करते हैं, कौन सा शहर। मैं आपकी वेबसाइट का फ्री प्रीव्यू यहीं बनाकर दिखाऊँगी ✨",
     gu: "તમારા બિઝનેસ વિશે કહો — નામ, શું કરો છો, કયું શહેર. હું તમારી વેબસાઇટનો ફ્રી પ્રિવ્યૂ અહીં જ બનાવીને બતાવીશ ✨",
     en: "Tell me about your business: the name, what you do, and which city. I'll make a free preview of your own website right here ✨",
-  },
-  fallback: {
-    hiR: "Aapka message mil gaya 🙏 Ek minute, main dhyaan se dekh ke yahin jawab deti hoon.",
-    hi: "आपका मैसेज मिल गया 🙏 एक मिनट, मैं ध्यान से देखकर यहीं जवाब देती हूँ।",
-    gu: "તમારો મેસેજ મળી ગયો 🙏 એક મિનિટ, હું ધ્યાનથી જોઈને અહીં જ જવાબ આપું છું.",
-    en: "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.",
   },
   previewAlbum: {
     hiR: (n) => `📱 <b>${esc(n)}</b> — aapki website phone pe. Photos pe tap karke zoom kijiye.`,
@@ -297,54 +298,30 @@ async function hello(person, chatId, text) {
   return key;
 }
 
-async function converse(person, chatId, { text, kind = "text", imageB64 = null, event = null, retry = false }) {
+async function converse(person, chatId, { text, kind = "text", imageB64 = null, event = null }) {
   const isFirst = store.countMessages(chatId) <= 1 && !event;
-  // The current message is passed separately: drop it from the history when the caller already stored it.
-  let history = store.history(chatId, 16);
-  if (retry) history = history.filter((m) => !Object.values(COPY.fallback).includes(m.text));
+  // The current message is passed separately: drop it from the history when the caller already stored it. Old holding
+  // lines in the stored history are left out, so the model never copies them.
+  let history = store.history(chatId, 16).filter((m) => !OLD_HOLDING.includes(m.text));
   const last = history[history.length - 1];
   if (last && last.role === "user" && last.text === text) history = history.slice(0, -1);
   // System texts like "(their written custom price is ready)" say nothing about the person's language: keep theirs.
   const key = event || /^\(.*\)$/.test(String(text).trim()) ? keyOf(person) : langKey(person, text) || keyOf(person);
+  // Owner 2026-12-03: no "Aapka message mil gaya, ek minute..." ever. "typing..." stays on while the brain works;
+  // replyBounded() answers with qwen, else Gemini, else a code-written answer, always within OUTER_CAP_MS.
   const stop = busy(chatId, "typing");
-  let res = null, err = null, holdingSent = false;
-  // Live 2026-12-02 10:29:55: qwen timed out (25 s), Gemini failed, qwen's plain pass ran on, the 70 s cap fired and the
-  // real answer was thrown away and asked again (filler + 85 s more). Now the same answer is awaited: no filler for a
-  // slow-but-normal reply up to 95 s; past that one short holding line, and the SAME answer is sent when it lands
-  // (up to 180 s in all) - no second model call.
-  const brainP = brainReply({
-    userText: text, kind, imageB64, card: person.card, history, tgName: person.tg_user?.first_name, isFirst, event,
-    order: store.latestOrder(chatId), previewSent: !!person.preview_sent, voicePref: !!person.voice_pref,
-    nego: store.nego(chatId),
-  });
-  brainP.catch(() => {}); // a late rejection after the cap must not become an unhandled rejection
+  let res;
   try {
-    res = await Promise.race([brainP, sleep(95_000).then(() => null)]);
-    if (res === null) {
-      if (!retry) {
-        holdingSent = true;
-        log("slow", chatId, "holding line at 95 s, still waiting for the same answer");
-        store.addMessage(chatId, "assistant", pick(COPY.fallback, key));
-        await tg("sendMessage", { chat_id: chatId, text: pick(COPY.fallback, key) });
-      }
-      res = await Promise.race([brainP, sleep(85_000).then(() => { throw new Error("overall cap 180 s"); })]);
-    }
-  } catch (e) { err = String(e.message || e); }
-  stop();
-
-  if (!res || res.issues.length) {
-    log("fallback", chatId, err || res.issues);
-    if (!retry) {
-      // D25: no person picks this up, so Sitara tries the same message once more herself after a short wait.
-      if (!holdingSent) {
-        store.addMessage(chatId, "assistant", pick(COPY.fallback, key));
-        await tg("sendMessage", { chat_id: chatId, text: pick(COPY.fallback, key) });
-      }
-      await sleep(20_000);
-      return converse(store.getPerson(chatId), chatId, { text, kind, imageB64, event, retry: true });
-    }
-    await alertAdmins(person, "⚠️ Sitara could not answer twice (FYI)", `<b>They wrote:</b> ${esc(text)}\n<b>Why:</b> ${esc(err || res.issues.join("; "))}`);
-    return;
+    res = await replyBounded({
+      userText: text, kind, imageB64, card: person.card, history, tgName: person.tg_user?.first_name, isFirst, event,
+      order: store.latestOrder(chatId), previewSent: !!person.preview_sent, voicePref: !!person.voice_pref,
+      nego: store.nego(chatId),
+    });
+  } finally { stop(); }
+  if (res.path !== "primary") log("rescue", chatId, { path: res.path, totalMs: res.totalMs, why: res.why });
+  if (res.path === "code") {
+    await alertAdmins(person, "⚠️ Models were slow or failing: Sitara sent a code-written answer (FYI)", `<b>They wrote:</b> ${esc(text)}
+<b>Why:</b> ${esc((res.why || []).join("; "))}`);
   }
   const out = res.out;
   log("reply", chatId, { ms: res.ms, mode: res.mode, tries: res.tries, intents: out.intents, actions: out.actions, topic: out.topic, interest: out.card?.interest, nego: res.nego,

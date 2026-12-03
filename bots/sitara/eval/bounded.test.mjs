@@ -1,0 +1,79 @@
+// Proves the worst case of a Sitara reply is bounded and never a holding line (owner 2026-12-03).
+// Stubs stand in for the models, so this needs no server: node --test bots/sitara/eval/bounded.test.mjs
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { replyBounded, lastResort, HOLDING, check } from "../brain.mjs";
+
+const never = () => new Promise(() => {});
+const good = (txt) => async () => ({ out: { bubbles: [txt], card: {}, intents: [], actions: [] }, issues: [], mode: "stub" });
+const bad = async () => ({ out: { bubbles: ["Aapka message mil gaya 🙏 Ek minute, main dhyaan se dekh ke yahin jawab deti hoon."] }, issues: ["a holding line"] });
+const boom = async () => { throw new Error("server down"); };
+const P = { userText: "price jyada hai yaar", history: [{ role: "user", text: "website ka price kitna hai?" }], card: { city: "Surat", country: "India" } };
+const isHolding = (r) => r.out.bubbles.some((b) => HOLDING.some((re) => re.test(b)));
+
+test("both models hang: a code-written answer at the cap, not later", async () => {
+  const t0 = Date.now();
+  const r = await replyBounded(P, { capMs: 1200, rescueAfterMs: 300, primary: never, rescue: never });
+  const ms = Date.now() - t0;
+  assert.equal(r.path, "code");
+  assert.ok(ms >= 1150 && ms < 1600, `took ${ms} ms`);
+  assert.ok(!isHolding(r), r.out.bubbles.join(" | "));
+  assert.equal(r.lastResortTopic, "pushback");
+});
+
+test("qwen fails fast, Gemini rescue answers: the rescue wins at once", async () => {
+  const t0 = Date.now();
+  const r = await replyBounded(P, { capMs: 10000, rescueAfterMs: 9000, primary: boom, rescue: good("rescued") });
+  assert.equal(r.path, "rescue");
+  assert.equal(r.out.bubbles[0], "rescued");
+  assert.ok(Date.now() - t0 < 500);
+});
+
+test("qwen slow past the rescue time: whichever clean answer comes first", async () => {
+  const slow = () => new Promise((res) => setTimeout(() => res({ out: { bubbles: ["qwen late"] }, issues: [] }), 900));
+  const r = await replyBounded(P, { capMs: 3000, rescueAfterMs: 200, primary: slow, rescue: never });
+  assert.equal(r.path, "primary");
+  assert.equal(r.out.bubbles[0], "qwen late");
+});
+
+test("an answer that fails the checks is never sent; rescue fails too: code answer, immediately", async () => {
+  const t0 = Date.now();
+  const r = await replyBounded(P, { capMs: 5000, rescueAfterMs: 4000, primary: bad, rescue: boom });
+  assert.equal(r.path, "code");
+  assert.ok(Date.now() - t0 < 500, "no waiting once both failed");
+  assert.ok(!isHolding(r));
+});
+
+test("rescue with too little time left is skipped, cap still holds", async () => {
+  const t0 = Date.now();
+  const r = await replyBounded(P, { capMs: 7000, rescueAfterMs: 6500, primary: never });
+  assert.equal(r.path, "code");
+  assert.ok(Date.now() - t0 < 7500);
+});
+
+test("last resort: every topic and language is a real answer, never a holding line, never gives up on price", () => {
+  const cases = [
+    ["Main aap pe trust kaise karu? advance kyu du", "trust"], ["how do I trust you with an advance?", "trust"],
+    ["price jyada hai", "pushback"], ["website ka price kitna hai", "price"], ["mujhe job chahiye, fresher hoon", "job"],
+    ["mujhe android app banwana hai", "build"], ["asdfgh 😂😂", "other"], ["मुझ पर भरोसा क्यों करूं? पहले पैसा क्यों", "trust"],
+    ["કિંમત કેટલી છે?", "price"],
+  ];
+  for (const [t, topic] of cases) {
+    const r = lastResort({ userText: t, card: {} });
+    assert.equal(r.lastResortTopic, topic, t);
+    assert.ok(r.out.bubbles.length >= 1);
+    assert.ok(!isHolding(r), `${t}: ${r.out.bubbles.join(" | ")}`);
+    assert.ok(!/\{[A-Z_]+\}/.test(r.out.bubbles.join(" ")), `unfilled token: ${r.out.bubbles.join(" | ")}`);
+    assert.ok(!/mat lijiye|aapki marzi|your choice/i.test(r.out.bubbles.join(" ")));
+  }
+});
+
+test("check(): holding lines and giving up on price are hard issues", () => {
+  const ctx = { userText: "price jyada hai", tokens: {}, historyText: "", card: {}, india: true, code: "IN" };
+  const hold = check({ bubbles: ["Aapka message mil gaya 🙏 Ek minute, main dhyaan se dekh ke yahin jawab deti hoon."], intents: [], actions: [], spoken: "" }, ctx);
+  assert.ok(hold.some((i) => /holding line/.test(i)), hold.join("; "));
+  const giveUp = check({ bubbles: ["Theek hai, mat lijiye, aapki marzi."], intents: ["price_pushback"], actions: [], spoken: "" }, ctx);
+  assert.ok(giveUp.some((i) => /gave up on a price objection/.test(i)), giveUp.join("; "));
+  const warm = check({ bubbles: ["Tension mat lijiye, aadha abhi aur baaki site dekhne ke baad."], intents: ["price_pushback"], actions: [], spoken: "" }, ctx);
+  assert.ok(!warm.some((i) => /gave up/.test(i)), warm.join("; "));
+});
