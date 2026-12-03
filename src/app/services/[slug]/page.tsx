@@ -7,6 +7,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Magnetic } from "@/components/site/Magnetic";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
+import { ServiceVisual, visualFor } from "@/components/site/ServiceVisual";
 import { Close, Stroke } from "@/components/site/sections/Home";
 import { DEEP_SERVICES, WEBSITE_SERVICES, getService } from "@/content";
 import { SITE, WORK_ITEMS } from "@/lib/site";
@@ -67,15 +68,22 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     .sort((a, b) => Number(isWebsite(b.slug) === isWebsite(s.slug)) - Number(isWebsite(a.slug) === isWebsite(s.slug)))
     .slice(0, 4);
   const priced = s.startingPriceINR > 0;
+  const visual = visualFor(s.slug);
   const forPeople = s.audience === "people";
-  const waText = forPeople
+  const devSupport = s.slug === "developer-job-support";
+  const waText = devSupport
+    ? "Hi SiteBlitz, I need developer job support. My stack and the task I'm stuck on: "
+    : forPeople
     ? `Hi SiteBlitz, I'd like ${s.name.toLowerCase()}. The role I want: `
     : `Hi SiteBlitz, I'm interested in ${s.name}. My business is: `;
   /* The second hero action: website pages keep "Prices & terms"; the chatbot page opens Sitara herself (the live demo),
-     career help opens the job-alerts WhatsApp group (or /jobs while no link is set), the other groups go back to the hub. */
+     career help opens the job-alerts WhatsApp group (or /jobs while no link is set), developer job support points to career
+     help (its people's neighbour), the other groups go back to the hub. */
   const second =
     s.slug === "chatbots-and-ai"
       ? { href: SITARA_TELEGRAM, label: "Talk to Sitara", external: true }
+      : devSupport
+      ? { href: "/services/career-help", label: "See career help", external: false }
       : forPeople
         ? JOB_ALERTS.whatsapp
           ? { href: JOB_ALERTS.whatsapp, label: "Join the WhatsApp group", external: true }
@@ -131,19 +139,39 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </>
         }
         aside={
-          <div className="relative w-fit">
-            <p className="kicker text-muted">{priced ? "From" : "Price"}</p>
-            <p className="display relative mt-3 text-[clamp(56px,16vw,96px)] leading-none md:text-[clamp(80px,7vw,128px)]">
-              {priced ? inr(s.startingPriceINR) : "Quote"}
-              <Stroke
-                now
-                viewBox="0 0 300 24"
-                d="M4 15 C 60 5, 120 3, 182 9 S 268 21, 296 7"
-                className="absolute -bottom-[0.18em] left-0 h-[0.2em] w-full text-volt"
-              />
-            </p>
-            <p className="kicker mt-8 max-w-[28ch] text-volt">{s.timeline}</p>
-          </div>
+          priced || !visual ? (
+            <div className="relative w-fit">
+              <p className="kicker text-muted">{priced ? "From" : "Price"}</p>
+              <p className="display relative mt-3 text-[clamp(56px,16vw,96px)] leading-none md:text-[clamp(80px,7vw,128px)]">
+                {priced ? inr(s.startingPriceINR) : "Quote"}
+                <Stroke
+                  now
+                  viewBox="0 0 300 24"
+                  d="M4 15 C 60 5, 120 3, 182 9 S 268 21, 296 7"
+                  className="absolute -bottom-[0.18em] left-0 h-[0.2em] w-full text-volt"
+                />
+              </p>
+              <p className="kicker mt-8 max-w-[28ch] text-volt">{s.timeline}</p>
+            </div>
+          ) : (
+            /* A quoted service shows what it makes (ServiceVisual) with the price terms under it, instead of the word
+               "Quote" set huge (docs/spec/services-v2-ui.md). */
+            <div className="w-full max-w-[560px] lg:justify-self-end">
+              <div className="relative aspect-[5/4] overflow-hidden rounded-[24px] border border-line">
+                <ServiceVisual id={visual} size="lg" />
+              </div>
+              <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-5">
+                <div>
+                  <dt className="kicker text-faint">Price</dt>
+                  <dd className="mt-1.5 text-base font-semibold">Custom quote, in writing</dd>
+                </div>
+                <div>
+                  <dt className="kicker text-faint">Timeline</dt>
+                  <dd className="mt-1.5 text-base font-semibold">{s.timeline}</dd>
+                </div>
+              </dl>
+            </div>
+          )
         }
       />
 
@@ -155,7 +183,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </h2>
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
             {s.included.map((inc, i) => (
-              <li key={inc.title} className="rounded-2xl border border-line bg-surface p-7 transition-colors duration-300 hover:border-volt/40">
+              <li
+                key={inc.title}
+                className="group relative overflow-clip rounded-[24px] border border-line bg-surface p-7 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-volt/40"
+              >
+                <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-volt transition-transform duration-500 group-hover:scale-x-100" />
                 <p className="display text-sm text-volt">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-4 text-xl font-semibold">{inc.title}</h3>
                 <p className="mt-3 text-base leading-relaxed text-muted">{inc.text}</p>

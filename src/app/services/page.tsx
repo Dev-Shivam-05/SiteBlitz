@@ -3,7 +3,7 @@ import { Shell } from "@/components/site/Shell";
 import { HeroFigure, PageHero } from "@/components/site/PageHero";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Close, Process } from "@/components/site/sections/Home";
-import { GroupGrid } from "@/components/site/sections/Groups";
+import { ServiceIndex, ServiceStack } from "@/components/site/sections/Groups";
 import { DEEP_SERVICES, WEBSITE_SERVICES } from "@/content";
 import { businessPkg, fromPrice, inr, launchPkg } from "@/lib/offer";
 import { SERVICE_FIT, SERVICE_LINES } from "@/lib/site";
@@ -15,7 +15,7 @@ const PATH = PAGES.services.path;
 const TITLE = "Services: Websites, Apps, Chatbots & Career Help";
 const DESCRIPTION = `Websites (${inr(launchPkg.priceInr as number)} one page, ${inr(
   businessPkg.priceInr as number
-)} three pages), mobile apps, chatbots and AI, CRM and custom software, digital marketing, plus career help and job alerts.`;
+)} three pages), apps, chatbots and AI, CRM, software and marketing; career help, developer job support and job alerts.`;
 
 /** One plain line per deep page for the JSON-LD list: the website rows keep SERVICE_LINES, the groups their brand line. */
 const lineOf = (slug: string, promise: string) =>
@@ -45,9 +45,9 @@ const ld = graph(
   }
 );
 
-/** /services: the hub of every service group (docs/brand/BRAND.md, 2026-12-03): businesses, people, coming soon, then
- *  the six website services as rows (SEO-3). The moment is the row that fills with volt under the pointer; the second is
- *  the drawn process path shared with the home page. */
+/** /services: the hub of every service (docs/brand/BRAND.md; layout docs/spec/services-v2-ui.md, 2026-12-03): a jump index,
+ *  one stacked panel per service for businesses and for people, then the six website services as rows (SEO-3). The
+ *  moments are the panel stack and the row that fills with volt under the pointer. */
 export default function ServicesPage() {
   return (
     <Shell>
@@ -74,33 +74,30 @@ export default function ServicesPage() {
         }
       />
 
-      <section id="for-businesses" aria-labelledby="biz-title" className="bg-void pb-[10vh] pt-12 md:pt-16">
-        <div className="mx-auto max-w-[1440px] px-4 md:px-8">
-          <p className="kicker text-volt">For businesses</p>
-          <h2 id="biz-title" className="display mt-4 text-[clamp(32px,8vw,44px)] md:text-[clamp(44px,3.8vw,68px)]">
-            Build it, <span className="serif text-volt">then grow it.</span>
-          </h2>
-          <div className="mt-10">
-            <GroupGrid audience="business" />
-          </div>
-        </div>
-      </section>
+      <ServiceIndex />
 
-      <section id="for-people" aria-labelledby="people-title" className="border-t border-line bg-void py-[10vh]">
-        <div className="mx-auto max-w-[1440px] px-4 md:px-8">
-          <p className="kicker text-volt">For people</p>
-          <h2 id="people-title" className="display mt-4 text-[clamp(32px,8vw,44px)] md:text-[clamp(44px,3.8vw,68px)]">
+      <ServiceStack
+        audience="business"
+        kicker="For businesses"
+        title={
+          <>
+            Build it, <span className="serif text-volt">then grow it.</span>
+          </>
+        }
+        lead="Every service a business needs to be found, trusted and easy to buy from. Website packages have fixed prices; the rest is quoted in writing before any work starts."
+      />
+
+      <ServiceStack
+        audience="people"
+        kicker="For people"
+        title={
+          <>
             Your next job, <span className="serif text-volt">sooner.</span>
-          </h2>
-          <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-muted">
-            For freshers and experienced people: job alerts you can join, and help with the resume, profile and portfolio a
-            recruiter checks. We never promise a job; we help you present yourself well.
-          </p>
-          <div className="mt-10">
-            <GroupGrid audience="people" />
-          </div>
-        </div>
-      </section>
+          </>
+        }
+        lead="For freshers, experienced people and working developers: job alerts you can join, help with the resume and profile a recruiter checks, and one-to-one support on the job. We never promise a job, and we never work in your name."
+        note="Investments: coming soon. Nothing is offered yet."
+      />
 
       <section id="websites" aria-labelledby="index-title" className="border-t border-line bg-void py-[10vh]">
         <div className="mx-auto max-w-[1440px] px-4 md:px-8">

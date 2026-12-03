@@ -346,10 +346,12 @@ export function ConceptWall({ allLink = true }: { allLink?: boolean }) {
   );
 }
 
-/** 05b — The real client work (src/lib/clientWork.ts, the list Sitara reads too): a screenshot of the live site and its
- *  checkable facts. Unlike the concepts above, this one is a real business; every fact is on the live site or in the
- *  project's repo, and the speed line is our own measurement. Used on the home page and first on /work. */
+/** 05b — The real client work (src/lib/clientWork.ts, the list Sitara reads too): the live site in a browser frame with
+ *  its phone view beside it, then its checkable facts as tiles (docs/spec/services-v2-ui.md). Unlike the concepts above,
+ *  this one is a real business; every fact is on the live site or in the project's repo, and the speed line is our own
+ *  measurement. Used on the home page and first on /work. */
 export function ClientWork() {
+  const host = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
   return (
     <section id="client-work" data-wa="client" aria-labelledby="client-title" className="scroll-mt-20 border-t border-line bg-void py-[12vh]">
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
@@ -358,72 +360,103 @@ export function ClientWork() {
           Real work, <span className="serif text-volt">live now.</span>
         </h2>
         {CLIENT_PROJECTS.map((c) => (
-          <article key={c.slug} id={c.slug} className="mt-10 grid gap-8 md:mt-14 md:grid-cols-[1.45fr_1fr] md:items-start md:gap-12 [&>*]:min-w-0">
-            <a
-              href={c.url}
-              target="_blank"
-              rel="noopener"
-              data-track={`client_open_${c.slug}`}
-              className="group relative block"
-              aria-label={`Open the live ${c.client} website (opens in a new tab)`}
-            >
-              <div className="overflow-hidden rounded-2xl border border-line transition-[border-color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:border-volt/40">
-                <Image
-                  src={c.shots.desktop}
-                  alt={`Home page of the live ${c.client} website on a laptop screen`}
-                  width={1440}
-                  height={900}
-                  sizes="(min-width: 768px) 56vw, 92vw"
-                  className="hidden h-auto w-full md:block"
-                />
-                {/* phones: the top of the phone capture only (4:5), so the facts follow within one scroll */}
-                <div className="aspect-[4/5] md:hidden">
-                  <Image
-                    src={c.shots.mobile}
-                    alt={`Home page of the live ${c.client} website on a phone`}
-                    width={780}
-                    height={1624}
-                    sizes="92vw"
-                    className="block h-full w-full object-cover object-top"
-                  />
-                </div>
-              </div>
-              <div
-                aria-hidden
-                className="absolute -bottom-6 right-6 hidden w-[22%] overflow-hidden rounded-[18px] border border-line bg-void shadow-2xl md:block"
-              >
-                <Image src={c.shots.mobile} alt="" width={780} height={1624} sizes="13vw" className="block h-auto w-full" />
-              </div>
-            </a>
-            <div>
-              <p className="kicker text-faint">
-                {c.trade} · built {c.built}
-              </p>
-              <h3 className="display mt-3 text-[clamp(28px,7vw,36px)] md:text-[clamp(32px,2.6vw,48px)]">{c.client}</h3>
-              <p className="mt-4 text-base leading-relaxed text-muted">{c.summary}</p>
-              <dl className="mt-6 divide-y divide-line border-y border-line">
-                {c.facts.map((f) => (
-                  <div key={f.label} className="grid grid-cols-[7.5rem_1fr] gap-4 py-3 text-sm">
-                    <dt className="kicker pt-0.5 text-faint">{f.label}</dt>
-                    <dd className="text-ink/85">{f.value}</dd>
-                  </div>
-                ))}
-              </dl>
+          <article key={c.slug} id={c.slug} className="mt-10 md:mt-14">
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-end lg:gap-12">
               <a
                 href={c.url}
                 target="_blank"
                 rel="noopener"
-                data-track={`client_live_${c.slug}`}
-                className="btn-line mt-7 inline-flex h-[52px] items-center justify-center gap-2 rounded-full px-7 text-base font-semibold"
+                data-track={`client_open_${c.slug}`}
+                className="group relative block lg:pb-10 lg:pr-[9%]"
+                aria-label={`Open the live ${c.client} website (opens in a new tab)`}
               >
-                Open the live site <span aria-hidden>↗</span>
+                <div className="overflow-hidden rounded-[20px] border border-line bg-surface shadow-[0_40px_120px_-40px_rgba(204,255,0,0.18)] transition-[border-color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:border-volt/40">
+                  <div aria-hidden className="flex items-center gap-1.5 border-b border-line px-4 py-3">
+                    <span className="h-2.5 w-2.5 rounded-full bg-ink/20" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-ink/20" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-volt" />
+                    <span className="ml-4 flex min-w-0 flex-1 items-center gap-2 rounded-full bg-raised px-4 py-1 text-xs text-muted">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-volt" />
+                      <span className="truncate">{host(c.url)}</span>
+                    </span>
+                  </div>
+                  <div className="overflow-hidden">
+                    <Image
+                      src={c.shots.desktop}
+                      alt={`Home page of the live ${c.client} website on a laptop screen`}
+                      width={1440}
+                      height={900}
+                      sizes="(min-width: 1024px) 60vw, 92vw"
+                      className="sv-zoom hidden h-auto w-full md:block"
+                    />
+                    {/* phones: the top of the phone capture only (4:5), so the facts follow within one scroll */}
+                    <div className="aspect-[4/5] md:hidden">
+                      <Image
+                        src={c.shots.mobile}
+                        alt={`Home page of the live ${c.client} website on a phone`}
+                        width={780}
+                        height={1624}
+                        sizes="92vw"
+                        className="block h-full w-full object-cover object-top"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div
+                  aria-hidden
+                  className="absolute bottom-0 right-0 hidden w-[24%] overflow-hidden rounded-[26px] border-[5px] border-raised bg-void shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] transition-transform duration-500 group-hover:-translate-y-1.5 md:block"
+                >
+                  <Image src={c.shots.mobile} alt="" width={780} height={1624} sizes="15vw" className="block h-auto w-full" />
+                </div>
               </a>
-              {c.notes.map((n) => (
-                <p key={n} className="mt-4 text-xs text-faint">
-                  {n}
+              <div>
+                <p className="kicker text-faint">
+                  {c.trade} · built {c.built}
                 </p>
-              ))}
+                <h3 className="display mt-3 text-[clamp(32px,8vw,44px)] md:text-[clamp(40px,3.4vw,60px)]">{c.client}</h3>
+                <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">{c.summary}</p>
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {c.stack.map((t) => (
+                    <li key={t} className="rounded-full border border-line px-3.5 py-1.5 text-sm text-ink/80">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+                  <a
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener"
+                    data-track={`client_live_${c.slug}`}
+                    className="btn-volt inline-flex h-[52px] items-center justify-center gap-2 rounded-full px-7 text-base font-semibold"
+                  >
+                    Open the live site <span aria-hidden>↗</span>
+                  </a>
+                  <a
+                    href={SITE.whatsapp(`Hi SiteBlitz, I saw the ${c.client} website. I'd like one for my business: `)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track={`client_wa_${c.slug}`}
+                    className="btn-line inline-flex h-[52px] items-center justify-center gap-2 rounded-full px-7 text-base font-semibold"
+                  >
+                    Ask for one like it
+                  </a>
+                </div>
+              </div>
             </div>
+            <dl className="mt-12 grid gap-px overflow-hidden rounded-[24px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+              {c.facts.map((f) => (
+                <div key={f.label} className="bg-surface p-6 sm:last:odd:col-span-2 lg:last:odd:col-span-1">
+                  <dt className="kicker text-volt">{f.label}</dt>
+                  <dd className="mt-3 text-base leading-relaxed text-ink/85">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+            {c.notes.map((n) => (
+              <p key={n} className="mt-4 text-sm text-faint">
+                {n}
+              </p>
+            ))}
           </article>
         ))}
       </div>

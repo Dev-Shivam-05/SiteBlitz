@@ -770,6 +770,46 @@ html.cursor-on .cursor-ring.is-label + .cursor-dot { opacity: 0; }
   .svc-row:hover .svc-arrow { background: var(--color-void); color: var(--color-volt); border-color: var(--color-void); transform: rotate(-45deg); }
 }
 
+/* ---- service visuals (ServiceVisual.tsx) and the /services panel stack (docs/spec/services-v2-ui.md, 2026-12-03) ----
+   A visual is a UI fragment on a lit blueprint ground. Its loops (pulse, float, typing dots, caret) are CSS, cycle in
+   about 3 s and rest under reduced motion; hovering the card around it zooms the photo 1.03 inside its frame. */
+.sv {
+  background:
+    radial-gradient(110% 70% at 88% 0%, rgba(204, 255, 0, 0.12), transparent 60%),
+    linear-gradient(var(--color-line) 1px, transparent 1px) -1px -1px / 28px 28px,
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px) -1px -1px / 28px 28px,
+    var(--color-raised);
+}
+.sv-zoom { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.group:hover .sv-zoom { transform: scale(1.03); }
+@media (prefers-reduced-motion: no-preference) {
+  .sv-pulse { animation: sv-pulse 3s ease-in-out infinite; }
+  .sv-dot { animation: sv-dot 1.5s ease-in-out infinite; }
+  .sv-caret { animation: sv-caret 1.2s steps(1) infinite; }
+  .sv-float { animation: sv-float 3.6s ease-in-out infinite; }
+}
+@keyframes sv-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(204, 255, 0, 0.55); } 60% { box-shadow: 0 0 0 7px rgba(204, 255, 0, 0); } }
+@keyframes sv-dot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.45; } 30% { transform: translateY(-3px); opacity: 1; } }
+@keyframes sv-caret { 50% { opacity: 0; } }
+@keyframes sv-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+/* Panels: a plain list on phones, short screens and under reduced motion. On a tall desktop each panel pins under the
+   header a little lower than the one before it, so the next service slides up over the last (Motion.tsx [data-stack]
+   dims the one beneath). Height leaves room for the deepest offset; margin-bottom is the scroll distance each panel
+   stays on top (px, not vh: a full-page capture stretches vh to the page height). */
+.svc-stack { display: grid; gap: 16px; }
+.svc-panel { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 28px; overflow: clip; }
+@media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .svc-stack { gap: 0; }
+  .svc-panel {
+    position: sticky;
+    top: calc(96px + var(--i, 0) * 14px);
+    height: min(600px, calc(100vh - 210px));
+    margin-bottom: 120px;
+  }
+  .svc-panel:last-child { margin-bottom: 0; }
+}
+
 /* ---- page hero (PageHero.tsx, SEO-3). CSS-only entrance: it runs at first paint without JavaScript, and the H1
    moves by transform alone inside a clipping mask, so its text is painted from the first frame (LCP). It starts at once:
    since 2026-11-11 there is no preloader sheet to wait for. ---- */
