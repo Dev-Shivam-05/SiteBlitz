@@ -1329,11 +1329,14 @@ export async function reply(p, o = {}) {
   // 1. Trust ("bharosa kaise karu", "pehle paisa kyu", "fraud to nahi"): the refund safety and the demo link always.
   // A job seeker's "job guarantee?" is not a website-payment trust question (no advance / refund lines for them).
   const jobOnly = JOB_RE.test(p.userText || "") && !/advance|paisa|paise|payment|\bpay\b/i.test(p.userText || "");
-  const trustTurn = !of && latinChat && !jobOnly && ((res.out.intents || []).includes("trust_concern") || TRUST_RE.test(p.userText || ""));
+  // Friend-cases run 2: the model labelled "mera bhatija free me bana dega" trust_concern and the payment lines were
+  // recited at a nephew answer. The label alone counts only when their message is about money or safety.
+  const trustTurn = !of && latinChat && !jobOnly && (TRUST_RE.test(p.userText || "") || /\b(chor|loot\w*|cheat\w*)\b/i.test(p.userText || "")
+    || ((res.out.intents || []).includes("trust_concern") && /paisa|paise|advance|pay|money|safe|kaise|how (do|can) i/i.test(p.userText || "")));
   if (trustTurn && res.out.bubbles.length) {
     // Lab-owner 5-trust run 2 said only "aadha paisa tabhi jab site ready ho": the advance-starts / balance-after rule
     // must be said plainly.
-    if (!/baaki|baki|balance|remaining/i.test(said())) addLine(hinglish
+    if (!/baaki|baki|balance|remaining|the rest|rest is paid/i.test(said())) addLine(hinglish
       ? "Simple rule: aadha advance se kaam shuru hota hai, baaki aadha tabhi jab aap finished site dekh lein."
       : "Simple rule: half as advance starts the work, the balance only after you have seen the finished site.");
     // Friend-cases 2026-12-03: the model already said the refund in words, and the full line made her repeat herself:
@@ -1348,6 +1351,17 @@ export async function reply(p, o = {}) {
     if (!/\{CLIENT_WORK_LINK\}/.test(said()) && !said().includes(TOKENS.CLIENT_WORK_LINK)) addLine(hinglish
       ? "Hamara ek live client kaam bhi khud khol ke dekh lijiye: {CLIENT_WORK_LINK}"
       : "You can open a live client site we built and try it yourself: {CLIENT_WORK_LINK}");
+  }
+  // 1a. A price objection never ends flat (owner 2026-12-03, the friend's chat; friend-cases run 2 ended on a statement):
+  // the ChatGPT round's question that tells a budget limit from a value doubt.
+  if (latinChat && !of && isPushback(res.out, p.userText) && !/[?？]/.test(said())) addLine(hinglish
+    ? "Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?"
+    : "Tell me one thing: is it more than you wanted to spend, or does it feel like too much for what you get?");
+  // 1c. "Do you do <service>?" for a service on the list: a plain yes first (friend-cases runs 1-2: a marketing ask got a
+  // check-up offer and never heard that SiteBlitz does marketing).
+  const svc = SERVICE_ASK.find(([re]) => re.test(p.userText || ""));
+  if (latinChat && svc && ASKS_SERVICE_RE.test(p.userText || "") && !svc[0].test(said()) && res.out.bubbles.length) {
+    res.out.bubbles[0] = `${hinglish ? `Haan, ${svc[1]} bhi hum karte hain.` : `Yes, we do ${svc[1]} too.`} ${res.out.bubbles[0]}`;
   }
   // 1b. Investments (owner 2026-12-03): "coming soon", never advice (friend-cases run 1 said only "not my field").
   if (latinChat && INVEST_RE.test(p.userText || "") && !/coming soon|jald|jaldi aa|soon/i.test(said())) addLine(hinglish
@@ -1539,6 +1553,12 @@ export async function replyBounded(p, { capMs = OUTER_CAP_MS, rescueAfterMs = RE
   return { ...lr, path: "code", why: why.length ? why : [`outer cap ${capMs} ms`], totalMs: Date.now() - t0 };
 }
 
+// Services on the SiteBlitz list (FACTS) a person may ask about: [what they write, how she names it].
+const SERVICE_ASK = [
+  [/\b(digital )?marketing\b|\bads\b|promotion/i, "digital marketing"], [/chat\s?bots?/i, "chatbots"], [/\bcrm\b/i, "CRM systems"],
+  [/\b(mobile )?apps?\b|android|\bios\b/i, "mobile apps"], [/\bai\b (tool|development|agent|solution)/i, "AI development"],
+];
+const ASKS_SERVICE_RE = /karoge|karogi|karte ho|karte hain\s*\?|kar sakte|kar sakti|banaoge|banate ho|do you|can you|could you|\?/i;
 const INVEST_RE = /\b(invest\w*|mutual funds?|stock market|share market|trading|crypto|nivesh)\b|निवेश|રોકાણ/i;
 const JOB_RE = /\b(job|jobs|naukri|naukari|resume|cv|fresher|career|interview|placement|hiring|vacanc\w*|linkedin)\b|नौकरी|જોબ|નોકરી/i;
 const BUILD_RE = /\b(app|apps|android|ios|iphone|chat\s?bot|bot|crm|ai|automation|software|marketing|ads|instagram growth|seo)\b|ऐप|એપ/i;
