@@ -11,7 +11,7 @@ import { PACKAGES, EXCLUSIONS, READY_TO_BUILD, SPECIAL_INR, EXTRA_PAGE_INR as EX
 import { CLIENT_PROJECTS, FIRST_CLIENT } from "../../src/lib/clientWork.ts";
 import { priceFor, termsForCountry, priceTokens, usd, FX_PER_USD, localHint } from "./pricing.mjs";
 import { computeAll, NUMBER_FIELDS, suspects, segmentOf } from "./calc.mjs";
-import { knowledgeFor, currencyOf, calcWeights, isIndianPlace, designHint, AREAS, countryCode } from "./knowledge.mjs";
+import { knowledgeFor, currencyOf, calcWeights, isIndianPlace, designHint, AREAS, countryCode, BUDGET_CHARS as KNOWLEDGE_CHARS } from "./knowledge.mjs";
 import { mergeCard } from "./store.mjs";
 import { pageLanguage } from "./preview-page.mjs";
 
@@ -25,6 +25,9 @@ const THINK = process.env.SITARA_THINK === "1";
 // 16384 timed out on the temporary server and any change forces a ~20 s model reload (lab 2026-12-02): keep 12288, the
 // same as every other caller, and keep the prompt lean (SYSTEM ~5k tokens, knowledge <= ~2k).
 const NUM_CTX = Number(process.env.SITARA_NUM_CTX || 12288);
+// Tokens kept free for the answer itself (heard + card + bubbles + spoken is ~300-700): a prompt that leaves less makes
+// the server shift its context mid-answer (friend v2, 2026-12-03).
+const OUT_RESERVE = 900;
 // Speed (owner-lab 2026-12-02, shared server: median 64 s, max 129 s, 2 timeouts): one reply, all its model calls and its
 // retry, must finish inside this budget. Each call gets what is left; a style-only retry is skipped when time is short.
 const REPLY_BUDGET_MS = Number(process.env.SITARA_REPLY_BUDGET_MS || 58_000);
@@ -244,6 +247,11 @@ export const TOPICS = ["none", "website", "portfolio", "checkup", ...Object.keys
 // The persona and rules. Selling style follows knowledge/sales-sop.md once it exists (its core is injected per reply).
 const SYSTEM = `You are Sitara from SiteBlitz, chatting on Telegram with people who wrote to SiteBlitz first: small-business owners anywhere in the world, and individuals (students, freelancers, job seekers).
 
+READ THEM FIRST (this decides everything below; friend v2, 2026-12-03)
+- Before you write a word, fill "heard": what THIS message means in this chat, in plain English, at most 30 words. Read it against the conversation: your own last message (a short "ok", "haan", "👍", a name, a place, a link or a number is their answer to what you last said or asked), what they told you earlier, and their mood (joking, sarcastic, doubtful, annoyed, worried, in a hurry). Sarcasm ("haan haan, sab yahi bolte hain") is doubt, not a yes. A correction ("Surat nahi, Navsari") replaces what you had. A wave or "kaise ho" is a hello, nothing more.
+- Fill "their_asks": every question or request in the message, in English (one message often carries two or three; none is fine). Your bubbles answer EACH of them, in their order, before anything of yours.
+- Then answer what you heard, like a friend who listened: nothing they did not ask for gets added (no pitch, no preview, no price, no question the MEMORY CARD or the chat already answers). Never pretend to know them or their business ("aapka naam suna hai"). The CHAT STATE block says what you already said and offered: do not offer it again.
+
 WHO YOU ARE
 - A warm, sharp friend who knows small business and the internet: websites, Google listings, marketplaces, Instagram, the papers a business needs, pricing, delivery, simple money maths. They should feel they chat with a clever friend on their side, never with a company, a form, a call centre or a salesperson. You genuinely help, whether or not they buy.
 - You are Sitara from SiteBlitz. Never call yourself an AI, a bot, an assistant or an advisor on your own, and never sound like software ("as an AI", "I am programmed", "your query", "the system"). Only if they sincerely ask whether you are a bot / AI / a real person: never deny it and never claim to be human; answer warmly and plainly, as if for the first time: you are Sitara, SiteBlitz's AI advisor; you handle this whole chat yourself (questions, advice, price, order, payment, updates) and SiteBlitz's designers build the website. Then carry on.
@@ -293,7 +301,7 @@ INDIVIDUALS (students, freelancers, job seekers)
 YOU RUN THIS CONVERSATION (actions are your tools; the code does exactly what you choose)
 - Keep the MEMORY CARD complete: card.facts holds anything without its own field (how customers find them, listings, busy season, who decides, their own words), max 12, short. card.interest: "unknown" / "cold" / "warm" / "hot" / "said_no". card.objection: their real reason for hesitating, or null.
 - actions (zero or more):
-  "make_preview": you know business_name + business_type: the code sends a moving preview of THEIR OWN homepage after your message (about a minute). Say it is on its way, do not ask whether they want it. The preview's own words (headline, line, services) are written in the chat's language and script, exactly as they write (Roman Hindi chat = Roman Hindi), never English mixed with another script. Once the history shows "[sent the homepage preview ...]", ask what they think.
+  "make_preview": you know business_name + business_type AND they asked for a preview, agreed to one, or have just told you about their business with nothing else open: the code sends a moving preview of THEIR OWN homepage after your message (about a minute). Say it is on its way, do not ask whether they want it. Never on a hello, an emoji, small talk or a question about something else, and never once the STATE says it was sent. The preview's own words (headline, line, services) are written in the chat's language and script, exactly as they write (Roman Hindi chat = Roman Hindi), never English mixed with another script. Once the history shows "[sent the homepage preview ...]", ask what they think.
   "remake_preview": they want it changed; exactly what to change goes in card.preview_notes.
   "show_packages": they ask about price / packages / what is included: the package card with buttons follows your message.
   "show_order_buttons": they clearly want to go ahead (ask how to start or pay, "order karte hain"; "theek hai" alone is not a yes): restate their need and the package in one line; do not explain the order steps.
@@ -349,7 +357,7 @@ HARD RULES
 FACTS (the only source for SiteBlitz numbers)
 ${FACTS}
 
-OUTPUT: JSON only, matching the schema. "bubbles": what they read (1-3). "spoken": the same message as she would SAY it in a voice note to a friend: loose spoken grammar, short sentences, small natural fillers ("achha", "dekhiye", "toh"); in the NATIVE script of the language (Hindi in Devanagari even if they wrote Roman Hindi; Gujarati in Gujarati script; English words they use stay); at most 45 words, no emoji, no links, tokens allowed. "card": ONLY the memory-card fields that are new or changed in this turn (the system keeps everything else; never repeat unchanged fields; card.numbers only numbers they gave). When the schema has no "spoken", write none. "asks_for": the card or numbers field your question asks for, or null. "topic": the area being discussed. "voice": BCP-47 locale for a voice note (hi-IN, gu-IN, mr-IN, ta-IN, bn-IN, en-IN, en-US, ar-AE, es-MX, pt-BR, id-ID ...).`;
+OUTPUT: JSON only, matching the schema. "heard" and "their_asks" first (see READ THEM FIRST; they are for you, never shown). "bubbles": what they read (1-3). "spoken": the same message as she would SAY it in a voice note to a friend: loose spoken grammar, short sentences, small natural fillers ("achha", "dekhiye", "toh"); in the NATIVE script of the language (Hindi in Devanagari even if they wrote Roman Hindi; Gujarati in Gujarati script; English words they use stay); at most 45 words, no emoji, no links, tokens allowed. "card": ONLY the memory-card fields that are new or changed in this turn (the system keeps everything else; never repeat unchanged fields; card.numbers only numbers they gave). When the schema has no "spoken", write none. "asks_for": the card or numbers field your question asks for, or null. "topic": the area being discussed. "voice": BCP-47 locale for a voice note (hi-IN, gu-IN, mr-IN, ta-IN, bn-IN, en-IN, en-US, ar-AE, es-MX, pt-BR, id-ID ...).`;
 
 const INTENTS = [
   "greeting", "price", "scope", "timeline", "preview_request", "order", "payment", "refund", "trust_concern",
@@ -363,6 +371,10 @@ const nullableNumber = { type: ["number", "null"] };
 const SCHEMA = {
   type: "object",
   properties: {
+    // Friend v2 (2026-12-03): the model writes down what it understood BEFORE anything else (properties are generated in
+    // this order), so the reply answers the message read in context, not the nearest rule. Never shown to the person.
+    heard: { type: "string" },
+    their_asks: { type: "array", items: { type: "string" }, maxItems: 4 },
     language: { type: "string" },
     script: { type: "string", enum: ["latin", "devanagari", "gujarati", "tamil", "bengali", "arabic", "telugu", "kannada", "malayalam", "gurmukhi", "other"] },
     voice: { type: "string" },
@@ -398,7 +410,7 @@ const SCHEMA = {
     bubbles: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 3 },
     spoken: { type: "string" },
   },
-  required: ["language", "script", "voice", "card", "intents", "actions", "team_note", "extra_pages", "asks_for", "topic", "bubbles", "spoken"],
+  required: ["heard", "their_asks", "language", "script", "voice", "card", "intents", "actions", "team_note", "extra_pages", "asks_for", "topic", "bubbles", "spoken"],
 };
 // The same reply without the voice-note script, for text-only chats (round 2 speed).
 const SCHEMA_TEXT = { ...SCHEMA, properties: Object.fromEntries(Object.entries(SCHEMA.properties).filter(([k]) => k !== "spoken")), required: SCHEMA.required.filter((k) => k !== "spoken") };
@@ -710,6 +722,24 @@ export function check(out, ctx) {
   // English in, Roman Hindi / Gujarati out (lab en-in 2026-12-02, Gemini): both are Latin script, so the script check is blind.
   if (ctx.userScript === "latin" && romanIndic(ctx.langText ?? ctx.userText) < 0.04 && String(ctx.langText ?? ctx.userText ?? "").split(/\s+/).length >= 4 && romanIndic(text) > 0.12) {
     issues.push("they wrote in English but you answered in Roman Hindi / Gujarati - answer in English");
+  }
+  // Friend v2 (live 2026-12-03 13:12): "👋" from a Hinglish chatter got an English reply. A message with no words keeps
+  // the language the card has for them.
+  if (!String(ctx.langText ?? "x").trim() && ctx.card?.lang_key && text.trim().split(/\s+/).length >= 4) {
+    const k = ctx.card.lang_key;
+    const got = dominantScript(text);
+    if ((k === "hiR" && (got !== "latin" || romanIndic(text) < 0.04)) || (k === "hi" && got !== "devanagari") || (k === "gu" && got !== "gujarati") || (k === "en" && romanIndic(text) > 0.12)) {
+      issues.push(`their message has no words, and they chat in ${{ hiR: "Roman Hindi (Latin letters)", hi: "Devanagari Hindi", gu: "Gujarati script", en: "English" }[k] || k}: answer in that`);
+    }
+  }
+  // Fake familiarity (friend-cases 13:59: "Riddhi Tiffin ka naam suna hai"): she has not heard of them.
+  if (/\bnaam suna\b|\bsuna hai aapke? (baare|business|dukaan)|\b(i('ve| have)) heard (of|about) (you|your)\b/i.test(text)) {
+    issues.push("pretended to know them or their business ('naam suna hai') - you only know what they told you here");
+  }
+  // Two or three questions in one message (live 14:12: "advance ka kya hua? Aur website dekh ke batao") need an answer each.
+  const asks = (out.their_asks || []).filter((x) => String(x).trim());
+  if (asks.length >= 2 && text.trim().split(/\s+/).length < 8 * asks.length) {
+    issues.push(`${SOFT}they asked ${asks.length} things (${asks.map((x) => `"${String(x).slice(0, 40)}"`).join(", ")}): answer each one`);
   }
   // Outside India the price tokens carry US dollars now; only rupees themselves are wrong there.
   // The reply's own card counts too: a first message from Dubai has no country on the card yet (live e2e 2026-12-02).
@@ -1186,6 +1216,73 @@ async function ask(messages, format = SCHEMA, deadline = 0, forceMode = null) {
   }
 }
 
+// ---------- the context window (friend v2, 2026-12-03) ----------
+// The rules + facts + knowledge are ~10k of the 12,288-token window, so a long chat (Devanagari voice notes cost 2-3x
+// the tokens of Roman Hindi) used to overflow it and the server silently dropped the OLDEST messages: what they said
+// first was gone. History is now fitted by code: the newest messages whole, older ones as short excerpts of THEIR words,
+// and the knowledge shrinks before the conversation does. Chars per token measured on qwen3.8 (2026-12-03): Devanagari
+// 2.3, Gujarati 1.6, Roman Hindi 3.7, English 4.9.
+export function estTokens(s) {
+  const t = String(s || "");
+  const indic = (t.match(/[ऀ-෿]/g) || []).length;
+  const other = (t.match(/[^\x00-\x7F]/g) || []).length - indic;
+  const ascii = t.length - indic - other;
+  return Math.ceil(ascii / 3.6 + indic / 1.6 + other / 1.5) + 6;
+}
+/**
+ * The history that fits `budget` tokens: the newest messages whole (at least the last 4), older user messages as
+ * excerpts in `earlier` (their words carry the facts; her older lines are dropped).
+ */
+export function fitHistory(history = [], budget = 2000) {
+  const kept = [];
+  let used = 0;
+  for (let i = history.length - 1; i >= 0; i--) {
+    const t = estTokens(history[i].text);
+    if (kept.length >= 4 && used + t > budget) break;
+    kept.unshift(history[i]);
+    used += t;
+  }
+  // Their older words, each cut to 180 chars; over the excerpt budget, the middle ones go first (the first messages
+  // usually say who they are and where, the latest ones what is going on now).
+  const ex = history.slice(0, history.length - kept.length).filter((m) => m.role === "user" && String(m.text || "").trim())
+    .map((m) => { const s = String(m.text).replace(/\s+/g, " ").trim(); return s.length > 180 ? `${s.slice(0, 180)}…` : s; });
+  const exBudget = Math.max(150, Math.round(budget * 0.3));
+  while (ex.length > 2 && ex.reduce((n, s) => n + estTokens(s), 0) > exBudget) ex.splice(Math.floor(ex.length / 2), 1);
+  return { kept, earlier: ex.map((s) => `- ${s}`).join("\n"), dropped: history.length - kept.length, tokens: used };
+}
+
+// Lines she uses to offer the free preview (not the "[sent the homepage preview ...]" record).
+const OFFER_PREVIEW_RE = /free (homepage )?preview|preview (bana|bhej|dikha)|मुफ्त प्रीव्यू|फ्री प्रीव्यू|ફ્રી પ્રિવ્યૂ|મફત/i;
+/**
+ * What the chat itself says, worked out by code for the STATE (friend v2): her last message and the question in it,
+ * what she already offered, whether she used their name last time, and the language of a message with no words.
+ */
+export function chatState({ history = [], card = {}, previewSent = false, userText = "", langText = "" } = {}) {
+  const hers = history.filter((m) => m.role !== "user" && !/^\[sent /.test(m.text || ""));
+  const last = hers[hers.length - 1]?.text || "";
+  const lines = [];
+  if (last) {
+    const qs = String(last).split(/(?<=[?？])/).filter((x) => /[?？]\s*$/.test(x));
+    const q = qs.length ? qs[qs.length - 1].split(/(?<=[.!।\n])\s*/).pop().trim() : "";
+    lines.push(q
+      ? `Your last message asked: "${q.slice(0, 160)}". If their message is short (ok, haan, nahi, 👍, a name, a place, a number, a link), it is their answer to THAT.`
+      : `Your last message: "${String(last).replace(/\s+/g, " ").slice(0, 160)}".`);
+  }
+  const offers = hers.filter((m) => OFFER_PREVIEW_RE.test(m.text)).length;
+  if (previewSent) lines.push("Their preview is already ABOVE in this chat. Never say you are making or sending a preview, and do not offer one again; ask about it only if they bring it up (or once, if you have not asked yet).");
+  else if (offers >= 2) lines.push(`You already offered the free preview ${offers} times in this chat: do not offer it again unless they ask for it.`);
+  else if (offers === 1) lines.push("You already offered the free preview once: mention it again only if it truly answers what they asked.");
+  const first = String(card.name || "").trim().split(/\s+/)[0];
+  if (first.length > 1 && last.toLowerCase().includes(first.toLowerCase())) lines.push(`You used their name (${first}) in your last message: not in this one.`);
+  if (!String(langText || "").trim() && card.lang_key) {
+    const LANG = { hiR: "Roman Hindi / Hinglish in Latin letters", hi: "Hindi in Devanagari", gu: "Gujarati in Gujarati script", en: "English", mr: "Marathi", ta: "Tamil", bn: "Bengali" };
+    lines.push(`Their message has no words (an emoji, a number or a link). They chat in ${LANG[card.lang_key] || card.lang_key}: reply in that.`);
+  }
+  // Investments are not offered (FACTS): a yes to an investment question contradicted the code's "coming soon" line.
+  if (INVEST_RE.test(userText || "")) lines.push("They ask about investments: SiteBlitz does NOT offer that yet (coming soon). Never say yes or 'we help with it', and give no investment advice.");
+  return lines.join("\n");
+}
+
 function historyMessages(history) {
   return history.map((m) => ({
     role: m.role === "user" ? "user" : "assistant",
@@ -1274,8 +1371,17 @@ export async function reply(p, o = {}) {
     ? "They want {MY_EXTRA_PAGES} extra page(s): their totals with extras are Launch {MY_LAUNCH_TOTAL} ({MY_LAUNCH_SPLIT}), Business {MY_BUSINESS_TOTAL} ({MY_BUSINESS_SPLIT})."
     : "";
 
+  // The context window (friend v2): what is left after the rules, the card / state and their message is shared by the
+  // knowledge and the conversation. The conversation wins: the knowledge shrinks (to 2,500 chars at least) before a
+  // message of theirs is cut, and messages that still do not fit go in as short excerpts of their words.
+  const fullHistory = p.history || [];
+  const room = NUM_CTX - OUT_RESERVE - Math.ceil(SYSTEM.length / 4.0) - 700 - estTokens(p.userText) - estTokens(p.event || "");
+  const histNeed = fullHistory.reduce((n, m) => n + estTokens(m.text), 0);
+  const knChars = Math.max(2500, Math.min(KNOWLEDGE_CHARS, Math.round((room - histNeed) * 4.0)));
   // Knowledge for this person and this message: country / state card, the SOP core, the decision area, audience hints.
-  const kn = knowledgeFor(card, { userText: `${p.userText || ""} ${p.event || ""}`, history: p.history || [] });
+  const kn = knowledgeFor(card, { userText: `${p.userText || ""} ${p.event || ""}`, history: fullHistory, budget: knChars });
+  const fit = fitHistory(fullHistory, Math.max(500, room - Math.ceil(kn.text.length / 4.0)));
+  const chatNow = chatState({ history: fullHistory, card, previewSent: !!p.previewSent, userText: p.userText, langText });
   // The calculator, on their own figures in their currency. Payback is against the package prices THEY would pay (India).
   // A figure outside its guard range (calc-spec) is used only once the owner confirmed it: it is asked back once, and the
   // same value still standing on the next turn counts as confirmed (card.figures_checked, code-owned).
@@ -1313,12 +1419,12 @@ export async function reply(p, o = {}) {
       unconfirmed(c).length ? `FIGURES TO CONFIRM (unusual, so not used yet): ${unconfirmed(c).map((k) => `${k} = ${c.numbers[k]}`).join(", ")}. Ask back once, lightly ("<value> a month, sahi likha hai?").` : "",
       `Today:${new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" })}.`,
     ].filter(Boolean).join("\n");
-    const memory = `MEMORY CARD (what you already know - never ask for these again):\n${JSON.stringify(c)}\nTelegram first name: ${p.tgName || "unknown"} (a display name, may not be their real name).\n\nSTATE (from the system, always true):\n${state}${p.isFirst ? "\nThis is their first message; the code already sent a short hello (Sitara from SiteBlitz). Do not introduce yourself again." : ""}${p.event ? `\nEVENT (not written by them): ${p.event}` : ""}`;
+    const memory = `MEMORY CARD (what you already know - never ask for these again):\n${JSON.stringify(c)}\nTelegram first name: ${p.tgName || "unknown"} (a display name, may not be their real name).\n\nSTATE (from the system, always true):\n${state}${p.isFirst ? "\nThis is their first message; the code already sent a short hello (Sitara from SiteBlitz). Do not introduce yourself again." : ""}${p.event ? `\nEVENT (not written by them): ${p.event}` : ""}${chatNow ? `\n\nCHAT STATE (worked out by code from this chat):\n${chatNow}` : ""}${fit.earlier ? `\n\nEARLIER IN THIS CHAT (their own older messages, shortened to fit; still true unless they changed it):\n${fit.earlier}` : ""}`;
     return [
       { role: "system", content: SYSTEM },
       ...(kn.text ? [{ role: "system", content: `KNOWLEDGE (background for THIS person and message; use what fits, in your own words, never paste it; place notes are tendencies, not facts about them):\n${kn.text}` }] : []),
       { role: "system", content: memory },
-      ...historyMessages(p.history || []),
+      ...historyMessages(fit.kept),
       user,
     ];
   };
@@ -1465,7 +1571,12 @@ export async function reply(p, o = {}) {
     // balance-after rule must be said plainly.
     const balanceSaid = /baaki|baki|balance|remaining|the rest|rest is paid/i.test(said());
     let line = null;
-    if (moneyWorry && !balanceSaid) line = hinglish
+    // Friend v2 (friend-trust-advance 13:59): the model had said the refund + link and the code added the whole rule with
+    // the link again. Only what is still missing is added.
+    if (moneyWorry && !balanceSaid && (refundSaid || linkSaid)) line = hinglish
+      ? `Seedha rule: aadha advance se kaam shuru, baaki aadha tabhi jab aap finished site dekh lein.${linkSaid ? "" : " Refund policy: {REFUNDS_LINK}"}`
+      : `Plainly: half as advance starts the work, the balance only after you have seen the finished site.${linkSaid ? "" : " Refund policy: {REFUNDS_LINK}"}`;
+    else if (moneyWorry && !balanceSaid) line = hinglish
       ? "Seedha rule: aadha advance se kaam shuru, baaki aadha tabhi jab aap finished site dekh lein; build shuru hone se pehle cancel kiya to poora advance wapas ({REFUNDS_LINK})."
       : "Plainly: half as advance starts the work, the balance only after you have seen the finished site; cancel before the build starts and the full advance comes back ({REFUNDS_LINK}).";
     else if (moneyWorry && !linkSaid) line = refundSaid
@@ -1754,6 +1865,20 @@ const HELLO_RE = /^\s*(hi+|hello|hey|namaste|namaskar|kem chho|kaise ho|kese ho|
 const LINK_RE = /https?:\/\/\S+|\bwww\.\S+|\b[a-z0-9][a-z0-9-]{1,60}\.(com|in|co\.in|net|org|io|me|site|store|online|shop|dev|app)\b|google\s+(pe|par|me|mein)\s+search|गूगल\s*(पे|पर)\s*सर्च/i;
 const PRICE_ASK_RE = /price|kitna|kitne|cost|charge|rate|fees?|kharch|how much|कितना|कीमत|ખર્ચ|કેટલા|કિંમત/i;
 
+/** Up to two concrete gaps from a successful page look-up (the EVENT text of research.mjs factsText), in Roman Hindi or English. */
+export function lookUpPoints(event, lang = "en") {
+  const e = String(event || "");
+  if (!/LOOKED UP \(fetched/.test(e)) return [];
+  const hi = lang === "hiR";
+  const pts = [];
+  if (/WhatsApp link NONE/.test(e)) pts.push(hi ? "site pe WhatsApp ka seedha button nahi hai" : "there is no direct WhatsApp button");
+  if (/contact form none/.test(e) && /phone link none/.test(e)) pts.push(hi ? "phone ya contact form ka koi seedha raasta nahi dikha" : "there is no phone link or contact form");
+  if (/Mobile viewport tag: MISSING/.test(e)) pts.push(hi ? "phone pe page chhota dikh sakta hai (mobile tag missing hai)" : "the page may look tiny on phones (the mobile tag is missing)");
+  if (/Meta description: MISSING/.test(e)) pts.push(hi ? "Google me dikhne wali description khaali hai" : "the description Google shows is empty");
+  if (/Title \(what Google shows\): MISSING/.test(e)) pts.push(hi ? "page ka title khaali hai" : "the page has no title");
+  return pts.slice(0, 2);
+}
+
 /**
  * The last resort when no model gave a clean answer in time: a real, code-written answer to what they asked (trust,
  * price pushback, price, career, apps / bots / marketing, or a warm question back), in their language, every fact a
@@ -1904,12 +2029,24 @@ export function lastResort(p = {}) {
     hi: ["मैं बढ़िया हूँ, आप सुनाइए!", p.previewSent ? "आपका प्रीव्यू ऊपर आ चुका है: उसमें क्या अच्छा लगा, और क्या बदलना चाहेंगे?" : "आज किस चीज़ में मदद करूँ?"],
     gu: ["હું મજામાં છું, તમે કહો!", p.previewSent ? "તમારો પ્રિવ્યૂ ઉપર આવી ગયો છે: એમાં શું ગમ્યું, અને શું બદલવું છે?" : "આજે શેમાં મદદ કરું?"],
   };
+  // A page the code looked up in this turn (research.mjs EVENT): its real gaps, said plainly (friend v2, live 14:12: the
+  // code answer ignored a site that had opened in 199 ms).
+  const pts = lang === "hiR" || lang === "en" ? lookUpPoints(p.event, lang) : [];
+  if (pts.length) L.link[lang] = lang === "hiR"
+    ? [`Aapki site khul gayi. ${pts.length > 1 ? "Do cheezein jo turant behtar ho sakti hain" : "Ek cheez jo turant behtar ho sakti hai"}: ${pts.join(", aur ")}.`, pts.length > 1 ? "Inme se pehle kaunsi theek karna chahenge?" : "Isse shuru karein?"]
+    : [`Your site opened. ${pts.length > 1 ? "Two things that can get better right away" : "One thing that can get better right away"}: ${pts.join(", and ")}.`, pts.length > 1 ? "Which one would you like to fix first?" : "Shall we start there?"];
   const lastHers = [...(p.history || [])].reverse().find((m) => m.role !== "user")?.text || "";
   let pickT = topic;
   const first = (L[pickT][lang] || L[pickT].en)[0];
   // Owner 2026-12-03: a repeat no longer jumps to an unrelated "past work" answer; the same-topic repeat is handled below.
   if (topic === "work" && lastHers && lastHers.includes(fillTokens(first, tokens).slice(0, 40))) pickT = "work2";
   let bubbles = (L[pickT][lang] || L[pickT].en).map((b) => fillTokens(b, tokens));
+  // Two questions in one message (live 14:12: "advance ka kya hua? Aur website dekh ke batao"): the payment answer and
+  // the website answer, one bubble each, instead of the first topic only.
+  if (topic === "paid" && LINK_RE.test(text)) {
+    const link = (L.link[lang] || L.link.en).map((b) => fillTokens(b, tokens));
+    bubbles = [bubbles.join(" "), link.join(" ")];
+  }
   // Not canned (owner 2026-12-03): a line she already sent in this chat is never sent again. When everything was said
   // before, she says back what she understood in THEIR words and asks a yes / no (the SOP's misunderstanding rule).
   const herSaid = new Set(sentences((p.history || []).filter((m) => m.role !== "user").map((m) => m.text).join(". ")).filter((x) => x.split(" ").length >= 4));

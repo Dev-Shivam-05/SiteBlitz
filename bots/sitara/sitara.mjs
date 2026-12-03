@@ -302,7 +302,9 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   const isFirst = store.countMessages(chatId) <= 1 && !event;
   // The current message is passed separately: drop it from the history when the caller already stored it. Old holding
   // lines in the stored history are left out, so the model never copies them.
-  let history = store.history(chatId, 16).filter((m) => !OLD_HOLDING.includes(m.text));
+  // 24 messages (friend v2): brain.mjs fits them to the context window itself (newest whole, older as excerpts of their
+  // words), so what they said early in a long chat is no longer lost.
+  let history = store.history(chatId, 24).filter((m) => !OLD_HOLDING.includes(m.text));
   const last = history[history.length - 1];
   if (last && last.role === "user" && last.text === text) history = history.slice(0, -1);
   // System texts like "(their written custom price is ready)" say nothing about the person's language: keep theirs.
@@ -337,7 +339,8 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
 <b>Why:</b> ${esc((res.why || []).join("; "))}`);
   }
   const out = res.out;
-  log("reply", chatId, { ms: res.ms, mode: res.mode, tries: res.tries, intents: out.intents, actions: out.actions, topic: out.topic, interest: out.card?.interest, nego: res.nego,
+  // What she understood (friend v2): the first thing to read in the log when a reply looks wrong.
+  log("reply", chatId, { ms: res.ms, mode: res.mode, tries: res.tries, heard: out.heard, asks: out.their_asks?.length ? out.their_asks : undefined, intents: out.intents, actions: out.actions, topic: out.topic, interest: out.card?.interest, nego: res.nego,
     knowledge: res.knowledge?.sources?.length ? res.knowledge.sources : undefined, calc: res.calc && Object.keys(res.calc).length ? Object.keys(res.calc) : undefined, warn: res.warnings?.length ? res.warnings : undefined });
   const card = { ...out.card, lang_key: key === "en" && person.card?.lang_key ? person.card.lang_key : key, voice: out.voice };
   store.setCard(chatId, card);
