@@ -266,6 +266,10 @@ export function searchQueryFor(text, card = {}) {
   const t = String(text || "");
   const quoted = /["“']([^"”']{3,60})["”']/.exec(t)?.[1];
   if (quoted) return quoted;
+  // The name they typed right before "Google pe" ("yakeen na ho to Shivam Bhadoriya Google pe search karke check kar
+  // lo"): fuller than the card's first name, which matched other people's sites.
+  const typed = /((?:\p{Lu}[\p{L}'.-]+\s+){0,3}\p{Lu}[\p{L}'.-]+)\s+(?:ko\s+)?(?:[Gg]oogle|गूगल)\s*(?:pe|par|me|mein|पे|पर|में)/u.exec(t)?.[1];
+  if (typed && !/^(google|aap|main|mera|meri|i|my)$/i.test(typed)) return typed;
   const name = card.business_name || (card.person_type === "individual" ? card.name : "") || "";
   if (!name) return null;
   return [name, card.city || card.state || ""].filter(Boolean).join(" ");
@@ -336,6 +340,18 @@ export function factsText(r) {
   return "NOTHING TO LOOK UP: no link and no business name yet. Ask for ONE thing: their website / Instagram link or the exact business name and city.";
 }
 
+// A search result is their own site only when it names them: the first non-directory hit for "Shivam" was an unrelated
+// site (friend v2 eval 2026-12-03) and she called it his. The domain carries the whole name squashed
+// ("shivambhadoriya.com", "omhardware.in") or the title carries every word of it.
+export function namesThem(result, name) {
+  const words = String(name || "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 2);
+  if (!words.length) return false;
+  let host = "";
+  try { host = new URL(result.url).hostname.toLowerCase().replace(/^www\./, ""); } catch { /* not a URL */ }
+  const title = String(result.title || "").toLowerCase();
+  return (words.join("").length >= 4 && host.replace(/[^a-z0-9]/g, "").includes(words.join(""))) || words.every((w) => title.includes(w));
+}
+
 /** Fetch a link or search a name. -> { kind: "page"|"search"|"none", target, fetch?, facts?, search?, checklist, ms, text } */
 export async function lookUp({ text = "", card = {} } = {}, { get, resolve, knowledgeDir } = {}) {
   const t0 = Date.now();
@@ -354,7 +370,9 @@ export async function lookUp({ text = "", card = {} } = {}, { get, resolve, know
       const search = await searchWeb(q, net);
       r = { kind: "search", target: q, search };
       // Their own site among the results (not a directory / social page): open it too, within the same 8 s budget.
-      const own = search.ok && search.results.find((x) => !/linkedin|facebook|instagram|justdial|indiamart|sulekha|youtube|twitter|x\.com|wikipedia|tripadvisor|zomato|swiggy|google\./i.test(x.url));
+      // The name to match: what they typed, else the card's name without the city the query adds.
+      const nameQ = q !== searchQueryFor("", card) ? q : card.business_name || card.name || q;
+      const own = search.ok && search.results.find((x) => !/linkedin|facebook|instagram|justdial|indiamart|sulekha|youtube|twitter|x\.com|wikipedia|tripadvisor|zomato|swiggy|google\./i.test(x.url) && namesThem(x, nameQ));
       const left = LIMITS.timeoutMs - (Date.now() - t0);
       if (own && left > 2500) {
         const fetch = await fetchPublic(own.url, { ...net, timeoutMs: left });

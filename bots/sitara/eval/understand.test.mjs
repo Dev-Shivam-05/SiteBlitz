@@ -131,6 +131,15 @@ test("moodAboutHer: overwhelmed or undecided is not 'confused by her' (friend-ca
   assert.equal(moodAboutHer("kya matlab?"), true);
 });
 
+test("search: their site only when the result names them; the name typed before 'Google pe' is the query (eval: 'Shivam' opened another person's site)", async () => {
+  const { namesThem, searchQueryFor } = await import("../research.mjs");
+  assert.equal(namesThem({ url: "https://ehr.drmehtas.com/", title: "Dr Mehta's Hospitals" }, "Shivam"), false);
+  assert.equal(namesThem({ url: "https://shivambhadoriya.com/", title: "Portfolio" }, "Shivam Bhadoriya"), true);
+  assert.equal(namesThem({ url: "https://example.in/", title: "Om Hardware, Bharuch" }, "Om Hardware"), true);
+  assert.equal(searchQueryFor("yakeen na ho to Shivam Bhadoriya Google pe search karke check kar sakte ho", { business_name: "Shivam" }), "Shivam Bhadoriya");
+  assert.equal(searchQueryFor("mera naam Google pe search karke check kar lo", { business_name: "Shivam Bhadoriya", person_type: "individual" }), "Shivam Bhadoriya");
+});
+
 const EVENT = `LOOKED UP (fetched by the code just now): https://example.com/, HTTP 200, answered in 0.2 s, HTML 40 KB.
 Title (what Google shows): "Shivam | Developer" (18 characters). Meta description: MISSING.
 Contact: phone link none; phone in the text none; WhatsApp link NONE; email none; contact form none; action buttons "Hire me".`;
