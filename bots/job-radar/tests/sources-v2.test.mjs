@@ -71,6 +71,8 @@ test('worldwide boards: US-licensed clinical roles and US-region titles are not 
   assert.equal(l('Licensed Psychologist- Remote'), null);
   assert.equal(l('Virtual IOP Clinician – Florida or Texas'), null);
   assert.equal(l('Customer Success Engineer, Northeast'), null);
+  assert.equal(l('Licensed Mental Health Practitioner - Remote'), null);
+  assert.equal(l('Legal Intern (Practicante / Becario de Derecho)'), null);
   assert.equal(l('Product Designer'), 'open');
   assert.equal(locationClass({ title: 'Staff Nurse', location: 'Pune, India' }), 'india');
 });
@@ -80,6 +82,8 @@ test('fresher: 0-2 years or a junior title counts, a junior manager does not', (
   assert.equal(isFresher({ title: 'Junior Graphic Designer', experience: null }), true);
   assert.equal(isFresher({ title: 'Junior Account Manager', experience: null }), false);
   assert.equal(isFresher({ title: 'Graphic Designer', experience: { min: 2, max: 4 } }), false);
+  assert.equal(isFresher({ title: 'Senior Business Analyst', employment: 'Intern' }), false);
+  assert.equal(isFresher({ title: 'Senior Intern - Design' }), true);
 });
 
 test('scarce categories claim the per-company quota first', () => {
@@ -100,9 +104,10 @@ test('8-14 day fill-in only for a category with fewer than 3 fresh roles; partne
     // IT has 3 fresh roles, so its 10-day-old role "c" must stay out.
     ...['Frontend Engineer', 'QA Engineer', 'Data Engineer'].map((title, i) => ({ ...base, key: `it${i}`, title, url: `https://x/it${i}`, postedMs: NOW - DAY_MS })),
   ];
-  const { kept, widened } = filterJobs(raw, store, NOW);
+  const { kept, widened, late } = filterJobs(raw, store, NOW);
   assert.deepEqual(kept.map((j) => j.key).sort(), ['a', 'b', 'it0', 'it1', 'it2']);
   assert.equal(widened.it, undefined);
+  assert.deepEqual(late.map((j) => j.key), ['c'], 'kept aside for the after-link-check pass; 20-day "d" never');
   assert.equal(widened.delivery, 1);
   assert.equal(kept.find((j) => j.key === 'b').widened, true);
   const [partner] = readPartners(NOW).map(enrich);

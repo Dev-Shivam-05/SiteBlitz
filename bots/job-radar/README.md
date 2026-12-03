@@ -39,13 +39,23 @@ the feeds' terms ask for it.
 | Remote OK | yes | Link back to the Remote OK URL and name "Remote OK"; no logo |
 | Jobicy | yes | At most one read an hour (cached 6 h); credit Jobicy with a direct link to the job |
 | Arbeitnow | yes | Europe board: only remote roles whose post says worldwide/anywhere/India |
+| amazon.jobs (India) | yes | The site's own public search JSON; robots.txt allows it. Queries: delivery/warehouse/fulfilment associates, customer service (incl. virtual / work from home), part time, graphic and UX designers, interns. Direct amazon.jobs links |
+| Delivery / driver partner sign-up pages (`partners.json`) | yes | Swiggy, Amazon Flex, Shadowfax (delivery), Porter (driver, "part time or full time" in its own words). Each page checked by hand and live-checked every run; pay and claims are quoted from the page, marked "as stated by". Always-open, so each may come back once every 30 days (the only exception to "never twice") |
+| We Work Remotely | yes | Public category RSS (design, customer support, sales & marketing, other); robots.txt allows; "Anywhere in the World" roles only |
+| Working Nomads | yes | Public `exposed_jobs` JSON; robots.txt allows everything |
+| Dribbble | yes | Public jobs RSS (design); job pages allowed by robots.txt |
+| Jobicy | yes | Newest, India/APAC, part-time and design queries in one read |
+| Zomato, Zepto, Blinkit, Uber partner pages | no | They block automated requests (refused / 202 challenge / Cloudflare 403 / 406); no bypass |
+| Internshala | no | Its terms forbid automated access ("bots, spiders, scripts ... scrape, crawl") |
+| Apna, WorkIndia, Indeed | no | No public, terms-allowed feed (Apna's Workable board is read like any company board) |
+| NCS (ncs.gov.in) | no | Single-page app, no public feed |
 | Himalayas | **off** | Its job pages answer automated requests with a Cloudflare challenge (403), so no role can pass the live link check; the radar does not get around bot checks |
 | LinkedIn, Naukri, Indeed, Glassdoor, Foundit, Shine | never | Terms forbid it; a test fails if one appears in `sources.mjs` |
-| Government job RSS (NCS etc.) | not yet | No public feed with direct apply links found |
 
 ## Rules (`rules.mjs`, no AI)
 
-1. Posted in the last **7 days** (no date = dropped).
+1. Posted in the last **7 days** (no date = dropped). A category with fewer than 3 fresh roles takes roles from days
+   8-14, before and again after the live link check (asked for part-time and delivery; applied to every group).
 2. A real employer: named, not "Confidential"/"Stealth"; ATS boards are company boards by construction.
 3. Not an opening: "General Application", "Talent Pool", test postings are dropped.
 4. Executives (VP, Director, Chief, Head of) are dropped; senior and lead roles stay but rank lower than 0-5 years.
@@ -57,10 +67,14 @@ the feeds' terms ask for it.
    "US-Remote", titles naming another region ("Account Executive - DACH") and "US only" posts are dropped.
 7. **Category** (one per role): Part-time, Freshers & Internships, then the function (IT / Software, UI/UX, Graphic
    Design & Video, Sales / BD, Marketing, Customer Support, Delivery / Driver), else Work from Home (other roles).
+   Part-time = employment type (part-time, hourly, flexible, weekend, temporary, freelance), the title, an explicit
+   sentence ("this is a part-time role"), or "N hours per week" with N at most 30. Freshers = intern/trainee/graduate
+   titles, 0-2 years, or a junior title. Partner pages carry their own category. On worldwide boards, licensed
+   clinical roles, US-region titles and other-language titles ("Werkstudent", "Practicante") are not open to India.
 8. **Score 0-100**: freshness 40, India 20 / open remote 12, company's own page 15 (feed 5), salary 10, experience
    stated 5, detailed post 5, fresher 5, 0-5 years +8, 8+ years or principal/staff -8.
-9. Top N per category, at most 2 per company per category and 3 per company per run; the same role from two sources
-   keeps the company's own page.
+9. Top N per category, at most 2 per company per category and 3 per company per run (the scarcest categories claim a
+   company's quota first); the same role from two sources keeps the company's own page.
 10. **Live link check** on every queued role: the apply URL must answer 200-399 after redirects and must not land on a
     "job closed" page; a failure is replaced by the next role.
 11. **Never twice**: `data/radar.db` (SQLite) records every queued role by key, apply URL and company+title
@@ -69,8 +83,9 @@ the feeds' terms ask for it.
 ## Schedule (Windows Task Scheduler)
 
 `task/install-task.ps1` prints the plan; with `-Register` it creates the task **SiteBlitz Job Radar** (daily 08:00
-local time by default, `-Times 08:00,17:30` for two runs; missed runs start when the PC is back). It is **not
-registered** yet: the owner decides.
+local time by default, `-Times 08:00,17:30` for two runs; missed runs start when the PC is back).
+**Registered 2026-12-03 for daily 08:30 IST** (owner approved). It runs while the owner is logged in (Interactive
+only); check with `schtasks /query /tn "SiteBlitz Job Radar"`, run now with `schtasks /run /tn "SiteBlitz Job Radar"`.
 
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -File bots\job-radar\task\install-task.ps1             # plan only

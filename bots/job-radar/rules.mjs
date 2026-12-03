@@ -37,7 +37,8 @@ const OTHER_REGION_CODE = /\b(US|USA|U\.S\.|UK|EU|EMEA|DACH|LATAM|ANZ|BNL|FR|DE|
 const OTHER_REGION_NAME = /\b(united states|north america|americas|canada|latin america|united kingdom|ireland|europe|germany|german|france|french|spain|spanish|italy|italian|benelux|nordics?|poland|netherlands|dutch|australia|new zealand|japan|japanese|korea|korean|brazil|mexico|portugal|northeast|northwest|southeast|southwest|midwest|east coast|west coast|florida|texas|california|new york|illinois|georgia|ohio|washington|colorado|arizona|massachusetts|virginia|carolina|pennsylvania|michigan|new jersey|tennessee|oregon|utah)\b/i;
 export const titleNamesOtherRegion = (title) => OTHER_REGION_CODE.test(title ?? '') || OTHER_REGION_NAME.test(title ?? '');
 // Clinical roles outside India need a local licence ("Licensed Psychologist - Remote" on a worldwide board is a US job).
-const LICENSED_ROLE = /\b(therapist|psychologist|psychiatrist|clinician|counsel?lor|nurse|rn|lpn|lcsw|lpc|physician|pharmacist|dentist|social worker|attorney)\b/i;
+// Titles in another job market's language ("Practicante / Becario", "Werkstudent") are for that market.
+const LICENSED_ROLE = /\b(licensed|therapist|psychologist|psychiatrist|clinician|counsel?lor|nurse|rn|lpn|lcsw|lpc|physician|pharmacist|dentist|social worker|attorney|mental health practitioner|practicante|becario|pasante|estagi[aá]rio|werkstudent|praktikant|stagiaire|alternance)\b/i;
 
 // India = an Indian place is named. Open = remote with no country limit, or a worldwide/APAC/Asia limit.
 export function locationClass(job) {
@@ -161,7 +162,11 @@ export function roleFunction(job) {
 // A source's "Entry level" label is trusted only when it is the only level given and the title is not a manager or
 // senior role (SmartRecruiters labelled an "Area Sales Manager" entry level).
 const NOT_ENTRY_TITLE = /\b(manager|senior|sr\.?|lead|principal|staff|expert|specialist|head|architect)\b/i;
-export const isFresher = (job) => T.intern.test(job.title ?? '') || /\bintern/i.test(job.employment ?? '')
+// A senior/lead/manager title is never a fresher role unless it says intern (Endava's "Senior Business Analyst" came
+// through as an internship on 2026-12-03).
+const SENIOR_TITLE = /\b(senior|sr\.?|lead|principal|staff|manager|head|director)\b/i;
+export const isFresher = (job) => (!SENIOR_TITLE.test(job.title ?? '') || /\bintern/i.test(job.title ?? '')) && isFresherRaw(job);
+const isFresherRaw = (job) => T.intern.test(job.title ?? '') || /\bintern/i.test(job.employment ?? '')
   || (/\b(entry[- ]level|intern(ship)?)\b/i.test(job.experienceLabel ?? '') && !/mid|senior|lead|director/i.test(job.experienceLabel ?? '') && !NOT_ENTRY_TITLE.test(job.title ?? ''))
   || (job.experience?.min === 0 && (job.experience?.max ?? 1) <= 2 && !NOT_ENTRY_TITLE.test(job.title ?? ''))
   || (/\b(junior|jr\.?|entry[- ]level)\b/i.test(job.title ?? '') && (job.experience?.min ?? 0) <= 1 && !/\b(manager|lead|head)\b/i.test(job.title ?? ''));

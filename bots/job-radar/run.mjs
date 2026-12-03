@@ -111,35 +111,37 @@ export function filterJobs(raw, store, nowMs) {
     j.score = score(j, nowMs);
     kept.push(j);
   }
-  // Part-time and delivery roles are rare: with fewer than 3 from the last 7 days, roles from days 8-14 may fill in.
+  // Rare groups (part-time, delivery, ...): with fewer than 3 from the last 7 days, roles from days 8-14 fill in.
+  // `late` keeps the rest of them for run()'s second pass, used when live link checks leave a group under 3.
   const widened = {};
-  for (const cat of WIDEN_CATEGORIES) {
-    if (kept.filter((j) => j.category === cat).length >= WIDEN_IF_FEWER_THAN) continue;
-    const extra = lateCandidates.filter((j) => j.category === cat && !judge(j, store, nowMs, WIDE_AGE_DAYS));
-    for (const j of extra) {
-      j.score = score(j, nowMs);
-      j.widened = true;
-      kept.push(j);
-    }
-    widened[cat] = extra.length;
+  const late = lateCandidates.filter((j) => !judge(j, store, nowMs, WIDE_AGE_DAYS));
+  for (const j of late) {
+    j.score = score(j, nowMs);
+    j.widened = true;
   }
-  return { kept, drops, widened };
+  for (const cat of WIDEN_CATEGORIES) {
+    if (new Set(kept.filter((j) => j.category === cat).map((j) => j.fp)).size >= WIDEN_IF_FEWER_THAN) continue;
+    const extra = late.filter((j) => j.category === cat);
+    kept.push(...extra);
+    if (extra.length) widened[cat] = extra.length;
+  }
+  return { kept, drops, widened, late: late.filter((j) => !kept.includes(j)) };
 }
 
-// Checks candidates best-first until `top` per category have a live apply link.
-async function pickWithLiveLinks(groups, top, check) {
-  const picked = {};
-  const linkFails = [];
+// Checks candidates best-first until each category has `want(cat)` roles with a live apply link.
+// `picked` may already hold roles (second pass); their count is kept.
+async function pickWithLiveLinks(groups, want, check, picked = {}, linkFails = []) {
   await Promise.all(Object.entries(groups).map(async ([cat, list]) => {
-    picked[cat] = [];
+    picked[cat] ??= [];
+    const target = typeof want === 'function' ? want(cat) : want;
     let i = 0;
-    while (picked[cat].length < top && i < list.length) {
-      const batch = list.slice(i, i + (top - picked[cat].length) + 2);
+    while (picked[cat].length < target && i < list.length) {
+      const batch = list.slice(i, i + (target - picked[cat].length) + 2);
       i += batch.length;
       const results = check ? await Promise.all(batch.map((j) => checkLink(j.url))) : batch.map(() => ({ ok: true, status: 'not-checked' }));
       batch.forEach((j, k) => {
         const r = results[k];
-        if (r.ok && picked[cat].length < top) picked[cat].push({ ...j, link: { status: r.status, checkedAt: new Date().toISOString() } });
+        if (r.ok && picked[cat].length < target) picked[cat].push({ ...j, link: { status: r.status, checkedAt: new Date().toISOString() } });
         else if (!r.ok) linkFails.push(`${r.status}${r.closed ? ' (closed)' : ''} ${j.url}`);
       });
     }
@@ -155,12 +157,25 @@ export async function run(argv = process.argv.slice(2)) {
   const { jobs: raw, perSource, errors } = await readAll(opt, store, nowMs);
   log(`read ${raw.length} roles from ${Object.keys(perSource).length} source types, ${errors.length} source errors`);
 
-  const { kept, drops, widened } = filterJobs(raw, store, nowMs);
+  const { kept, drops, widened, late } = filterJobs(raw, store, nowMs);
   const unique = dedupe(kept);
   log(`kept ${kept.length} after rules, ${unique.length} after de-duplication; 8-14 day fill-ins: ${JSON.stringify(widened)}`);
 
   const groups = rankByCategory(unique, { top: opt.top });
   const { picked, linkFails } = await pickWithLiveLinks(groups, opt.top, opt.check);
+  // Second pass: a group that the live link check left under 3 takes 8-14 day roles until it has 3.
+  const short = CATEGORIES.map((c) => c.id).filter((c) => (picked[c] ?? []).length < WIDEN_IF_FEWER_THAN);
+  if (short.length) {
+    const used = new Set(Object.values(picked).flat().map((j) => j.fp));
+    const extra = dedupe(late.filter((j) => short.includes(j.category) && !used.has(j.fp)));
+    const g2 = rankByCategory(extra, { top: WIDEN_IF_FEWER_THAN });
+    const only = Object.fromEntries(short.map((c) => [c, g2[c] ?? []]));
+    await pickWithLiveLinks(only, WIDEN_IF_FEWER_THAN, opt.check, picked, linkFails);
+    for (const c of short) {
+      const added = picked[c].filter((j) => j.widened).length;
+      if (added) widened[`${c}:after-link-check`] = added;
+    }
+  }
   const queue = CATEGORIES.flatMap((c) => picked[c.id] ?? []);
   log(`queued ${queue.length} roles; ${linkFails.length} candidates failed the live link check`);
 
