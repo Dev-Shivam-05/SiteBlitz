@@ -1401,6 +1401,9 @@ export async function reply(p, o = {}) {
       : hinglish ? (missing === "name" ? "Bas apne business ka naam bata dijiye, preview usi se banta hai." : "Bas bataiye aap kya kaam karte hain, preview usi se banta hai.")
       : (missing === "name" ? "Just tell me your business name; the preview is made from it." : "Just tell me what you do; the preview is made from it."));
   }
+  // 2d. Sitara speaks of herself in the feminine (friend-cases 2026-12-03: "main aapke liye preview bana deta hoon").
+  res.out.bubbles = res.out.bubbles.map(feminize);
+  res.out.spoken = feminize(res.out.spoken || "");
   // 2c. Two bubbles saying the same thing (live e2e 2026-12-03: "Abhi paise bhejne ki zaroorat hi nahi hai: pehle aapka
   // free preview dekhiye." / "Pehle aapka apna homepage preview dekhiye, phir decide kijiye."): the later one goes when it
   // shares at least 4 longer words and 40 % of its own longer words with an earlier bubble.
@@ -1585,6 +1588,18 @@ export async function replyBounded(p, { capMs = OUTER_CAP_MS, rescueAfterMs = RE
   }
   const lr = last(p);
   return { ...lr, path: "code", why: why.length ? why : [`outer cap ${capMs} ms`], totalMs: Date.now() - t0 };
+}
+
+/**
+ * Her first-person verbs in the feminine: "<verb>ta / raha hoon" -> "<verb>ti / rahi hoon" (Roman Hindi), "ता / रहा हूँ" ->
+ * "ती / रही हूँ" (Devanagari). Only before hoon / hun / हूँ, i.e. "I ...", which in her reply is Sitara herself.
+ */
+export function feminize(s) {
+  return String(s)
+    .replace(/\b(\w+?)ta(\s+(?:hoon|hun|hu)\b)/gi, "$1ti$2")
+    .replace(/\b(raha|sakta|chuka)(\s+(?:hoon|hun|hu)\b)/gi, (m, v, rest) => `${v.replace(/a$/i, "i")}${rest}`)
+    .replace(/([ऀ-ॿ]+)ता(\s+हूँ|\s+हूं)/g, "$1ती$2")
+    .replace(/(रहा|सका|चुका)(\s+हूँ|\s+हूं)/g, (m, v, rest) => `${v.slice(0, -1)}ी${rest}`);
 }
 
 // Services on the SiteBlitz list (FACTS) a person may ask about: [what they write, how she names it].

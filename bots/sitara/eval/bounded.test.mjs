@@ -85,3 +85,11 @@ test("check(): 'half the money back' is a hard issue, 'poora advance wapas' is n
   const full = check({ bubbles: ["Build shuru hone se pehle cancel kiya to poora advance wapas."], intents: [], actions: [], spoken: "" }, ctx);
   assert.ok(!full.some((i) => /half the money/.test(i)), full.join("; "));
 });
+
+test("feminize(): her first person is feminine in Roman Hindi and Devanagari, other words untouched", async () => {
+  const { feminize } = await import("../brain.mjs");
+  assert.equal(feminize("main aapke liye preview bana deta hoon"), "main aapke liye preview bana deti hoon");
+  assert.equal(feminize("Main samajh sakta hoon, main dekh raha hun"), "Main samajh sakti hoon, main dekh rahi hun");
+  assert.equal(feminize("मैं प्रीव्यू भेज रहा हूँ, समझ सकता हूँ"), "मैं प्रीव्यू भेज रही हूँ, समझ सकती हूँ");
+  assert.equal(feminize("Aap kya karte hain? Data hai, pata hai."), "Aap kya karte hain? Data hai, pata hai.");
+});
