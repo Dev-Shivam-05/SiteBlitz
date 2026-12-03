@@ -86,6 +86,11 @@ question was never answered; a two-part message got half an answer). Root causes
   "👍" is not a request for the next step; the answer to her question is stored in the card; a name ask stands alone.
 - **One pass for "Google pe search karke dekho".** `research.mjs` `SEARCH_ME_RE`: an explicit search request with a name
   on the card is searched before the first model pass (it used to need two passes and hit the 117 s code answer).
+- **Round 3: voice notes were read as English.** A voice note is transcribed in Devanagari, which has no Roman Hindi
+  words, so `romanIndic() < 0.04` called it English: the prompt said "THEY WROTE THIS MESSAGE IN ENGLISH" and the check
+  rejected every Roman Hindi draft, so the owner's voice notes fell to the code answer. `writesEnglish()` now needs Latin
+  script. `tidyAddress()` cleans the final bubbles: a name question beside another question goes, and the Telegram
+  display name goes when they never wrote it and the card does not have it ("Shivam ji, Om Hardware ke liye ...").
 - **Code answers** (`lastResort`): payment + website in one message gets both (with the real gaps of a looked-up page,
   `lookUpPoints()`); sad / stressed gets empathy and no services list; "Google पे सर्च" in a voice note is about their site.
 Proof: `node --test bots/sitara/eval/understand.test.mjs`; live: `node bots/sitara/eval/understand-cases.mjs` (11 misreads
