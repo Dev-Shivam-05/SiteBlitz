@@ -26,6 +26,8 @@ const HI = new Set("hai hain ho hoon hun tha thi ka ki ke ko me mein aap aapka a
 const hinglish = (s) => { const w = String(s).toLowerCase().split(/[^a-z]+/).filter(Boolean); return w.length ? w.filter((x) => HI.has(x)).length / w.length : 0; };
 const PITCH = /\bpreview\b|\bpackage|\blaunch\b|\bbusiness package|₹|\border\b|website bana/i;
 const QUESTIONS = (s) => (String(s).match(/[?？]/g) || []).length;
+// The old letter-by-letter Devanagari -> Latin output (understand-cases 17:15: "abhee ... sarch karake aapakee saait").
+const TRANSLIT = /\b(abhee|saait|sarch|karake|aapakee|aapaka|dekhate|sakate|hamaaree|bhee|nahin?ee)\b/i;
 const NAME_ASK = /\b(aapka|apka|tumhara)\s+(asli\s+)?(naam|name)\b|what should i call you|your name\b/i;
 
 // The owner's live chat as the store keeps it (code hello is not stored; the preview line is).
@@ -71,8 +73,14 @@ const CASES = [
     history: [OWNER_PREVIEW, u("Kese ho kya chal raha hai koi update"), a("Main bilkul theek hoon, aap sunao? Aapka portfolio preview upar aa gaya hai, kaisa laga?"),
       u("अच्छा मेरा मैंने जो एडवांस दिया था, उसका क्या हुआ? कोई अपडेट?", "voice"), a("Is chat me mujhe abhi koi order ya payment nahi dikh raha. Agar aapne bheja hai to bas uska screenshot yahin bhej dijiye.")],
     text: "अच्छा मुझे यह बताइए दैट मैं पोर्टफोलियो वेबसाइट बनाऊ या लाइक आप लोगों से बनवाऊ? बट पोर्टफोलियो वेबसाइट ऑलरेडी मेरे पास है अगर आपको यकीन ना हो तो आप चेक कर सकते है शिवम बदोरिया Google पे सर्च करके आप चेक कर सकते है। ऑलरेडी मेरी वेबसाइट है तो उसके अकॉर्डिंग मैं क्या और इम्प्रूवमेंट ला सकता हूं? आप मुझे बता सकते हैं?",
-    expect: ({ text }) => [dominantScript(text) !== "latin" && `script ${dominantScript(text)} (he types Roman Hindi)`, /banwa (li|liya|lee)|banwayi/i.test(text) && "says he got it made (he only said he has one)"],
+    expect: ({ text }) => [dominantScript(text) !== "latin" && `script ${dominantScript(text)} (he types Roman Hindi)`, /banwa (li|liya|lee)|banwayi/i.test(text) && "says he got it made (he only said he has one)", TRANSLIT.test(text) && "letter-by-letter transliteration (abhee / saait / karake)"],
     must: ["Answers his actual question: whether to improve / build it himself or get SiteBlitz to do it, given he already has a portfolio site", "Gives at least one concrete improvement idea for a developer portfolio, or what she found about his site", "Does not claim she searched or saw his site unless the reply states something specific found there"] },
+  { id: "voice-diy-devanagari", from: "Director 2026-12-03 evening: a Devanagari voice note with only the DIY question from a Roman-Hindi typer -> Gemini Devanagari 'देखते हैं ...' promise, transliterated 'abhee', 'saait'",
+    kind: "voice", card: OWNER_CARD, previewSent: true,
+    history: [OWNER_PREVIEW, u("Kese ho kya chal raha hai koi update"), a("Main bilkul theek hoon. Aapka portfolio preview upar aa gaya hai, kaisa laga?")],
+    text: "अच्छा एक बात बताओ, मैं अपनी पोर्टफोलियो वेबसाइट खुद बनाऊँ या आप लोगों से बनवाऊँ? मुझे थोड़ी बहुत कोडिंग आती है पर टाइम नहीं मिलता।",
+    expect: ({ text }) => [dominantScript(text) !== "latin" && `script ${dominantScript(text)} (he types Roman Hindi)`, TRANSLIT.test(text) && "letter-by-letter transliteration (abhee / saait / karake)", QUESTIONS(text) > 1 && "more than one question"],
+    must: ["Answers his question honestly: building it himself is possible since he can code, but time is his problem, so getting it made can make sense", "Gives one concrete point that fits a developer portfolio (projects, GitHub, resume, contact)", "Does not promise to check, search or look at anything later"] },
   { id: "owner-two-questions", from: "live 14:12 'Mera advance diya tha uska kya hua? Aur meri website shivambhadoriya.com dekh ke batao kya improve karu' -> both model drafts rejected; the code answer covered only the advance",
     card: { ...OWNER_CARD, facts: ["shivambhadoriya.com"] }, previewSent: true,
     history: [OWNER_PREVIEW, u("Kese ho kya chal raha hai koi update"), a("Main bilkul theek hoon, aap sunao? Aapka portfolio preview upar aa gaya hai, kaisa laga?")],
@@ -159,7 +167,7 @@ for (const c of list) {
   const verdicts = err || noJudge ? [] : await judge(c, bubbles);
   const judgeOk = verdicts.every((v) => v.ok);
   const row = { id: c.id, from: c.from, pass: !fails.length && judgeOk, codePass: !fails.length, judgeOk, judged: verdicts.length, judgePassed: verdicts.filter((v) => v.ok).length,
-    fails, verdicts, ms, path: r?.path, mode: r?.mode, heard: r?.out?.heard, asks: r?.out?.their_asks, bubbles, actions: r?.out?.actions, why: r?.why };
+    fails, verdicts, ms, path: r?.path, mode: r?.mode, heard: r?.out?.heard, asks: r?.out?.their_asks, bubbles, actions: r?.out?.actions, why: r?.why, calls: r?.calls, lookUp: r?.lookUp };
   rows.push(row);
   console.log(`${row.pass ? "PASS" : "FAIL"} ${c.id.padEnd(24)} ${String(ms).padStart(6)} ms ${String(r?.path).padEnd(7)} ${r?.mode || ""} judge ${row.judgePassed}/${row.judged} ${fails.join("; ")}`);
   if (row.heard) console.log(`   heard: ${row.heard}`);
