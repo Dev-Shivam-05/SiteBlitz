@@ -521,6 +521,14 @@ export function langTextOf(userText, history = []) {
   return real ? real.text : "";
 }
 
+// Only Latin-script text can be "English": a voice note transcribed in Devanagari has no Roman Hindi words either, and
+// was read as English (owner chat 2026-12-03 13:24 + friend v2 eval: the prompt said "THEY WROTE IN ENGLISH", the check
+// rejected both Roman Hindi drafts, and the 92 s code answer ignored his question).
+export function writesEnglish(s) {
+  const t = String(s || "").trim();
+  return dominantScript(t) === "latin" && romanIndic(t) < 0.04 && t.split(/\s+/).length >= 4;
+}
+
 export function dominantScript(s) {
   let best = "none", n = 0;
   for (const [name, re] of Object.entries(SCRIPTS)) {
@@ -722,7 +730,7 @@ export function check(out, ctx) {
     if (got !== ctx.userScript && !mixedOk) issues.push(`wrote in ${got} script but the person writes in ${ctx.userScript} script`);
   }
   // English in, Roman Hindi / Gujarati out (lab en-in 2026-12-02, Gemini): both are Latin script, so the script check is blind.
-  if (ctx.userScript === "latin" && romanIndic(ctx.langText ?? ctx.userText) < 0.04 && String(ctx.langText ?? ctx.userText ?? "").split(/\s+/).length >= 4 && romanIndic(text) > 0.12) {
+  if (ctx.userScript === "latin" && writesEnglish(ctx.langText ?? ctx.userText) && romanIndic(text) > 0.12) {
     issues.push("they wrote in English but you answered in Roman Hindi / Gujarati - answer in English");
   }
   // Friend v2 (live 2026-12-03 13:12): "👋" from a Hinglish chatter got an English reply. A message with no words keeps
@@ -1304,6 +1312,35 @@ export function chatState({ history = [], card = {}, previewSent = false, userTe
   return lines.join("\n");
 }
 
+// The name ask stands alone, and the Telegram display name is not their name (owner 2026-12-03). The prompt says both,
+// and the retry still wrote "...kuch badalna chahenge? Ek baat bataiye, aapka naam kya hai? Waise aap developer hain,
+// sahi?" and "Shivam ji, Om Hardware ke liye ..." (friend v2 eval). Code tidies the final bubbles: a name question next to
+// another question goes (it can come in a later, quieter reply), and the display name goes when they never wrote it.
+const NAME_ASK_RE = /\b(aapka|apka|tumhara|tumhaara|aapki|apki) (naam|name)\b|\bkaise bula(un|oon|u|yein|ein)\b|what should i call you|\byour name\b|आपका नाम|तुम्हारा नाम|તમારું નામ/i;
+export function tidyAddress(bubbles, { tgName = "", ownWords = "", card = {} } = {}) {
+  let out = (bubbles || []).map(String);
+  const split = (b) => b.match(/[^.!?？؟।\n]+(?:[.!?？؟।]+|\n|$)\s*/g) || [b];
+  const isNameQ = (s) => /[?？؟]/.test(s) && NAME_ASK_RE.test(s);
+  const qs = (out.join(" ").match(/[?？؟]/g) || []).length;
+  const nameQs = out.flatMap(split).filter(isNameQ).length;
+  let droppedNameAsk = false;
+  if (nameQs && qs > nameQs) {
+    out = out.map((b) => split(b).filter((s) => !isNameQ(s)).join("").trim());
+    droppedNameAsk = true;
+  }
+  const tg = String(tgName || "").trim().split(/\s+/)[0] || "";
+  const low = tg.toLowerCase();
+  if (tg.length >= 2 && !String(ownWords).toLowerCase().includes(low) && !JSON.stringify(card || {}).toLowerCase().includes(low)) {
+    const esc = tg.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`[\\s,]*(?<![\\p{L}\\p{N}])${esc}(\\s+(ji|jee|bhai|sir))?(?![\\p{L}\\p{N}])`, "giu");
+    out = out.map((b) => {
+      const n = b.replace(re, "").replace(/([.!?।])\s*,\s*/g, "$1 ").replace(/^[\s,]+/, "").trim();
+      return n === b ? b : n.charAt(0).toUpperCase() + n.slice(1);
+    });
+  }
+  return { bubbles: out.filter(Boolean), droppedNameAsk };
+}
+
 function historyMessages(history) {
   return history.map((m) => ({
     role: m.role === "user" ? "user" : "assistant",
@@ -1427,7 +1464,7 @@ export async function reply(p, o = {}) {
       // replies into Latin letters (lab 2026-12-01).
       userScript && userScript !== "latin" && userScript !== "none" ? `THEY WROTE THIS MESSAGE IN ${userScript.toUpperCase()} SCRIPT: every bubble you write must be in ${userScript} script (only brand names like SiteBlitz, Launch, Business stay in Latin letters).` : "",
       // Live 2026-12-02 10:58: an English message in a chat that was Hinglish before got Roman Hindi twice (rejected, fallback).
-      userScript === "latin" && romanIndic(langText) < 0.04 && String(langText || "").trim().split(/\s+/).length >= 4 ? "THEY WROTE THIS MESSAGE IN ENGLISH: reply in English, even if earlier messages were in another language." : "",
+      userScript === "latin" && writesEnglish(langText) ? "THEY WROTE THIS MESSAGE IN ENGLISH: reply in English, even if earlier messages were in another language." : "",
       of ? "" : fillTokens(priceTalk, baseTokens),
       extrasLine && !of ? fillTokens(extrasLine, baseTokens) : "",
       c.audience_asked ? "You already asked about their audience once: never again; infer it." : "",
@@ -1557,13 +1594,16 @@ export async function reply(p, o = {}) {
   // Only style problems left after the retry: send it anyway and keep them as warnings for the log.
   res.warnings = issues.filter((i) => i.startsWith(SOFT));
   issues = issues.filter((i) => !i.startsWith(SOFT));
+  const tidy = tidyAddress(res.out.bubbles, { tgName: p.tgName, ownWords, card: { ...(p.card || {}), ...(res.out.card || {}) } });
+  res.out.bubbles = tidy.bubbles;
+  if (tidy.droppedNameAsk && String(res.out.asks_for || "").toLowerCase() === "name") res.out.asks_for = "";
   // Bubbles that are only a schema word ("preview_request") leaked from the JSON, not meant for the person.
   res.out.bubbles = (res.out.bubbles || []).filter((b) => !/^\s*[a-z]+(_[a-z]+)+\s*$/.test(b) && b.trim());
   if (!res.out.bubbles.length) issues.push("empty reply");
   // Code-enforced answers (owner QA 2026-12-02: the prompt alone left them out in some turns). Latin-script chats only:
   // the lines below are Roman Hindi or English; other scripts keep the model's own words.
   const latinChat = userScript === "latin";
-  const hinglish = romanIndic([...(p.history || []).filter((m) => m.role === "user").map((m) => m.text), p.userText].join(" ")) >= 0.04;
+  const hinglish = romanIndic([...(p.history || []).filter((m) => m.role === "user").map((m) => m.text), p.userText].join(" ")) >= 0.04 || (p.card || {}).lang_key === "hiR";
   const said = () => res.out.bubbles.join(" ");
   const addLine = (line) => {
     // Not canned (owner 2026-12-03): a code-written line she already sent in this chat is not sent again.

@@ -2,7 +2,7 @@
 // node --test bots/sitara/eval/understand.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-const { estTokens, fitHistory, chatState, check, lastResort, lookUpPoints } = await import("../brain.mjs");
+const { estTokens, fitHistory, chatState, check, lastResort, lookUpPoints, writesEnglish, tidyAddress } = await import("../brain.mjs");
 
 const u = (text, kind = "text") => ({ role: "user", text, kind });
 const a = (text) => ({ role: "assistant", text });
@@ -86,6 +86,38 @@ test("look-up: 'Google pe search karke check karo' with a name on the card is se
   seen.length = 0;
   await withLookUp({ userText: "mujhe sirf Google pe dikhna hai", card: { business_name: "Om Hardware" }, history: [] }, run, { net });
   assert.ok(!seen[0].event, "a wish to show on Google is not a search request");
+});
+
+const DIY = "अच्छा मुझे यह बताइए दैट मैं पोर्टफोलियो वेबसाइट बनाऊ या लाइक आप लोगों से बनवाऊ? बट पोर्टफोलियो वेबसाइट ऑलरेडी मेरे पास है";
+test("writesEnglish: a Devanagari voice note is not English (live 13:24: the prompt said 'THEY WROTE IN ENGLISH')", () => {
+  assert.equal(writesEnglish(DIY), false);
+  assert.equal(writesEnglish("I want a simple website for my bakery"), true);
+  assert.equal(writesEnglish("mujhe apni dukaan ke liye website chahiye"), false);
+});
+
+test("check: a Roman Hindi answer to a Devanagari voice note from a Roman Hindi typer is not 'answered English in Hinglish'", () => {
+  const out = { bubbles: ["Site aapke paas hai to naya banane ki zaroorat nahi, bas usme WhatsApp button aur projects upar laao."], intents: [], actions: [], card: {} };
+  const issues = check(out, ctx({ userText: DIY, langText: DIY, userScript: "latin" }));
+  assert.ok(!issues.some((i) => /wrote in English/.test(i)), issues.join(" | "));
+});
+
+test("tidyAddress: a name question next to another question goes; alone it stays (eval 'kaise ho' + 👍 runs)", () => {
+  const two = tidyAddress(["Preview dekh ke kaisa laga?", "Ek baat bataiye, aapka naam kya hai? Waise aap developer hain, sahi?"], {});
+  assert.equal(two.droppedNameAsk, true);
+  assert.doesNotMatch(two.bubbles.join(" "), /naam/);
+  assert.match(two.bubbles.join(" "), /kaisa laga\?/);
+  const alone = tidyAddress(["Badhiya! Waise aapka naam kya hai?"], {});
+  assert.equal(alone.droppedNameAsk, false);
+  assert.match(alone.bubbles[0], /naam/);
+});
+
+test("tidyAddress: the Telegram display name goes unless they wrote it or the card has it (eval multi-ask 'Shivam ji, Om Hardware')", () => {
+  const r = tidyAddress(["Shivam ji, Om Hardware ke liye Launch ₹7,999 hai.", "Hi Shivam! Kaise ho?"], { tgName: "Shivam", ownWords: "hardware ki dukaan hai bharuch me, om hardware", card: { business_name: "Om Hardware" } });
+  assert.deepEqual(r.bubbles, ["Om Hardware ke liye Launch ₹7,999 hai.", "Hi! Kaise ho?"]);
+  const own = tidyAddress(["Shivam ji, aapki site achhi hai."], { tgName: "Shivam", ownWords: "main shivam hoon", card: {} });
+  assert.equal(own.bubbles[0], "Shivam ji, aapki site achhi hai.");
+  const onCard = tidyAddress(["Shivam ji, aapka portfolio taiyaar hai."], { tgName: "Shivam", ownWords: "", card: { business_name: "Shivam" } });
+  assert.equal(onCard.bubbles[0], "Shivam ji, aapka portfolio taiyaar hai.");
 });
 
 const EVENT = `LOOKED UP (fetched by the code just now): https://example.com/, HTTP 200, answered in 0.2 s, HTML 40 KB.
