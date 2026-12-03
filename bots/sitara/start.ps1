@@ -24,6 +24,12 @@ if (Test-Path $pidFile) {
 }
 if ($Stop) { exit 0 }
 
+# sitara.mjs spawns `py -3 -I worker.py`. Started from some shells the py launcher is not on PATH (spawn py ENOENT,
+# 2026-12-03), and the default 3.13 Store Python has no playwright under -I: pin the launcher to 3.12.
+$launcher = Join-Path $env:LOCALAPPDATA "Programs\Python\Launcher"
+if ((Test-Path $launcher) -and -not (Get-Command py -ErrorAction SilentlyContinue)) { $env:Path = "$launcher;$env:Path" }
+if (-not $env:PY_PYTHON) { $env:PY_PYTHON = "3.12" }
+if (-not $env:PY_PYTHON3) { $env:PY_PYTHON3 = "3.12" }
 $node = (Get-Command node).Source
 $proc = Start-Process -FilePath $node -ArgumentList @("--no-warnings", (Join-Path $here "sitara.mjs")) `
     -WorkingDirectory (Split-Path -Parent (Split-Path -Parent $here)) -WindowStyle Hidden -PassThru `
