@@ -5,9 +5,10 @@
 | Fact | Value | How verified |
 |---|---|---|
 | Vercel project | `shivam-bhadoriyas-projects/siteblitz` (`prj_Qid4Mrj6BK0937BGgZDQHxSWiUAi`) | `vercel project inspect siteblitz` |
-| Production URL | https://siteblitz.vercel.app | `vercel project ls` |
-| Current production deployment | `siteblitz-6kjhcasol-…` created 2026-11-12 17:53 IST from commit `0c1311c` (hero tilt fix; also carries `9537496` FAQ accordions + cursor ring), by promoting preview `siteblitz-fd5bpfqnk-…` | `vercel inspect siteblitz.vercel.app`, `/api/proof` → `"commit":"0c1311c"` |
-| Previous production deployment | `siteblitz-2wcunlc0q-…` created 2026-11-12 16:33 IST: `vercel redeploy` of `siteblitz-pzk36vkzo-…` (commit `aa116dc`) with the `OUTREACH_*` variables — the rollback target | `vercel inspect` |
+| Production URL | https://siteblitz.vercel.app — no custom domain attached (2026-12-03 `vercel domains ls`: no siteblitz.in) | `vercel project ls` |
+| Current production deployment | `siteblitz-csam2xbl7-…` (`dpl_3LRr4HLhWdeNwy5nHhiXhAK5EhQc`) created 2026-12-03 11:55 IST from commit `b91dc56` on `feat/sscar-facts` (SiteBlitz rebrand `16b77b5..2c74aa1`), by promoting preview `siteblitz-vb7nxu3zl-…` | `vercel inspect siteblitz.vercel.app`, `/api/proof` → `"commit":"b91dc56"` |
+| Previous production deployment | `siteblitz-6kjhcasol-…` (`dpl_EYXJkKgc2UfcNaR9V4jr8EdJW5EP`) created 2026-11-12 17:53 IST from commit `0c1311c` (hero tilt fix), by promoting preview `siteblitz-fd5bpfqnk-…` — the rollback target | `vercel inspect` |
+| Older production deployment | `siteblitz-2wcunlc0q-…` created 2026-11-12 16:33 IST: `vercel redeploy` of `siteblitz-pzk36vkzo-…` (commit `aa116dc`) with the `OUTREACH_*` variables | `vercel inspect` |
 | Earlier production deployment | `siteblitz-pzk36vkzo-…` created 2026-11-12 13:06 IST from `aa116dc`, built before the `OUTREACH_*` variables existed | `vercel inspect` |
 | Pre-v2 production deployment | `siteblitz-jq9kvqway-…` created 2026-07-10 23:20 IST (pre-v2 site) | `vercel inspect` |
 | Pushes to `v2-redesign` | create **Preview** deployments automatically (one appeared 3 min after the 2026-10-31 push) | `vercel ls siteblitz` |
@@ -98,7 +99,22 @@ Reproduced on production with `shoot.mjs --eval` (pointer/touch event while scro
 in `.shots/hero-tilt-after/`; `/`, `/pricing`, `/work`, `/contact` 200; `/u/x.y` 400 and the suppression check without a
 key 401 (the promotion kept the `OUTREACH_*` secrets). Not tested: real phones.
 
+## Release 2026-12-03 11:55 IST (rebrand: digital growth studio)
+
+Owner approved publishing the rebrand. Deployed without a worktree (owner rule) and without shipping another chat's
+uncommitted files: pushed `feat/sscar-facts` (`c2b9032..b91dc56`) → Vercel built preview `siteblitz-vb7nxu3zl` from the
+commit; `vercel curl` on the preview showed `/api/proof` `commit:b91dc56` and the new home title/hero; `vercel promote` →
+production `siteblitz-csam2xbl7` (`dpl_3LRr4HLhWdeNwy5nHhiXhAK5EhQc`) Ready. Checked on https://siteblitz.vercel.app: 200
+for `/`, `/services`, `/services/mobile-apps`, `/services/chatbots-and-ai`, `/services/crm-and-custom-software`,
+`/services/digital-marketing`, `/services/career-help`, `/jobs`, `/pricing`, `/contact`, `/admin/login`, `/sitemap.xml`,
+`/api/proof` (`ok:true, db:true, commit:b91dc56`); home shows "Built to help you grow."; each new page has its new title;
+sitemap lists `/services`, `/jobs` and the five new group pages; canonical is the production origin; `GET /u/x.y` 400 and the
+suppression check without a key 401 (the promotion kept the `OUTREACH_*` secrets). Screenshots at 390:
+`docs/screenshots/rebrand/live/` (first screen) and `live/full/` (full page, reduced motion). Not tested: admin login, lead
+form, real phones. `npm test` / local `next build` were not run for this release (Vercel's build includes the type check).
+
 ## Rollback
 
-`vercel promote https://siteblitz-2wcunlc0q-shivam-bhadoriyas-projects.vercel.app --yes` — the previous production (commit
-`aa116dc` with the outreach secrets). Pre-v2 site: `vercel promote https://siteblitz-jq9kvqway-shivam-bhadoriyas-projects.vercel.app --yes`.
+`vercel promote https://siteblitz-6kjhcasol-shivam-bhadoriyas-projects.vercel.app --yes` — the previous production (commit
+`0c1311c`, pre-rebrand v4 with the outreach secrets). Older: `vercel promote https://siteblitz-2wcunlc0q-shivam-bhadoriyas-projects.vercel.app --yes`
+(`aa116dc`). Pre-v2 site: `vercel promote https://siteblitz-jq9kvqway-shivam-bhadoriyas-projects.vercel.app --yes`.
