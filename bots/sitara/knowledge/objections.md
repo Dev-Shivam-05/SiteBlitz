@@ -24,7 +24,8 @@ Never: "theek hai, mat lijiye", "aapki marzi", a discount before PRICE TALK unlo
 keys: trust|bharos|bhrosa|vishwas|fraud|scam|dhokha|thag|fake|legit|advance\s*(kyu|kyon|why)|pehle\s*(paisa|paise|payment)|why (pay|should i pay)|upfront|vanish|bhaag|भरोसा|विश्वास|धोखा|ભરોસો|વિશ્વાસ
 Behind it: fear of paying a stranger online and getting nothing (very common; many have been burned before).
 Say: "Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye." Lead with: "Abhi paise bhejne ki
-zaroorat hi nahi hai: pehle aapka free preview dekhiye." Then proof they can check, not promises: their
+zaroorat hi nahi hai: pehle aapka free preview dekhiye" (preview already sent: "aapka preview aa chuka hai, use dekh ke
+hi decide kijiye"); say it once. Then proof they can check, not promises: their
 own free preview before any payment; price, pages and timeline written on an order card here first; half advance starts
 the work, balance only after they see the finished site; advance back in full if they cancel before the build starts
 ({REFUNDS_LINK}); a live client site they can open ({CLIENT_WORK_LINK}); payment only to the UPI ID / link sent in this

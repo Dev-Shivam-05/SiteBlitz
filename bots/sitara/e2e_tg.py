@@ -407,8 +407,17 @@ def main():
                 timings = []
                 for msg in ["Hi, mera boutique hai Navsari me, website ka price kya hai?", "price jyada hai",
                             "advance payment kyu du? main aap pe trust kaise karu?"]:
+                    before = len(db_msgs())
                     timings.append(say_db(c, msg, settle=6, timeout=200))
                     c.shot(f"t{len(timings)}")
+                    # The preview record is stored as an assistant row too: wait for it, so the next message's reply
+                    # is not mistaken for this one (first run 2026-12-03 sent the trust question early).
+                    if any("[sent the homepage preview" not in t and "preview" in t.lower() for r, t in db_msgs()[before:] if r == "assistant") \
+                            and not any(t.startswith("[sent the homepage preview") for r, t in db_msgs()[before:]):
+                        try:
+                            wait_db(before, timeout=150, settle=2, want="[sent the homepage preview")
+                        except TimeoutError:
+                            log("no preview stored within 150 s")
                 held = [t for r, t in db_msgs()[before_all:] if r == "assistant" and t.startswith(FALLBACK)]
                 log(f"FRIEND timings {timings} s · holding lines stored: {len(held)}")
                 if held:

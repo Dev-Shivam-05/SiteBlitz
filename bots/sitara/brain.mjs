@@ -1401,6 +1401,19 @@ export async function reply(p, o = {}) {
       : hinglish ? (missing === "name" ? "Bas apne business ka naam bata dijiye, preview usi se banta hai." : "Bas bataiye aap kya kaam karte hain, preview usi se banta hai.")
       : (missing === "name" ? "Just tell me your business name; the preview is made from it." : "Just tell me what you do; the preview is made from it."));
   }
+  // 2c. Two bubbles saying the same thing (live e2e 2026-12-03: "Abhi paise bhejne ki zaroorat hi nahi hai: pehle aapka
+  // free preview dekhiye." / "Pehle aapka apna homepage preview dekhiye, phir decide kijiye."): the later one goes when it
+  // shares at least 4 longer words and 40 % of its own longer words with an earlier bubble.
+  {
+    const words = (b) => new Set(String(b).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 4));
+    const kept = [];
+    for (const b of res.out.bubbles) {
+      const w = words(b);
+      const dup = kept.some((k) => { const kw = words(k); const shared = [...w].filter((x) => kw.has(x)).length; return w.size && shared >= 4 && shared / w.size >= 0.4; });
+      if (!dup) kept.push(b);
+    }
+    if (kept.length) res.out.bubbles = kept;
+  }
   // 2b. An English chat gets no Roman Hindi bubble (friend-cases final run: a playbook line "Pehle free preview dekh
   // lijiye, paisa baad ki baat hai." was copied into a London customer's English reply). Dropped when others remain.
   if (latinChat && !hinglish && res.out.bubbles.length > 1) {
