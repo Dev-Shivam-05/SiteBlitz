@@ -22,6 +22,13 @@ export function placeText(job) {
 
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').replace(/[*_~`]/g, '').trim();
 
+// Sources spell it FullTime, full_time, Full-Time, "full-time": one spelling in the message.
+const EMPLOYMENT = { fulltime: 'Full-time', parttime: 'Part-time', intern: 'Internship', internship: 'Internship', contract: 'Contract', contractor: 'Contract', temporary: 'Temporary', freelance: 'Freelance' };
+export function employmentText(value) {
+  return String(value ?? '').split(/\s*,\s*/).map((v) => EMPLOYMENT[v.toLowerCase().replace(/[^a-z]/g, '')] ?? clean(v).replace(/_/g, ' '))
+    .filter((v, i, all) => v && all.indexOf(v) === i).join(', ');
+}
+
 export function jobMessage(job, nowMs) {
   const cat = CATEGORY[job.category];
   const lines = [
@@ -32,7 +39,7 @@ export function jobMessage(job, nowMs) {
   ];
   const pay = salaryText(job);
   if (pay) lines.push(`💰 Salary: ${clean(pay)}`);
-  if (job.employment) lines.push(`🕘 ${clean(job.employment).replace(/_/g, ' ')}`);
+  if (job.employment) lines.push(`🕘 ${employmentText(job.employment)}`);
   lines.push(`✅ ${whyGood(job, nowMs)}`);
   lines.push(`👉 Apply: ${job.url}`);
   if (job.via) lines.push(`_Source: ${job.via}_`);

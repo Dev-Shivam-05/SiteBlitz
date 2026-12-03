@@ -85,6 +85,9 @@ test('classifier: the function of the role', () => {
   const f = (title, tags = []) => roleFunction({ title, tags });
   assert.equal(f('Backend Engineer'), 'it');
   assert.equal(f('Data Analyst'), 'it');
+  assert.equal(f('SDE3, GRC'), 'it');
+  assert.equal(f('SDE2, IT Security'), 'it');
+  assert.equal(f('Specialist, IT Service Management'), 'it');
   assert.equal(f('Device Driver Engineer'), 'it');
   assert.equal(f('Staff Software Engineer, Frontend (Marketing and Privacy)'), 'it');
   assert.equal(f('UI/UX Designer'), 'uiux');
@@ -113,6 +116,7 @@ test('primary category: fresher and part-time first, then function, then remote-
   assert.equal(c({ title: 'Graduate Trainee - Sales' }), 'fresher');
   assert.equal(c({ title: 'Customer Support Associate', employment: 'Part-time' }), 'parttime');
   assert.equal(c({ title: 'Content Writer', employment: 'part_time' }), 'parttime');
+  assert.equal(c({ title: 'Internet Assessor - Hindi speakers', employment: 'Part Time', experienceLabel: 'Entry-level' }), 'parttime');
   assert.equal(c({ title: 'Backend Engineer' }), 'it');
   assert.equal(c({ title: 'Legal Counsel', location: 'Remote' }), 'remote');
   assert.equal(c({ title: 'Accountant', location: 'Mumbai, India' }), null);

@@ -214,7 +214,7 @@ export async function readHimalayas() {
   return [...jobs.values()];
 }
 
-// Jobicy unified endpoint, 2 pages of 100 newest roles.
+// Jobicy unified endpoint: the 100 newest roles, then the 100 newest with an India/APAC location.
 export const fromJobicy = (body) => (body?.jobs ?? []).map((j) => feedJob({
   key: `jobicy:${j.id}`, source: 'jobicy', via: 'Jobicy', company: j.companyName ?? '', title: htmlToText(j.jobTitle ?? ''),
   location: `Remote · ${j.jobGeo || 'not stated'}`, text: htmlToText(j.jobDescription ?? j.jobExcerpt ?? ''), url: j.url,
@@ -225,22 +225,21 @@ export const fromJobicy = (body) => (body?.jobs ?? []).map((j) => feedJob({
     : null,
 }));
 export async function readJobicy() {
-  const out = [];
-  let cursor = null;
-  for (let page = 0; page < 2; page++) {
-    const body = await getJson('jobicy', `https://jobicy.com/api/jobs?limit=100${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`);
-    out.push(...fromJobicy(body));
-    if (!body?.hasMore || !body?.nextCursor) break;
-    cursor = body.nextCursor;
+  const out = new Map();
+  for (const query of ['', '&geo=india']) {
+    const body = await getJson('jobicy', `https://jobicy.com/api/jobs?limit=100${query}`);
+    for (const j of fromJobicy(body)) out.set(j.key, j);
   }
-  return out;
+  return [...out.values()];
 }
 
 // Feeds with a read limit in their terms. `everyHours` is enforced by run.mjs through the store's source log.
+// Himalayas is off: its job pages answer every automated request with a Cloudflare challenge (HTTP 403,
+// cf-mitigated: challenge, checked 2026-12-03), so no Himalayas role can pass the live apply-link check, and the
+// radar does not get around bot checks. readHimalayas stays for the day that changes.
 export const FEEDS = [
   { name: 'remotive', read: readRemotive, everyHours: 6 },
   { name: 'remoteok', read: readRemoteOk, everyHours: 1 },
   { name: 'arbeitnow', read: readArbeitnow, everyHours: 1 },
-  { name: 'himalayas', read: readHimalayas, everyHours: 24 },
-  { name: 'jobicy', read: readJobicy, everyHours: 1 },
+  { name: 'jobicy', read: readJobicy, everyHours: 6 },
 ];

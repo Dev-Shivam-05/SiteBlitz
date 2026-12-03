@@ -34,8 +34,23 @@ export class HttpError extends Error {
 }
 
 // GET (or POST) JSON. Retries on 429/5xx/network after 5 s, then 15 s.
+// A platform that still says 429 after the retries twice in one run is skipped for the rest of that run: Workday
+// throttled every tenant on 2026-12-03, and 18 tenants x 20 s of back-off would add 6 minutes for nothing.
 const BACKOFF_MS = [5000, 15000];
+export const THROTTLE_LIMIT = 2;
+const throttled = new Map();
 export async function getJson(label, url, init = {}, { timeoutMs = 30000, retries = 2 } = {}) {
+  const key = politeKey(url);
+  if ((throttled.get(key) ?? 0) >= THROTTLE_LIMIT) throw new HttpError(label, 429, 'platform throttled earlier in this run, skipped');
+  try {
+    return await getJsonOnce(label, url, init, { timeoutMs, retries });
+  } catch (err) {
+    if (err instanceof HttpError && err.status === 429) throttled.set(key, (throttled.get(key) ?? 0) + 1);
+    throw err;
+  }
+}
+
+async function getJsonOnce(label, url, init, { timeoutMs, retries }) {
   let lastErr;
   for (let attempt = 0; attempt <= retries; attempt++) {
     if (attempt > 0) await sleep(BACKOFF_MS[attempt - 1] ?? 15000);

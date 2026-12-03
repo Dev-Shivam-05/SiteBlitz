@@ -118,7 +118,7 @@ const T = {
   support: /\b(customer (support|service|care|success|experience|happiness|operations)|support (specialist|agent|associate|executive|representative|engineer)|technical support|tech support|help ?desk|service desk|call cent(er|re)|bpo|chat (support|agent)|client (service|support|servicing)|cx (associate|specialist)|voice process|non[- ]voice|telephone operator|contact cent(er|re))\b/i,
   sales: /\b(sales|business development|bdr|sdr|bde|bdm|account executive|account manager|key account|inside sales|field sales|telesales|tele[- ]?caller|telecalling|pre[- ]?sales|presales|partnerships?|channel partner|territory (manager|executive)|relationship (manager|executive|officer)|lead generation|merchant acquisition|growth associate)\b/i,
   marketing: /\b(marketing|marketer|seo|sem|ppc|content (writer|writing|strategist|marketing|creator|manager|lead|specialist)|copywriter|copywriting|social media|community (manager|lead|specialist)|growth (marketer|manager|lead)|brand (manager|strategist|marketing|associate)|performance marketing|digital marketing|email marketing|pr\b|public relations|communications|campaign|influencer|affiliate)\b/i,
-  it: /\b(software|developer|engineer|engineering|programmer|sde|sre|devops|dev ops|full[- ]?stack|front[- ]?end|back[- ]?end|web dev|mobile dev|android|ios|flutter|react|node|java|python|golang|\.net|php|data (scientist|analyst|engineer)|machine learning|ml|ai engineer|llm|cloud|qa|quality assurance|test(ing)? engineer|tester|automation|security (engineer|analyst)|cyber|network (engineer|admin)|system(s)? admin|database|dba|it (support|admin|executive|analyst)|technical writer|solutions architect|blockchain|smart contract|salesforce developer|sap)\b/i,
+  it: /\b(software|developer|engineer|engineering|programmer|sde[- ]?(\d|i{1,3})?|sre|devops|servicenow|solutions? architect\w*|business systems? analyst|data (operations|governance|platform)|it (security|service|services|operations|infrastructure|specialist|engineer)|dev ops|full[- ]?stack|front[- ]?end|back[- ]?end|web dev|mobile dev|android|ios|flutter|react|node|java|python|golang|\.net|php|data (scientist|analyst|engineer)|machine learning|ml|ai engineer|llm|cloud|qa|quality assurance|test(ing)? engineer|tester|automation|security (engineer|analyst)|cyber|network (engineer|admin)|system(s)? admin|database|dba|it (support|admin|executive|analyst)|technical writer|solutions architect|blockchain|smart contract|salesforce developer|sap)\b/i,
 };
 // Engineering outside software is not the IT group.
 const NON_SOFTWARE = /\b(mechanical|civil|electrical|chemical|manufacturing|process|field service|maintenance|structural|mep|hvac|site|production|quality control|packaging|plant|automotive|aerospace|biomedical)\s+(engineer|engineering|technician)\b/i;
@@ -130,7 +130,7 @@ const SALES_FIRST = /\b(sales engineer|solutions? engineer|pre[- ]?sales enginee
 // Returns the function of the role (it, uiux, graphic, sales, marketing, support, delivery) or null.
 export function roleFunction(job) {
   const title = String(job.title ?? '');
-  const builds = /\b(engineer|developer|programmer|sde|sre|devops|architect)\b/i.test(title);
+  const builds = /\b(engineer|developer|programmer|sde[- ]?(\d|i{1,3})?|sre|devops|architect)\b/i.test(title);
   if (T.delivery.test(title) && !builds && !/\b(software|kernel|device|manager|lead|head)\b/i.test(title)) return 'delivery';
   if (SALES_FIRST.test(title)) return 'sales';
   if (T.uiux.test(title) && !builds && !/\bproduct manager\b/i.test(title)) return 'uiux';
@@ -164,11 +164,12 @@ export const isFresher = (job) => T.intern.test(job.title ?? '') || /\bintern/i.
   || (job.experience?.min === 0 && (job.experience?.max ?? 1) <= 1 && !NOT_ENTRY_TITLE.test(job.title ?? ''));
 export const isPartTime = (job) => /\b(part[-_ ]?time|temporary|freelance|hourly)\b/i.test(`${job.employment ?? ''}`) || /\bpart[-_ ]?time\b/i.test(job.title ?? '');
 
-// The one group a role is listed under in the digest. Fresher and part-time first (that is why people join those
-// groups), then the function, then "remote (other roles)" for a remote role with no listed function.
+// The one group a role is listed under in the digest. Part-time and fresher first (that is why people join those
+// groups; part-time first because it is the rarer of the two), then the function, then "remote (other roles)" for a
+// remote role with no listed function.
 export function primaryCategory(job) {
-  if (isFresher(job)) return 'fresher';
   if (isPartTime(job)) return 'parttime';
+  if (isFresher(job)) return 'fresher';
   const fn = job.fn ?? roleFunction(job);
   if (fn) return fn;
   if (job.locClass === 'open' || job.remote) return 'remote';
@@ -262,7 +263,11 @@ export function score(job, nowMs) {
   if (job.experience) s += 5;
   if (String(job.text ?? '').length > 600) s += 5;
   if (job.category === 'fresher') s += 5;
-  return Math.round(Math.min(100, s));
+  // The groups are for freshers and working people, not only the top of the ladder: 0-5 years is lifted,
+  // 8+ years and principal/staff titles are lowered (still eligible, just later in the list).
+  if (job.experience && job.experience.min <= 5) s += 8;
+  if ((job.experience?.min ?? 0) >= 8 || /\b(principal|staff|distinguished)\b/i.test(job.title ?? '')) s -= 8;
+  return Math.round(Math.max(0, Math.min(100, s)));
 }
 
 // Normalised "company|title" so the same role from two sources, two cities, or with a work-mode suffix

@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { openStore } from '../store.mjs';
 import { enrich, fingerprint, DAY_MS } from '../rules.mjs';
-import { jobMessage, digest, queueFile, placeText, SAFETY } from '../whatsapp.mjs';
+import { jobMessage, digest, queueFile, placeText, employmentText, SAFETY } from '../whatsapp.mjs';
 import { fromGreenhouse, fromLever, fromRemoteOk, fromHimalayas, fromRemotive, workdayAgeDays } from '../sources.mjs';
 import { checkLink } from '../http.mjs';
 
@@ -55,6 +55,13 @@ test('WhatsApp message: role, company, place, experience, why, direct link; sala
   const feed = jobMessage(job({ source: 'remotive', via: 'Remotive', location: 'Remote · Worldwide', url: 'https://remotive.com/remote-jobs/x-1' }), NOW);
   assert.match(feed, /_Source: Remotive_$/);
   assert.match(feed, /📍 Remote · Worldwide \(open to India\)/);
+});
+
+test('employment spelled one way', () => {
+  assert.equal(employmentText('FullTime'), 'Full-time');
+  assert.equal(employmentText('part_time'), 'Part-time');
+  assert.equal(employmentText('Full-Time, Contract'), 'Full-time, Contract');
+  assert.equal(employmentText('Freiberufler / selbstständiger'), 'Freiberufler / selbstständiger');
 });
 
 test('place text: long country lists are counted', () => {
