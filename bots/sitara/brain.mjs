@@ -809,7 +809,7 @@ export function check(out, ctx) {
   if (HOLDING.some((re) => re.test(text))) issues.push("a holding line ('ek minute / give me a minute / main dekh ke batati hoon') is not an answer - answer what they asked now");
   // Owner 2026-12-03: a promise of later work ("check karke update karti hoon", "website dekh rahi hoon") is never kept.
   // Owner-cases live run 1: "shivambhadoriya.com" got "Kya aap apni website ka link yahan bhej sakte hain?" again.
-  if (LINK_RE.test(ctx.userText || "") && /\blink\b[^.?!]{0,30}\b(bhej|share|de\s*(do|dijiye|sakte))|\b(send|share)\b[^.?!]{0,15}\b(link|url)\b|लिंक[^।?]{0,20}भेज|લિંક[^.?]{0,20}મોકલ/i.test(text)) {
+  if (URL_ONLY_RE.test(ctx.userText || "") && /\blink\b[^.?!]{0,30}\b(bhej|share|de\s*(do|dijiye|sakte))|\b(send|share)\b[^.?!]{0,15}\b(link|url)\b|लिंक[^।?]{0,20}भेज|લિંક[^.?]{0,20}મોકલ/i.test(text)) {
     issues.push("asked for the link they just sent - it is in their message: talk about it (look_up), or say it did not open and ask for one screenshot");
   }
   // Owner-cases runs 1-2: "Maine abhi aapka naam Google par search kiya hai", "Aapki website khul rahi hai" with nothing
@@ -1950,6 +1950,9 @@ const ANNOYED_RE = /samajh (hi )?nahi (rahe|rahi|pa rahe)|kitni baar|kitni bar|b
 const HELLO_RE = /^\s*(hi+|hello|hey|namaste|namaskar|kem chho|kaise ho|kese ho|kaisi ho|kesi ho|kya haal|how are you|कैसे हो|कैसी हो|કેમ છો)(?=[\s?!,.]|$)/i;
 // A voice transcript mixes scripts ("Google पे सर्च करके", understand-cases baseline: it got the career answer).
 const LINK_RE = /https?:\/\/\S+|\bwww\.\S+|\b[a-z0-9][a-z0-9-]{1,60}\.(com|in|co\.in|net|org|io|me|site|store|online|shop|dev|app)\b|(google|गूगल)\s*(pe|par|me|mein|पे|पर|में)\s*(search|सर्च)/i;
+// A real link in their words (LINK_RE also takes "Google pe search" for the code answer's topic). Friend v2: "Google पे सर्च"
+// counted as a sent link, so asking for the link was rejected and the code answer said "Link mil gaya".
+const URL_ONLY_RE = /https?:\/\/\S+|\bwww\.\S+|\b[a-z0-9][a-z0-9-]{1,60}\.(com|in|co\.in|net|org|io|me|site|store|online|shop|dev|app)\b/i;
 // Sad / stressed (friend-cases baseline: "business band hone wala hai, ghar me sab pareshan" got a services list).
 const SAD_RE = /pareshan|tension|dukhi|stress|band hone|band ho (gaya|raha)|loss me|nuksaan|depress|akela|samajh nahi aa raha kya karu|परेशान|टेंशन|दुखी|बंद होने|नुकसान|ચિંતા|પરેશાન|નુકસાન/i;
 const PRICE_ASK_RE = /price|kitna|kitne|cost|charge|rate|fees?|kharch|how much|कितना|कीमत|ખર્ચ|કેટલા|કિંમત/i;
@@ -2095,7 +2098,7 @@ export function lastResort(p = {}) {
     gu: ["આ ચેટમાં મને હજી કોઈ ઓર્ડર કે પેમેન્ટ દેખાતું નથી.", "તમે મોકલ્યું હોય તો બસ એનો સ્ક્રીનશોટ અહીં મોકલી દો, હું તરત ટીમ પાસે કન્ફર્મ કરાવી દઉં."],
   };
   // A link they sent vs "search me on Google" (owner-cases run 4: "Link mil gaya" to a name search).
-  const urlSent = LINK_RE.test(text) && !/google\s+(pe|par|me|mein)\s+search|गूगल/i.test(text);
+  const urlSent = URL_ONLY_RE.test(text);
   L.link = {
     hiR: [urlSent ? "Link mil gaya, par abhi site khul ke saamne nahi aayi, isliye andaaza nahi lagaungi." : "Naam se search ka result abhi saamne nahi aaya, isliye andaaza nahi lagaungi.", "Do cheezein jo lagbhag har site me farak daalti hain: phone pe pehli screen pe hi saaf likha ho aap kya karte hain, aur ek seedha WhatsApp / contact button. Home page ka ek screenshot bhej dijiye, usi pe seedhi baat karti hoon."],
     en: [urlSent ? "Got the link, but the site has not opened for me yet, so I won't guess." : "The search by your name has not come back yet, so I won't guess.", "Two things that help almost every site: the first phone screen says clearly what you do, and one direct WhatsApp / contact button. Send me a screenshot of the home page and I'll be specific."],

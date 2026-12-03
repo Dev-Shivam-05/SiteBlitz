@@ -176,6 +176,10 @@ test("lastResort: 'Google पे सर्च करके check' in a voice not
     card: { lang_key: "hiR", person_type: "individual" }, history: [u("Kese ho kya chal raha hai koi update")] });
   assert.equal(r.lastResortTopic, "link");
   assert.doesNotMatch(r.out.bubbles.join(" "), /job alerts|career/i);
+  assert.doesNotMatch(r.out.bubbles.join(" "), /link mil gaya/i, "a name search is not a sent link");
+  // Asking for the link after a name search is right, not "asked for the link they just sent".
+  const ask = { bubbles: ["Search me aapki site nahi dikhi. Apni site ka link bhej dijiye?"], intents: [], actions: [], card: {} };
+  assert.ok(!check(ask, ctx({ userText: "शिवम Google पे सर्च करके चेक करो", langText: "x", userScript: "latin" })).some((i) => /link they just sent/.test(i)));
 });
 
 test("lastResort: 'advance ka kya hua? aur website dekh ke batao' answers both (live 14:12)", () => {
