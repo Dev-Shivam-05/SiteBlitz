@@ -6,8 +6,9 @@
 |---|---|---|
 | Vercel project | `shivam-bhadoriyas-projects/siteblitz` (`prj_Qid4Mrj6BK0937BGgZDQHxSWiUAi`) | `vercel project inspect siteblitz` |
 | Production URL | https://siteblitz.vercel.app — no custom domain attached (2026-12-03 `vercel domains ls`: no siteblitz.in) | `vercel project ls` |
-| Current production deployment | `siteblitz-csam2xbl7-…` (`dpl_3LRr4HLhWdeNwy5nHhiXhAK5EhQc`) created 2026-12-03 11:55 IST from commit `b91dc56` on `feat/sscar-facts` (SiteBlitz rebrand `16b77b5..2c74aa1`), by promoting preview `siteblitz-vb7nxu3zl-…` | `vercel inspect siteblitz.vercel.app`, `/api/proof` → `"commit":"b91dc56"` |
-| Previous production deployment | `siteblitz-6kjhcasol-…` (`dpl_EYXJkKgc2UfcNaR9V4jr8EdJW5EP`) created 2026-11-12 17:53 IST from commit `0c1311c` (hero tilt fix), by promoting preview `siteblitz-fd5bpfqnk-…` — the rollback target | `vercel inspect` |
+| Current production deployment | `siteblitz-4o5ihh8os-…` (`dpl_BD1hzVPUhE9kUZ9cUHBtn8DR4Qeo`) created 2026-12-03 12:46 IST from commit `ce47263` on `feat/sscar-facts` (WhatsApp job-alerts group link), by promoting preview `siteblitz-6ia7bbbq6-…` | `vercel inspect siteblitz.vercel.app`, `/api/proof` → `"commit":"ce47263"` |
+| Previous production deployment | `siteblitz-csam2xbl7-…` (`dpl_3LRr4HLhWdeNwy5nHhiXhAK5EhQc`) created 2026-12-03 11:55 IST from commit `b91dc56` (SiteBlitz rebrand), by promoting preview `siteblitz-vb7nxu3zl-…` — the rollback target | `vercel inspect` |
+| Pre-rebrand production deployment | `siteblitz-6kjhcasol-…` (`dpl_EYXJkKgc2UfcNaR9V4jr8EdJW5EP`) created 2026-11-12 17:53 IST from commit `0c1311c` (hero tilt fix), by promoting preview `siteblitz-fd5bpfqnk-…` | `vercel inspect` |
 | Older production deployment | `siteblitz-2wcunlc0q-…` created 2026-11-12 16:33 IST: `vercel redeploy` of `siteblitz-pzk36vkzo-…` (commit `aa116dc`) with the `OUTREACH_*` variables | `vercel inspect` |
 | Earlier production deployment | `siteblitz-pzk36vkzo-…` created 2026-11-12 13:06 IST from `aa116dc`, built before the `OUTREACH_*` variables existed | `vercel inspect` |
 | Pre-v2 production deployment | `siteblitz-jq9kvqway-…` created 2026-07-10 23:20 IST (pre-v2 site) | `vercel inspect` |
@@ -113,8 +114,23 @@ suppression check without a key 401 (the promotion kept the `OUTREACH_*` secrets
 `docs/screenshots/rebrand/live/` (first screen) and `live/full/` (full page, reduced motion). Not tested: admin login, lead
 form, real phones. `npm test` / local `next build` were not run for this release (Vercel's build includes the type check).
 
+## Release 2026-12-03 12:46 IST (WhatsApp job-alerts group link)
+
+Owner gave the group invite `https://chat.whatsapp.com/BdmPOTa6ZPa4KxXx4svyjs`: `JOB_ALERTS.whatsapp` in `src/lib/brand.ts`
+(`cc79257`), so the /jobs button ("Join the WhatsApp group"), the career-help hero and the job-alerts card on `/` and
+`/services` open the group directly; job-radar's digest and single messages end with "Join SiteBlitz Job Alerts: <link>"
+(`ce47263`). Local: `npm run build` exit 0; `node --test bots/job-radar/tests/*.test.mjs` 32/32; vitest 425 passed, one
+file (`outreach-db`) failed with `spawn EFTYPE` (Application Control blocks the cached mongod, unrelated). Pushed
+`8e854f4..ce47263` (also carries sitara commit `b233d8f`, bots only) → preview `siteblitz-6ia7bbbq6` Ready, `vercel curl`
+`/api/proof` `commit:ce47263` and the link on `/jobs` → `vercel promote` → production `siteblitz-4o5ihh8os`
+(`dpl_BD1hzVPUhE9kUZ9cUHBtn8DR4Qeo`) Ready. Live: `/api/proof` `ok:true, db:true, commit:ce47263`; `/jobs`,
+`/services/career-help`, `/`, `/services` 200, each with the group link and no "Ask to join"; `GET /u/x.y` 400 and the
+suppression check without a key 401. Screenshot at 390 (reduced motion): `docs/screenshots/rebrand/live/jobs-group/`.
+Not tested: tapping the link on a real phone.
+
 ## Rollback
 
-`vercel promote https://siteblitz-6kjhcasol-shivam-bhadoriyas-projects.vercel.app --yes` — the previous production (commit
-`0c1311c`, pre-rebrand v4 with the outreach secrets). Older: `vercel promote https://siteblitz-2wcunlc0q-shivam-bhadoriyas-projects.vercel.app --yes`
+`vercel promote https://siteblitz-csam2xbl7-shivam-bhadoriyas-projects.vercel.app --yes` — the previous production (commit
+`b91dc56`, rebrand without the group link). Pre-rebrand: `vercel promote https://siteblitz-6kjhcasol-shivam-bhadoriyas-projects.vercel.app --yes`
+(`0c1311c`, v4 with the outreach secrets). Older: `vercel promote https://siteblitz-2wcunlc0q-shivam-bhadoriyas-projects.vercel.app --yes`
 (`aa116dc`). Pre-v2 site: `vercel promote https://siteblitz-jq9kvqway-shivam-bhadoriyas-projects.vercel.app --yes`.
