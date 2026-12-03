@@ -1313,7 +1313,9 @@ export async function reply(p, o = {}) {
     else res.out.bubbles[res.out.bubbles.length - 1] += `\n\n${line}`;
   };
   // 1. Trust ("bharosa kaise karu", "pehle paisa kyu", "fraud to nahi"): the refund safety and the demo link always.
-  const trustTurn = !of && latinChat && ((res.out.intents || []).includes("trust_concern") || TRUST_RE.test(p.userText || ""));
+  // A job seeker's "job guarantee?" is not a website-payment trust question (no advance / refund lines for them).
+  const jobOnly = JOB_RE.test(p.userText || "") && !/advance|paisa|paise|payment|\bpay\b/i.test(p.userText || "");
+  const trustTurn = !of && latinChat && !jobOnly && ((res.out.intents || []).includes("trust_concern") || TRUST_RE.test(p.userText || ""));
   if (trustTurn && res.out.bubbles.length) {
     // Lab-owner 5-trust run 2 said only "aadha paisa tabhi jab site ready ho": the advance-starts / balance-after rule
     // must be said plainly.
