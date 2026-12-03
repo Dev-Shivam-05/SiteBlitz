@@ -344,6 +344,14 @@ export function knowledgeFor(card = {}, { userText = "", history = [], budget = 
     }
   }
 
+  // 5. Understanding checklist (debate 2026-12-03) while the card is still thin: the person or business file,
+  // Rules + Tier 0 come first in the file, so the 0.2 share keeps them and cuts the deep tiers.
+  if (!card.goal || !card.audience) {
+    const file = card.person_type === "individual" ? "understand-person.md" : "understand-business.md";
+    const u = readCached(join(kdir(), file));
+    if (u) add("UNDERSTAND FIRST (one question per message; never re-ask; no sensitive data)", u, budget * 0.2, file);
+  }
+
   const text = parts.join("\n\n");
   return { text, sources, chars: text.length, areas, country: code };
 }
