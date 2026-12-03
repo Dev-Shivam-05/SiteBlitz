@@ -453,6 +453,8 @@ export const PROMISES = [
   /\b(dekh|check|dhundh|dhoondh|padh|search)\s*(rahi|raha|kar rahi)\s+(hoon|hun|hu)\b/i,
   /\b(pata|confirm|check)\s*kar(ke|kar)?\s+(bata|batati|bataungi|batau|update)/i,
   /\b(dekh|check)\s*(ke|kar(ke)?)\s+(aapko\s+)?(bata|batati|bataungi|batau|update|jawab)/i,
+  // Owner-cases live run 1 (Gemini): "main zaroor dekh lungi ki usme kya aur behtar ho sakta hai".
+  /\b(dekh|check|search|pata)\s*(kar\s*)?(lungi|loongi|lugi|lunga|leti\s+hoon)\b|\bbaad\s+me\s+(bata|batati|bataungi|update)/i,
   /\blet me (check|look|see|find out|verify)\b|\bi('ll| will) (check|look into|find out|verify|update you|get back|confirm (it|this|and))|\bget back to you\b|\bi('m| am) (checking|looking at|going through|reviewing) (your|the|it)\b/i,
   /चेक\s*कर(के|कर)|अपडेट\s*कर(ती|ूंगी|ूँगी|ने)|पता\s*कर(के|कर)\s*बता|देख\s*रही\s*हू[ँं]|देखकर\s*बताती/,
   /ચેક\s*કરીને|તપાસીને\s*(કહ|જણાવ)|અપડેટ\s*(કરું|કરીશ|આપીશ)|જોઈ\s*રહી\s*છું|જોઈને\s*(કહું|જણાવું)/,
@@ -717,6 +719,10 @@ export function check(out, ctx) {
   // Owner 2026-12-03: a "wait, I'll answer in a minute" line is not an answer (the old holding line felt like a bot).
   if (HOLDING.some((re) => re.test(text))) issues.push("a holding line ('ek minute / give me a minute / main dekh ke batati hoon') is not an answer - answer what they asked now");
   // Owner 2026-12-03: a promise of later work ("check karke update karti hoon", "website dekh rahi hoon") is never kept.
+  // Owner-cases live run 1: "shivambhadoriya.com" got "Kya aap apni website ka link yahan bhej sakte hain?" again.
+  if (LINK_RE.test(ctx.userText || "") && /\blink\b[^.?!]{0,30}\b(bhej|share|de\s*(do|dijiye|sakte))|\b(send|share)\b[^.?!]{0,15}\b(link|url)\b|लिंक[^।?]{0,20}भेज|લિંક[^.?]{0,20}મોકલ/i.test(text)) {
+    issues.push("asked for the link they just sent - it is in their message: talk about it (look_up), or say it did not open and ask for one screenshot");
+  }
   if (hasPromise(text)) issues.push("promised to check / look / update later - you cannot act after this message: say what you can see right now (this chat, the ORDER facts) and ask for the ONE smallest thing you need (a payment screenshot, a screenshot of their site), or answer now from what you know");
   // Owner 2026-12-03 (the friend's chat): a price objection never ends in "theek hai, mat lijiye / aapki marzi".
   if (PRICE_TALK_RE.test(`${ctx.userText || ""} ${(out.intents || []).join(" ")}`) && GIVE_UP.some((re) => re.test(text))) {
