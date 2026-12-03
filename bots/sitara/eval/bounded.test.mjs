@@ -77,3 +77,11 @@ test("check(): holding lines and giving up on price are hard issues", () => {
   const warm = check({ bubbles: ["Tension mat lijiye, aadha abhi aur baaki site dekhne ke baad."], intents: ["price_pushback"], actions: [], spoken: "" }, ctx);
   assert.ok(!warm.some((i) => /gave up/.test(i)), warm.join("; "));
 });
+
+test("check(): 'half the money back' is a hard issue, 'poora advance wapas' is not", () => {
+  const ctx = { userText: "pehle dhoka hua tha", tokens: {}, historyText: "", card: {}, india: true, code: "IN" };
+  const half = check({ bubbles: ["Build shuru hone se pehle chhod diya to aadha paisa wapas aa jata hai."], intents: [], actions: [], spoken: "" }, ctx);
+  assert.ok(half.some((i) => /half the money comes back/.test(i)), half.join("; "));
+  const full = check({ bubbles: ["Build shuru hone se pehle cancel kiya to poora advance wapas."], intents: [], actions: [], spoken: "" }, ctx);
+  assert.ok(!full.some((i) => /half the money/.test(i)), full.join("; "));
+});

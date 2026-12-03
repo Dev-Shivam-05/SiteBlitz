@@ -667,6 +667,11 @@ export function check(out, ctx) {
     || (out.actions || []).includes("calculate");
   const cap = explaining ? 140 : 75;
   if (words > cap) issues.push(`${SOFT}${words} words - keep it under ${explaining ? 120 : 60}`);
+  // Friend-cases final run: "build se pehle chhod diya to aadha paisa wapas" - they only paid the advance, and ALL of it
+  // comes back (offer.ts refunds); "half your money back" is false.
+  if (/\b(aadh[aei]|adh[aei]|half)\b[^.!?।]{0,15}\b(paisa|paise|money|amount|advance)?\s*(wapas|vapas|back|refund)/i.test(text) && !/\b(poora|pura|full|whole|entire)\b[^.!?।]{0,20}advance/i.test(text)) {
+    issues.push("said half the money comes back - false: if they cancel before the build starts, the FULL advance comes back ({REFUND_DAYS} working days)");
+  }
   // Founder D25: there is no handover. A reply that promises a teammate / the team will answer is a failure.
   if (HANDOVER.some((re) => re.test(text) || re.test(out.spoken || ""))) {
     issues.push("handed over to the team - you handle it yourself; nobody else replies here");
@@ -1385,6 +1390,22 @@ export async function reply(p, o = {}) {
     if (critique && !styleAnswer && latinChat && !/[?？]/.test(said())) addLine(hinglish
       ? "Aapko kaisa look chahiye: dark aur premium, light aur clean, ya koi site jo aapko pasand ho? Bataiye, usi hisaab se naya preview bana deti hoon."
       : "Which look do you want: dark and premium, light and clean, or a site you like? Tell me and I will make a new preview in that style.");
+  }
+  // 2a. A preview promised while the business name or trade is unknown never arrives (the code needs both; friend-cases
+  // final run: "अभी मैं आपके लिए एक फ्री प्रीव्यू भेज रही हूँ" with no shop name): the one missing question is added.
+  const cardHas = { ...card, ...Object.fromEntries(Object.entries(res.out.card || {}).filter(([, v]) => filled(v))) };
+  if (!p.previewSent && promisesPreview(said()) && !(cardHas.business_name && cardHas.business_type) && !/[?？]/.test(said())) {
+    const missing = cardHas.business_type ? "name" : "trade";
+    addLine(userScript === "devanagari" ? (missing === "name" ? "बस अपनी दुकान का नाम बता दीजिए, प्रीव्यू उसी से बनता है।" : "बस बताइए आप क्या काम करते हैं, प्रीव्यू उसी से बनता है।")
+      : userScript === "gujarati" ? (missing === "name" ? "બસ તમારી દુકાનનું નામ કહો, પ્રિવ્યૂ એનાથી જ બને છે." : "બસ કહો તમે શું કામ કરો છો, પ્રિવ્યૂ એનાથી જ બને છે.")
+      : hinglish ? (missing === "name" ? "Bas apne business ka naam bata dijiye, preview usi se banta hai." : "Bas bataiye aap kya kaam karte hain, preview usi se banta hai.")
+      : (missing === "name" ? "Just tell me your business name; the preview is made from it." : "Just tell me what you do; the preview is made from it."));
+  }
+  // 2b. An English chat gets no Roman Hindi bubble (friend-cases final run: a playbook line "Pehle free preview dekh
+  // lijiye, paisa baad ki baat hai." was copied into a London customer's English reply). Dropped when others remain.
+  if (latinChat && !hinglish && res.out.bubbles.length > 1) {
+    const english = res.out.bubbles.filter((b) => romanIndic(b) < 0.2);
+    if (english.length && english.length < res.out.bubbles.length) res.out.bubbles = english;
   }
   // 3. Roman Hindi in, Devanagari still out after the retry: transliterate rather than send a script they do not read.
   if (latinChat) res.out.bubbles = res.out.bubbles.map((b) => (devanagariShare(b) > 0.15 ? toRomanHindi(b) : b));

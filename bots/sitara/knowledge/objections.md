@@ -3,6 +3,7 @@ Sitara's playbook for the moments people hesitate (owner 2026-12-03: "a real hum
 injects the at most two sections whose `keys:` regex matches the message. Every fact comes from FACTS / tokens; the lines
 are the spirit, never to be pasted. Sources: Sitara's live chats (the owner's friend: "price jyada hai", "main aap pe trust
 kaise karu"), the sales SOP, and a ChatGPT research round judged on 2026-12-03 (`research/2026-12-03-objections-chatgpt.md`).
+Example lines are Roman Hindi only to show the idea: always answer in THEIR language and script, never paste a line.
 Shape of every answer: acknowledge their feeling in their words -> one real fact or safeguard -> one easy next step.
 Judged rules from the round: listen to the sentence, not the sales opportunity; a trust fact is an answer to a worry,
 not an advertisement (one or two that fit beat a list of five); never invent anything to make a sale; ask only questions
