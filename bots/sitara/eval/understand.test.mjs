@@ -134,6 +134,7 @@ test("moodAboutHer: overwhelmed or undecided is not 'confused by her' (friend-ca
 test("search: their site only when the result names them; the name typed before 'Google pe' is the query (eval: 'Shivam' opened another person's site)", async () => {
   const { namesThem, searchQueryFor } = await import("../research.mjs");
   assert.equal(namesThem({ url: "https://ehr.drmehtas.com/", title: "Dr Mehta's Hospitals" }, "Shivam"), false);
+  assert.equal(namesThem({ url: "https://ehr.drmehtas.com/MEHTAHMS/", title: "Login : Shivam Medisoft Services" }, "Shivam"), false);
   assert.equal(namesThem({ url: "https://shivambhadoriya.com/", title: "Portfolio" }, "Shivam Bhadoriya"), true);
   assert.equal(namesThem({ url: "https://example.in/", title: "Om Hardware, Bharuch" }, "Om Hardware"), true);
   assert.equal(searchQueryFor("yakeen na ho to Shivam Bhadoriya Google pe search karke check kar sakte ho", { business_name: "Shivam" }), "Shivam Bhadoriya");

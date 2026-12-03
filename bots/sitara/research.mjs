@@ -349,7 +349,8 @@ export function namesThem(result, name) {
   let host = "";
   try { host = new URL(result.url).hostname.toLowerCase().replace(/^www\./, ""); } catch { /* not a URL */ }
   const title = String(result.title || "").toLowerCase();
-  return (words.join("").length >= 4 && host.replace(/[^a-z0-9]/g, "").includes(words.join(""))) || words.every((w) => title.includes(w));
+  // A one-word name ("Shivam") in a title is anyone's ("Login : Shivam Medisoft Services"): it must be in the domain.
+  return (words.join("").length >= 4 && host.replace(/[^a-z0-9]/g, "").includes(words.join(""))) || (words.length >= 2 && words.every((w) => title.includes(w)));
 }
 
 /** Fetch a link or search a name. -> { kind: "page"|"search"|"none", target, fetch?, facts?, search?, checklist, ms, text } */
