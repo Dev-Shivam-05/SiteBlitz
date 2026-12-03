@@ -92,7 +92,7 @@ export function organizationNode(): Node {
     // The rebrand (docs/brand/BRAND.md, 2026-12-03): a digital growth studio for businesses and people.
     description: `SiteBlitz is a small digital growth studio based in Gujarat, India, for businesses and people. It builds mobile-friendly websites with upfront prices from ${inr(
       FROM_PRICE
-    )}, mobile apps, WhatsApp and Telegram chatbots, AI features, CRM and custom software, runs digital marketing, and offers job alerts and career help (resume, LinkedIn profile, portfolio website). Everything outside the website packages is quoted in writing.`,
+    )}, mobile apps, WhatsApp and Telegram chatbots, AI features, CRM and custom software, runs digital marketing, and offers job alerts, career help (resume, LinkedIn profile, portfolio website) and one-to-one job support for working developers. Everything outside the website packages is quoted in writing.`,
     slogan: SITE.tagline,
     foundingDate: String(SITE.founded),
     telephone: SITE.phone,
@@ -133,6 +133,8 @@ export function organizationNode(): Node {
       "Resume writing",
       "LinkedIn profile optimisation",
       "Portfolio websites",
+      "Developer job support",
+      "Code review",
       "Job alerts",
       "Business websites",
       "Landing pages",

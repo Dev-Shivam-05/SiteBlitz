@@ -258,4 +258,5 @@ export const SERVICE_FIT = [
   { when: "Your work runs on notebooks and spreadsheets", slug: "crm-and-custom-software" },
   { when: "People don't know your product exists", slug: "digital-marketing" },
   { when: "You are looking for a better job", slug: "career-help" },
+  { when: "You are a developer stuck on a task at work", slug: "developer-job-support" },
 ] as const;

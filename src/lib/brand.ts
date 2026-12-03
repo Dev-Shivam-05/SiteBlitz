@@ -11,7 +11,7 @@ export const BRAND = {
   descriptor: "digital growth studio for businesses and people",
   tagline: "Build it. Get found. Grow.",
   oneLine:
-    "SiteBlitz helps businesses and people grow online: websites, mobile apps, chatbots and AI, custom software and marketing for businesses, and job alerts and career help for people.",
+    "SiteBlitz helps businesses and people grow online: websites, mobile apps, chatbots and AI, custom software and marketing for businesses, and job alerts, career help and developer job support for people.",
 } as const;
 
 /** Job-alerts feed (bots/job-radar builds a daily queue the owner posts to his WhatsApp groups).
@@ -69,7 +69,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
     name: "Chatbots & AI",
     audience: "business",
     line: "WhatsApp and Telegram chatbots that answer customers, and AI features inside your software.",
-    items: ["WhatsApp chatbots", "Telegram chatbots", "AI assistants", "Voice notes", "Any language"],
+    items: ["WhatsApp chatbots", "Telegram chatbots", "AI assistants", "AI automation", "Voice notes", "Any language"],
     href: "/services/chatbots-and-ai",
     price: QUOTE,
   },
@@ -98,6 +98,15 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
     line: "Resume, LinkedIn profile and a portfolio website for freshers and experienced people.",
     items: ["Resume", "LinkedIn profile", "Portfolio website", "Online presence"],
     href: "/services/career-help",
+    price: QUOTE,
+  },
+  {
+    id: "developer-job-support",
+    name: "Developer job support",
+    audience: "people",
+    line: "One-to-one help for working developers: pairing, debugging, code review and interview practice.",
+    items: ["Live pairing", "Debugging", "Code review", "A new stack", "Mock interviews"],
+    href: "/services/developer-job-support",
     price: QUOTE,
   },
   {

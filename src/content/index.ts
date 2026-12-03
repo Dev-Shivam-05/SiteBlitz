@@ -14,6 +14,7 @@ import svcChatbots from "./generated/service-chatbots-and-ai.json";
 import svcSoftware from "./generated/service-crm-and-custom-software.json";
 import svcMarketing from "./generated/service-digital-marketing.json";
 import svcCareer from "./generated/service-career-help.json";
+import svcJobSupport from "./generated/service-developer-job-support.json";
 
 import postMustHave from "./generated/post-what-a-small-business-website-must-have-2026.json";
 import postCost from "./generated/post-website-cost-india-honest-breakdown.json";
@@ -88,6 +89,7 @@ export const GROUP_SERVICES = [
   svcSoftware,
   svcMarketing,
   svcCareer,
+  svcJobSupport,
 ] as unknown as DeepService[];
 
 /** Every /services/[slug] page. */

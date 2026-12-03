@@ -1,0 +1,95 @@
+{
+  "slug": "developer-job-support",
+  "metaTitle": "Developer Job Support: 1:1 Help for Working Developers",
+  "name": "Developer Job Support",
+  "audience": "people",
+  "eyebrow": "For working developers",
+  "headline": "Stuck on a task? *Get unstuck.*",
+  "promise": "One-to-one help for developers who already have a job: we pair with you on a screen share to debug, review code, plan a task or learn a new stack, so you deliver your own work. You stay in control of your code, your accounts and your job; we never pose as you.",
+  "startingPriceINR": 0,
+  "timeline": "Per session or a weekly plan, agreed in writing",
+  "included": [
+    {
+      "title": "Live pairing sessions",
+      "text": "Screen-share sessions at a time agreed in advance. You drive; we work through the task with you until it moves."
+    },
+    {
+      "title": "Debugging",
+      "text": "A second pair of eyes on the error, the failing build or the slow query, with the reason behind each fix so you can explain it at work."
+    },
+    {
+      "title": "Code review",
+      "text": "Your pull request read line by line before your team sees it: naming, structure, edge cases and tests."
+    },
+    {
+      "title": "A new stack, on real tasks",
+      "text": "When a project moves you to a framework you have not used, we walk you through it on your own tickets, not on toy examples."
+    },
+    {
+      "title": "Task planning",
+      "text": "A ticket broken into steps, an honest estimate and the risky part named before your stand-up."
+    },
+    {
+      "title": "Interview practice",
+      "text": "Mock technical interviews and written feedback for interviews you attend yourself."
+    }
+  ],
+  "process": [
+    {
+      "step": "Tell us the problem",
+      "time": "First conversation",
+      "text": "Your stack, the task or error you are stuck on, and the hours and time zone that suit you."
+    },
+    {
+      "step": "Agree the plan",
+      "time": "Before the first session",
+      "text": "Session length, how many sessions, the schedule and the price, in writing. If your stack is not one we work in, we say so here."
+    },
+    {
+      "step": "Work together",
+      "time": "As scheduled",
+      "text": "Screen-share sessions where you share only what your employer allows. You type, you commit, you own the work."
+    },
+    {
+      "step": "Carry on alone",
+      "time": "After each session",
+      "text": "A short note of what was fixed and why, so the next problem of the same kind is one you can solve yourself."
+    }
+  ],
+  "stack": [
+    "Working developers",
+    "Screen-share pairing",
+    "JavaScript and TypeScript",
+    "React, Next.js and Node.js",
+    "Python",
+    "No proxy work"
+  ],
+  "faqs": [
+    {
+      "q": "What is developer job support?",
+      "a": "Help for someone who already works as a developer: live sessions where an experienced developer works through your real tasks with you, from debugging to code review to learning a new framework. It is mentoring on your own work, not someone doing your job in your name."
+    },
+    {
+      "q": "Do you do proxy support or attend interviews for me?",
+      "a": "No. We never join an interview, a meeting or a call as you, never log in to your employer's systems as you and never submit work under your name. Pretending to be you can cost you the job. We help you do the work yourself, and we run mock interviews so you are ready for the real one."
+    },
+    {
+      "q": "Which stacks do you help with?",
+      "a": "The ones we build with every day: JavaScript and TypeScript, React and Next.js, Node.js, MongoDB and Python. Tell us your stack first; if it is not one we work in, we say so before you pay anything."
+    },
+    {
+      "q": "Is my employer's code safe?",
+      "a": "You decide what is on your screen, so share only what your employer allows you to share. We do not copy, keep or reuse any of it."
+    },
+    {
+      "q": "How much does job support cost?",
+      "a": "It depends on the stack, how many hours a week and for how long. Tell us on WhatsApp what you are working on and we quote it in writing before the first session."
+    },
+    {
+      "q": "What time are the sessions?",
+      "a": "At a time agreed in advance. Tell us your working hours and time zone and we say plainly whether we can cover them."
+    }
+  ],
+  "relatedWorkSlugs": [],
+  "cta": "Tell us your stack and the task you are stuck on, and we will reply with whether we can help and how."
+}
