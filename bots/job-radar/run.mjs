@@ -10,8 +10,8 @@ import { readFileSync, writeFileSync, existsSync, appendFileSync, mkdirSync } fr
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkLink } from './http.mjs';
-import { CATEGORIES, dedupe, dropReason, enrich, fingerprint, rankByCategory, score, salaryText, experienceText, whyGood } from './rules.mjs';
-import { FEEDS, readBoard } from './sources.mjs';
+import { CATEGORIES, MAX_AGE_DAYS, WIDE_AGE_DAYS, dedupe, dropReason, enrich, fingerprint, rankByCategory, score, salaryText, experienceText, whyGood } from './rules.mjs';
+import { FEEDS, readBoard, readPartners } from './sources.mjs';
 import { openStore } from './store.mjs';
 import { istDate, istTime, jobMessage, queueFile } from './whatsapp.mjs';
 
@@ -72,7 +72,58 @@ async function readAll(opt, store, nowMs) {
     }
   }
   await Promise.all(tasks);
+  if (opt.feeds) {
+    const partners = readPartners(nowMs);
+    perSource.partner = partners.length;
+    jobs.push(...partners);
+  }
   return { jobs, perSource, errors };
+}
+
+export const PARTNER_REPEAT_DAYS = 30;
+export const WIDEN_IF_FEWER_THAN = 3;
+// Asked for part-time and delivery; applied to every category so no group the owner named goes out with fewer than 3
+// roles when 8-14 day old ones exist. A category with 3+ fresh roles never gets older ones.
+const WIDEN_CATEGORIES = CATEGORIES.map((c) => c.id);
+
+// Rules for one role: null = keep, else the drop reason. Already-posted is part of it so every path agrees.
+function judge(j, store, nowMs, maxAgeDays) {
+  const why = dropReason(j, nowMs, { maxAgeDays });
+  if (why) return why;
+  if (j.evergreen ? store.postedWithin(j, PARTNER_REPEAT_DAYS, nowMs) : store.wasPosted(j)) return 'already-posted';
+  return null;
+}
+
+export function filterJobs(raw, store, nowMs) {
+  const drops = {};
+  const kept = [];
+  const lateCandidates = [];
+  for (const r of raw) {
+    const j = enrich(r);
+    j.fp = fingerprint(j);
+    const why = judge(j, store, nowMs, MAX_AGE_DAYS);
+    if (why) {
+      drops[why.replace(/:.*/, '')] = (drops[why.replace(/:.*/, '')] ?? 0) + 1;
+      if (why.startsWith('scam:')) drops[why] = (drops[why] ?? 0) + 1;
+      if (why === 'old' && WIDEN_CATEGORIES.includes(j.category)) lateCandidates.push(j);
+      continue;
+    }
+    j.score = score(j, nowMs);
+    kept.push(j);
+  }
+  // Part-time and delivery roles are rare: with fewer than 3 from the last 7 days, roles from days 8-14 may fill in.
+  const widened = {};
+  for (const cat of WIDEN_CATEGORIES) {
+    if (kept.filter((j) => j.category === cat).length >= WIDEN_IF_FEWER_THAN) continue;
+    const extra = lateCandidates.filter((j) => j.category === cat && !judge(j, store, nowMs, WIDE_AGE_DAYS));
+    for (const j of extra) {
+      j.score = score(j, nowMs);
+      j.widened = true;
+      kept.push(j);
+    }
+    widened[cat] = extra.length;
+  }
+  return { kept, drops, widened };
 }
 
 // Checks candidates best-first until `top` per category have a live apply link.
@@ -104,26 +155,9 @@ export async function run(argv = process.argv.slice(2)) {
   const { jobs: raw, perSource, errors } = await readAll(opt, store, nowMs);
   log(`read ${raw.length} roles from ${Object.keys(perSource).length} source types, ${errors.length} source errors`);
 
-  const drops = {};
-  const kept = [];
-  for (const r of raw) {
-    const j = enrich(r);
-    const why = dropReason(j, nowMs);
-    if (why) {
-      drops[why.replace(/:.*/, '')] = (drops[why.replace(/:.*/, '')] ?? 0) + 1;
-      if (why.startsWith('scam:')) drops[why] = (drops[why] ?? 0) + 1;
-      continue;
-    }
-    j.fp = fingerprint(j);
-    j.score = score(j, nowMs);
-    if (store.wasPosted(j)) {
-      drops['already-posted'] = (drops['already-posted'] ?? 0) + 1;
-      continue;
-    }
-    kept.push(j);
-  }
+  const { kept, drops, widened } = filterJobs(raw, store, nowMs);
   const unique = dedupe(kept);
-  log(`kept ${kept.length} after rules, ${unique.length} after de-duplication`);
+  log(`kept ${kept.length} after rules, ${unique.length} after de-duplication; 8-14 day fill-ins: ${JSON.stringify(widened)}`);
 
   const groups = rankByCategory(unique, { top: opt.top });
   const { picked, linkFails } = await pickWithLiveLinks(groups, opt.top, opt.check);
@@ -148,14 +182,15 @@ export async function run(argv = process.argv.slice(2)) {
     runIst: `${day} ${istTime(nowMs)}`,
     dry: opt.dry,
     linkCheck: opt.check,
-    counts: { read: raw.length, keptAfterRules: kept.length, unique: unique.length, queued: queue.length, perCategory, perSource, drops },
+    counts: { read: raw.length, keptAfterRules: kept.length, unique: unique.length, queued: queue.length, perCategory, perSource, drops, widened },
     sourceErrors: errors,
     linkFails,
     queueFile: queue.length ? txtName : null,
     jobs: queue.map((j) => ({
       key: j.key, category: j.category, title: j.title, company: j.company, location: j.location, remote: j.locClass === 'open' || j.remote,
       experience: experienceText(j), salary: salaryText(j), employment: j.employment ?? null, postedAt: new Date(j.postedMs).toISOString(),
-      score: j.score, why: whyGood(j, nowMs), url: j.url, source: j.source, via: j.via, link: j.link, message: jobMessage(j, nowMs),
+      score: j.score, why: whyGood(j, nowMs), url: j.url, source: j.source, via: j.via, link: j.link, evergreen: Boolean(j.evergreen),
+      widened: Boolean(j.widened), message: jobMessage(j, nowMs),
     })),
   };
   writeFileSync(join(outDir, 'latest.json'), `${JSON.stringify(latest, null, 1)}\n`);

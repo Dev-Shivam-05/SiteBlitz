@@ -41,6 +41,7 @@ export function jobMessage(job, nowMs) {
   if (pay) lines.push(`💰 Salary: ${clean(pay)}`);
   if (job.employment) lines.push(`🕘 ${employmentText(job.employment)}`);
   lines.push(`✅ ${whyGood(job, nowMs)}`);
+  if (job.says) lines.push(`ℹ️ ${clean(job.says)}`);
   lines.push(`👉 Apply: ${job.url}`);
   if (job.via) lines.push(`_Source: ${job.via}_`);
   return lines.join('\n');

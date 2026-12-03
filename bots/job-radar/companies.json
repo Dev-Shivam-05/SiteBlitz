@@ -1,5 +1,5 @@
 {
- "note": "Company ATS boards read by the job radar. Seeded 2026-12-03 from the 300 live-verified boards in the public Dev-Shivam-05/job-radar repo (companies.json) plus Unacademy. Add a company with its ats and slug (Workday also needs wd and site).",
+ "note": "Company ATS boards read by the job radar. Seeded 2026-12-03 from the 300 live-verified boards in the public Dev-Shivam-05/job-radar repo (companies.json) plus Unacademy, and 10 design-heavy boards (Pinterest, Duolingo, Webflow, Spotify, Headout, Intercom, Squarespace, Asana, Airtable, Toptal) added 2026-12-03. Add a company with its ats and slug (Workday also needs wd and site).",
  "companies": [
   {
    "name": "Canonical",
@@ -1541,6 +1541,56 @@
    "name": "Unacademy",
    "ats": "smartrecruiters",
    "slug": "unacademy"
+  },
+  {
+   "name": "Pinterest",
+   "ats": "greenhouse",
+   "slug": "pinterest"
+  },
+  {
+   "name": "Duolingo",
+   "ats": "greenhouse",
+   "slug": "duolingo"
+  },
+  {
+   "name": "Webflow",
+   "ats": "ashby",
+   "slug": "webflow"
+  },
+  {
+   "name": "Spotify",
+   "ats": "lever",
+   "slug": "spotify"
+  },
+  {
+   "name": "Headout",
+   "ats": "ashby",
+   "slug": "headout"
+  },
+  {
+   "name": "Intercom",
+   "ats": "greenhouse",
+   "slug": "intercom"
+  },
+  {
+   "name": "Squarespace",
+   "ats": "greenhouse",
+   "slug": "squarespace"
+  },
+  {
+   "name": "Asana",
+   "ats": "greenhouse",
+   "slug": "asana"
+  },
+  {
+   "name": "Airtable",
+   "ats": "greenhouse",
+   "slug": "airtable"
+  },
+  {
+   "name": "Toptal",
+   "ats": "lever",
+   "slug": "toptal"
   }
  ]
 }

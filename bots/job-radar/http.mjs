@@ -33,6 +33,24 @@ export class HttpError extends Error {
   }
 }
 
+// GET text (RSS feeds). Same politeness, one retry.
+export async function getText(label, url, { timeoutMs = 30000 } = {}) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt > 0) await sleep(5000);
+    try {
+      const res = await politely(url, () => fetch(url, {
+        headers: { 'user-agent': USER_AGENT, accept: 'application/rss+xml,application/xml,text/xml', 'accept-encoding': 'gzip, deflate, br' },
+        signal: AbortSignal.timeout(timeoutMs),
+      }));
+      if (res.ok) return await res.text();
+      if (res.status !== 429 && res.status < 500) throw new HttpError(label, res.status);
+    } catch (err) {
+      if (err instanceof HttpError) throw err;
+    }
+  }
+  throw new HttpError(label, 'network', 'no answer after a retry');
+}
+
 // GET (or POST) JSON. Retries on 429/5xx/network after 5 s, then 15 s.
 // A platform that still says 429 after the retries twice in one run is skipped for the rest of that run: Workday
 // throttled every tenant on 2026-12-03, and 18 tenants x 20 s of back-off would add 6 minutes for nothing.
@@ -57,7 +75,8 @@ async function getJsonOnce(label, url, init, { timeoutMs, retries }) {
     try {
       const res = await politely(url, () => fetch(url, {
         ...init,
-        headers: { 'user-agent': USER_AGENT, accept: 'application/json', ...(init.headers ?? {}) },
+        // No zstd: Node's fetch cut amazon.jobs' zstd answers off at 1,022 bytes (2026-12-03); gzip arrives whole.
+        headers: { 'user-agent': USER_AGENT, accept: 'application/json', 'accept-encoding': 'gzip, deflate, br', ...(init.headers ?? {}) },
         signal: AbortSignal.timeout(timeoutMs),
       }));
       if (res.status === 429 || res.status >= 500) {
@@ -95,7 +114,7 @@ export async function checkLink(url, { timeoutMs = 20000 } = {}) {
   try {
     const res = await politely(url, () => fetch(url, {
       redirect: 'follow',
-      headers: { 'user-agent': USER_AGENT, accept: 'text/html,application/xhtml+xml' },
+      headers: { 'user-agent': USER_AGENT, accept: 'text/html,application/xhtml+xml', 'accept-encoding': 'gzip, deflate, br' },
       signal: AbortSignal.timeout(timeoutMs),
     }));
     const finalUrl = res.url || url;

@@ -34,14 +34,16 @@ const ANY_COUNTRY_LIMIT = /\b(only|based in|must (be|live|reside)|eligible to wo
 // people there, whatever the location field says.
 // Codes are matched case-sensitively ("DE", "FR" are countries; "de" in a name is not).
 const OTHER_REGION_CODE = /\b(US|USA|U\.S\.|UK|EU|EMEA|DACH|LATAM|ANZ|BNL|FR|DE|NL|SE|CET|EST|PST|CST)\b/;
-const OTHER_REGION_NAME = /\b(united states|north america|americas|canada|latin america|united kingdom|ireland|europe|germany|german|france|french|spain|spanish|italy|italian|benelux|nordics?|poland|netherlands|dutch|australia|new zealand|japan|japanese|korea|korean|brazil|mexico|portugal)\b/i;
+const OTHER_REGION_NAME = /\b(united states|north america|americas|canada|latin america|united kingdom|ireland|europe|germany|german|france|french|spain|spanish|italy|italian|benelux|nordics?|poland|netherlands|dutch|australia|new zealand|japan|japanese|korea|korean|brazil|mexico|portugal|northeast|northwest|southeast|southwest|midwest|east coast|west coast|florida|texas|california|new york|illinois|georgia|ohio|washington|colorado|arizona|massachusetts|virginia|carolina|pennsylvania|michigan|new jersey|tennessee|oregon|utah)\b/i;
 export const titleNamesOtherRegion = (title) => OTHER_REGION_CODE.test(title ?? '') || OTHER_REGION_NAME.test(title ?? '');
+// Clinical roles outside India need a local licence ("Licensed Psychologist - Remote" on a worldwide board is a US job).
+const LICENSED_ROLE = /\b(therapist|psychologist|psychiatrist|clinician|counsel?lor|nurse|rn|lpn|lcsw|lpc|physician|pharmacist|dentist|social worker|attorney)\b/i;
 
 // India = an Indian place is named. Open = remote with no country limit, or a worldwide/APAC/Asia limit.
 export function locationClass(job) {
   const loc = String(job.location ?? '');
   if (INDIA.test(loc)) return 'india';
-  if (titleNamesOtherRegion(job.title)) return null;
+  if (titleNamesOtherRegion(job.title) || LICENSED_ROLE.test(job.title ?? '')) return null;
   const remote = job.remote || REMOTE.test(loc);
   if (!remote) return null;
   if (OPEN_WORLD.test(loc)) return 'open';
@@ -112,7 +114,7 @@ export function companyOk(job) {
 
 const T = {
   intern: /\b(intern|internship|interns|trainee|apprentice(ship)?|graduate (program|trainee|engineer|analyst)|new grad|fresher|freshers|campus hire|entry[- ]level|junior trainee|stipend)\b/i,
-  delivery: /\b(delivery (executive|partner|associate|boy|agent|rider|driver|person|staff)|driver|chauffeur|rider|courier|last[- ]mile|fleet (associate|executive)|picker|packer|warehouse (associate|executive|operator|worker)|logistics (associate|executive)|dispatch (associate|executive))\b/i,
+  delivery: /\b(delivery (executive|partner|associate|boy|agent|rider|driver|person|staff)|delivery station|driver|chauffeur|rider|courier|last[- ]mile|fleet (associate|executive)|picker|packer|warehouse (associate|executive|operator|worker|staff)|fulfil?ment (center |centre )?associate|sortation associate|inbound associate|outbound associate|loader|logistics (associate|executive)|dispatch (associate|executive))\b/i,
   graphic: /\b(graphic|visual designer|visual design|illustrat\w*|motion (designer|graphics?)|brand designer|creative designer|video editor|video editing|animator|animation|2d artist|3d artist|art director|packaging designer|presentation designer|thumbnail|dtp operator|photo editor|content designer \(visual\))\b/i,
   uiux: /\b(ui|ux|ui\/ux|ux\/ui|user experience|user interface|product designer|product design|interaction designer|ux researcher|user researcher|design system|web designer|app designer)\b/i,
   support: /\b(customer (support|service|care|success|experience|happiness|operations)|support (specialist|agent|associate|executive|representative|engineer)|technical support|tech support|help ?desk|service desk|call cent(er|re)|bpo|chat (support|agent)|client (service|support|servicing)|cx (associate|specialist)|voice process|non[- ]voice|telephone operator|contact cent(er|re))\b/i,
@@ -161,13 +163,29 @@ export function roleFunction(job) {
 const NOT_ENTRY_TITLE = /\b(manager|senior|sr\.?|lead|principal|staff|expert|specialist|head|architect)\b/i;
 export const isFresher = (job) => T.intern.test(job.title ?? '') || /\bintern/i.test(job.employment ?? '')
   || (/\b(entry[- ]level|intern(ship)?)\b/i.test(job.experienceLabel ?? '') && !/mid|senior|lead|director/i.test(job.experienceLabel ?? '') && !NOT_ENTRY_TITLE.test(job.title ?? ''))
-  || (job.experience?.min === 0 && (job.experience?.max ?? 1) <= 1 && !NOT_ENTRY_TITLE.test(job.title ?? ''));
-export const isPartTime = (job) => /\b(part[-_ ]?time|temporary|freelance|hourly)\b/i.test(`${job.employment ?? ''}`) || /\bpart[-_ ]?time\b/i.test(job.title ?? '');
+  || (job.experience?.min === 0 && (job.experience?.max ?? 1) <= 2 && !NOT_ENTRY_TITLE.test(job.title ?? ''))
+  || (/\b(junior|jr\.?|entry[- ]level)\b/i.test(job.title ?? '') && (job.experience?.min ?? 0) <= 1 && !/\b(manager|lead|head)\b/i.test(job.title ?? ''));
+// Part-time: the source's employment type, the title, or an explicit sentence in the post. "Flexible hours" alone is
+// not enough in the post body (full-time posts list it as a perk), but it is in the employment type or title.
+const PART_TIME_TEXT = /\b(this is a|is a|for a|offering a|hiring (a|for a)?)\s+part[- ]time (role|position|job|opportunity|contract)\b|\bpart[- ]time,? (remote|work from home|wfh)\b|\bweekends? only\b/i;
+// "15-20 hours per week" is part-time; "10-40 hours per week" is not (the top of the range decides).
+const HOURS_PER_WEEK = /\b(\d{1,2})\s*(?:(?:-|–|to)\s*(\d{1,2})\s*)?hours? (?:per|a|\/)\s?week\b/gi;
+export function partTimeHours(text) {
+  for (const m of String(text ?? '').slice(0, 4000).matchAll(HOURS_PER_WEEK)) {
+    const top = Number(m[2] ?? m[1]);
+    if (top >= 4 && top <= 30) return true;
+  }
+  return false;
+}
+export const isPartTime = (job) => /\b(part[-_ ]?time|temporary|freelance|hourly|flex(ible)?[- ]?(time|hours|schedule)|weekend)\b/i.test(`${job.employment ?? ''}`)
+  || /\b(part[-_ ]?time|hourly|weekend|flexible hours|per hour)\b/i.test(job.title ?? '')
+  || PART_TIME_TEXT.test(String(job.text ?? '').slice(0, 4000)) || partTimeHours(job.text);
 
 // The one group a role is listed under in the digest. Part-time and fresher first (that is why people join those
 // groups; part-time first because it is the rarer of the two), then the function, then "remote (other roles)" for a
 // remote role with no listed function.
 export function primaryCategory(job) {
+  if (job.forceCategory && CATEGORY[job.forceCategory]) return job.forceCategory; // partner sign-up pages (partners.json)
   if (isPartTime(job)) return 'parttime';
   if (isFresher(job)) return 'fresher';
   const fn = job.fn ?? roleFunction(job);
@@ -226,12 +244,14 @@ export function salaryText(job) {
 // ---------- the pipeline ----------
 
 // null = kept, else the reason the role was dropped.
-export function dropReason(job, nowMs) {
+// The window is 7 days; run.mjs passes 14 for part-time and delivery only when 7 days gave fewer than 3 of them.
+export const WIDE_AGE_DAYS = 14;
+export function dropReason(job, nowMs, { maxAgeDays = MAX_AGE_DAYS } = {}) {
   if (!job.title || !job.url) return 'incomplete';
   if (!/^https?:\/\//i.test(job.url)) return 'no-link';
   if (job.postedMs == null) return 'no-date';
   const age = (nowMs - job.postedMs) / DAY_MS;
-  if (age > MAX_AGE_DAYS) return 'old';
+  if (age > maxAgeDays) return 'old';
   if (age < -1) return 'future-date';
   if (!companyOk(job)) return 'no-company';
   if (JUNK_TITLE.test(job.title)) return 'not-an-opening';
@@ -293,23 +313,36 @@ export function dedupe(jobs) {
 // Candidates per category, best first: at most `perCompany` roles of one company in a category, and at most
 // `perCompanyTotal` of one company across the first `top` places of all categories (places after `top` are
 // stand-ins for roles whose apply link fails the live check, so they do not count).
+// The scarcest categories claim the per-company quota first, so a company's one graphic role is not lost to its
+// fifth IT role.
 export function rankByCategory(jobs, { perCompany = 2, perCompanyTotal = 3, top = 8 } = {}) {
+  const pools = Object.fromEntries(CATEGORIES.map((c) => [c.id, []]));
+  for (const j of [...jobs].sort((a, b) => b.score - a.score || b.postedMs - a.postedMs)) {
+    const pool = pools[j.category];
+    if (!pool) continue;
+    if (pool.filter((x) => x.company === j.company).length >= perCompany) continue;
+    pool.push(j);
+  }
   const groups = Object.fromEntries(CATEGORIES.map((c) => [c.id, []]));
   const total = new Map();
-  for (const j of [...jobs].sort((a, b) => b.score - a.score || b.postedMs - a.postedMs)) {
-    const list = groups[j.category];
-    if (!list) continue;
-    if (list.filter((x) => x.company === j.company).length >= perCompany) continue;
-    const inTop = list.length < top;
-    if (inTop && (total.get(j.company) ?? 0) >= perCompanyTotal) continue;
-    list.push(j);
-    if (inTop) total.set(j.company, (total.get(j.company) ?? 0) + 1);
+  const scarcestFirst = CATEGORIES.map((c) => c.id).sort((a, b) => pools[a].length - pools[b].length);
+  for (const cat of scarcestFirst) {
+    for (const j of pools[cat]) {
+      const inTop = groups[cat].length < top;
+      if (inTop && (total.get(j.company) ?? 0) >= perCompanyTotal) continue;
+      groups[cat].push(j);
+      if (inTop) total.set(j.company, (total.get(j.company) ?? 0) + 1);
+    }
   }
   return groups;
 }
 
 // One factual line on why the role is worth a click. Built only from fields the source gave.
 export function whyGood(job, nowMs) {
+  if (job.evergreen) {
+    // A sign-up page has no posting date: say what it is, never "posted today".
+    return `Always open: official sign-up on ${job.company}${/s$/i.test(job.company) ? "'" : "'s"} own site, ${String(job.employment ?? '').replace(/^.*· /, '')}.`;
+  }
   const bits = [];
   const ageDays = Math.floor((nowMs - job.postedMs) / DAY_MS);
   bits.push(ageDays <= 0 ? 'Posted today' : ageDays === 1 ? 'Posted yesterday' : `Posted ${ageDays} days ago`);

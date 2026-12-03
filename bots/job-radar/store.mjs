@@ -34,17 +34,27 @@ export function openStore(file) {
   const qKey = db.prepare('SELECT 1 FROM posted WHERE key = ? OR fp = ? OR url = ? LIMIT 1');
   const qInsert = db.prepare(`INSERT OR IGNORE INTO posted (key, fp, url, company, title, category, posted_at, queued_at, queue_file)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+  // Always-open sign-up pages (partners.json) are the one exception to "never twice": the same key may be queued
+  // again once its last queue is older than the repeat window, so the delivery group is not empty after month one.
+  const qLastQueued = db.prepare('SELECT queued_at FROM posted WHERE key = ?');
+  const qUpsert = db.prepare(`INSERT INTO posted (key, fp, url, company, title, category, posted_at, queued_at, queue_file)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(key) DO UPDATE SET queued_at = excluded.queued_at, queue_file = excluded.queue_file`);
   const qFeedGet = db.prepare('SELECT read_at, jobs FROM feeds WHERE name = ?');
   const qFeedPut = db.prepare('INSERT INTO feeds (name, read_at, jobs) VALUES (?, ?, ?) ON CONFLICT(name) DO UPDATE SET read_at = excluded.read_at, jobs = excluded.jobs');
 
   return {
     db,
     wasPosted: (job) => Boolean(qKey.get(job.key, job.fp, job.url)),
+    // For evergreen roles: queued within the last `days` days (relative to nowMs)?
+    postedWithin(job, days, nowMs = Date.now()) {
+      const row = qLastQueued.get(job.key);
+      return Boolean(row && nowMs - Date.parse(row.queued_at) < days * 24 * 3600 * 1000);
+    },
     markPosted(jobs, { queuedAt = new Date().toISOString(), queueFile }) {
       db.exec('BEGIN');
       try {
         for (const j of jobs) {
-          qInsert.run(j.key, j.fp, j.url, j.company, j.title, j.category, j.postedMs ? new Date(j.postedMs).toISOString() : null, queuedAt, queueFile);
+          (j.evergreen ? qUpsert : qInsert).run(j.key, j.fp, j.url, j.company, j.title, j.category, j.postedMs ? new Date(j.postedMs).toISOString() : null, queuedAt, queueFile);
         }
         db.exec('COMMIT');
       } catch (err) {

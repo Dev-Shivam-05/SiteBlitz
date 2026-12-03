@@ -9,7 +9,8 @@
 //   APIs meant for career pages; the apply link is the company's own job page.
 // Every reader returns radar jobs:
 // { key, source, via, company, title, location, remote, text, url, postedMs, employment, salary, tags[] }
-import { getJson } from './http.mjs';
+import { readFileSync } from 'node:fs';
+import { getJson, getText } from './http.mjs';
 
 const DAY_MS = 24 * 3600 * 1000;
 
@@ -226,11 +227,101 @@ export const fromJobicy = (body) => (body?.jobs ?? []).map((j) => feedJob({
 }));
 export async function readJobicy() {
   const out = new Map();
-  for (const query of ['', '&geo=india']) {
+  for (const query of ['', '&geo=india', '&type=part-time', '&industry=design-multimedia']) {
     const body = await getJson('jobicy', `https://jobicy.com/api/jobs?limit=100${query}`);
     for (const j of fromJobicy(body)) out.set(j.key, j);
   }
   return [...out.values()];
+}
+
+// ---------- India blue-collar, design and part-time sources (added 2026-12-03) ----------
+
+// amazon.jobs: the site's own public search JSON (robots.txt allows it for every agent except /internal). India only.
+// Queries chosen for the groups that were empty: delivery/warehouse, customer service (incl. work from home),
+// design, interns.
+export const AMAZON_QUERIES = ['delivery associate', 'warehouse associate', 'fulfillment associate', 'customer service associate',
+  'virtual customer service', 'work from home', 'part time', 'graphic designer', 'ux designer', 'intern'];
+export const fromAmazon = (body) => (body?.jobs ?? []).map((j) => feedJob({
+  key: `amazon:${j.id_icims ?? j.id}`, source: 'amazon', via: null, company: 'Amazon', title: j.title ?? '',
+  // "Bengaluru, Karnataka, IND": the country code is spelled out so the India rule can see it.
+  location: `${j.normalized_location ?? j.location ?? ''}${j.country_code === 'IND' ? ', India' : ''}`.replace(/, IND, India$/, ', India'),
+  remote: /virtual|work from home|\bwfh\b|remote/i.test(`${j.title} ${(j.locations ?? []).join(' ')}`),
+  text: htmlToText(`${j.description ?? ''}\n${j.basic_qualifications ?? ''}\n${j.preferred_qualifications ?? ''}`),
+  url: j.job_path ? `https://www.amazon.jobs${j.job_path}` : null, postedMs: ms(String(j.posted_date ?? '').replace(/\s+/g, ' ')),
+  employment: j.job_schedule_type ?? null, tags: [j.job_category, j.business_category].filter(Boolean),
+}));
+export async function readAmazon() {
+  const out = new Map();
+  for (const q of AMAZON_QUERIES) {
+    const body = await getJson('amazon.jobs', `https://www.amazon.jobs/en/search.json?base_query=${encodeURIComponent(q)}&loc_query=India&country=IND&result_limit=50&sort=recent`);
+    for (const j of fromAmazon(body)) if (j.url) out.set(j.key, j);
+  }
+  return [...out.values()];
+}
+
+// Working Nomads: public JSON of its newest remote roles (robots.txt allows everything). Credit + link back.
+export const fromWorkingNomads = (body) => (Array.isArray(body) ? body : []).map((j) => feedJob({
+  key: `workingnomads:${String(j.url ?? '').match(/\/(\d+)\/?$/)?.[1] ?? j.url}`, source: 'workingnomads', via: 'Working Nomads',
+  company: j.company_name ?? '', title: j.title ?? '', location: `Remote · ${j.location || 'not stated'}`, text: htmlToText(j.description),
+  url: j.url, postedMs: ms(j.pub_date), tags: [j.category_name, ...String(j.tags ?? '').split(',').map((t) => t.trim())].filter(Boolean),
+}));
+export async function readWorkingNomads() {
+  return fromWorkingNomads(await getJson('workingnomads', 'https://www.workingnomads.com/api/exposed_jobs/'));
+}
+
+// Minimal RSS reading: items, and one tag's text inside an item (CDATA or plain).
+const rssItems = (xml) => String(xml ?? '').split(/<item>/i).slice(1).map((s) => s.split(/<\/item>/i)[0]);
+const rssTag = (item, tag) => {
+  const m = item.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, 'i'));
+  return m ? htmlToText(m[1].replace(/^\s*<!\[CDATA\[|\]\]>\s*$/g, '')) : '';
+};
+
+// We Work Remotely: public category RSS feeds (robots.txt allows them). Titles are "Company: Role".
+export const WWR_FEEDS = ['remote-design-jobs', 'remote-customer-support-jobs', 'remote-sales-and-marketing-jobs', 'all-other-remote-jobs'];
+export const fromWeWorkRemotely = (xml) => rssItems(xml).map((it) => {
+  const full = rssTag(it, 'title');
+  const cut = full.indexOf(': ');
+  const link = rssTag(it, 'link') || rssTag(it, 'guid');
+  return feedJob({
+    key: `wwr:${link.replace(/^https?:\/\/[^/]+/, '')}`, source: 'weworkremotely', via: 'We Work Remotely',
+    company: cut > 0 ? full.slice(0, cut) : '', title: cut > 0 ? full.slice(cut + 2) : full,
+    location: `Remote · ${rssTag(it, 'region') || 'not stated'}`, text: htmlToText(rssTag(it, 'description')), url: link,
+    postedMs: ms(rssTag(it, 'pubDate')), employment: rssTag(it, 'type') || null, tags: [rssTag(it, 'category')].filter(Boolean),
+  });
+});
+export async function readWeWorkRemotely() {
+  const out = [];
+  for (const f of WWR_FEEDS) out.push(...fromWeWorkRemotely(await getText('weworkremotely', `https://weworkremotely.com/categories/${f}.rss`)));
+  return out;
+}
+
+// Dribbble jobs RSS (design roles). Title: "<Company> is hiring for a position of <Role> in <Place>".
+export const fromDribbble = (xml) => rssItems(xml).map((it) => {
+  const full = rssTag(it, 'title');
+  const m = full.match(/^(.*?) is hiring for a position of (.*?)(?: in (.*))?$/i);
+  const link = rssTag(it, 'link');
+  const place = m?.[3] ?? '';
+  return feedJob({
+    key: `dribbble:${link.match(/jobs\/(\d+)/)?.[1] ?? link}`, source: 'dribbble', via: 'Dribbble',
+    company: m?.[1] ?? rssTag(it, 'dc:creator'), title: m?.[2] ?? full, location: place, remote: /remote|anywhere/i.test(place),
+    text: htmlToText(rssTag(it, 'description')), url: link.replace(/\?source=feed$/, ''), postedMs: ms(rssTag(it, 'pubDate')),
+    tags: ['Design'],
+  });
+});
+export async function readDribbble() {
+  return fromDribbble(await getText('dribbble', 'https://dribbble.com/jobs.rss'));
+}
+
+// Delivery / driver partner sign-up pages: always-open roles on the company's own site, listed in partners.json
+// after a manual check of the page. They carry no posting date, so each is offered at most once every
+// PARTNER_REPEAT_DAYS (run.mjs) and is link-checked live like every other role.
+export function readPartners(nowMs = Date.now()) {
+  const list = JSON.parse(readFileSync(new URL('./partners.json', import.meta.url), 'utf8')).partners;
+  return list.map((p) => ({
+    key: `partner:${p.slug}`, source: 'partner', via: null, company: p.company, title: p.title, location: p.location,
+    remote: false, text: p.says ?? '', url: p.url, postedMs: nowMs, employment: p.employment, tags: [p.category],
+    salary: p.pay ? { summary: `${p.pay} (as stated by ${p.company})` } : null, evergreen: true, forceCategory: p.category, says: p.says ?? null,
+  }));
 }
 
 // Feeds with a read limit in their terms. `everyHours` is enforced by run.mjs through the store's source log.
@@ -242,4 +333,8 @@ export const FEEDS = [
   { name: 'remoteok', read: readRemoteOk, everyHours: 1 },
   { name: 'arbeitnow', read: readArbeitnow, everyHours: 1 },
   { name: 'jobicy', read: readJobicy, everyHours: 6 },
+  { name: 'amazon', read: readAmazon, everyHours: 6 },
+  { name: 'workingnomads', read: readWorkingNomads, everyHours: 6 },
+  { name: 'weworkremotely', read: readWeWorkRemotely, everyHours: 6 },
+  { name: 'dribbble', read: readDribbble, everyHours: 6 },
 ];

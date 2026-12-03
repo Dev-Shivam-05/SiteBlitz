@@ -1,0 +1,46 @@
+{
+ "note": "Delivery / driver partner sign-up pages on each company's own site. Every entry was opened on 2026-12-03 and answered HTTP 200 to the radar's user agent; `says` and `pay` are copied from that page's own title or description, nothing is estimated. Left out because the page blocks automated requests (no bypass): Zomato (connection refused), Zepto (HTTP 202 challenge), Blinkit (Cloudflare 403), Uber (HTTP 406). Rapido and Ola had no public sign-up page (app only / partner login).",
+ "partners": [
+  {
+   "slug": "swiggy-delivery",
+   "company": "Swiggy",
+   "title": "Delivery Partner",
+   "location": "Cities across India (pick yours on the page)",
+   "employment": "Delivery partner · flexible hours",
+   "category": "delivery",
+   "url": "https://ride.swiggy.com/",
+   "says": "Swiggy's own delivery partner sign-up page."
+  },
+  {
+   "slug": "amazon-flex",
+   "company": "Amazon Flex",
+   "title": "Delivery Partner (Amazon Flex)",
+   "location": "Cities across India (pick yours on the page)",
+   "employment": "Delivery partner · flexible hours",
+   "category": "delivery",
+   "url": "https://flex.amazon.in/",
+   "says": "Amazon says: become a delivery partner and earn on your schedule."
+  },
+  {
+   "slug": "shadowfax-delivery",
+   "company": "Shadowfax",
+   "title": "Delivery Partner",
+   "location": "Cities across India (pick yours on the page)",
+   "employment": "Delivery partner · flexible hours",
+   "category": "delivery",
+   "url": "https://www.shadowfax.in/delivery-partners",
+   "pay": "Up to ₹45,000/month",
+   "says": "Shadowfax says: flexible working hours, weekly payouts, incentives and insurance; register through the Shadowfax Partner App."
+  },
+  {
+   "slug": "porter-driver",
+   "company": "Porter",
+   "title": "Driver Partner (bike or mini truck)",
+   "location": "Cities across India (pick yours on the page)",
+   "employment": "Driver partner · part-time or full-time",
+   "category": "parttime",
+   "url": "https://porter.in/partners",
+   "says": "Porter says: earn money by transporting goods; get a part time or full time job."
+  }
+ ]
+}
