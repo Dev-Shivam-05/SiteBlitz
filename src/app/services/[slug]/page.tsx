@@ -12,7 +12,7 @@ import { DEEP_SERVICES, WEBSITE_SERVICES, getService } from "@/content";
 import { SITE, WORK_ITEMS } from "@/lib/site";
 import { fromPrice, inr } from "@/lib/offer";
 import { PAGES } from "@/lib/pages";
-import { SITARA_TELEGRAM } from "@/lib/brand";
+import { JOB_ALERTS, SITARA_TELEGRAM } from "@/lib/brand";
 import { breadcrumbNode, faqNode, graph, pageMeta, serviceNode, webPageNode, type Crumb } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -72,12 +72,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     ? `Hi SiteBlitz, I'd like ${s.name.toLowerCase()}. The role I want: `
     : `Hi SiteBlitz, I'm interested in ${s.name}. My business is: `;
   /* The second hero action: website pages keep "Prices & terms"; the chatbot page opens Sitara herself (the live demo),
-     career help points at the job alerts, the other groups go back to the hub. */
+     career help opens the job-alerts WhatsApp group (or /jobs while no link is set), the other groups go back to the hub. */
   const second =
     s.slug === "chatbots-and-ai"
       ? { href: SITARA_TELEGRAM, label: "Talk to Sitara", external: true }
       : forPeople
-        ? { href: PAGES.jobs.path, label: "Join job alerts", external: false }
+        ? JOB_ALERTS.whatsapp
+          ? { href: JOB_ALERTS.whatsapp, label: "Join the WhatsApp group", external: true }
+          : { href: PAGES.jobs.path, label: "Join job alerts", external: false }
         : isWebsite(s.slug)
           ? { href: PAGES.pricing.path, label: "Prices & terms", external: false }
           : { href: PAGES.services.path, label: "See all services", external: false };

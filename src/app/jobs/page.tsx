@@ -56,8 +56,9 @@ const STEPS = [
   { icon: Briefcase, title: "Apply directly", text: "You apply to the employer yourself. Nobody in between, nothing to pay." },
 ] as const;
 
-/** /jobs: the job-alerts feed (bots/job-radar is built in another workstream). The join links are owner-filled in
- *  JOB_ALERTS (src/lib/brand.ts); until then the button opens a WhatsApp chat asking to be added, and the page says so. */
+/** /jobs: the job-alerts feed (bots/job-radar). The join links are owner-filled in JOB_ALERTS (src/lib/brand.ts); the
+ *  WhatsApp group link is set, so the button opens the group directly. With no link it falls back to a WhatsApp chat
+ *  asking to be added, and the page says so. */
 export default function JobsPage() {
   const live = jobAlertsLive();
   const waAsk = SITE.whatsapp(JOB_ALERTS_WA_TEXT);
@@ -72,7 +73,7 @@ export default function JobsPage() {
           <p>
             A job-alerts feed for freshers and experienced people on WhatsApp. Join once and new openings come to your
             phone, each with a direct link to apply.{" "}
-            {live ? "Pick the app you use below." : "The feed is opening soon: ask to join on WhatsApp now and we add you when it starts."}
+            {live ? "Join the WhatsApp group below." : "The feed is opening soon: ask to join on WhatsApp now and we add you when it starts."}
           </p>
         }
         actions={
@@ -86,7 +87,7 @@ export default function JobsPage() {
                   data-track="jobs_join_whatsapp"
                   className="btn-volt inline-flex h-[52px] items-center gap-2 rounded-full px-7 text-base font-semibold"
                 >
-                  <WhatsAppIcon className="h-5 w-5" color="currentColor" /> Join on WhatsApp
+                  <WhatsAppIcon className="h-5 w-5" color="currentColor" /> Join the WhatsApp group
                 </a>
               </Magnetic>
             )}

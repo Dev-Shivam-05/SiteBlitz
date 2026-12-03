@@ -14,12 +14,12 @@ export const BRAND = {
     "SiteBlitz helps businesses and people grow online: websites, mobile apps, chatbots and AI, custom software and marketing for businesses, and job alerts and career help for people.",
 } as const;
 
-/** Job-alerts feed (bots/job-radar, another workstream: it builds a daily queue the owner posts to his WhatsApp groups).
+/** Job-alerts feed (bots/job-radar builds a daily queue the owner posts to his WhatsApp groups).
  *  The OWNER fills these links; Telegram stays empty until a Telegram group exists. An empty
  *  link falls back to a WhatsApp chat asking to be added, so the /jobs button always does something real. */
 export const JOB_ALERTS = {
-  /** WhatsApp channel or group invite, e.g. https://whatsapp.com/channel/... */
-  whatsapp: "",
+  /** WhatsApp group invite "SiteBlitz Job Alerts" (owner, 2026-12-03). bots/job-radar/whatsapp.mjs repeats it. */
+  whatsapp: "https://chat.whatsapp.com/BdmPOTa6ZPa4KxXx4svyjs",
   /** Telegram channel or group, e.g. https://t.me/... */
   telegram: "",
 } as const;

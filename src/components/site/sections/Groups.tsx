@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BellRing, Bot, Globe, Megaphone, Smartphone, TrendingUp, UserRound, Workflow, type LucideIcon } from "lucide-react";
-import { groupsFor, type Audience, type ServiceGroup } from "@/lib/brand";
+import { JOB_ALERTS, groupsFor, type Audience, type ServiceGroup } from "@/lib/brand";
 
 /* The service groups of the rebrand (docs/brand/BRAND.md) as one card family, shared by the home page and /services.
    Server-only markup; the hover lift and volt border are the site's existing card behaviour. */
@@ -42,7 +42,7 @@ function GroupCard({ g, wide = false, level }: { g: ServiceGroup; wide?: boolean
       {g.items.length > 0 && <p className="mt-4 text-sm leading-relaxed text-ink/70">{g.items.join(" · ")}</p>}
       {!g.soon && (
         <span className="mt-auto flex items-center gap-2 pt-6 text-sm font-semibold text-volt">
-          {g.id === "job-alerts" ? "Join job alerts" : `See ${linkName(g.name)}`}
+          {g.id === "job-alerts" ? (JOB_ALERTS.whatsapp ? "Join the WhatsApp group" : "Join job alerts") : `See ${linkName(g.name)}`}
           <span aria-hidden className="transition-transform group-hover:translate-x-1">
             →
           </span>
@@ -57,12 +57,22 @@ function GroupCard({ g, wide = false, level }: { g: ServiceGroup; wide?: boolean
         {body}
       </li>
     );
+  /* The job-alerts card opens the WhatsApp group itself once the owner has set the link (JOB_ALERTS); /jobs explains it. */
+  const cls = `group ${shell.replace(" lg:col-span-2", "")} border-line bg-surface transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-volt/50`;
+  if (g.id === "job-alerts" && JOB_ALERTS.whatsapp)
+    return (
+      <li className={wide ? "lg:col-span-2" : undefined}>
+        <a href={JOB_ALERTS.whatsapp} target="_blank" rel="noopener noreferrer" data-track={`group_${g.id}`} className={cls}>
+          {body}
+        </a>
+      </li>
+    );
   return (
     <li className={wide ? "lg:col-span-2" : undefined}>
       <Link
         href={g.href}
         data-track={`group_${g.id}`}
-        className={`group ${shell.replace(" lg:col-span-2", "")} border-line bg-surface transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-volt/50`}
+        className={cls}
       >
         {body}
       </Link>
