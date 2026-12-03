@@ -8,10 +8,11 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { Magnetic } from "@/components/site/Magnetic";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { Close, Stroke } from "@/components/site/sections/Home";
-import { DEEP_SERVICES, getService } from "@/content";
+import { DEEP_SERVICES, WEBSITE_SERVICES, getService } from "@/content";
 import { SITE, WORK_ITEMS } from "@/lib/site";
 import { fromPrice, inr } from "@/lib/offer";
 import { PAGES } from "@/lib/pages";
+import { SITARA_TELEGRAM } from "@/lib/brand";
 import { breadcrumbNode, faqNode, graph, pageMeta, serviceNode, webPageNode, type Crumb } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -60,8 +61,26 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     { name: s.name, path },
   ];
   const related = WORK_ITEMS.filter((w) => s.relatedWorkSlugs.includes(w.slug));
-  const others = DEEP_SERVICES.filter((d) => d.slug !== s.slug).slice(0, 3);
+  // Same-group pages first (website pages next to website pages, the new groups next to each other), then the rest.
+  const isWebsite = (slug: string) => WEBSITE_SERVICES.some((w) => w.slug === slug);
+  const others = DEEP_SERVICES.filter((d) => d.slug !== s.slug)
+    .sort((a, b) => Number(isWebsite(b.slug) === isWebsite(s.slug)) - Number(isWebsite(a.slug) === isWebsite(s.slug)))
+    .slice(0, 4);
   const priced = s.startingPriceINR > 0;
+  const forPeople = s.audience === "people";
+  const waText = forPeople
+    ? `Hi SiteBlitz, I'd like ${s.name.toLowerCase()}. The role I want: `
+    : `Hi SiteBlitz, I'm interested in ${s.name}. My business is: `;
+  /* The second hero action: website pages keep "Prices & terms"; the chatbot page opens Sitara herself (the live demo),
+     career help points at the job alerts, the other groups go back to the hub. */
+  const second =
+    s.slug === "chatbots-and-ai"
+      ? { href: SITARA_TELEGRAM, label: "Talk to Sitara", external: true }
+      : forPeople
+        ? { href: PAGES.jobs.path, label: "Join job alerts", external: false }
+        : isWebsite(s.slug)
+          ? { href: PAGES.pricing.path, label: "Prices & terms", external: false }
+          : { href: PAGES.services.path, label: "See all services", external: false };
 
   const ld = graph(
     webPageNode({ path, name: s.metaTitle ?? s.name, description: metaDescription(s.promise), crumbs, dateModified: PAGES.services.updated, about: { "@id": `${SITE.url}${path}#service` } }),
@@ -83,7 +102,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <>
             <Magnetic strength={0.3}>
               <a
-                href={SITE.whatsapp(`Hi SiteBlitz, I'm interested in ${s.name}. My business is: `)}
+                href={SITE.whatsapp(waText)}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track={`service_hero_wa_${s.slug}`}
@@ -92,9 +111,21 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <WhatsAppIcon className="h-5 w-5" color="currentColor" /> Ask about {s.name}
               </a>
             </Magnetic>
-            <Link href={PAGES.pricing.path} className="btn-line inline-flex h-[52px] items-center rounded-full px-7 text-base font-semibold">
-              Prices &amp; terms
-            </Link>
+            {second.external ? (
+              <a
+                href={second.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track={`service_hero_second_${s.slug}`}
+                className="btn-line inline-flex h-[52px] items-center rounded-full px-7 text-base font-semibold"
+              >
+                {second.label}
+              </a>
+            ) : (
+              <Link href={second.href} className="btn-line inline-flex h-[52px] items-center rounded-full px-7 text-base font-semibold">
+                {second.label}
+              </Link>
+            )}
           </>
         }
         aside={

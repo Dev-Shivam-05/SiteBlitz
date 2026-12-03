@@ -68,7 +68,7 @@ export function ogCard({ kicker, title, sub }: { kicker: string; title: string; 
 
         <div style={{ display: "flex", alignItems: "center", gap: 18, color: MUTED, fontSize: 24 }}>
           <div style={{ width: 14, height: 14, borderRadius: 999, background: VOLT, display: "flex" }} />
-          <span>Website design and development studio, based in Gujarat, India</span>
+          <span>Digital growth studio for businesses and people · Gujarat, India</span>
         </div>
       </div>
     ),

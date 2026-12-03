@@ -9,6 +9,11 @@ import svcLanding from "./generated/service-landing-pages.json";
 import svcRescue from "./generated/service-project-rescue.json";
 import svcSeo from "./generated/service-seo-and-geo.json";
 import svcCare from "./generated/service-care-plans.json";
+import svcApps from "./generated/service-mobile-apps.json";
+import svcChatbots from "./generated/service-chatbots-and-ai.json";
+import svcSoftware from "./generated/service-crm-and-custom-software.json";
+import svcMarketing from "./generated/service-digital-marketing.json";
+import svcCareer from "./generated/service-career-help.json";
 
 import postMustHave from "./generated/post-what-a-small-business-website-must-have-2026.json";
 import postCost from "./generated/post-website-cost-india-honest-breakdown.json";
@@ -66,7 +71,8 @@ export interface IndustryLander {
   cta: string;
 }
 
-export const DEEP_SERVICES = [
+/** The website group (the six original deep pages, rows on /services). */
+export const WEBSITE_SERVICES = [
   svcBusiness,
   svcEcom,
   svcLanding,
@@ -74,6 +80,18 @@ export const DEEP_SERVICES = [
   svcSeo,
   svcCare,
 ] as unknown as DeepService[];
+
+/** The other service groups (docs/brand/BRAND.md, 2026-12-03): one deep page each, all priced by written quote. */
+export const GROUP_SERVICES = [
+  svcApps,
+  svcChatbots,
+  svcSoftware,
+  svcMarketing,
+  svcCareer,
+] as unknown as DeepService[];
+
+/** Every /services/[slug] page. */
+export const DEEP_SERVICES = [...WEBSITE_SERVICES, ...GROUP_SERVICES];
 
 export const BLOG_POSTS = [
   postMustHave,

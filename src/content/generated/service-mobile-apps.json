@@ -1,0 +1,90 @@
+{
+  "slug": "mobile-apps",
+  "metaTitle": "Mobile App Development for Android & iOS",
+  "name": "Mobile Apps",
+  "audience": "business",
+  "eyebrow": "Custom project",
+  "headline": "Apps for *Android and iOS*.",
+  "promise": "Android and iOS apps for your customers or your own team, with the admin panel behind them. We agree the screens, features and schedule in writing, give you a fixed quote and build only after you approve it.",
+  "startingPriceINR": 0,
+  "timeline": "Written schedule in the quotation",
+  "included": [
+    {
+      "title": "Screens agreed first",
+      "text": "Every screen and what it does is listed before the build, so the quote covers exactly what you will get."
+    },
+    {
+      "title": "Android and iOS",
+      "text": "One app for both platforms, or a native Android app when that is all you need. The choice and the reason are in the quote."
+    },
+    {
+      "title": "Admin panel",
+      "text": "A web panel where you or your team add products, see orders, bookings or users, when the app needs one."
+    },
+    {
+      "title": "Test builds on your phone",
+      "text": "You install test builds on your own phone and try every screen before anything is released."
+    },
+    {
+      "title": "Store release",
+      "text": "We prepare the Play Store and App Store listings and submit the app from your own developer accounts."
+    },
+    {
+      "title": "Handover",
+      "text": "The source code, the accounts and a walkthrough, as listed in the agreement."
+    }
+  ],
+  "process": [
+    {
+      "step": "Tell us the idea",
+      "time": "First conversation",
+      "text": "Who uses the app, what they must be able to do, and what you already have: a website, a database, a brand."
+    },
+    {
+      "step": "Written quote",
+      "time": "Before any build",
+      "text": "Screens, features, milestones, payments and a schedule. You approve it or walk away."
+    },
+    {
+      "step": "Build and test",
+      "time": "As scheduled",
+      "text": "Screens built in agreed stages, each one shared as a test build you can install and check."
+    },
+    {
+      "step": "Release and hand over",
+      "time": "After your approval",
+      "text": "The app goes to the stores from your accounts, and you get the code, logins and a walkthrough."
+    }
+  ],
+  "stack": [
+    "Written scope and milestones",
+    "Android and iOS",
+    "Admin panel when needed",
+    "Test builds before release",
+    "Your own store accounts"
+  ],
+  "faqs": [
+    {
+      "q": "How much does a mobile app cost?",
+      "a": "Every app is priced by a written quote, because the number of screens, users, payments and integrations changes the work completely. Tell us what the app must do and we reply with the questions that set the quote."
+    },
+    {
+      "q": "Do I need both Android and iOS?",
+      "a": "Not always. If most of your customers use Android, an Android app can come first. We say which one fits and why in the quote; the decision is yours."
+    },
+    {
+      "q": "Whose name is the app published under?",
+      "a": "Yours. The app is released from your own Google Play and Apple developer accounts, so the listing, the reviews and the users belong to your business."
+    },
+    {
+      "q": "Can you connect the app to my website or existing data?",
+      "a": "Yes, when the existing system allows it. Integrations are listed in the scope and priced before any work begins."
+    },
+    {
+      "q": "Who owns the code?",
+      "a": "The agreement lists what is handed over to you, including the source code, accounts and access."
+    }
+  ],
+  "relatedWorkSlugs": [],
+  "cta": "Tell us what the app must do and who will use it, and we will reply with the questions that set the quote."
+}

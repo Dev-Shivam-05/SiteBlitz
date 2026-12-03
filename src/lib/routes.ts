@@ -1,4 +1,4 @@
-import { DEEP_SERVICES, BLOG_POSTS, INDUSTRY_LANDERS } from "@/content";
+import { DEEP_SERVICES, GROUP_SERVICES, WEBSITE_SERVICES, BLOG_POSTS, INDUSTRY_LANDERS } from "@/content";
 import { PAGES, type PageEntry, type Freq } from "./pages";
 
 export { PAGES, MAIN_NAV, type PageEntry } from "./pages";
@@ -12,6 +12,9 @@ export { PAGES, MAIN_NAV, type PageEntry } from "./pages";
 /** Content pages that are not in PAGES get this date unless they carry their own. */
 const CONTENT_UPDATED = "2026-11-11";
 
+/** The service-group pages added with the rebrand (docs/brand/BRAND.md). */
+const GROUPS_UPDATED = "2026-12-03";
+
 const p = (path: string, label: string, updated: string, priority: number, freq: Freq = "monthly"): PageEntry => ({
   path,
   label,
@@ -21,7 +24,7 @@ const p = (path: string, label: string, updated: string, priority: number, freq:
 });
 
 export const servicePages = (): PageEntry[] =>
-  DEEP_SERVICES.map((s) => p(`/services/${s.slug}`, s.name, CONTENT_UPDATED, 0.8));
+  DEEP_SERVICES.map((s) => p(`/services/${s.slug}`, s.name, GROUP_SERVICES.includes(s) ? GROUPS_UPDATED : CONTENT_UPDATED, 0.8));
 
 export const industryPages = (): PageEntry[] =>
   INDUSTRY_LANDERS.map((l) => p(`/for/${l.slug}`, `Websites for ${l.industry}`, CONTENT_UPDATED, 0.7));
@@ -39,13 +42,21 @@ export function footerColumns(): FooterColumn[] {
   return [
     {
       title: "Studio",
-      links: [PAGES.work, PAGES.services, PAGES.pricing, PAGES.process, PAGES.about, PAGES.faq, PAGES.contact].map((e) =>
+      links: [PAGES.services, PAGES.work, PAGES.pricing, PAGES.process, PAGES.about, PAGES.faq, PAGES.contact].map((e) =>
         link(e)
       ),
     },
     {
-      title: "Services",
-      links: [link(PAGES.in48), ...servicePages().map((e) => link(e))],
+      title: "Websites",
+      links: [link(PAGES.in48), ...WEBSITE_SERVICES.map((s) => ({ href: `/services/${s.slug}`, label: s.name }))],
+    },
+    {
+      title: "Apps, AI & growth",
+      links: [
+        ...GROUP_SERVICES.filter((s) => s.audience !== "people").map((s) => ({ href: `/services/${s.slug}`, label: s.name })),
+        ...GROUP_SERVICES.filter((s) => s.audience === "people").map((s) => ({ href: `/services/${s.slug}`, label: s.name })),
+        link(PAGES.jobs, "Job alerts"),
+      ],
     },
     {
       title: "Industries",

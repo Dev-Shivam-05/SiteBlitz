@@ -26,9 +26,10 @@ const p = (path: string, label: string, updated: string, priority: number, freq:
 });
 
 export const PAGES = {
-  home: p("/", "Home", "2026-12-02", 1.0, "weekly"),
+  home: p("/", "Home", "2026-12-03", 1.0, "weekly"),
   work: p("/work", "Work", "2026-12-02", 0.8),
-  services: p("/services", "Services", "2026-11-11", 0.9),
+  services: p("/services", "Services", "2026-12-03", 0.9),
+  jobs: p("/jobs", "Jobs", "2026-12-03", 0.7, "weekly"),
   pricing: p("/pricing", "Pricing", "2026-11-11", 0.9),
   process: p("/process", "Process", "2026-11-11", 0.7),
   about: p("/about", "Studio", "2026-11-11", 0.7),
@@ -49,4 +50,4 @@ export const PAGES = {
 } as const satisfies Record<string, PageEntry>;
 
 /** Main navigation: real pages, no home anchors - every item is a URL a search engine can rank on its own. */
-export const MAIN_NAV = [PAGES.work, PAGES.services, PAGES.pricing, PAGES.process, PAGES.about, PAGES.contact] as const;
+export const MAIN_NAV = [PAGES.services, PAGES.work, PAGES.pricing, PAGES.jobs, PAGES.about, PAGES.contact] as const;

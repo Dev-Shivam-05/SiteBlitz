@@ -85,7 +85,7 @@ export function Navbar() {
     };
   }, [open]);
 
-  const wa = SITE.whatsapp("Hi SiteBlitz, I'd like to see a website demo and the package details.");
+  const wa = SITE.whatsapp("Hi SiteBlitz, I'd like to talk about: ");
   const nav = MAIN_NAV.map((e) => ({ href: e.path, label: e.label }));
   // The phone sheet adds the pages a phone visitor looks for that the desktop pill keeps in the footer.
   const menuLinks = [...nav, { href: PAGES.faq.path, label: PAGES.faq.label }];

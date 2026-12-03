@@ -1,0 +1,86 @@
+{
+  "slug": "digital-marketing",
+  "metaTitle": "Digital Marketing & Online Presence for Businesses",
+  "name": "Digital Marketing",
+  "audience": "business",
+  "eyebrow": "Custom quote",
+  "headline": "Marketing for *anything you sell*.",
+  "promise": "Marketing for any product or service: your Google Business Profile, social media, ads and content, so more of the right people find you. The tasks, limits and monthly price are agreed in writing; ad budgets stay separate.",
+  "startingPriceINR": 0,
+  "timeline": "Monthly scope in the quotation",
+  "included": [
+    {
+      "title": "A written plan",
+      "text": "Who you want to reach, where they look, what you will post or run, and how we report it, agreed before the first month."
+    },
+    {
+      "title": "Google Business Profile",
+      "text": "Your profile set up or cleaned up: categories, services, photos and posts, following Google's rules."
+    },
+    {
+      "title": "Social media",
+      "text": "Posts and short videos for the channels your customers use, on the schedule your quote states."
+    },
+    {
+      "title": "Ads management",
+      "text": "Google or Meta ads set up and watched. The ad budget is paid by you to the platform and is never part of our fee."
+    },
+    {
+      "title": "Online presence for brands",
+      "text": "Your name, details and look kept the same on your website, profiles and listings, so people trust what they find."
+    },
+    {
+      "title": "A monthly report",
+      "text": "What was done, what was spent and what the platforms report, in plain words."
+    }
+  ],
+  "process": [
+    {
+      "step": "Tell us what you sell",
+      "time": "First conversation",
+      "text": "Your product or service, your customers, where you sell and what you already do online."
+    },
+    {
+      "step": "Written plan and quote",
+      "time": "Before the first month",
+      "text": "Channels, tasks, limits, the monthly fee and any ad budget, in writing. You approve it or walk away."
+    },
+    {
+      "step": "Run and adjust",
+      "time": "Every month",
+      "text": "We publish, run and watch what was agreed, and change what is not working."
+    },
+    {
+      "step": "Report",
+      "time": "Monthly",
+      "text": "A short report with the platforms' own numbers, so you can judge the work yourself."
+    }
+  ],
+  "stack": [
+    "Written monthly scope",
+    "Google Business Profile",
+    "Social media and short video",
+    "Google and Meta ads",
+    "Ad budget paid by you, separately"
+  ],
+  "faqs": [
+    {
+      "q": "Do you guarantee more customers or sales?",
+      "a": "No. Results depend on your product, price, competition and budget. We agree the work in writing, report what was done with the platforms' own numbers, and change what is not working."
+    },
+    {
+      "q": "Is the ad budget included in your fee?",
+      "a": "No. The ad budget is paid by you directly to Google or Meta. Our fee covers the planning, setup and management written in the quote."
+    },
+    {
+      "q": "Can you market a product, not only a local business?",
+      "a": "Yes. The plan is built around what you sell and who buys it, whether that is a local service, a product sold online or a personal brand."
+    },
+    {
+      "q": "Do I need a website first?",
+      "a": "Not always, but ads and profiles work better when they lead to a page that explains your offer. If you need one, our website packages start at the prices on the pricing page."
+    }
+  ],
+  "relatedWorkSlugs": [],
+  "cta": "Tell us what you sell and who buys it, and we will reply with the questions that set the plan."
+}

@@ -14,7 +14,7 @@ import { ParticleHero } from "../hero/ParticleHero";
    hero and Motion.tsx only add transforms through data-* hooks, so reduced motion shows everything static.
    Copy rule: no invented reviews, client counts, results or guarantees; prices and terms come from offer.ts. */
 
-const WA_DEMO = "Hi SiteBlitz, I'd like to see a website demo for my business and the package details.";
+const WA_DEMO = "Hi SiteBlitz, I'd like to talk about: ";
 const LAUNCH_DELIVERY = launchPkg.delivery; // "2 working days after ready-to-build"
 
 /** A hand-drawn volt stroke that Motion.tsx draws as its section scrolls in ([data-draw]); fully drawn when static.
@@ -49,16 +49,20 @@ export function HomeHero() {
                     headline people see, and the heading still says what the business is and where. */}
                 <h1 id="hero-title" className="display text-[clamp(36px,10.4vw,48px)] md:text-[clamp(48px,4.6vw,84px)]">
                   <span className="kicker mb-4 block font-body leading-normal text-muted [font-stretch:100%]">
-                    Website design &amp; development · Gujarat, India
+                    Websites · apps · chatbots &amp; AI · marketing · careers · Gujarat, India
                   </span>
-                  Websites people <span className="serif text-volt">remember.</span>
+                  Built to help <span className="serif text-volt">you grow.</span>
                 </h1>
+                {/* The rebrand's lead (docs/brand/BRAND.md): both audiences in one sentence, under the H1. */}
+                <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-ink/85 md:text-lg">
+                  Websites, apps, chatbots and marketing for businesses. Job alerts and career help for people.
+                </p>
               </div>
               <div className="md:justify-self-end md:text-right">
                 <p className="text-base font-semibold md:text-lg">
-                  From {inr(FROM_PRICE)} · {launchPkg.pages}
+                  Websites from {inr(FROM_PRICE)} · {launchPkg.pages}
                 </p>
-                <p className="mt-1 text-sm text-muted md:text-base">Live in {LAUNCH_DELIVERY}.</p>
+                <p className="mt-1 text-sm text-muted md:text-base">Live in {LAUNCH_DELIVERY}. Everything else by written quote.</p>
                 <div className="mt-5 flex flex-col gap-3 sm:flex-row md:justify-end">
                   <Magnetic strength={0.3}>
                     <a
@@ -72,11 +76,11 @@ export function HomeHero() {
                     </a>
                   </Magnetic>
                   <Link
-                    href="#demos"
-                    data-track="hero_demos"
+                    href="#what-we-do"
+                    data-track="hero_services"
                     className="btn-line flex h-[52px] items-center justify-center rounded-full px-7 text-base font-semibold"
                   >
-                    See the concepts
+                    See what we do
                   </Link>
                 </div>
               </div>
@@ -131,31 +135,31 @@ export function Statement() {
   return (
     <section className="relative bg-void py-[16vh] md:py-[22vh]">
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
-        <p className="kicker text-volt">What every page is for</p>
+        <p className="kicker text-volt">What everything we build is for</p>
         <h2 className="display mt-6 max-w-[14ch] text-[clamp(40px,10.5vw,60px)] md:text-[clamp(64px,7.2vw,132px)]">
-          Your website should make{" "}
+          We make{" "}
           <span className="relative inline-block">
-            enquiries
+            growing
             <Stroke
               viewBox="0 0 300 24"
               d="M4 15 C 60 5, 120 3, 182 9 S 268 21, 296 7"
               className="absolute -bottom-[0.14em] left-0 h-[0.22em] w-full text-volt"
             />
           </span>{" "}
-          <span className="serif text-volt">easy.</span>
+          <span className="serif text-volt">simple.</span>
         </h2>
         <p
           data-anim="words-scrub"
           className="ml-auto mt-12 max-w-[32ch] text-2xl font-semibold leading-snug md:mt-20 md:text-[2.6rem] md:leading-[1.15]"
         >
-          Customers should understand what you offer, see what it costs and reach you on WhatsApp in a few taps. That is
-          what every SiteBlitz page is built around.
+          A business should be easy to find, easy to understand and easy to reach. A person should be easy to hire. That
+          is what every SiteBlitz website, app, chatbot and campaign is built around.
         </p>
         {/* In-content links to the services hub and the studio page (audit 2026-11-11: both were reachable only from
             the header and footer). */}
         <p className="mt-10 flex flex-wrap gap-x-8 gap-y-2 text-base font-semibold md:justify-end">
           <Link href={PAGES.services.path} className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4 hover:text-volt">
-            Website development services <span aria-hidden>→</span>
+            All services <span aria-hidden>→</span>
           </Link>
           <Link href={PAGES.about.path} className="inline-flex min-h-11 items-center gap-2 underline underline-offset-4 hover:text-volt">
             About the Gujarat-based studio <span aria-hidden>→</span>
@@ -618,8 +622,8 @@ export function Close() {
         </h2>
         <div className="mt-10 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
           <p className="close-sub max-w-[52ch] text-base leading-relaxed md:text-lg">
-            Tell us what your business does and what customers should be able to do. We reply with the matching concept
-            demo, the price and the next step. No pressure to buy.
+            Tell us what you need: a website, an app, a chatbot, marketing or help with your career. We reply with the
+            price or the questions that set it, and the next step. No pressure to buy.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Magnetic strength={0.3}>

@@ -1,0 +1,90 @@
+{
+  "slug": "chatbots-and-ai",
+  "metaTitle": "WhatsApp & Telegram Chatbots and AI Development",
+  "name": "Chatbots & AI",
+  "audience": "business",
+  "eyebrow": "Custom project",
+  "headline": "Chatbots that *answer like you*.",
+  "promise": "WhatsApp and Telegram chatbots that answer your customers in their language, and AI features built into your software. Sitara, our own AI advisor, is the live example. Scope and price are agreed in writing first.",
+  "startingPriceINR": 0,
+  "timeline": "Written schedule in the quotation",
+  "included": [
+    {
+      "title": "Answers from your facts",
+      "text": "The chatbot answers from the prices, services and rules you give us, and says so when it does not know."
+    },
+    {
+      "title": "WhatsApp or Telegram",
+      "text": "WhatsApp through Meta's official business platform, or Telegram. The chatbot replies only to people who wrote to you first, as WhatsApp's rules require."
+    },
+    {
+      "title": "Any language",
+      "text": "Customers write in their own language or script and get the reply in the same one."
+    },
+    {
+      "title": "Voice notes",
+      "text": "When the scope includes it, the chatbot understands voice notes and can answer with one."
+    },
+    {
+      "title": "Hand-off to you",
+      "text": "Orders, bookings and questions it should not answer reach you or your team with the chat attached."
+    },
+    {
+      "title": "AI inside your software",
+      "text": "Summaries, search, document reading or replies drafted by AI, added to software you already use or that we build."
+    }
+  ],
+  "process": [
+    {
+      "step": "Show us the questions",
+      "time": "First conversation",
+      "text": "The questions customers ask most, the answers you give today and where orders or bookings should land."
+    },
+    {
+      "step": "Written quote",
+      "time": "Before any build",
+      "text": "Channels, languages, actions, milestones, payments and a schedule. You approve it or walk away."
+    },
+    {
+      "step": "Build and test",
+      "time": "As scheduled",
+      "text": "We test it on real questions with you before a single customer sees it."
+    },
+    {
+      "step": "Go live and hand over",
+      "time": "After your approval",
+      "text": "The chatbot goes live on your own number or channel, and you get the access and a walkthrough."
+    }
+  ],
+  "stack": [
+    "Written scope and milestones",
+    "WhatsApp Business Platform or Telegram",
+    "Answers only from your facts",
+    "Every language",
+    "Your own number and accounts"
+  ],
+  "faqs": [
+    {
+      "q": "Can I try a chatbot before I decide?",
+      "a": "Yes. Sitara, the AI advisor SiteBlitz uses for its own enquiries, is live on Telegram. Talk to her about a website and you will see how a chatbot handles real questions, prices and orders."
+    },
+    {
+      "q": "How much does a chatbot cost?",
+      "a": "It is priced by a written quote, because the channels, languages and actions (orders, bookings, payments) change the work. Running costs such as WhatsApp's own message charges or AI usage are written in the quote too."
+    },
+    {
+      "q": "Can the chatbot message people who have not contacted me?",
+      "a": "No. WhatsApp only allows business messages to people who have contacted you or agreed to hear from you, and we build within those rules."
+    },
+    {
+      "q": "Will it make things up?",
+      "a": "It is built to answer from the facts you give it and to say when it does not know. We test it on real questions with you before launch, and you can ask for any answer to be changed."
+    },
+    {
+      "q": "Do you build other AI software?",
+      "a": "Yes, as custom projects: AI features inside an existing system, or new tools that read documents, summarise or draft replies. Each one is scoped and quoted in writing first."
+    }
+  ],
+  "relatedWorkSlugs": [],
+  "cta": "Send us the questions your customers ask most, and we will reply with how a chatbot would answer them."
+}

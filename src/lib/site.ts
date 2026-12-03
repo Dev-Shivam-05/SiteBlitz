@@ -3,7 +3,8 @@ import { FIRST_CLIENT } from "./clientWork";
 
 export const SITE = {
   name: "SiteBlitz",
-  tagline: "Websites that help customers understand your business and get in touch.",
+  /* Brand line since the rebrand (docs/brand/BRAND.md, 2026-12-03); also the Organization slogan in JSON-LD. */
+  tagline: "Build it. Get found. Grow.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://siteblitz.vercel.app",
   /* The siteblitz.in domain is not registered yet (DNS NXDOMAIN, 2026-11-01), so mail to it bounces.
      Every UI that shows the address checks emailLive; flip it only after a real send/receive test. */
@@ -19,7 +20,7 @@ export const SITE = {
      business does not operate from; an earlier out-of-state city claim was removed for that reason. */
   region: "Gujarat",
   country: "India",
-  locationLine: "Gujarat-based · serving businesses across India",
+  locationLine: "Gujarat-based · serving businesses and people across India",
   replyHours: "9 AM – 9 PM IST",
   founded: 2024,
 } as const;
@@ -252,4 +253,9 @@ export const SERVICE_FIT = [
   { when: "Your site exists but nobody finds it", slug: "seo-and-geo" },
   { when: "Your site is broken, half-built or dated", slug: "project-rescue" },
   { when: "Your site needs changes every month", slug: "care-plans" },
+  { when: "You want an app for customers or staff", slug: "mobile-apps" },
+  { when: "Customers ask the same questions all day", slug: "chatbots-and-ai" },
+  { when: "Your work runs on notebooks and spreadsheets", slug: "crm-and-custom-software" },
+  { when: "People don't know your product exists", slug: "digital-marketing" },
+  { when: "You are looking for a better job", slug: "career-help" },
 ] as const;

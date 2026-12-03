@@ -3,17 +3,23 @@ import { Shell } from "@/components/site/Shell";
 import { HeroFigure, PageHero } from "@/components/site/PageHero";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Close, Process } from "@/components/site/sections/Home";
-import { DEEP_SERVICES } from "@/content";
+import { GroupGrid } from "@/components/site/sections/Groups";
+import { DEEP_SERVICES, WEBSITE_SERVICES } from "@/content";
 import { businessPkg, fromPrice, inr, launchPkg } from "@/lib/offer";
 import { SERVICE_FIT, SERVICE_LINES } from "@/lib/site";
+import { SERVICE_GROUPS } from "@/lib/brand";
 import { PAGES } from "@/lib/pages";
 import { absUrl, breadcrumbNode, graph, pageMeta, serviceNode, webPageNode, type Crumb } from "@/lib/seo";
 
 const PATH = PAGES.services.path;
-const TITLE = "Website Design & Development Services";
-const DESCRIPTION = `Business websites (${inr(launchPkg.priceInr as number)} one page, ${inr(
+const TITLE = "Services: Websites, Mobile Apps, Chatbots, Software, Marketing & Career Help";
+const DESCRIPTION = `Websites (${inr(launchPkg.priceInr as number)} one page, ${inr(
   businessPkg.priceInr as number
-)} three pages), landing pages, online stores and booking, SEO, maintenance and rescue work, scoped in writing.`;
+)} three pages), mobile apps, chatbots and AI, CRM and custom software, digital marketing, plus career help and job alerts.`;
+
+/** One plain line per deep page for the JSON-LD list: the website rows keep SERVICE_LINES, the groups their brand line. */
+const lineOf = (slug: string, promise: string) =>
+  SERVICE_LINES[slug] ?? SERVICE_GROUPS.find((g) => g.id === slug)?.line ?? promise;
 const CRUMBS: Crumb[] = [{ name: "Services", path: PATH }];
 
 export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH });
@@ -32,15 +38,16 @@ const ld = graph(
         path: `/services/${s.slug}`,
         name: s.name,
         serviceType: s.name,
-        description: SERVICE_LINES[s.slug] ?? s.promise,
+        description: lineOf(s.slug, s.promise),
         priceInr: s.startingPriceINR,
       }),
     })),
   }
 );
 
-/** /services (SEO-3): the six services as one index. The moment is the row that fills with volt under the pointer;
- *  the second is the drawn process path shared with the home page. */
+/** /services: the hub of every service group (docs/brand/BRAND.md, 2026-12-03): businesses, people, coming soon, then
+ *  the six website services as rows (SEO-3). The moment is the row that fills with volt under the pointer; the second is
+ *  the drawn process path shared with the home page. */
 export default function ServicesPage() {
   return (
     <Shell>
@@ -48,32 +55,65 @@ export default function ServicesPage() {
       <PageHero
         crumbs={CRUMBS}
         kicker="Services"
-        lines={["Website services,", <span key="s" className="serif text-volt">scoped in writing.</span>]}
+        lines={["Everything you", <span key="s" className="serif text-volt">need to grow.</span>]}
         lead={
           <p>
-            Two fixed prices for business websites: {inr(launchPkg.priceInr as number)} for one page and{" "}
-            {inr(businessPkg.priceInr as number)} for three. Online stores, booking, SEO work, maintenance and rescues are
-            quoted in writing before any work starts.
+            Websites, mobile apps, chatbots and AI, CRM and custom software, and digital marketing for businesses. Career
+            help and job alerts for people. Websites have two fixed prices; everything else is quoted in writing before any
+            work starts.
           </p>
         }
         aside={
           <HeroFigure
             rows={[
-              { value: inr(launchPkg.priceInr as number), label: "1 page" },
-              { value: inr(businessPkg.priceInr as number), label: "3 pages" },
+              { value: inr(launchPkg.priceInr as number), label: "1-page website" },
+              { value: inr(businessPkg.priceInr as number), label: "3-page website" },
             ]}
             caption="One-time build prices, no GST added. Everything else by written quote."
           />
         }
       />
 
-      <section aria-labelledby="index-title" className="bg-void pb-[12vh]">
+      <section id="for-businesses" aria-labelledby="biz-title" className="bg-void pb-[10vh]">
         <div className="mx-auto max-w-[1440px] px-4 md:px-8">
-          <h2 id="index-title" className="sr-only">
-            All services
+          <p className="kicker text-volt">For businesses</p>
+          <h2 id="biz-title" className="display mt-4 text-[clamp(32px,8vw,44px)] md:text-[clamp(44px,3.8vw,68px)]">
+            Build it, <span className="serif text-volt">then grow it.</span>
           </h2>
-          <ol className="border-t border-ink/15">
-            {DEEP_SERVICES.map((s, i) => (
+          <div className="mt-10">
+            <GroupGrid audience="business" />
+          </div>
+        </div>
+      </section>
+
+      <section id="for-people" aria-labelledby="people-title" className="border-t border-line bg-void py-[10vh]">
+        <div className="mx-auto max-w-[1440px] px-4 md:px-8">
+          <p className="kicker text-volt">For people</p>
+          <h2 id="people-title" className="display mt-4 text-[clamp(32px,8vw,44px)] md:text-[clamp(44px,3.8vw,68px)]">
+            Your next job, <span className="serif text-volt">sooner.</span>
+          </h2>
+          <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-muted">
+            For freshers and experienced people: job alerts you can join, and help with the resume, profile and portfolio a
+            recruiter checks. We never promise a job; we help you present yourself well.
+          </p>
+          <div className="mt-10">
+            <GroupGrid audience="people" />
+          </div>
+        </div>
+      </section>
+
+      <section id="websites" aria-labelledby="index-title" className="border-t border-line bg-void py-[10vh]">
+        <div className="mx-auto max-w-[1440px] px-4 md:px-8">
+          <p className="kicker text-volt">Websites</p>
+          <h2 id="index-title" className="display mt-4 text-[clamp(32px,8vw,44px)] md:text-[clamp(44px,3.8vw,68px)]">
+            Website services, <span className="serif text-volt">scoped in writing.</span>
+          </h2>
+          <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-muted">
+            New websites, redesigns and repairs, maintenance and SEO. {inr(launchPkg.priceInr as number)} for one page,{" "}
+            {inr(businessPkg.priceInr as number)} for three; online stores, booking and rescues by written quote.
+          </p>
+          <ol className="mt-10 border-t border-ink/15">
+            {WEBSITE_SERVICES.map((s, i) => (
               <li key={s.slug} className="border-b border-ink/15">
                 <Link
                   href={`/services/${s.slug}`}

@@ -9,6 +9,8 @@ export interface ServiceFAQ {
 export interface DeepService {
   slug: string;
   name: string;
+  /** Who it is for (docs/brand/BRAND.md). Absent = a business service. */
+  audience?: "business" | "people";
   /** SEO title override (the layout template appends the brand). */
   metaTitle?: string;
   eyebrow: string;

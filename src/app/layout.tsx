@@ -59,11 +59,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `Business Websites from ${inr(FROM_PRICE)} — SiteBlitz, Gujarat`,
+    default: `SiteBlitz — Websites, Apps, AI & Career Help · Gujarat`,
     template: "%s — SiteBlitz",
   },
   description:
-    `Professional, mobile-friendly websites for local businesses. See working demos, know the price upfront (from ${inr(FROM_PRICE)}, no hidden charges) and review a homepage concept before you pay. Gujarat-based, serving all of India.`,
+    `SiteBlitz is a Gujarat-based digital growth studio for businesses and people: websites from ${inr(FROM_PRICE)} with the price upfront, mobile apps, chatbots and AI, CRM and custom software, digital marketing, job alerts and career help.`,
   authors: [{ name: "SiteBlitz" }],
   creator: "SiteBlitz",
   // No canonical here: a root canonical is inherited by every page that forgets its own and would declare that page
@@ -83,14 +83,14 @@ export const metadata: Metadata = {
     siteName: "SiteBlitz",
     locale: "en_IN",
     url: SITE.url,
-    title: `Business Websites from ${inr(FROM_PRICE)} — SiteBlitz`,
+    title: "SiteBlitz — Websites, Apps, AI & Career Help",
     description:
-      "See working website demos, know the price upfront and review a homepage concept for your business before you pay.",
+      "Websites, apps, chatbots and marketing for businesses. Job alerts and career help for people. Prices upfront, scope in writing.",
   },
   twitter: {
     card: "summary_large_image",
-    title: `Business Websites from ${inr(FROM_PRICE)} — SiteBlitz`,
-    description: "Working demos, upfront prices, and a homepage concept to review before you pay.",
+    title: "SiteBlitz — Websites, Apps, AI & Career Help",
+    description: "Websites, apps, chatbots and marketing for businesses. Job alerts and career help for people.",
   },
   verification: {
     google: "FpMq1620MPw97ShOx5JxKpvxsk0ON2uvsx7jUCBk_Ks",

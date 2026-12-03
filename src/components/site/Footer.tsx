@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import { BRAND } from "@/lib/brand";
 import { FROM_PRICE, inr } from "@/lib/offer";
 import { SITE_PHOTO_IDS } from "@/lib/photos";
 import { PhotoCredits } from "./PhotoCredits";
@@ -18,14 +19,15 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-line bg-void text-ink">
       <div className="mx-auto max-w-[1440px] px-4 pb-10 pt-16 md:px-8 md:pt-24">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_repeat(4,1fr)]">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.3fr_repeat(5,1fr)] xl:gap-8">
           <div>
             <p className="max-w-xs text-base leading-relaxed text-ink/80">
-              Business websites with upfront prices from {inr(FROM_PRICE)}, written scope and clear ownership.
+              {BRAND.tagline} Websites from {inr(FROM_PRICE)}, apps, chatbots, software and marketing for businesses;
+              job alerts and career help for people.
             </p>
             <p className="mt-4 text-sm text-muted">{SITE.locationLine}</p>
             <a
-              href={SITE.whatsapp("Hi SiteBlitz, I want to discuss a website for my business.")}
+              href={SITE.whatsapp("Hi SiteBlitz, I'd like to talk about: ")}
               target="_blank"
               rel="noopener noreferrer"
               data-track="footer_whatsapp"

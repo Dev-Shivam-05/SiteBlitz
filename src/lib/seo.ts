@@ -54,7 +54,7 @@ export function pageMeta(m: PageMetaInput): Metadata {
       ...(m.modifiedTime ? { modifiedTime: m.modifiedTime } : {}),
       // A page-level openGraph object replaces the parent's, which dropped the root card on every page without its
       // own opengraph-image file (found by scripts/seo-audit.mjs). A segment's own opengraph-image file still wins.
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SiteBlitz, a Gujarat-based website studio" }],
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SiteBlitz, a Gujarat-based digital growth studio for businesses and people" }],
     },
     twitter: { card: "summary_large_image", title: fullTitle, description: m.description, images: ["/opengraph-image"] },
   };
@@ -89,9 +89,10 @@ export function organizationNode(): Node {
     url: SITE.url,
     logo: { "@type": "ImageObject", url: absUrl("/brand/logo-icon.png"), width: 1024, height: 1024 },
     image: absUrl("/brand/logo-icon.png"),
-    description: `SiteBlitz is a small web design and development studio based in Gujarat, India. It builds mobile-friendly business websites with upfront prices from ${inr(
+    // The rebrand (docs/brand/BRAND.md, 2026-12-03): a digital growth studio for businesses and people.
+    description: `SiteBlitz is a small digital growth studio based in Gujarat, India, for businesses and people. It builds mobile-friendly websites with upfront prices from ${inr(
       FROM_PRICE
-    )}, shows working demo websites first and lets a business review a homepage concept before paying.`,
+    )}, mobile apps, WhatsApp and Telegram chatbots, AI features, CRM and custom software, runs digital marketing, and offers job alerts and career help (resume, LinkedIn profile, portfolio website). Everything outside the website packages is quoted in writing.`,
     slogan: SITE.tagline,
     foundingDate: String(SITE.founded),
     telephone: SITE.phone,
@@ -116,6 +117,23 @@ export function organizationNode(): Node {
     knowsAbout: [
       "Website design",
       "Website development",
+      "Website redesign",
+      "Website maintenance",
+      "Mobile app development",
+      "Android app development",
+      "iOS app development",
+      "WhatsApp chatbots",
+      "Telegram chatbots",
+      "AI development",
+      "CRM systems",
+      "Business automation",
+      "Custom software development",
+      "Digital marketing",
+      "Social media marketing",
+      "Resume writing",
+      "LinkedIn profile optimisation",
+      "Portfolio websites",
+      "Job alerts",
       "Business websites",
       "Landing pages",
       "Technical SEO",

@@ -1,0 +1,90 @@
+{
+  "slug": "career-help",
+  "metaTitle": "Career Help: Resume, LinkedIn Profile & Portfolio Website",
+  "name": "Career Help",
+  "audience": "people",
+  "eyebrow": "For people",
+  "headline": "Get seen for *the right job*.",
+  "promise": "For freshers and experienced people: a clear resume, a stronger LinkedIn profile and a portfolio website that shows your work, plus job alerts you can join. We help you present yourself; we never promise a job.",
+  "startingPriceINR": 0,
+  "timeline": "Agreed before we start",
+  "included": [
+    {
+      "title": "Resume",
+      "text": "Your experience written clearly for the roles you want, in a format that recruiters and job portals can read."
+    },
+    {
+      "title": "LinkedIn profile",
+      "text": "Headline, about section and experience rewritten with you. You make the changes on your own profile."
+    },
+    {
+      "title": "Portfolio website",
+      "text": "A personal site with your projects, skills and contact, on a link you can put on your resume."
+    },
+    {
+      "title": "Online presence",
+      "text": "Your name, photo choice and details kept the same across the profiles a recruiter will check."
+    },
+    {
+      "title": "Job alerts",
+      "text": "A feed of job openings you can join on WhatsApp or Telegram, from our job alerts page."
+    },
+    {
+      "title": "Honest feedback",
+      "text": "What a recruiter is likely to notice first, and what to fix before you apply."
+    }
+  ],
+  "process": [
+    {
+      "step": "Tell us your goal",
+      "time": "First conversation",
+      "text": "The roles you want, your experience so far and what you already have: a resume, a profile, projects."
+    },
+    {
+      "step": "Agree the work",
+      "time": "Before we start",
+      "text": "What we will do, what you will get and the price, in writing. You approve it or walk away."
+    },
+    {
+      "step": "Write and build",
+      "time": "As agreed",
+      "text": "Drafts of your resume, profile text or portfolio, shared with you for changes."
+    },
+    {
+      "step": "Hand over",
+      "time": "After your approval",
+      "text": "The final files and the live portfolio link, in your name."
+    }
+  ],
+  "stack": [
+    "Freshers and experienced people",
+    "Resume and LinkedIn",
+    "Portfolio website",
+    "Job alerts feed",
+    "No job guarantees"
+  ],
+  "faqs": [
+    {
+      "q": "Do you guarantee a job or an interview?",
+      "a": "No. Employers decide who they hire. We help you present your skills clearly and share openings you can apply for; nobody can honestly promise a job."
+    },
+    {
+      "q": "I am a fresher with no experience. Can you still help?",
+      "a": "Yes. A fresher's resume and portfolio lead with education, projects, internships and skills. Many freshers have more to show than they think."
+    },
+    {
+      "q": "How much does career help cost?",
+      "a": "It depends on what you need: a resume alone, a profile rewrite or a full portfolio website. Tell us your goal on WhatsApp and we quote it before any work starts."
+    },
+    {
+      "q": "Will you log in to my LinkedIn account?",
+      "a": "No. We write the text with you, and you make the changes on your own profile. Your accounts stay yours."
+    },
+    {
+      "q": "How do I get the job alerts?",
+      "a": "Open our job alerts page and join the WhatsApp or Telegram feed from there."
+    }
+  ],
+  "relatedWorkSlugs": [],
+  "cta": "Tell us the role you want and what you have today, and we will reply with what to fix first."
+}

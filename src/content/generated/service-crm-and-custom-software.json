@@ -1,0 +1,86 @@
+{
+  "slug": "crm-and-custom-software",
+  "metaTitle": "CRM Systems, Business Automation & Custom Software",
+  "name": "CRM & Software",
+  "audience": "business",
+  "eyebrow": "Custom project",
+  "headline": "Software built *around your work*.",
+  "promise": "A CRM, automation for orders, bookings, reminders and reports, and web apps built around how your business already works. Scope, milestones and price are agreed in writing before any build.",
+  "startingPriceINR": 0,
+  "timeline": "Written schedule in the quotation",
+  "included": [
+    {
+      "title": "Your process, mapped",
+      "text": "We write down how enquiries, orders or bookings move today, and agree what the software should change."
+    },
+    {
+      "title": "A CRM that fits",
+      "text": "Leads, customers, follow-ups and notes in one place, with the fields and stages your team actually uses."
+    },
+    {
+      "title": "Automation",
+      "text": "Reminders, confirmations, daily reports and hand-offs that run on their own, within the scope agreed."
+    },
+    {
+      "title": "Dashboards",
+      "text": "The numbers you check every day on one screen, from your own data."
+    },
+    {
+      "title": "Integrations",
+      "text": "Your website, WhatsApp, payment gateway or spreadsheets connected, where those systems allow it."
+    },
+    {
+      "title": "Access and handover",
+      "text": "Logins for your team, the data in your name, and a walkthrough, as listed in the agreement."
+    }
+  ],
+  "process": [
+    {
+      "step": "Map how you work",
+      "time": "First conversation",
+      "text": "What happens from the first enquiry to the final payment, who does each step, and where time is lost."
+    },
+    {
+      "step": "Written quote",
+      "time": "Before any build",
+      "text": "Features, milestones, payments and a schedule. You approve it or walk away."
+    },
+    {
+      "step": "Build in stages",
+      "time": "As scheduled",
+      "text": "Each stage is shared on a test link so your team can try it with real cases."
+    },
+    {
+      "step": "Launch and hand over",
+      "time": "After your approval",
+      "text": "Your team moves to the new system, with the logins, the data and a walkthrough."
+    }
+  ],
+  "stack": [
+    "Written scope and milestones",
+    "CRM and pipelines",
+    "Automation and reminders",
+    "Dashboards and reports",
+    "Your data in your name"
+  ],
+  "faqs": [
+    {
+      "q": "Why custom software instead of a ready-made CRM?",
+      "a": "A ready-made tool is often the right answer, and we will say so when it is. Custom software makes sense when your process does not fit the tool, or when the tools you use do not talk to each other."
+    },
+    {
+      "q": "How much does custom software cost?",
+      "a": "It is priced by a written quote once the features and integrations are agreed. Any running costs, such as hosting or paid services, are written in the quote before you pay."
+    },
+    {
+      "q": "Can you automate WhatsApp messages and reminders?",
+      "a": "Yes, within WhatsApp's rules: confirmations and reminders to customers who have contacted you or agreed to hear from you."
+    },
+    {
+      "q": "Who owns the data?",
+      "a": "You do. The data stays in accounts in your business's name, and the agreement lists what is handed over."
+    }
+  ],
+  "relatedWorkSlugs": [],
+  "cta": "Tell us which part of your work takes the most time, and we will reply with what software could take over."
+}
