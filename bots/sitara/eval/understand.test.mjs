@@ -2,7 +2,7 @@
 // node --test bots/sitara/eval/understand.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-const { estTokens, fitHistory, chatState, check, lastResort, lookUpPoints, writesEnglish, tidyAddress } = await import("../brain.mjs");
+const { estTokens, fitHistory, chatState, check, lastResort, lookUpPoints, writesEnglish, tidyAddress, oneQuestion } = await import("../brain.mjs");
 
 const u = (text, kind = "text") => ({ role: "user", text, kind });
 const a = (text) => ({ role: "assistant", text });
@@ -188,4 +188,29 @@ test("lastResort: 'advance ka kya hua? aur website dekh ke batao' answers both (
   assert.match(t, /screenshot/);
   assert.match(t, /WhatsApp/);
   assert.equal(r.out.bubbles.length, 2);
+});
+
+test("oneQuestion: two questions -> only the last stays; a bubble that was only a question goes (live 13:16 'aap sunao? ... kaisa laga?')", () => {
+  const r = oneQuestion(["Main bilkul theek hoon, aap sunao?", "Aapka portfolio preview upar aa gaya hai. Kaisa laga?"]);
+  assert.equal(r.dropped, 1);
+  // The answer before the comma stays as a statement; the question part goes.
+  assert.deepEqual(r.bubbles, ["Main bilkul theek hoon.", "Aapka portfolio preview upar aa gaya hai. Kaisa laga?"]);
+  const only = oneQuestion(["Aap kya kaam karte hain?", "Theek hai. Aur city kaunsi hai?"]);
+  assert.deepEqual(only.bubbles, ["Theek hai. Aur city kaunsi hai?"]);
+  // A lead-in that needs its question goes with it.
+  assert.deepEqual(oneQuestion(["Agar site pehle se hai, to uska link bhejenge?", "Waise aap kis city me ho?"]).bubbles, ["Waise aap kis city me ho?"]);
+  // Devanagari and three questions in one bubble.
+  const dv = oneQuestion(["आप कैसे हैं? दुकान कहाँ है? मैं मदद करती हूँ। नाम क्या है?"]);
+  assert.equal(dv.dropped, 2);
+  assert.equal(dv.bubbles[0], "मैं मदद करती हूँ। नाम क्या है?");
+});
+
+test("oneQuestion: a '?' inside a link is not a question; one question is left alone", () => {
+  const b = ["Yeh dekhiye: https://example.com/page?ref=chat&x=1 aur bataiye kaisa laga?"];
+  assert.deepEqual(oneQuestion(b), { bubbles: b, dropped: 0 });
+  const two = oneQuestion(["Kya yeh https://example.com/?a=1 aapka hai? Ya koi aur?"]);
+  assert.equal(two.dropped, 1);
+  assert.equal(two.bubbles[0], "Ya koi aur?");
+  assert.deepEqual(oneQuestion(["Bilkul. Aapka shop kahan hai?"]).bubbles, ["Bilkul. Aapka shop kahan hai?"]);
+  assert.deepEqual(oneQuestion(["No question here."]).bubbles, ["No question here."]);
 });

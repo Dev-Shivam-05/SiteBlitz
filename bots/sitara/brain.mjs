@@ -858,7 +858,7 @@ export function check(out, ctx) {
   if ((out.bubbles || []).some((b) => /(^|\n)\s*([-•*▪●]|\d+[.)])\s+\S/.test(b) || /\*\*[^*]+\*\*|^#+\s/m.test(b))) {
     issues.push(`${SOFT}a list, bullet or bold heading - say it in natural sentences like a chat`);
   }
-  if ((text.match(/[?？؟]/g) || []).length > 1) issues.push(`${SOFT}more than one question - keep only the one that matters most, at the end`);
+  // More than one question: no retry any more, reply() keeps only the last one (oneQuestion) and logs it as a warning.
   // Never assume the customer's gender (Roman Hindi): "aap soch rahi hain" -> the neutral "rahe hain".
   // Only "aap" as the subject: "aapki site ban gayi hai" is about the (feminine) site, not the person. Someone who speaks of
   // herself in the feminine ("ghar se cake bechti hoon") is answered in the feminine.
@@ -1350,6 +1350,35 @@ export function tidyAddress(bubbles, { tgName = "", ownWords = "", card = {} } =
   return { bubbles: out.filter(Boolean), droppedNameAsk };
 }
 
+// ONE question per reply, enforced by code (Director 2026-12-03: "more than one question" was only a style warning, so
+// "Main theek hoon, aap sunao? ... preview kaisa laga?" still went out with two). The LAST question stays (the prompt
+// asks for it at the end, and the code-added lines only ask when nothing else does); every earlier question sentence is
+// dropped, and a bubble left empty goes. A "?" inside a link is not a question (links are masked while splitting).
+const Q_MARK = /[?？؟](?=\s|$|[^\p{L}\p{N}/=&#%._-])/u;
+export function oneQuestion(bubbles) {
+  const links = [];
+  const mask = (s) => String(s).replace(/https?:\/\/\S+|\bwww\.\S+/gi, (m) => `\u0001${links.push(m) - 1}\u0002`);
+  const unmask = (s) => s.replace(/\u0001(\d+)\u0002/g, (_, i) => links[Number(i)]);
+  const split = (b) => b.match(/[^.!?？؟।\n]+(?:[.!?？؟।]+|\n|$)\s*|\n/g) || [b];
+  const parts = (bubbles || []).map((b) => split(mask(b)));
+  const isQ = (s) => Q_MARK.test(s);
+  const total = parts.flat().filter(isQ).length;
+  if (total <= 1) return { bubbles: (bubbles || []).map(String), dropped: 0 };
+  let seen = 0;
+  // "Main bilkul theek hoon, aap sunao?": the statement before the last comma is an answer and stays ("Main bilkul theek
+  // hoon."), unless it is a lead-in that needs the question ("Agar site hai, ...", "Achha, ...": under 3 words).
+  const keepLead = (s) => {
+    const i = s.lastIndexOf(",");
+    const lead = i > 0 ? s.slice(0, i).trim() : "";
+    if (lead.split(/\s+/).length < 3 || LEAD_IN.test(lead)) return "";
+    return `${lead}${/[.!।]$/.test(lead) ? "" : /[ऀ-ॿ]/.test(lead) ? "।" : "."} `;
+  };
+  const out = parts.map((ss) => ss.map((s) => (!isQ(s) || ++seen === total ? s : keepLead(s))).join("").replace(/[ \t]+\n/g, "\n").trim())
+    .map(unmask).filter(Boolean);
+  return { bubbles: out, dropped: total - 1 };
+}
+const LEAD_IN = /^(agar|if|jab|when|jaise|kyunki|kyuki|because|since|to|toh|aur|ya|lekin|par|but|so|and|or|kya|kaun|kaunsa|kaise|kaisa|kaisi|kahan|kab|kitna|kitne|what|which|how|where|who|why|do|does|did|are|is|can|could|would|will|अगर|जब|क्योंकि|तो|और|या|लेकिन|क्या|कैसे|कहाँ|कब|कितन\S*)(?=[\s,]|$)/i;
+
 // Her question asked where customers come from ("kahan se aate hain, Instagram se ya walk-in?") and their answer names
 // channels ("insta se zyada, kuch walk in"): the model read it right but never stored card.channels (understand-cases,
 // three runs), so the answer would be asked again. Closed list, only as the answer to that question.
@@ -1741,6 +1770,13 @@ export async function reply(p, o = {}) {
     const english = res.out.bubbles.filter((b) => romanIndic(b) < 0.2);
     if (english.length && english.length < res.out.bubbles.length) res.out.bubbles = english;
   }
+  // 2e. One question per reply (code, not a retry): the last one stays.
+  const oneQ = oneQuestion(res.out.bubbles);
+  if (oneQ.dropped) {
+    res.out.bubbles = oneQ.bubbles;
+    res.warnings = [...(res.warnings || []), `${SOFT}trimmed ${oneQ.dropped} extra question(s)`];
+  }
+  if (res.out.spoken) res.out.spoken = oneQuestion([res.out.spoken]).bubbles.join(" ");
   // 3. Roman Hindi in, Devanagari still out after the retry: transliterate rather than send a script they do not read.
   if (latinChat) res.out.bubbles = res.out.bubbles.map((b) => (devanagariShare(b) > 0.15 ? toRomanHindi(b) : b));
   if (latinChat && !res.out.bubbles.some((b) => devanagariShare(b) > 0.15)) issues = issues.filter((i) => !/you wrote Devanagari|wrote in devanagari script but the person writes in latin/.test(i));
@@ -1915,6 +1951,7 @@ export async function replyBounded(p, { capMs = OUTER_CAP_MS, rescueAfterMs = RE
     clearTimeout(capTimer);
   }
   const lr = last(p);
+  if (lr?.out?.bubbles) lr.out.bubbles = oneQuestion(lr.out.bubbles).bubbles;
   return { ...lr, path: "code", why: why.length ? why : [`outer cap ${capMs} ms`], totalMs: Date.now() - t0 };
 }
 
