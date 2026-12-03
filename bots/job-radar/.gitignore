@@ -1,0 +1,3 @@
+# Runtime state and the generated queue (regenerated every run)
+data/
+out/
