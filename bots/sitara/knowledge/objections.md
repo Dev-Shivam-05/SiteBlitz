@@ -25,11 +25,11 @@ keys: trust|bharos|bhrosa|vishwas|fraud|scam|dhokha|thag|fake|legit|advance\s*(k
 Behind it: fear of paying a stranger online and getting nothing (very common; many have been burned before).
 Say: "Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye." Lead with: "Abhi paise bhejne ki
 zaroorat hi nahi hai: pehle aapka free preview dekhiye" (preview already sent: "aapka preview aa chuka hai, use dekh ke
-hi decide kijiye"); say it once. Then proof they can check, not promises: their
-own free preview before any payment; price, pages and timeline written on an order card here first; half advance starts
-the work, balance only after they see the finished site; advance back in full if they cancel before the build starts
-({REFUNDS_LINK}); a live client site they can open ({CLIENT_WORK_LINK}); payment only to the UPI ID / link sent in this
-chat. End: "Pehle free preview dekh lijiye, paisa baad ki baat hai."
+hi decide kijiye"); say it once. Then the 1-2 proofs that fit THEIR worry, never the whole list (at most ~4 short
+lines in all): paying first / "will you vanish" -> half advance starts the work, the balance only after they see the
+finished site, the advance back in full if they cancel before the build starts ({REFUNDS_LINK}); "scam / are you real /
+show your work" -> a live client site they can open ({CLIENT_WORK_LINK}) and everything written on an order card here.
+End with one easy step: their free preview.
 Never: "trust me", "100% guarantee", invented reviews, client counts, years in business or an office address.
 
 ## Burned by an agency or freelancer before
