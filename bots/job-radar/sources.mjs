@@ -278,14 +278,23 @@ const rssTag = (item, tag) => {
 
 // We Work Remotely: public category RSS feeds (robots.txt allows them). Titles are "Company: Role".
 export const WWR_FEEDS = ['remote-design-jobs', 'remote-customer-support-jobs', 'remote-sales-and-marketing-jobs', 'all-other-remote-jobs'];
+// The <region> field says "Anywhere in the World" for most posts, including "Remote - USA" ones (checked 2026-12-03:
+// Cribl Houston, Abnormal Philadelphia, Clover Health). The post's first line "Headquarters: ..." carries the real
+// hiring place, so it wins whenever it talks about remote work, worldwide or India; a bare company city does not.
+export function wwrLocation(region, text) {
+  const hq = String(text ?? '').match(/^\s*Headquarters:\s*([^\n]+)/i)?.[1]?.split(/\s+URL:/i)[0]?.trim() ?? '';
+  if (hq && /remote|worldwide|anywhere|india/i.test(hq)) return `Remote · ${hq}`;
+  return `Remote · ${region || 'not stated'}`;
+}
 export const fromWeWorkRemotely = (xml) => rssItems(xml).map((it) => {
   const full = rssTag(it, 'title');
   const cut = full.indexOf(': ');
   const link = rssTag(it, 'link') || rssTag(it, 'guid');
+  const text = htmlToText(rssTag(it, 'description'));
   return feedJob({
     key: `wwr:${link.replace(/^https?:\/\/[^/]+/, '')}`, source: 'weworkremotely', via: 'We Work Remotely',
     company: cut > 0 ? full.slice(0, cut) : '', title: cut > 0 ? full.slice(cut + 2) : full,
-    location: `Remote · ${rssTag(it, 'region') || 'not stated'}`, text: htmlToText(rssTag(it, 'description')), url: link,
+    location: wwrLocation(rssTag(it, 'region'), text), text, url: link,
     postedMs: ms(rssTag(it, 'pubDate')), employment: rssTag(it, 'type') || null, tags: [rssTag(it, 'category')].filter(Boolean),
   });
 });

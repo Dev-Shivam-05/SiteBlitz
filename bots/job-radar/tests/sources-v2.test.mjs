@@ -1,7 +1,7 @@
 // node --test bots/job-radar/tests/  — the India blue-collar / design / part-time additions (2026-12-03, round 2).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fromAmazon, fromWorkingNomads, fromWeWorkRemotely, fromDribbble, readPartners } from '../sources.mjs';
+import { fromAmazon, fromWorkingNomads, fromWeWorkRemotely, fromDribbble, readPartners, wwrLocation } from '../sources.mjs';
 import { enrich, isPartTime, partTimeHours, locationClass, isFresher, dropReason, whyGood, rankByCategory, DAY_MS } from '../rules.mjs';
 import { filterJobs } from '../run.mjs';
 import { openStore } from '../store.mjs';
@@ -37,6 +37,20 @@ test('Working Nomads, We Work Remotely and Dribbble parsers', () => {
   assert.equal(d.title, 'UI & Visual Designer');
   assert.equal(d.url, 'https://dribbble.com/jobs/309878-UI-Visual-Designer');
   assert.equal(d.remote, true);
+});
+
+test('We Work Remotely: the "Headquarters:" line decides the place, not the "Anywhere" region', () => {
+  const cls = (hq) => locationClass({ title: 'Account Executive', location: wwrLocation('Anywhere in the World', `Headquarters: ${hq}\nAbout us`), text: '' });
+  assert.equal(cls('Remote - USA'), null);
+  assert.equal(cls('San Francisco, CA, US; Remote, US'), null);
+  assert.equal(cls('Remote - Houston, Texas'), null);
+  assert.equal(cls('Remote Mexico'), null);
+  assert.equal(cls('San Francisco; Seattle; Remote'), null);
+  assert.equal(cls('Remote - India'), 'india');
+  assert.equal(cls('India'), 'india');
+  assert.equal(cls('Worldwide'), 'open');
+  assert.equal(cls('Remote'), 'open');
+  assert.equal(cls('Vancouver, Canada'), 'open', 'a bare company city is the HQ, the region field stands');
 });
 
 test('partner sign-up pages: forced category, India, honest "always open" line, page quote shown', () => {
