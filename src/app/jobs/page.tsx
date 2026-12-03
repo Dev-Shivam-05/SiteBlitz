@@ -14,7 +14,7 @@ import { breadcrumbNode, faqNode, graph, pageMeta, webPageNode, type Crumb } fro
 const PATH = PAGES.jobs.path;
 const TITLE = "Job Alerts for Freshers & Experienced People";
 const DESCRIPTION =
-  "Join SiteBlitz job alerts on WhatsApp or Telegram: new openings for freshers and experienced people, plus help with your resume, LinkedIn profile and portfolio.";
+  "Join SiteBlitz job alerts on WhatsApp: new openings for freshers and experienced people with a direct link to apply, plus help with your resume and portfolio.";
 const CRUMBS: Crumb[] = [{ name: "Jobs", path: PATH }];
 
 export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: PATH });
@@ -36,7 +36,7 @@ const FAQS = [
   },
   {
     q: "How do I stop the alerts?",
-    a: "Leave the WhatsApp channel or the Telegram group at any time. Nothing else is needed.",
+    a: "Leave the WhatsApp group at any time. Nothing else is needed.",
   },
   {
     q: "Can you help with my resume or portfolio too?",
@@ -51,8 +51,8 @@ const ld = graph(
 );
 
 const STEPS = [
-  { icon: Send, title: "Join the feed", text: "Pick WhatsApp or Telegram and join once. Your number is used only to send you the alerts." },
-  { icon: BellRing, title: "Get new openings", text: "New jobs arrive on your phone with the role and where to apply." },
+  { icon: Send, title: "Join the feed", text: "Join the WhatsApp group once. Leave it any time." },
+  { icon: BellRing, title: "Get new openings", text: "New jobs arrive on your phone with the role, the company and the link to apply." },
   { icon: Briefcase, title: "Apply directly", text: "You apply to the employer yourself. Nobody in between, nothing to pay." },
 ] as const;
 
@@ -70,8 +70,8 @@ export default function JobsPage() {
         lines={["Better jobs,", <span key="s" className="serif text-volt">sent to you.</span>]}
         lead={
           <p>
-            A job-alerts feed for freshers and experienced people on WhatsApp and Telegram. Join once and new openings come
-            to your phone.{" "}
+            A job-alerts feed for freshers and experienced people on WhatsApp. Join once and new openings come to your
+            phone, each with a direct link to apply.{" "}
             {live ? "Pick the app you use below." : "The feed is opening soon: ask to join on WhatsApp now and we add you when it starts."}
           </p>
         }

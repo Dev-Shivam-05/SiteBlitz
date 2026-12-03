@@ -54,7 +54,7 @@ deep pages.
 | 4 | CRM & custom software | Businesses | `/services/crm-and-custom-software` | CRM systems, business automation, web apps, internal tools | custom quote |
 | 5 | Digital marketing & online presence | Businesses and brands | `/services/digital-marketing` | Marketing plans, social media, Google Business Profile, ads management, content; online presence for brands | custom quote; ad spend is never part of a package (`EXCLUSIONS`) |
 | 6 | Career help & online presence | People | `/services/career-help` | Resume and LinkedIn profile help, personal portfolio websites, interview-ready online presence for freshers and experienced people | custom quote |
-| 7 | Job alerts | People | `/jobs` | A WhatsApp / Telegram job-alerts feed (built in `bots/job-radar`) | no price stated; the links live in `JOB_ALERTS` in `src/lib/brand.ts`, filled by the owner |
+| 7 | Job alerts | People | `/jobs` | A WhatsApp job-alerts feed (`bots/job-radar` builds the daily queue with direct employer apply links; the owner posts it to his WhatsApp groups; Telegram later) | no price stated; the links live in `JOB_ALERTS` in `src/lib/brand.ts`, filled by the owner |
 | - | Investments | People | none (a "coming soon" card only) | Nothing is offered yet | none |
 
 Group order on the site: businesses first (websites, apps, chatbots & AI, CRM & software, marketing), then people

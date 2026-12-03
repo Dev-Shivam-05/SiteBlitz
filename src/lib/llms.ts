@@ -36,7 +36,7 @@ export function llmsTxt(): string {
     "## Main pages",
     line("Home", "/"),
     line(PAGES.services.label, PAGES.services.path, "every service group (websites, mobile apps, chatbots and AI, CRM and software, digital marketing, career help, job alerts) and the starting price where one is fixed"),
-    line(PAGES.jobs.label, PAGES.jobs.path, "job alerts for freshers and experienced people on WhatsApp and Telegram; SiteBlitz is not the employer and never charges to apply"),
+    line(PAGES.jobs.label, PAGES.jobs.path, "job alerts for freshers and experienced people on WhatsApp, each with a direct apply link; SiteBlitz is not the employer and never charges to apply"),
     line(PAGES.pricing.label, PAGES.pricing.path, "package prices, payment stages, inclusions, exclusions and terms"),
     line(PAGES.work.label, PAGES.work.path, `client work (${CLIENT_PROJECTS.map((c) => `${c.client}, a ${c.trade.toLowerCase()}: ${c.url}`).join("; ")}), plus concept studies and working demo websites (fictional businesses, labelled)`),
     line(PAGES.process.label, PAGES.process.path, "the four steps from first WhatsApp message to launch"),

@@ -14,7 +14,8 @@ export const BRAND = {
     "SiteBlitz helps businesses and people grow online: websites, mobile apps, chatbots and AI, custom software and marketing for businesses, and job alerts and career help for people.",
 } as const;
 
-/** Job-alerts feed (bots/job-radar, another workstream). The OWNER fills these links when the groups exist; an empty
+/** Job-alerts feed (bots/job-radar, another workstream: it builds a daily queue the owner posts to his WhatsApp groups).
+ *  The OWNER fills these links; Telegram stays empty until a Telegram group exists. An empty
  *  link falls back to a WhatsApp chat asking to be added, so the /jobs button always does something real. */
 export const JOB_ALERTS = {
   /** WhatsApp channel or group invite, e.g. https://whatsapp.com/channel/... */
@@ -103,8 +104,8 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
     id: "job-alerts",
     name: "Job alerts",
     audience: "people",
-    line: "Job openings for freshers and experienced people, shared in a WhatsApp or Telegram feed you can join.",
-    items: ["Freshers", "Experienced", "WhatsApp", "Telegram"],
+    line: "Job openings for freshers and experienced people, shared in a WhatsApp group you can join.",
+    items: ["Freshers", "Experienced", "Direct apply links", "WhatsApp"],
     href: "/jobs",
     price: "Join the feed",
   },
