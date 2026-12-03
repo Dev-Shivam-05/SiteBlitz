@@ -4,7 +4,7 @@
 //
 //   node bots/job-radar/run.mjs [--top 8] [--dry] [--no-check] [--boards-only] [--feeds-only] [--max-companies N]
 //
-// --dry       write out/ but do not mark roles as posted (the next run can pick them again)
+// --dry       write out/dry-run/ instead of out/ and do not mark roles as posted (the next run can pick them again)
 // --no-check  skip the live apply-link check (tests and quick looks only; a real queue always checks)
 import { readFileSync, writeFileSync, existsSync, appendFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -130,10 +130,13 @@ export async function run(argv = process.argv.slice(2)) {
   const queue = CATEGORIES.flatMap((c) => picked[c.id] ?? []);
   log(`queued ${queue.length} roles; ${linkFails.length} candidates failed the live link check`);
 
-  mkdirSync(OUT_DIR, { recursive: true });
+  // A dry run writes beside the real queue, never into it: the owner's whatsapp-<date>.txt only holds roles that
+  // were marked as posted.
+  const outDir = opt.dry ? join(OUT_DIR, 'dry-run') : OUT_DIR;
+  mkdirSync(outDir, { recursive: true });
   const day = istDate(nowMs);
   const txtName = `whatsapp-${day}.txt`;
-  const txtPath = join(OUT_DIR, txtName);
+  const txtPath = join(outDir, txtName);
   if (queue.length) {
     const block = queueFile(queue, nowMs);
     if (existsSync(txtPath)) appendFileSync(txtPath, `\n\n${block}`);
@@ -155,10 +158,11 @@ export async function run(argv = process.argv.slice(2)) {
       score: j.score, why: whyGood(j, nowMs), url: j.url, source: j.source, via: j.via, link: j.link, message: jobMessage(j, nowMs),
     })),
   };
-  writeFileSync(join(OUT_DIR, 'latest.json'), `${JSON.stringify(latest, null, 1)}\n`);
+  writeFileSync(join(outDir, 'latest.json'), `${JSON.stringify(latest, null, 1)}\n`);
   if (!opt.dry && queue.length) store.markPosted(queue, { queuedAt: new Date(nowMs).toISOString(), queueFile: txtName });
+  const shown = opt.dry ? 'out/dry-run' : 'out';
   log(`per category: ${CATEGORIES.map((c) => `${c.id}=${perCategory[c.id]}`).join(' ')}`);
-  log(`wrote out/latest.json${queue.length ? ` and out/${txtName}` : ''}; posted store now ${store.postedCount()} roles${opt.dry ? ' (dry run: nothing marked)' : ''}`);
+  log(`wrote ${shown}/latest.json${queue.length ? ` and ${shown}/${txtName}` : ''}; posted store now ${store.postedCount()} roles${opt.dry ? ' (dry run: nothing marked)' : ''}`);
   store.close();
   return latest;
 }

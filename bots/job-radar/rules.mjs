@@ -313,7 +313,7 @@ export function whyGood(job, nowMs) {
   const bits = [];
   const ageDays = Math.floor((nowMs - job.postedMs) / DAY_MS);
   bits.push(ageDays <= 0 ? 'Posted today' : ageDays === 1 ? 'Posted yesterday' : `Posted ${ageDays} days ago`);
-  if (!job.via) bits.push(`apply on ${job.company}'s own careers page`);
+  if (!job.via) bits.push(`apply on ${job.company}${/s$/i.test(job.company) ? "'" : "'s"} own careers page`);
   if (job.category === 'fresher' || job.experience?.min === 0) bits.push('open to freshers');
   if (job.locClass === 'open') bits.push('remote, open to India');
   else if (job.remote) bits.push('remote option');
