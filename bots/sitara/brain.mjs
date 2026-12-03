@@ -1346,6 +1346,20 @@ export function tidyAddress(bubbles, { tgName = "", ownWords = "", card = {} } =
   return { bubbles: out.filter(Boolean), droppedNameAsk };
 }
 
+// Her question asked where customers come from ("kahan se aate hain, Instagram se ya walk-in?") and their answer names
+// channels ("insta se zyada, kuch walk in"): the model read it right but never stored card.channels (understand-cases,
+// three runs), so the answer would be asked again. Closed list, only as the answer to that question.
+const CHANNELS = [["Instagram", /\binsta(gram)?\b|इंस्टा/i], ["walk-in", /walk[\s-]?in|वॉक/i], ["WhatsApp", /whats\s?app|व्हाट्सऐप|व्हाट्सएप/i],
+  ["Google", /\bgoogle\b|गूगल/i], ["Facebook", /\bfacebook\b|\bfb\b|फेसबुक/i], ["referrals", /\brefer|word of mouth|jaan[\s-]?pehchaan|reference se/i],
+  ["Justdial", /justdial/i], ["YouTube", /youtube/i]];
+const WHERE_FROM_RE = /kahan se (aate|aati|milte|milti)|kaise (aate|milte|pata chal)|where .*(come from|find you)|कहाँ से (आते|मिलते)|ક્યાંથી (આવે|મળે)/i;
+export function channelsAnswered(history = [], answer = "") {
+  const hers = history.filter((m) => m.role !== "user" && !/^\[sent /.test(m.text || ""));
+  const last = String(hers[hers.length - 1]?.text || "");
+  if (!WHERE_FROM_RE.test(last)) return [];
+  return CHANNELS.filter(([, re]) => re.test(String(answer || ""))).map(([n]) => n);
+}
+
 function historyMessages(history) {
   return history.map((m) => ({
     role: m.role === "user" ? "user" : "assistant",
@@ -1745,6 +1759,8 @@ export async function reply(p, o = {}) {
   res.out.spoken = fillTokens(res.out.spoken || "", finalTokens);
   // The card only grows (store.mjs mergeCard); code-owned fields: the audience question asked once, the decision area.
   const merged = mergeCard(cardBase, res.out.card, CARD_FIELDS);
+  const chans = channelsAnswered(fullHistory, p.userText);
+  if (chans.length) merged.channels = [...new Set([...(merged.channels || []), ...chans])];
   if (!issues.length && String(res.out.asks_for || "").toLowerCase() === "audience") merged.audience_asked = true;
   // Their real name is asked at most once (owner 2026-12-03); a name they gave clears the need.
   if (!issues.length && (String(res.out.asks_for || "").toLowerCase() === "name" || NAME_ASK_RE.test(res.out.bubbles.join(" ")))) merged.name_asked = true;

@@ -140,6 +140,13 @@ test("search: their site only when the result names them; the name typed before 
   assert.equal(searchQueryFor("mera naam Google pe search karke check kar lo", { business_name: "Shivam Bhadoriya", person_type: "individual" }), "Shivam Bhadoriya");
 });
 
+test("channelsAnswered: the answer to her 'kahan se aate hain' question is stored; channel words elsewhere are not", async () => {
+  const { channelsAnswered } = await import("../brain.mjs");
+  const h = [u("parlour hai"), a("[sent the homepage preview]"), a("Preview upar aa gaya. Waise aapke customers mostly kahan se aate hain, Instagram se ya walk-in?")];
+  assert.deepEqual(channelsAnswered(h, "insta se zyada, kuch walk in"), ["Instagram", "walk-in"]);
+  assert.deepEqual(channelsAnswered([a("Aapko Google pe dikhna hai?")], "haan google pe"), []);
+});
+
 const EVENT = `LOOKED UP (fetched by the code just now): https://example.com/, HTTP 200, answered in 0.2 s, HTML 40 KB.
 Title (what Google shows): "Shivam | Developer" (18 characters). Meta description: MISSING.
 Contact: phone link none; phone in the text none; WhatsApp link NONE; email none; contact form none; action buttons "Hire me".`;
