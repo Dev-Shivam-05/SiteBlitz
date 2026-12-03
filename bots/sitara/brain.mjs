@@ -384,7 +384,8 @@ const SCHEMA = {
       // Round 2 speed (2026-12-03): only the fields that changed this turn come back (mergeCard keeps the rest), so the
       // full ~25-field card is no longer written out on every reply. The person's core details stay required (null when
       // nothing new): with all fields optional the model skipped "Ahmedabad se" / "Rajkot me" (round 2 after-run 1).
-      required: ["name", "business_type", "city", "goal", "budget", "timeline", "person_type"],
+      // Eval in-dl-jobseeker (round 2): without role she asked the field again. role / business_name / wants too.
+      required: ["name", "business_name", "business_type", "role", "wants", "city", "goal", "budget", "timeline", "person_type"],
     },
     intents: { type: "array", items: { type: "string", enum: INTENTS } },
     actions: { type: "array", items: { type: "string", enum: ACTIONS } },
@@ -881,6 +882,11 @@ export function check(out, ctx) {
   }
   // The audience is inferred; asked about at most once in the whole chat.
   if (ask === "audience" && ctx.card?.audience_asked) issues.push("asked about their audience again - you already asked once: infer it yourself");
+  // A card field already known is not asked again (eval in-dl-jobseeker 2026-12-03: "Aapka field kya hai?" twice).
+  const cardAsk = ask && ask.replace(/^card[._]/, "");
+  if (cardAsk && CARD_FIELDS.includes(cardAsk) && cardAsk !== "numbers" && filled(ctx.card?.[cardAsk])) {
+    issues.push(`asked for ${cardAsk} but the card already has it (${String(ctx.card[cardAsk]).slice(0, 40)}) - use it, ask something new`);
+  }
   // A business figure already on the card is not asked again.
   const numAsk = ask && ask.replace(/^numbers[._]/, "");
   if (numAsk && NUMBER_FIELDS.includes(numAsk) && ctx.card?.numbers?.[numAsk] != null) {
