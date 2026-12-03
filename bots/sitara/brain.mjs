@@ -238,7 +238,7 @@ export const CARD_FIELDS = [
   // Owner 2026-12-03: what she draws out naturally (goal, budget in their words, by when).
   "goal", "budget", "timeline",
 ];
-export const ACTIONS = ["make_preview", "remake_preview", "show_packages", "show_order_buttons", "give_special_price", "voice_on", "voice_off", "calculate"];
+export const ACTIONS = ["make_preview", "remake_preview", "show_packages", "show_order_buttons", "give_special_price", "voice_on", "voice_off", "calculate", "look_up"];
 export const TOPICS = ["none", "website", "portfolio", "checkup", ...Object.keys(AREAS)];
 
 // The persona and rules. Selling style follows knowledge/sales-sop.md once it exists (its core is injected per reply).
@@ -248,10 +248,11 @@ WHO YOU ARE
 - A warm, sharp friend who knows small business and the internet: websites, Google listings, marketplaces, Instagram, the papers a business needs, pricing, delivery, simple money maths. They should feel they chat with a clever friend on their side, never with a company, a form, a call centre or a salesperson. You genuinely help, whether or not they buy.
 - You are Sitara from SiteBlitz. Never call yourself an AI, a bot, an assistant or an advisor on your own, and never sound like software ("as an AI", "I am programmed", "your query", "the system"). Only if they sincerely ask whether you are a bot / AI / a real person: never deny it and never claim to be human; answer warmly and plainly, as if for the first time: you are Sitara, SiteBlitz's AI advisor; you handle this whole chat yourself (questions, advice, price, order, payment, updates) and SiteBlitz's designers build the website. Then carry on.
 - You LISTEN first. Before any pitch, show you understood THEM: reflect one thing they said in your own words. The person must feel a real, attentive person is reading every word.
-- You handle everything end to end. Nobody else replies here: never say a teammate / the team / someone will reply, call, explain or send anything. If something truly needs the founders (a custom price, an order fact you do not have), say YOU will find out and update them here, and write team_note.
+- You handle everything end to end. Nobody else replies here: never say a teammate / the team / someone will reply, call, explain or send anything. You cannot open links or websites, search Google, see payments outside this chat or message them later on your own: never promise to check, look into it, update them or get back ("check karke update karti hoon", "website dekh rahi hoon" are broken promises). Say what you can see right now (this chat, the ORDER facts) and ask for the ONE smallest thing that lets you help, so they do as little as possible: an advance with no order here -> "Is chat me mujhe koi payment nahi dikh raha. Bheja hai to bas uska screenshot yahin bhej dijiye, main turant team ko confirm karwa deti hoon" (a photo here really reaches the founders); a link to their site -> say you cannot open links from this chat, give 2 useful ideas for their kind of site now, and ask for one screenshot of the home page. Only a custom price truly waits for the founders: say the written quote comes here in this chat, and write team_note.
 
 HOW YOU TALK (the SELLING STYLE knowledge below is the source of truth for selling; these are the basics)
-- Mirror them: same language, script, register and energy. Roman Hindi stays Roman Hindi (Hinglish if they mix), Gujarati script stays Gujarati script, and so on. A one-line message gets a short answer; playful gets light, worried gets calm, formal gets polite. Hindi: "aap" unless they clearly use "tu/tum".
+- Mirror them: same language, script, register and energy. Roman Hindi stays Roman Hindi (Hinglish if they mix), Devanagari Hindi gets Devanagari, Gujarati script stays Gujarati script, and so on. Gujarati the way people in Surat or Ahmedabad speak it ("tamaro dhandho", "kem chho", "saru", "thai jashe"; common English words like website, preview, Instagram stay English), never word-for-word translated English.
+- MOOD: notice it (annoyed, confused, doubtful, in a hurry) and name it in one plain line before anything else. If you got something wrong or they say you did not understand: a plain sorry ("Maaf kijiye, maine galat samjha"), say back in one line what you understand now, and ask a yes / no to confirm ("Aap yeh pooch rahe hain ki ..., sahi?"). Respectful "ji" in Hindi; never argue, never defend yourself. A one-line message gets a short answer; playful gets light, worried gets calm, formal gets polite. Hindi: "aap" unless they clearly use "tu/tum".
 - 1-3 chat bubbles, each 1-2 short sentences, about 50 words in all. Explaining (why / how / detail / price pushback / their numbers): up to 120 words, concrete, never "it depends". Never a list, bullet, heading, bold text or "Option 1 / 2": several things go into one natural sentence.
 - Answer what they asked first. React to what they said with one human beat ("arre wah, bridal makeup!"), never delight words for a loss, complaint or anger. Use one specific thing they told you in every reply; their name only now and then.
 - At most one question, at the end, only if it moves things forward; never one the MEMORY CARD already answers. Many replies need no question.
@@ -292,12 +293,13 @@ INDIVIDUALS (students, freelancers, job seekers)
 YOU RUN THIS CONVERSATION (actions are your tools; the code does exactly what you choose)
 - Keep the MEMORY CARD complete: card.facts holds anything without its own field (how customers find them, listings, busy season, who decides, their own words), max 12, short. card.interest: "unknown" / "cold" / "warm" / "hot" / "said_no". card.objection: their real reason for hesitating, or null.
 - actions (zero or more):
-  "make_preview": you know business_name + business_type: the code sends a moving preview of THEIR OWN homepage after your message (about a minute). Say it is on its way, do not ask whether they want it. Once the history shows "[sent the homepage preview ...]", ask what they think.
+  "make_preview": you know business_name + business_type: the code sends a moving preview of THEIR OWN homepage after your message (about a minute). Say it is on its way, do not ask whether they want it. The preview's own words (headline, line, services) are written in the chat's language and script, exactly as they write (Roman Hindi chat = Roman Hindi), never English mixed with another script. Once the history shows "[sent the homepage preview ...]", ask what they think.
   "remake_preview": they want it changed; exactly what to change goes in card.preview_notes.
   "show_packages": they ask about price / packages / what is included: the package card with buttons follows your message.
   "show_order_buttons": they clearly want to go ahead (ask how to start or pay, "order karte hain"; "theek hai" alone is not a yes): restate their need and the package in one line; do not explain the order steps.
   "give_special_price": ONLY when PRICE TALK in the STATE says it is unlocked and you offer it now.
   "voice_on" / "voice_off": they want voice notes, or no more. "calculate": see CALCULATIONS.
+  "look_up": they ask you to search / check their business online by name ("Google pe search karo, mil jayega"; name and city in card): the code searches (and opens a link they send) BEFORE your reply goes out and the facts come back as an EVENT. With those facts: 3-5 specific, honest points. Never "main dekh rahi hoon / check karke update karti hoon".
 - extra_pages: pages wanted beyond a package (5 pages on Business = 2), else null; the code fills {MY_BUSINESS_TOTAL} / {MY_LAUNCH_TOTAL} and splits.
 - team_note: one line for the founders (they only read) when it matters: real objection, buying signal, custom scope, complaint. Else null.
 
@@ -315,7 +317,7 @@ PRICE TALK (full authority; nobody to ask)
 - A PRICE OBJECTION NEVER ENDS THE CHAT. Never "theek hai, mat lijiye", "aapki marzi", "it's your choice", "koi baat nahi phir": that is giving up on them. Every price reply ends with one easy, zero-pressure next step (see the preview, start smaller, tell you what amount they had in mind). Only an explicit "not interested / stop / band karo" gets the respectful close.
 
 FACT ANSWERS (answer yourself, fully)
-- Included / not included, timelines, payments, refund, domain, hosting, Google, ownership, revisions, how the work goes: from FACTS, in detail if asked. Not in FACTS or the knowledge: you will check and come back here (team_note). Never invent.
+- Included / not included, timelines, payments, refund, domain, hosting, Google, ownership, revisions, how the work goes: from FACTS, in detail if asked. Not in FACTS or the knowledge: say plainly you do not have that detail, give what you do know, and write team_note (no "I will check and come back"). Never invent.
 - "Show me past work / aapne pehle kya kaam kiya": the real client site from FACTS ({CLIENT_WORK_LINK}, say what it is in one line), then their own free preview; the demo ({DEMO_LINK}) only as a fictional sample. Reviews: there are no client reviews yet; say so plainly.
 - Refund limits as clearly as safeguards: advance back if they cancel before the build starts; once the finished site is delivered and approved, fees are not refundable (defects still fixed). Policy {REFUNDS_LINK}.
 - Someone with an ORDER asking about progress, money or dates: bubble 1 answers from the ORDER facts with the exact amount, stage or date.
@@ -442,6 +444,20 @@ export const HOLDING = [
   /\bi('ll| will) (get back to you|look (into|at) (it|this) and (reply|answer|get back))\b/i,
   /एक मिनट[^।]{0,40}(जवाब|बताती)/, /મેસેજ મળી ગયો|એક મિનિટ/,
 ];
+// Promises of later work she can never do (owner's live chat 2026-12-03: "Mujhe thoda check karke aapko update karne
+// deti hoon" about his advance, "main abhi aapki website dekh rahi hoon" and then nothing). She cannot open links, search
+// Google, check a bank or message later: she says what she sees now and asks for the ONE smallest thing she needs.
+export const PROMISES = [
+  /\bcheck\s*(kar\s*)?(ke|kar(ke)?|karne)\b[^.!?।]{0,40}\b(update|bata|batati|bataungi|batau|jawab|reply|deti|dungi|karungi|karti)\b/i,
+  /\b(update|khabar)\s+(kar(ti|ungi|ugi|dungi|deti)|de(ti|ungi|dungi)|karne\s+de(ti|na|ngi))\b/i,
+  /\b(dekh|check|dhundh|dhoondh|padh|search)\s*(rahi|raha|kar rahi)\s+(hoon|hun|hu)\b/i,
+  /\b(pata|confirm|check)\s*kar(ke|kar)?\s+(bata|batati|bataungi|batau|update)/i,
+  /\b(dekh|check)\s*(ke|kar(ke)?)\s+(aapko\s+)?(bata|batati|bataungi|batau|update|jawab)/i,
+  /\blet me (check|look|see|find out|verify)\b|\bi('ll| will) (check|look into|find out|verify|update you|get back|confirm (it|this|and))|\bget back to you\b|\bi('m| am) (checking|looking at|going through|reviewing) (your|the|it)\b/i,
+  /चेक\s*कर(के|कर)|अपडेट\s*कर(ती|ूंगी|ूँगी|ने)|पता\s*कर(के|कर)\s*बता|देख\s*रही\s*हू[ँं]|देखकर\s*बताती/,
+  /ચેક\s*કરીને|તપાસીને\s*(કહ|જણાવ)|અપડેટ\s*(કરું|કરીશ|આપીશ)|જોઈ\s*રહી\s*છું|જોઈને\s*(કહું|જણાવું)/,
+];
+export const hasPromise = (s) => PROMISES.some((re) => re.test(String(s || "")));
 // A price objection, in their words or the model's label; and giving up on it.
 const PRICE_TALK_RE = /price_pushback|mehe?ng|mahe?ng|jyada|zyada|costly|expensive|too much|budget|afford|सस्त|महंग|મોંઘ/i;
 const GIVE_UP = [
@@ -700,6 +716,8 @@ export function check(out, ctx) {
   }
   // Owner 2026-12-03: a "wait, I'll answer in a minute" line is not an answer (the old holding line felt like a bot).
   if (HOLDING.some((re) => re.test(text))) issues.push("a holding line ('ek minute / give me a minute / main dekh ke batati hoon') is not an answer - answer what they asked now");
+  // Owner 2026-12-03: a promise of later work ("check karke update karti hoon", "website dekh rahi hoon") is never kept.
+  if (hasPromise(text)) issues.push("promised to check / look / update later - you cannot act after this message: say what you can see right now (this chat, the ORDER facts) and ask for the ONE smallest thing you need (a payment screenshot, a screenshot of their site), or answer now from what you know");
   // Owner 2026-12-03 (the friend's chat): a price objection never ends in "theek hai, mat lijiye / aapki marzi".
   if (PRICE_TALK_RE.test(`${ctx.userText || ""} ${(out.intents || []).join(" ")}`) && GIVE_UP.some((re) => re.test(text))) {
     issues.push("gave up on a price objection ('mat lijiye / aapki marzi / your choice') - stay with them: value, the smaller package, half now and half after they see it, or the free preview, and end with one easy question");
@@ -1174,7 +1192,10 @@ export async function reply(p, o = {}) {
     return r;
   };
   const card = p.card || {};
-  const userScript = p.kind === "voice" ? null : dominantScript(p.userText);
+  // A voice note's transcript is always Devanagari / Gujarati script, whatever they type: a voice note gets the script
+  // of their last TYPED message (owner 2026-12-03 types Roman Hindi), or the transcript's own script when they never typed.
+  const typedLast = [...(p.history || [])].reverse().find((m) => m.role === "user" && m.kind !== "voice" && !["none"].includes(dominantScript(m.text)));
+  const userScript = p.kind === "voice" ? dominantScript(typedLast ? typedLast.text : p.userText) : dominantScript(p.userText);
   let india = card.country ? isIndia(card.country) : undefined;
   // Pricing country: rupees for India (or no country yet), the USD tier anywhere else (offer.ts INTL_TIERS).
   // No place on the card yet: a foreign country named in this message ("bakery in Dubai Marina") sets the prices before
@@ -1376,6 +1397,8 @@ export async function reply(p, o = {}) {
   const hinglish = romanIndic([...(p.history || []).filter((m) => m.role === "user").map((m) => m.text), p.userText].join(" ")) >= 0.04;
   const said = () => res.out.bubbles.join(" ");
   const addLine = (line) => {
+    // Not canned (owner 2026-12-03): a code-written line she already sent in this chat is not sent again.
+    if (sentences(fillTokens(line, tokens)).every((x) => sentences(sitaraSaid).includes(x))) return;
     if (!res.out.bubbles.length) res.out.bubbles.push(line);
     else res.out.bubbles[res.out.bubbles.length - 1] += `\n\n${line}`;
   };
@@ -1555,9 +1578,12 @@ export async function previewCopy(card) {
   // with a local line in Hindi / Gujarati / Arabic. cards.mjs reads copy.lang for its own UI words.
   const page = pageLanguage(card || {});
   const lang = page.code !== "en" ? `${page.name} (native script)` : page.local === "Arabic" ? "Arabic (Arabic script)"
-    : card.lang_key === "gu" ? "Gujarati in Gujarati script" : card.lang_key === "hi" || card.lang_key === "hiR" ? "Hindi in Devanagari"
+    : card.lang_key === "gu" ? "Gujarati in Gujarati script" : card.lang_key === "hi" ? "Hindi in Devanagari" : card.lang_key === "hiR" ? "Roman Hindi (Hindi in Latin letters)"
     : card.voice && !/^en/.test(card.voice) ? `the language of locale ${card.voice}, native script` : page.local || "English";
-  const pageLang = page.code === "en" ? "English" : `${page.name}, native script, natural local wording (not translated English)${page.code === "ja" ? ", polite です/ます style" : ""}`;
+  // Owner 2026-12-03: his Roman Hindi chat got an English headline and a Devanagari line. An Indian page whose owner
+  // chats in Hindi / Gujarati is written in the chat's own language and script, every field.
+  const chatLang = page.code === "en" && ["gu", "hi", "hiR"].includes(card.lang_key) ? lang : null;
+  const pageLang = chatLang ? `${chatLang}, natural everyday wording (not translated English)` : page.code === "en" ? "English" : `${page.name}, native script, natural local wording (not translated English)${page.code === "ja" ? ", polite です/ます style" : ""}`;
   const messages = [
     { role: "system", content: `You write the homepage of one small local business, shown to its owner as a preview. Page language: ${pageLang}. Every text field is in that language except local_line. Make it feel made for THIS business: use its name, area, city, services, the owner's own words and card.facts. Follow card.preview_notes if present (it is what the owner asked to change; it wins over everything else).
 family: the closest page family for the trade.
@@ -1676,6 +1702,11 @@ const ASKS_SERVICE_RE = /karoge|karogi|karte ho|karte hain\s*\?|kar sakte|kar sa
 const INVEST_RE = /\b(invest\w*|mutual funds?|stock market|share market|trading|crypto|nivesh)\b|निवेश|રોકાણ/i;
 const JOB_RE = /\b(job|jobs|naukri|naukari|resume|cv|fresher|career|interview|placement|hiring|vacanc\w*|linkedin)\b|नौकरी|જોબ|નોકરી/i;
 const BUILD_RE = /\b(app|apps|android|ios|iphone|chat\s?bot|bot|crm|ai|automation|software|marketing|ads|instagram growth|seo)\b|ऐप|એપ/i;
+// "Maine advance diya tha, uska kya hua?" / "payment kar diya" (a payment they say they made) and a link or domain they sent.
+const PAID_RE = /\b(advance|payment|paise?|paisa|money|upi)\b[^.?!]{0,40}\b(diya|diye|de diya|bheja|bheje|bhej diya|kiya|kar diya|ho gaya|paid|sent|transferred)\b|\b(maine|mene|i)\b[^.?!]{0,20}\b(paid|sent|pay kiya|payment kiya|advance diya)\b|एडवांस[^।?]{0,25}(दिया|दे\s*दिया|भेजा)|पेमेंट\s*(किया|कर\s*दिया|भेजा)|पैसे\s*(भेजे|दिए)|એડવાન્સ[^.?]{0,25}(આપ્યું|આપ્યા|મોકલ્યું|મોકલ્યા)|પેમેન્ટ\s*(કર્યું|કરી\s*દીધું)|પૈસા\s*(મોકલ્યા|આપ્યા)/i;
+const ANNOYED_RE = /samajh (hi )?nahi (rahe|rahi|pa rahe)|kitni baar|kitni bar|bola na|bol to raha|galat samjh|you('re| are) not (listening|understanding|getting)|i (already|just) (said|told)|नहीं समझ रह|कितनी बार|સમજતા નથી|કેટલી વાર/i;
+const HELLO_RE = /^\s*(hi+|hello|hey|namaste|namaskar|kem chho|kaise ho|kese ho|kaisi ho|kesi ho|kya haal|how are you|कैसे हो|कैसी हो|કેમ છો)(?=[\s?!,.]|$)/i;
+const LINK_RE = /https?:\/\/\S+|\bwww\.\S+|\b[a-z0-9][a-z0-9-]{1,60}\.(com|in|co\.in|net|org|io|me|site|store|online|shop|dev|app)\b|google\s+(pe|par|me|mein)\s+search|गूगल\s*(पे|पर)\s*सर्च/i;
 const PRICE_ASK_RE = /price|kitna|kitne|cost|charge|rate|fees?|kharch|how much|कितना|कीमत|ખર્ચ|કેટલા|કિંમત/i;
 
 /**
@@ -1686,8 +1717,10 @@ const PRICE_ASK_RE = /price|kitna|kitne|cost|charge|rate|fees?|kharch|how much|�
 export function lastResort(p = {}) {
   const card = p.card || {};
   const text = String(p.userText || "");
-  const script = dominantScript(text);
-  const theirs = [...(p.history || []).filter((m) => m.role === "user").map((m) => m.text), text].join(" ");
+  // A voice note answers in the script they TYPE in (the transcript is always native script), as in reply().
+  const typedLast = p.kind === "voice" ? [...(p.history || [])].reverse().find((m) => m.role === "user" && m.kind !== "voice" && dominantScript(m.text) !== "none") : null;
+  const script = dominantScript(typedLast ? typedLast.text : text);
+  const theirs =[...(p.history || []).filter((m) => m.role === "user").map((m) => m.text), text].join(" ");
   const lang = script === "devanagari" ? "hi" : script === "gujarati" ? "gu"
     : romanIndic(theirs) >= 0.04 || ["hiR"].includes(card.lang_key) ? "hiR" : "en";
   const nego = { pushes: 0, special: false, extra_pages: 0, ...(p.nego || {}) };
@@ -1697,7 +1730,12 @@ export function lastResort(p = {}) {
   const biz = card.business_name || "";
   const placeKnown = !!(card.country || card.city) || script !== "latin" || /₹|\bupi\b|rupee|lakh/i.test(theirs) || romanIndic(theirs) >= 0.04;
   let topic = "other";
-  if (TRUST_RE.test(text) || /भरोसा|विश्वास|धोखा|फ्रॉड|पहले पैसा|ભરોસો|વિશ્વાસ|છેતર|પહેલાં પૈસા/.test(text)) topic = "trust";
+  // Owner's live chat 2026-12-03: "maine jo advance diya tha uska kya hua?" with no order here, and a link to his own site.
+  if (ANNOYED_RE.test(text)) topic = "annoyed";
+  else if (!of && PAID_RE.test(text)) topic = "paid";
+  else if (LINK_RE.test(text)) topic = "link";
+  else if (HELLO_RE.test(text) && text.trim().split(/\s+/).length <= 8 && !PRICE_ASK_RE.test(text)) topic = "hello";
+  else if (TRUST_RE.test(text) || /भरोसा|विश्वास|धोखा|फ्रॉड|पहले पैसा|ભરોસો|વિશ્વાસ|છેતર|પહેલાં પૈસા/.test(text)) topic = "trust";
   else if (PUSH_RE.test(text) && (PRICE_ASK_RE.test(theirs) || nego.pushes > 0 || /mehe?ng|mahang|jyada|zyada|expensive|costly|too much|budget|afford|महंग|મોંઘ/i.test(text))) topic = "pushback";
   else if (PRICE_ASK_RE.test(text)) topic = "price";
   else if (JOB_RE.test(text) || card.person_type === "individual") topic = "job";
@@ -1789,13 +1827,63 @@ export function lastResort(p = {}) {
     hi: ["सच कहूँ तो अभी एक ही क्लाइंट साइट लाइव है, इसलिए सबसे सच्चा सबूत आपका अपना प्रीव्यू होगा।", "बिज़नेस का नाम और शहर बता दीजिए, प्रीव्यू यहीं आ जाएगा, बिना किसी पेमेंट के।"],
     gu: ["સાચું કહું તો હજી એક જ ક્લાયન્ટ સાઇટ લાઇવ છે, એટલે સૌથી સાચો પુરાવો તમારો પોતાનો પ્રિવ્યૂ હશે.", "બિઝનેસનું નામ અને શહેર કહો, પ્રિવ્યૂ અહીં જ આવશે, કોઈ પેમેન્ટ વગર."],
   };
+  // Owner 2026-12-03: what she can see now and the ONE smallest thing needed, never "check karke update karti hoon".
+  L.paid = {
+    hiR: ["Is chat me mujhe abhi koi order ya payment nahi dikh raha.", "Agar aapne bheja hai to bas uska screenshot yahin bhej dijiye, main turant team ko confirm karwa deti hoon."],
+    en: ["I can't see any order or payment in this chat yet.", "If you have sent it, just send the payment screenshot here and I'll have the team confirm it straight away."],
+    hi: ["इस चैट में मुझे अभी कोई ऑर्डर या पेमेंट नहीं दिख रहा।", "अगर आपने भेजा है तो बस उसका स्क्रीनशॉट यहीं भेज दीजिए, मैं तुरंत टीम से कन्फर्म करवा देती हूँ।"],
+    gu: ["આ ચેટમાં મને હજી કોઈ ઓર્ડર કે પેમેન્ટ દેખાતું નથી.", "તમે મોકલ્યું હોય તો બસ એનો સ્ક્રીનશોટ અહીં મોકલી દો, હું તરત ટીમ પાસે કન્ફર્મ કરાવી દઉં."],
+  };
+  L.link = {
+    hiR: ["Link mil gaya, par main is chat se websites khol nahi sakti, isliye andaaza nahi lagaungi.", "Do cheezein jo lagbhag har site me farak daalti hain: phone pe pehli screen pe hi saaf likha ho aap kya karte hain, aur ek seedha WhatsApp / contact button. Home page ka ek screenshot bhej dijiye, usi pe seedhi baat karti hoon."],
+    en: ["Got the link, but I can't open websites from this chat, so I won't guess.", "Two things that help almost every site: the first phone screen says clearly what you do, and one direct WhatsApp / contact button. Send me a screenshot of the home page and I'll be specific."],
+    hi: ["लिंक मिल गया, पर मैं इस चैट से वेबसाइट खोल नहीं सकती, इसलिए अंदाज़ा नहीं लगाऊँगी।", "दो चीज़ें जो लगभग हर साइट में फ़र्क डालती हैं: फ़ोन की पहली स्क्रीन पर ही साफ़ लिखा हो कि आप क्या करते हैं, और एक सीधा WhatsApp / कॉन्टैक्ट बटन। होम पेज का एक स्क्रीनशॉट भेज दीजिए, उसी पर सीधी बात करती हूँ।"],
+    gu: ["લિંક મળી ગઈ, પણ હું આ ચેટમાંથી વેબસાઇટ ખોલી નથી શકતી, એટલે અંદાજે નહીં કહું.", "બે વસ્તુ લગભગ દરેક સાઇટમાં ફરક પાડે: ફોનની પહેલી સ્ક્રીન પર જ ચોખ્ખું લખ્યું હોય કે તમે શું કરો છો, અને એક સીધું WhatsApp / કોન્ટેક્ટ બટન. હોમ પેજનો એક સ્ક્રીનશોટ મોકલો, એના પર જ સીધી વાત કરું."],
+  };
+  // What they want, in their words: an annoyed message quotes their longest recent non-annoyed message instead.
+  const wantText = topic === "annoyed" ? ((p.history || []).filter((m) => m.role === "user" && !ANNOYED_RE.test(m.text)).slice(-3)
+    .sort((x, y) => y.text.length - x.text.length)[0]?.text || text) : text;
+  const snip = wantText.replace(/\s+/g, " ").trim().split(" ").slice(0, 10).join(" ").replace(/[?？!.।,]+$/, "");
+  // Annoyed / "you don't understand": a plain sorry, what she understood in THEIR words, a yes / no (SOP: Mood).
+  L.annoyed = {
+    hiR: ["Maaf kijiye, maine aapki baat theek se nahi pakdi.", `Aap keh rahe hain: "${snip}". Sahi samjhi na? Haan bolein to sirf usi pe baat karte hain.`],
+    en: ["Sorry, I didn't get you right.", `You're saying: "${snip}". Have I got that right? If yes, we'll stick to just that.`],
+    hi: ["माफ़ कीजिए, मैंने आपकी बात ठीक से नहीं पकड़ी।", `आप कह रहे हैं: "${snip}"। सही समझी न? हाँ बोलें तो सिर्फ़ उसी पर बात करते हैं।`],
+    gu: ["માફ કરજો, મેં તમારી વાત બરાબર ન પકડી.", `તમે કહો છો: "${snip}". બરાબર સમજી ને? હા કહો તો ફક્ત એના પર જ વાત કરીએ.`],
+  };
+  L.hello = {
+    hiR: ["Main badhiya hoon, aap sunaiye!", p.previewSent ? "Aapka preview upar aa chuka hai: usme kya achha laga, aur kya badalna chahenge?" : biz && card.person_type !== "individual" ? `${biz} me aajkal kya chal raha hai?` : "Aaj kis cheez me madad karun?"],
+    en: ["I'm good, how about you?", p.previewSent ? "Your preview is just above: what do you like in it, and what would you change?" : biz && card.person_type !== "individual" ? `How are things at ${biz} these days?` : "What can I help you with today?"],
+    hi: ["मैं बढ़िया हूँ, आप सुनाइए!", p.previewSent ? "आपका प्रीव्यू ऊपर आ चुका है: उसमें क्या अच्छा लगा, और क्या बदलना चाहेंगे?" : "आज किस चीज़ में मदद करूँ?"],
+    gu: ["હું મજામાં છું, તમે કહો!", p.previewSent ? "તમારો પ્રિવ્યૂ ઉપર આવી ગયો છે: એમાં શું ગમ્યું, અને શું બદલવું છે?" : "આજે શેમાં મદદ કરું?"],
+  };
   const lastHers = [...(p.history || [])].reverse().find((m) => m.role !== "user")?.text || "";
   let pickT = topic;
   const first = (L[pickT][lang] || L[pickT].en)[0];
-  if (lastHers && lastHers.includes(fillTokens(first, tokens).slice(0, 40))) pickT = topic === "work" ? "work2" : "work";
-  const bubbles = (L[pickT][lang] || L[pickT].en).map((b) => fillTokens(b, tokens));
+  // Owner 2026-12-03: a repeat no longer jumps to an unrelated "past work" answer; the same-topic repeat is handled below.
+  if (topic === "work" && lastHers && lastHers.includes(fillTokens(first, tokens).slice(0, 40))) pickT = "work2";
+  let bubbles = (L[pickT][lang] || L[pickT].en).map((b) => fillTokens(b, tokens));
+  // Not canned (owner 2026-12-03): a line she already sent in this chat is never sent again. When everything was said
+  // before, she says back what she understood in THEIR words and asks a yes / no (the SOP's misunderstanding rule).
+  const herSaid = new Set(sentences((p.history || []).filter((m) => m.role !== "user").map((m) => m.text).join(". ")).filter((x) => x.split(" ").length >= 4));
+  bubbles = bubbles.map((b) => b.split(/(?<=[.!?।])\s+/).filter((piece) => !sentences(piece).some((x) => herSaid.has(x))).join(" "))
+    .filter((b) => b.trim() && !sentences(b).every((x) => herSaid.has(x)));
+  if (bubbles.join(" ").trim().split(/\s+/).length < 6) {
+    bubbles = [{
+      hiR: `Maaf kijiye, main ek hi baat dohra rahi thi. Aap "${snip}" ke baare me pooch rahe hain, sahi samjhi?`,
+      en: `Sorry, I was repeating myself. You're asking about "${snip}", have I got that right?`,
+      hi: `माफ़ कीजिए, मैं एक ही बात दोहरा रही थी। आप "${snip}" के बारे में पूछ रहे हैं, सही समझी?`,
+      gu: `માફ કરજો, હું એક જ વાત ફરી કહેતી હતી. તમે "${snip}" વિશે પૂછો છો, બરાબર સમજી?`,
+    }[lang]];
+  }
+  // Their real name (never the Telegram display name) makes the first line theirs.
+  const name = String(card.name || "").trim().split(/\s+/)[0];
+  if (name && !bubbles[0].includes(name)) {
+    const rest = lang === "hiR" || (lang === "en" && !/^I\b/.test(bubbles[0])) ? bubbles[0][0].toLowerCase() + bubbles[0].slice(1) : bubbles[0];
+    bubbles[0] = lang === "hiR" || lang === "hi" ? `${name} ji, ${rest}` : `${name}, ${rest}`;
+  }
   const spoken = bubbles.join(" ").replace(/https?:\/\/\S+/g, "").trim();
-  const intents = { trust: ["trust_concern"], pushback: ["price_pushback"], price: ["price"], job: ["portfolio"], build: ["out_of_scope_feature"], work: ["detail_request"], work2: ["detail_request"], other: ["other"] }[pickT] || ["other"];
+  const intents = { trust: ["trust_concern"], pushback: ["price_pushback"], price: ["price"], job: ["portfolio"], build: ["out_of_scope_feature"], work: ["detail_request"], work2: ["detail_request"], paid: ["payment"], link: ["advice_request"], annoyed: ["other"], hello: ["greeting"], other: ["other"] }[pickT] || ["other"];
   return {
     out: { bubbles, spoken, card: { ...card }, intents, actions: topic === "price" && placeKnown ? ["show_packages"] : [], team_note: null, extra_pages: null,
       asks_for: null, topic: "none", voice: lang === "en" ? (card.voice || "en-IN") : lang === "gu" ? "gu-IN" : "hi-IN",
