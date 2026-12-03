@@ -12,7 +12,7 @@ import { PAGES } from "@/lib/pages";
 import { absUrl, breadcrumbNode, graph, pageMeta, serviceNode, webPageNode, type Crumb } from "@/lib/seo";
 
 const PATH = PAGES.services.path;
-const TITLE = "Services: Websites, Mobile Apps, Chatbots, Software, Marketing & Career Help";
+const TITLE = "Services: Websites, Apps, Chatbots & Career Help";
 const DESCRIPTION = `Websites (${inr(launchPkg.priceInr as number)} one page, ${inr(
   businessPkg.priceInr as number
 )} three pages), mobile apps, chatbots and AI, CRM and custom software, digital marketing, plus career help and job alerts.`;
@@ -55,7 +55,7 @@ export default function ServicesPage() {
       <PageHero
         crumbs={CRUMBS}
         kicker="Services"
-        lines={["Everything you", <span key="s" className="serif text-volt">need to grow.</span>]}
+        lines={["Everything", "you need", <span key="s" className="serif text-volt">to grow.</span>]}
         lead={
           <p>
             Websites, mobile apps, chatbots and AI, CRM and custom software, and digital marketing for businesses. Career
@@ -74,7 +74,7 @@ export default function ServicesPage() {
         }
       />
 
-      <section id="for-businesses" aria-labelledby="biz-title" className="bg-void pb-[10vh]">
+      <section id="for-businesses" aria-labelledby="biz-title" className="bg-void pb-[10vh] pt-12 md:pt-16">
         <div className="mx-auto max-w-[1440px] px-4 md:px-8">
           <p className="kicker text-volt">For businesses</p>
           <h2 id="biz-title" className="display mt-4 text-[clamp(32px,8vw,44px)] md:text-[clamp(44px,3.8vw,68px)]">

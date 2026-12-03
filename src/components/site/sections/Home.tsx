@@ -51,7 +51,7 @@ export function HomeHero() {
                   <span className="kicker mb-4 block font-body leading-normal text-muted [font-stretch:100%]">
                     Websites · apps · chatbots &amp; AI · marketing · careers · Gujarat, India
                   </span>
-                  Built to help <span className="serif text-volt">you grow.</span>
+                  Built to help <span className="serif whitespace-nowrap text-volt">you grow.</span>
                 </h1>
                 {/* The rebrand's lead (docs/brand/BRAND.md): both audiences in one sentence, under the H1. */}
                 <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-ink/85 md:text-lg">

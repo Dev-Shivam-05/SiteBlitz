@@ -16,6 +16,9 @@ const ICONS: Record<string, LucideIcon> = {
   investments: TrendingUp,
 };
 
+/** "Chatbots & AI" -> "chatbots & AI": lower-case ordinary words for the link, keep acronyms (AI, CRM) as they are. */
+const linkName = (name: string) => name.replace(/[A-Z][a-z]+/g, (w) => w.toLowerCase());
+
 function GroupCard({ g, wide = false, level }: { g: ServiceGroup; wide?: boolean; level: 3 | 4 }) {
   const Icon = ICONS[g.id] ?? Globe;
   const H = level === 4 ? "h4" : "h3";
@@ -39,7 +42,7 @@ function GroupCard({ g, wide = false, level }: { g: ServiceGroup; wide?: boolean
       {g.items.length > 0 && <p className="mt-4 text-sm leading-relaxed text-ink/70">{g.items.join(" · ")}</p>}
       {!g.soon && (
         <span className="mt-auto flex items-center gap-2 pt-6 text-sm font-semibold text-volt">
-          {g.id === "job-alerts" ? "Join job alerts" : `See ${g.name.toLowerCase()}`}
+          {g.id === "job-alerts" ? "Join job alerts" : `See ${linkName(g.name)}`}
           <span aria-hidden className="transition-transform group-hover:translate-x-1">
             →
           </span>
