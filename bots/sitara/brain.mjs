@@ -1850,11 +1850,13 @@ export function lastResort(p = {}) {
     hi: ["इस चैट में मुझे अभी कोई ऑर्डर या पेमेंट नहीं दिख रहा।", "अगर आपने भेजा है तो बस उसका स्क्रीनशॉट यहीं भेज दीजिए, मैं तुरंत टीम से कन्फर्म करवा देती हूँ।"],
     gu: ["આ ચેટમાં મને હજી કોઈ ઓર્ડર કે પેમેન્ટ દેખાતું નથી.", "તમે મોકલ્યું હોય તો બસ એનો સ્ક્રીનશોટ અહીં મોકલી દો, હું તરત ટીમ પાસે કન્ફર્મ કરાવી દઉં."],
   };
+  // A link they sent vs "search me on Google" (owner-cases run 4: "Link mil gaya" to a name search).
+  const urlSent = LINK_RE.test(text) && !/google\s+(pe|par|me|mein)\s+search|गूगल/i.test(text);
   L.link = {
-    hiR: ["Link mil gaya, par abhi site khul ke saamne nahi aayi, isliye andaaza nahi lagaungi.", "Do cheezein jo lagbhag har site me farak daalti hain: phone pe pehli screen pe hi saaf likha ho aap kya karte hain, aur ek seedha WhatsApp / contact button. Home page ka ek screenshot bhej dijiye, usi pe seedhi baat karti hoon."],
-    en: ["Got the link, but the site has not opened for me yet, so I won't guess.", "Two things that help almost every site: the first phone screen says clearly what you do, and one direct WhatsApp / contact button. Send me a screenshot of the home page and I'll be specific."],
-    hi: ["लिंक मिल गया, पर अभी साइट खुलकर सामने नहीं आई, इसलिए अंदाज़ा नहीं लगाऊँगी।", "दो चीज़ें जो लगभग हर साइट में फ़र्क डालती हैं: फ़ोन की पहली स्क्रीन पर ही साफ़ लिखा हो कि आप क्या करते हैं, और एक सीधा WhatsApp / कॉन्टैक्ट बटन। होम पेज का एक स्क्रीनशॉट भेज दीजिए, उसी पर सीधी बात करती हूँ।"],
-    gu: ["લિંક મળી ગઈ, પણ હજી સાઇટ ખૂલીને સામે નથી આવી, એટલે અંદાજે નહીં કહું.", "બે વસ્તુ લગભગ દરેક સાઇટમાં ફરક પાડે: ફોનની પહેલી સ્ક્રીન પર જ ચોખ્ખું લખ્યું હોય કે તમે શું કરો છો, અને એક સીધું WhatsApp / કોન્ટેક્ટ બટન. હોમ પેજનો એક સ્ક્રીનશોટ મોકલો, એના પર જ સીધી વાત કરું."],
+    hiR: [urlSent ? "Link mil gaya, par abhi site khul ke saamne nahi aayi, isliye andaaza nahi lagaungi." : "Naam se search ka result abhi saamne nahi aaya, isliye andaaza nahi lagaungi.", "Do cheezein jo lagbhag har site me farak daalti hain: phone pe pehli screen pe hi saaf likha ho aap kya karte hain, aur ek seedha WhatsApp / contact button. Home page ka ek screenshot bhej dijiye, usi pe seedhi baat karti hoon."],
+    en: [urlSent ? "Got the link, but the site has not opened for me yet, so I won't guess." : "The search by your name has not come back yet, so I won't guess.", "Two things that help almost every site: the first phone screen says clearly what you do, and one direct WhatsApp / contact button. Send me a screenshot of the home page and I'll be specific."],
+    hi: [urlSent ? "लिंक मिल गया, पर अभी साइट खुलकर सामने नहीं आई, इसलिए अंदाज़ा नहीं लगाऊँगी।" : "नाम से सर्च का नतीजा अभी सामने नहीं आया, इसलिए अंदाज़ा नहीं लगाऊँगी।", "दो चीज़ें जो लगभग हर साइट में फ़र्क डालती हैं: फ़ोन की पहली स्क्रीन पर ही साफ़ लिखा हो कि आप क्या करते हैं, और एक सीधा WhatsApp / कॉन्टैक्ट बटन। होम पेज का एक स्क्रीनशॉट भेज दीजिए, उसी पर सीधी बात करती हूँ।"],
+    gu: [urlSent ? "લિંક મળી ગઈ, પણ હજી સાઇટ ખૂલીને સામે નથી આવી, એટલે અંદાજે નહીં કહું." : "નામથી સર્ચનું પરિણામ હજી સામે નથી આવ્યું, એટલે અંદાજે નહીં કહું.", "બે વસ્તુ લગભગ દરેક સાઇટમાં ફરક પાડે: ફોનની પહેલી સ્ક્રીન પર જ ચોખ્ખું લખ્યું હોય કે તમે શું કરો છો, અને એક સીધું WhatsApp / કોન્ટેક્ટ બટન. હોમ પેજનો એક સ્ક્રીનશોટ મોકલો, એના પર જ સીધી વાત કરું."],
   };
   // What they want, in their words: an annoyed message quotes their longest recent non-annoyed message instead.
   const wantText = topic === "annoyed" ? ((p.history || []).filter((m) => m.role === "user" && !ANNOYED_RE.test(m.text)).slice(-3)
