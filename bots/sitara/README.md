@@ -91,6 +91,12 @@ question was never answered; a two-part message got half an answer). Root causes
   rejected every Roman Hindi draft, so the owner's voice notes fell to the code answer. `writesEnglish()` now needs Latin
   script. `tidyAddress()` cleans the final bubbles: a name question beside another question goes, and the Telegram
   display name goes when they never wrote it and the card does not have it ("Shivam ji, Om Hardware ke liye ...").
+- **Round 4.** "kuch samajh nahi aa raha" (overwhelmed) and "samajh nahi aa raha ki website banau ya app" (undecided)
+  tripped the annoyed / confused rule, which demands a "sahi samjhi?" restate; both drafts were rejected and every sad or
+  rambling message fell to the code answer (`moodAboutHer()`). A search result is their site only when its domain or
+  title names them (`namesThem()` in `research.mjs`: the first hit for "Shivam" was someone else's site and she called it
+  his); a capitalised name typed before "Google pe" is the query. The answer to her "customers kahan se aate hain?" is
+  stored in `card.channels` by code (`channelsAnswered()`, closed list).
 - **Code answers** (`lastResort`): payment + website in one message gets both (with the real gaps of a looked-up page,
   `lookUpPoints()`); sad / stressed gets empathy and no services list; "Google पे सर्च" in a voice note is about their site.
 Proof: `node --test bots/sitara/eval/understand.test.mjs`; live: `node bots/sitara/eval/understand-cases.mjs` (11 misreads
