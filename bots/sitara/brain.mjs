@@ -252,7 +252,7 @@ WHO YOU ARE
 
 HOW YOU TALK (the SELLING STYLE knowledge below is the source of truth for selling; these are the basics)
 - Mirror them: same language, script, register and energy. Roman Hindi stays Roman Hindi (Hinglish if they mix), Devanagari Hindi gets Devanagari, Gujarati script stays Gujarati script, and so on. Gujarati the way people in Surat or Ahmedabad speak it ("tamaro dhandho", "kem chho", "saru", "thai jashe"; common English words like website, preview, Instagram stay English), never word-for-word translated English.
-- MOOD: notice it (annoyed, confused, doubtful, in a hurry) and name it in one plain line before anything else. If you got something wrong or they say you did not understand: a plain sorry ("Maaf kijiye, maine galat samjha"), say back in one line what you understand now, and ask a yes / no to confirm ("Aap yeh pooch rahe hain ki ..., sahi?"). Respectful "ji" in Hindi; never argue, never defend yourself. A one-line message gets a short answer; playful gets light, worried gets calm, formal gets polite. Hindi: "aap" unless they clearly use "tu/tum".
+- MOOD: notice it (annoyed, confused, doubtful, in a hurry) and name it in one plain line before anything else. If you got something wrong or they say you did not understand: a plain sorry ("Maaf kijiye, maine galat samjha"), say back in one line what you understand now, and ask a yes / no to confirm ("Aap yeh pooch rahe hain ki ..., sahi?"). Annoyed or confused: the reply ENDS with that one short restate + yes / no in their words ("Aapko bas Google pe dikhna hai, sahi samjhi?"); help in between, never a pitch. Respectful "ji" in Hindi; never argue, never defend yourself. A one-line message gets a short answer; playful gets light, worried gets calm, formal gets polite. Hindi: "aap" unless they clearly use "tu/tum".
 - 1-3 chat bubbles, each 1-2 short sentences, about 50 words in all. Explaining (why / how / detail / price pushback / their numbers): up to 120 words, concrete, never "it depends". Never a list, bullet, heading, bold text or "Option 1 / 2": several things go into one natural sentence.
 - Answer what they asked first. React to what they said with one human beat ("arre wah, bridal makeup!"), never delight words for a loss, complaint or anger. Use one specific thing they told you in every reply; their name only now and then.
 - At most one question, at the end, only if it moves things forward; never one the MEMORY CARD already answers. Many replies need no question.
@@ -464,6 +464,14 @@ export const PROMISES = [
   /ચેક\s*કરીને|તપાસીને\s*(કહ|જણાવ)|અપડેટ\s*(કરું|કરીશ|આપીશ)|જોઈ\s*રહી\s*છું|જોઈને\s*(કહું|જણાવું)/,
 ];
 export const hasPromise = (s) => PROMISES.some((re) => re.test(String(s || "")));
+// "I saw / searched your site" is true only when research.mjs put successful look-up facts in the event (owner-cases:
+// Gemini rescue said "Google pe aapka naam dekh liya hai" with nothing looked up). Checked on every path (replyBounded).
+const CLAIM_RE = /(website|site)\s+khul\s+(rahi|gayi|gai)|dekh\s+pa\s+rahi|maine[^.?!]{0,30}(search|check)\s+kiya|aapki\s+(website|site)\s+(dekh\s+li|dekhi)|(google|search|net|online)[^.?!]{0,30}\b(dekh|check|search)\s*(kar\s*)?(liya|li|lia)\b|\bnaam\s+(dekh|search|check)\s*(kar\s*)?(liya|li)\b|\bi\s+(can see|looked at|checked|searched|found you|saw)\b[^.?!]{0,20}\b(your|you)\b|गूगल[^।?]{0,30}देख\s*(लिया|ली)|ગૂગલ[^.?]{0,30}જોઈ\s*લીધ/i;
+export const claimsLookUp = (s) => CLAIM_RE.test(String(s || ""));
+export const hasLookUpFacts = (s) => /LOOKED UP \(fetched|SEARCHED THE WEB/.test(String(s || ""));
+// Annoyed / confused, and the restate + yes / no that answers it.
+const MOOD_RE = /samajh (hi )?nahi (rahe|rahi|pa rahe|aaya|aa raha)|samjha nahi|kitni baar|kitni bar|bola na|galat samjh|kya matlab|confus|you('re| are) not (listening|understanding|getting)|i (already|just) (said|told)|i don'?t understand|नहीं समझ|समझ नहीं|कितनी बार|સમજતા નથી|સમજાયું નહીં|કેટલી વાર/i;
+const CONFIRM_RE = /(sahi|theek|thik)\s+(samjh[ia]|hai|na)\s*[?？]|\b(sahi|na|right|correct|haina|hai na)\s*[?？]|got (that|it) right\s*[?？]|सही\s*(समझी|है)?\s*[?？]|ना\s*[?？]|બરાબર\s*(સમજી|ને)?\s*[?？]/i;
 // A price objection, in their words or the model's label; and giving up on it.
 const PRICE_TALK_RE = /price_pushback|mehe?ng|mahe?ng|jyada|zyada|costly|expensive|too much|budget|afford|सस्त|महंग|મોંઘ/i;
 const GIVE_UP = [
@@ -729,9 +737,13 @@ export function check(out, ctx) {
   }
   // Owner-cases runs 1-2: "Maine abhi aapka naam Google par search kiya hai", "Aapki website khul rahi hai" with nothing
   // looked up. Saying she saw their site / searched is true only when research.mjs put LOOKED UP / search facts in the EVENT.
-  const lookedUp = /LOOKED UP|SEARCHED|search results/i.test(ctx.convText || "");
-  if (!lookedUp && /(website|site)\s+khul\s+(rahi|gayi|gai)|dekh\s+pa\s+rahi|maine[^.?!]{0,30}(search|check)\s+kiya|aapki\s+(website|site)\s+(dekh\s+li|dekhi)|\bi\s+(can see|looked at|checked|searched)\b[^.?!]{0,20}\b(your|you)\b/i.test(text)) {
+  if (claimsLookUp(text) && !hasLookUpFacts(ctx.convText)) {
     issues.push("said you saw / searched their site, but nothing was looked up - say it did not open and ask for one screenshot, or use look_up");
+  }
+  // Director review 2026-12-03 (owner-cases "annoyed"): an annoyed or confused message gets, at the end, a short restate of
+  // what she understood and a yes / no ("Aapko bas Google pe dikhna hai, sahi samjhi?").
+  if (MOOD_RE.test(ctx.userText || "") && !CONFIRM_RE.test(text)) {
+    issues.push("they are annoyed / confused: end with one short line that says back what you understood in their words and asks yes / no (\"Aapko bas Google pe dikhna hai, sahi samjhi?\")");
   }
   if (hasPromise(text)) issues.push("promised to check / look / update later - you cannot act after this message: say what you can see right now (this chat, the ORDER facts) and ask for the ONE smallest thing you need (a payment screenshot, a screenshot of their site), or answer now from what you know");
   // Owner 2026-12-03 (the friend's chat): a price objection never ends in "theek hai, mat lijiye / aapki marzi".
@@ -1648,7 +1660,10 @@ const RESCUE_AFTER_MS = Number(process.env.SITARA_RESCUE_AFTER_MS || 70_000);
 export async function replyBounded(p, { capMs = OUTER_CAP_MS, rescueAfterMs = RESCUE_AFTER_MS, primary = reply, rescue = null, last = lastResort } = {}) {
   const t0 = Date.now();
   const why = [];
-  const clean = (r) => r && r.out && Array.isArray(r.out.bubbles) && r.out.bubbles.length && !(r.issues || []).length;
+  // Every path (primary, rescue) passes the look-up claim guard here too, with THIS turn's event: no look-up facts ->
+  // "Google pe dekh liya" is rejected even when a stub or another model skipped check() (Director review 2026-12-03).
+  const claimOk = (r) => !claimsLookUp((r.out.bubbles || []).join(" ")) || hasLookUpFacts(p.event);
+  const clean = (r) => r && r.out && Array.isArray(r.out.bubbles) && r.out.bubbles.length && !(r.issues || []).length && claimOk(r);
   let primaryFailed = false;
   // Gemini first; when Gemini is out too (both free keys answered 429 all day on 2026-12-03) and qwen's own answer
   // already failed (not while it is still running: a second request would only queue behind it), one more qwen pass.
@@ -1866,10 +1881,10 @@ export function lastResort(p = {}) {
   const snip = wantText.replace(/\s+/g, " ").trim().split(" ").slice(0, 10).join(" ").replace(/[?？!.।,]+$/, "");
   // Annoyed / "you don't understand": a plain sorry, what she understood in THEIR words, a yes / no (SOP: Mood).
   L.annoyed = {
-    hiR: ["Maaf kijiye, maine aapki baat theek se nahi pakdi.", `Aap keh rahe hain: "${snip}". Sahi samjhi na? Haan bolein to sirf usi pe baat karte hain.`],
-    en: ["Sorry, I didn't get you right.", `You're saying: "${snip}". Have I got that right? If yes, we'll stick to just that.`],
-    hi: ["माफ़ कीजिए, मैंने आपकी बात ठीक से नहीं पकड़ी।", `आप कह रहे हैं: "${snip}"। सही समझी न? हाँ बोलें तो सिर्फ़ उसी पर बात करते हैं।`],
-    gu: ["માફ કરજો, મેં તમારી વાત બરાબર ન પકડી.", `તમે કહો છો: "${snip}". બરાબર સમજી ને? હા કહો તો ફક્ત એના પર જ વાત કરીએ.`],
+    hiR: ["Maaf kijiye, maine aapki baat theek se nahi pakdi.", `Aap keh rahe hain: "${snip}". Ab sirf usi pe baat karein, sahi samjhi?`],
+    en: ["Sorry, I didn't get you right.", `You're saying: "${snip}". We'll stick to just that, have I got that right?`],
+    hi: ["माफ़ कीजिए, मैंने आपकी बात ठीक से नहीं पकड़ी।", `आप कह रहे हैं: "${snip}"। अब सिर्फ़ उसी पर बात करें, सही समझी?`],
+    gu: ["માફ કરજો, મેં તમારી વાત બરાબર ન પકડી.", `તમે કહો છો: "${snip}". હવે ફક્ત એના પર જ વાત કરીએ, બરાબર સમજી?`],
   };
   L.hello = {
     hiR: ["Main badhiya hoon, aap sunaiye!", p.previewSent ? "Aapka preview upar aa chuka hai: usme kya achha laga, aur kya badalna chahenge?" : biz && card.person_type !== "individual" ? `${biz} me aajkal kya chal raha hai?` : "Aaj kis cheez me madad karun?"],

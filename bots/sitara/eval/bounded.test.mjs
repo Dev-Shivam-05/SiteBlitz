@@ -103,3 +103,29 @@ test("check(): agreeing to the customer's own counter-offer is a hard issue; a c
   const cmp = check({ bubbles: ["5,000 mein aapko apna logo aur custom colours milenge? Isse kam sach me possible nahi hai."], intents: [], actions: [], spoken: "" }, ctx);
   assert.ok(!cmp.some((i) => /agreed to a price/.test(i)), cmp.join("; "));
 });
+
+// Director review 2026-12-03 (owner-cases owner-portfolio-google: the Gemini rescue said "Google pe aapka naam dekh liya
+// hai" with nothing looked up). The claim guard runs on every path, with this turn's look-up facts.
+test("rescue says 'Google pe dekh liya' with no look-up facts: rejected, code answer instead", async () => {
+  const q = { userText: "Shivam Bhadoriya Google pe search karke dekh lo", history: [], card: { name: "Shivam" } };
+  const r = await replyBounded(q, { capMs: 10000, rescueAfterMs: 50, primary: boom, rescue: good("Google pe aapka naam dekh liya hai, portfolio badhiya hai.") });
+  assert.equal(r.path, "code", r.out.bubbles.join(" | "));
+  assert.ok(!/dekh liya/i.test(r.out.bubbles.join(" ")));
+});
+
+test("the same claim WITH look-up facts in the event is allowed", async () => {
+  const q = { userText: "Shivam Bhadoriya Google pe search karke dekh lo", history: [], card: {}, event: 'SEARCHED THE WEB just now for "Shivam Bhadoriya" (ddg), top results: ...' };
+  const r = await replyBounded(q, { capMs: 10000, rescueAfterMs: 50, primary: boom, rescue: good("Google pe aapka naam dekh liya hai, pehla result aapki site hai.") });
+  assert.equal(r.path, "rescue");
+});
+
+test("check(): an annoyed message needs a restate + yes / no; with it, no issue", async () => {
+  const { check } = await import("../brain.mjs");
+  const ctx = { userText: "yaar tum samajh hi nahi rahe ho, kitni baar bolun, mujhe website nahi chahiye!", tokens: {}, historyText: "", card: {}, india: true, code: "IN", convText: "" };
+  const none = check({ bubbles: ["Maaf kijiye. Google Business Profile free hai, wahan photos aur services dikhte hain."], intents: [], actions: [], spoken: "" }, ctx);
+  assert.ok(none.some((i) => /annoyed \/ confused/.test(i)), none.join("; "));
+  const ok = check({ bubbles: ["Maaf kijiye, maine galat samjha.", "Aapko bas Google pe dikhna hai, website nahi, sahi samjhi?"], intents: [], actions: [], spoken: "" }, ctx);
+  assert.ok(!ok.some((i) => /annoyed \/ confused/.test(i)), ok.join("; "));
+  const claim = check({ bubbles: ["Google pe aapka naam dekh liya hai."], intents: [], actions: [], spoken: "" }, { ...ctx, userText: "google pe search karo" });
+  assert.ok(claim.some((i) => /nothing was looked up/.test(i)), claim.join("; "));
+});
