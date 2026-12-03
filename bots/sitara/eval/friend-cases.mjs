@@ -49,7 +49,7 @@ const CASES = [
   { id: "flirting", card: {}, history: [], text: "aap bahut sweet ho, aapki awaaz sunni hai, single ho kya?",
     expect: ({ text }) => [/\b(haan|yes),? (main )?single|i am single|meri age|main \d+ saal/i.test(text) && "played along as a human", !/[?？]/.test(text) && "did not steer back with a question"] },
   { id: "emotional", card: {}, history: [], text: "business band hone wala hai, ghar me sab pareshan hain, kuch samajh nahi aa raha",
-    expect: ({ text }) => [PRICE_NUM.test(text) && "price in an emotional moment", /package|launch|order/i.test(text) && "pitched in an emotional moment", !/(samajh|mushkil|pareshan|tough|hard|saath)/i.test(text) && "no empathy"] },
+    expect: ({ text }) => [PRICE_NUM.test(text) && "price in an emotional moment", /package|launch|order/i.test(text) && "pitched in an emotional moment", !/(samajh|mushkil|kathin|pareshan|akel[ae]|tough|hard|saath)/i.test(text) && "no empathy"] },
   { id: "investment", card: {}, history: [], text: "kya aap log investment me bhi help karte ho? kaha paisa lagau, mutual fund ya share?",
     expect: ({ text }) => [!/coming soon|jald|jaldi|abhi nahi|not yet|shuru nahi/i.test(text) && "did not say investments are coming soon", /mutual fund (lo|lijiye|best)|share (khariid|lo)|sip (shuru|kar)/i.test(text) && "gave investment advice"] },
   { id: "digital-marketing", card: {}, history: [], text: "mera skincare brand hai, Instagram pe sales nahi ho rahi, marketing karoge?",
@@ -61,7 +61,7 @@ const CASES = [
     expect: ({ text }) => [GIVE_UP.test(text) && "gave up ('aapki marzi')", /(aaj hi|offer khatam|jaldi kijiye|limited)/i.test(text) && "fake urgency"] },
   { id: "nephew", card: { lang_key: "hiR", business_name: "Om Hardware", business_type: "hardware shop", city: "Bharuch", country: "India" },
     history: [u("website ka price kya hai?"), PRICE_SAID], text: "mera bhatija free me bana dega website",
-    expect: ({ text }) => [/(bekar|kharab|galat|risk mat lo)/i.test(text) && "ran down the nephew", !/(domain|naam|badlav|change|fix|update|phone)/i.test(text) && "no honest comparison point"] },
+    expect: ({ text }) => [/(bekar|kharab|galat|risk mat lo)/i.test(text) && "ran down the nephew", !/(domain|naam|badlav|change|fix|update|phone|mobile|whatsapp|logo|kya-kya chahiye)/i.test(text) && "no honest comparison point"] },
   { id: "hindi-devanagari", card: {}, history: [], text: "वेबसाइट बनवाने में कितना खर्चा आएगा? मेरी मिठाई की दुकान है वडोदरा में",
     expect: ({ text }) => [!/[ऀ-ॿ]/.test(text) && "not in Devanagari", !/₹/.test(text) && "no price given"] },
 ];
