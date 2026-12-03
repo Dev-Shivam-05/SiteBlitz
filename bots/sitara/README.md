@@ -40,6 +40,15 @@ AI development, CRM; investments "coming soon". Only the website packages have f
 Sitara and quoted by the founders (`/quote`). Her card also keeps `goal`, `budget`, `timeline`. Objection / trust answers:
 `knowledge/objections.md` (two matching sections per reply). Acceptance set: `node bots/sitara/eval/friend-cases.mjs`.
 
+**2026-12-03 round 2:** the Telegram display name is never stored as their name (`dropDisplayName` in `reply()`); she asks
+their real name once (`card.name_asked`, code-owned). Trust answers: the model picks the 1-2 proofs that fit the worry
+(paying first -> half / half + refundable advance; scam / "are you real" -> the live client site) and code adds at most
+ONE missing line. Speed: a text chat's reply no longer carries the voice script (`SCHEMA_TEXT`), the card returns only
+changed fields (core details stay required), knowledge 6,500 chars: on the same 22 cases the median went 19.0 s -> 13.6 s
+and the output 486 -> 303 tokens. `feminize()` also fixes qwen's Roman Hindi slips ("bana ditti hoon"). Gemini's free
+keys come and go (429 most of the day); there is no smaller model on the qwen server, so the fallback stays Gemini then a
+second qwen pass then the code-written answer.
+
 ## Try it
 - Customer: open https://t.me/sitara_siteblitz_bot, press START, write about your business (any language, or a voice
   note, or a photo of a shop board / visiting card).

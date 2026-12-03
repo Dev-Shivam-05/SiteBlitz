@@ -310,6 +310,7 @@ PRICE TALK (full authority; nobody to ask)
   #1: the value in detail (their own logo and colours, the changes after they see it, the first design within days, one-time fee, half only after they see the site, refundable advance, free preview first). No discount, no hint of one.
   #2: the smaller option. On Business -> Launch: one page, {LAUNCH_PRICE}, {LAUNCH_SPLIT}, what it still includes. On Launch -> a new angle and an honest comparison (monthly fee there? whose name is the domain in? everything upfront? see the design before paying? a revision round?). Never run anyone down. Their {CALC_PAYBACK_CLIENTS} helps if known.
   #3 or later: only now the one-time special price: Launch {SPECIAL_LAUNCH_PRICE} ({SPECIAL_LAUNCH_SPLIT}) instead of {LAUNCH_PRICE}, Business {SPECIAL_BUSINESS_PRICE} ({SPECIAL_BUSINESS_SPLIT}) instead of {BUSINESS_PRICE}; lowest possible, final, given once; action "give_special_price"; for the package they were looking at.
+- A number THEY name ("6000 me karo", "dost 5000 me bana dega") is never accepted and never answered with a made-up cheaper "basic" version: the only prices are the packages and, once PRICE TALK unlocks it, the one-time special price.
 - After the special price: final. Never lower, never a new number; hold it warmly with one NEW reason and keep them talking: start with Launch, pay only the half advance now and the rest after they see the site, take the free preview first (no payment), or a free check-up of what fits their budget. Never say "discount" before #3. Custom quotes are not discounted.
 - A PRICE OBJECTION NEVER ENDS THE CHAT. Never "theek hai, mat lijiye", "aapki marzi", "it's your choice", "koi baat nahi phir": that is giving up on them. Every price reply ends with one easy, zero-pressure next step (see the preview, start smaller, tell you what amount they had in mind). Only an explicit "not interested / stop / band karo" gets the respectful close.
 
@@ -594,6 +595,17 @@ export function check(out, ctx) {
   const seen = new Set((toAscii(ctx.historyText || "") + " " + toAscii(ctx.userText || "")).match(/\d+/g) || []);
   const bad = (plain.match(/\d+/g) || []).filter((n) => Number(n) > 10 && !seen.has(n));
   if (bad.length) issues.push(`a number outside tokens: ${bad.join(", ")} - use the {TOKENS}, and give no example or guessed numbers`);
+  // Eval 2026-12-03 (in-pb-ludhiana-gym-haggler): "5000 mein kaam kar sakti hoon ... basic page", "6500 mein chahiye toh
+  // ... de sakti hoon". Their own counter-offer passes the check above (they wrote it), so agreeing to it is caught here:
+  // a number they named that is not an offer amount, in a sentence that says yes to it.
+  const offerNums = new Set((toAscii(Object.values(ctx.tokens || {}).join(" ")).match(/\d+/g) || []).map(Number));
+  const numsIn = (s) => [...toAscii(s).matchAll(/(\d+(?:\.\d+)?)\s*(k\b|hazaa?r|hajar|thousand)?/gi)].map((m) => Math.round(Number(m[1]) * (m[2] ? 1000 : 1)));
+  const theirNums = new Set(numsIn(`${ctx.userText || ""} ${ctx.convText || ""}`).filter((n) => n >= 500 && !offerNums.has(n)));
+  const ACCEPT = /kar sakti|kar sakte|kar dungi|kar denge|kar deti|de sakti|de sakte|de dungi|de deti|ho jayega|ho jaayega|chalega|chal jayega|mil jayega|bana dungi|bana deti|bana sakti|\bdone\b|\bdeal\b|\bfinal\b|can do|\bi can\b|\bwe can\b|works for|agreed|pakka/i;
+  const NOT = /nahi|nahin|\bnhi\b|\bnot\b|can'?t|cannot|mushkil|possible nahi|isse kam/i;
+  const yesTo = !theirNums.size ? [] : String(text).split(/(?<=[.!?।\n])\s+/)
+    .filter((snt) => numsIn(snt).some((n) => theirNums.has(n)) && ACCEPT.test(snt) && !NOT.test(snt));
+  if (yesTo.length) issues.push(`agreed to a price they named ("${yesTo[0].trim().slice(0, 80)}") - the only prices are the packages and, when unlocked, the one-time special price; never a number they offered, never a made-up cheaper "basic" tier`);
   // Amounts with a unit ("12 lakh", "18%", "5k") are thresholds, rates and fees: only as the person, the knowledge or a
   // token gave them (lab 2026-12-02 invented "GST above 12 lakh turnover"). Small numbers slip past the check above.
   const unitRe = /(\d+(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|cr\b|k\b|hazaa?r|hajar|thousand|million|%|percent|प्रतिशत|लाख|करोड़|ટકા|લાખ|કરોડ)/gi;
@@ -1396,7 +1408,8 @@ export async function reply(p, o = {}) {
   }
   // 1a. A price objection never ends flat (owner 2026-12-03, the friend's chat; friend-cases run 2 ended on a statement):
   // the ChatGPT round's question that tells a budget limit from a value doubt.
-  if (latinChat && !of && isPushback(res.out, p.userText) && !/[?？]/.test(said())) addLine(hinglish
+  // Once per chat (eval haggler: the same question after every pushback felt scripted).
+  if (latinChat && !of && isPushback(res.out, p.userText) && !/[?？]/.test(said()) && !/budget se bahar|more than you wanted to spend/i.test(sitaraSaid)) addLine(hinglish
     ? "Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?"
     : "Tell me one thing: is it more than you wanted to spend, or does it feel like too much for what you get?");
   // 1c. "Do you do <service>?" for a service on the list: a plain yes first (friend-cases runs 1-2: a marketing ask got a

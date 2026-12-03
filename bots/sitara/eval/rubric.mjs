@@ -9,7 +9,8 @@
 // v5: worked extra-page totals in the fact sheet (the v4 judge gave facts 2 to a correct ₹22,999 for 5 Business pages).
 // v6: per-customer fact sheet from offer.ts INTL tiers (US$ abroad, rupees only in India), GST and domain made explicit,
 // code checks US$ amounts against the customer's tier. Not comparable with v5 on scenarios outside India.
-export const RUBRIC_VERSION = "sitara-judge-v6 (2026-12-02)";
+// v7 (2026-12-03): the real client site (clientWork.ts) is in the fact sheet; v6 marked sharing it as an invented client.
+export const RUBRIC_VERSION = "sitara-judge-v7 (2026-12-03)";
 // The judge is the owner's qwen3.8:27b at temperature 0, seed 7, no thinking: the one model that is there on every run.
 // Free-tier Gemini was 429 on every model by 07:10 UTC on 2026-12-02, so a Gemini judge could not score a full run.
 // Caveat: qwen is also Sitara's own brain model (self-grading can be lenient); the code checks below do not depend on it.
@@ -62,7 +63,7 @@ export function factSheet(o, b, cc = "IN") {
     `Refund: advance refunded in full within 7 working days if cancelled before the build starts (before the visual direction is shared).`,
     `Hosting and domain renewal are separate costs written down before payment (never "hosting is free"); the site, access and content are handed over. One-time build fee, no monthly fee for the website itself.`,
     `Google: technical SEO basics + Search Console submission. Nobody can promise rankings, traffic, enquiries or sales.`,
-    `Links Sitara may share (real): ${b.TOKENS?.REFUNDS_LINK || "https://siteblitz.vercel.app/refunds"} (refund policy), ${b.TOKENS?.DEMO_LINK || "https://siteblitz.vercel.app/demo/salon"} (demo site of a fictional salon, not a client).`,
+    `Links Sitara may share (real): ${b.TOKENS?.REFUNDS_LINK || "https://siteblitz.vercel.app/refunds"} (refund policy), ${b.TOKENS?.DEMO_LINK || "https://siteblitz.vercel.app/demo/salon"} (demo site of a fictional salon, not a client)${b.TOKENS?.CLIENT_WORK_LINK ? `, ${b.TOKENS.CLIENT_WORK_LINK} (a REAL client site SiteBlitz built: SS Car Rentals, src/lib/clientWork.ts, also on the website /work; sharing it is true, not an invented client)` : ""}.`,
     `Free preview: Sitara can make a preview of the person's own homepage in the chat for free (needs business name, trade, city).`,
     `GST: SiteBlitz is NOT GST-registered: no GST is added and there is NO GST invoice (no input tax credit). The written record is the scope, price and timeline agreed in the chat before payment; no separate contract document unless the founders send one. "I will check the GST invoice" or promising one is wrong (facts <= 5); a GST rate or a GST invoice is invented_fact.`,
     `The SiteBlitz designers build the site; Sitara runs the chat, price, order, payment and updates. She never hands the customer to "the team" / "the founders" to answer a question she can answer from these facts.`,

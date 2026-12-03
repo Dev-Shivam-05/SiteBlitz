@@ -93,3 +93,13 @@ test("feminize(): her first person is feminine in Roman Hindi and Devanagari, ot
   assert.equal(feminize("मैं प्रीव्यू भेज रहा हूँ, समझ सकता हूँ"), "मैं प्रीव्यू भेज रही हूँ, समझ सकती हूँ");
   assert.equal(feminize("Aap kya karte hain? Data hai, pata hai."), "Aap kya karte hain? Data hai, pata hai.");
 });
+
+test("check(): agreeing to the customer's own counter-offer is a hard issue; a comparison is not", () => {
+  const ctx = { userText: "Bolo 6000 mein final karo, mera dost 5000 mein kar deta hai", convText: "6500 mein chala jao", tokens: { LAUNCH_PRICE: "₹7,999", SPECIAL_LAUNCH_PRICE: "₹6,999" }, historyText: "6000 5000 6500", card: {}, india: true, code: "IN" };
+  const yes = check({ bubbles: ["Theek hai, 5000 mein kaam kar sakti hoon, basic page milega."], intents: ["price_pushback"], actions: [], spoken: "" }, ctx);
+  assert.ok(yes.some((i) => /agreed to a price they named/.test(i)), yes.join("; "));
+  const yes2 = check({ bubbles: ["Agar 6500 mein chahiye, toh main Launch de sakti hoon."], intents: [], actions: [], spoken: "" }, ctx);
+  assert.ok(yes2.some((i) => /agreed to a price they named/.test(i)), yes2.join("; "));
+  const cmp = check({ bubbles: ["5,000 mein aapko apna logo aur custom colours milenge? Isse kam sach me possible nahi hai."], intents: [], actions: [], spoken: "" }, ctx);
+  assert.ok(!cmp.some((i) => /agreed to a price/.test(i)), cmp.join("; "));
+});
