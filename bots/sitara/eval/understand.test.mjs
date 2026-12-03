@@ -239,6 +239,16 @@ test("hasPromise: her own search in Devanagari / Roman Hindi is a promise; advic
   assert.ok(!hasPromise("Recruiters aapki site pe pehle projects dekhte hain."));
 });
 
+test("promisesPreview: 'preview bana kar dikha deti hoon' is a preview promise (understand-cases 18:11, offered after it was sent)", async () => {
+  const { promisesPreview, check } = await import("../brain.mjs");
+  assert.ok(promisesPreview("Pehle aapka naam aur city bataiye, main free preview bana kar dikha deti hoon."));
+  assert.ok(promisesPreview("aapka preview banakar bhejti hoon"));
+  assert.ok(!promisesPreview("Aapka preview upar aa chuka hai, kaisa laga?"));
+  const issues = check({ bubbles: ["Main free preview bana kar dikha deti hoon."], intents: ["other"], actions: [], card: {} },
+    { userText: "khud banau ya aapse?", userScript: "latin", card: {}, india: true, historyText: "", tokens: {}, sitaraSaid: "", previewSent: true });
+  assert.ok(issues.some((i) => /already sent/.test(i)), issues.join(" | "));
+});
+
 test("voiceScriptLine: a Devanagari voice note from someone who types Roman Hindi asks for Latin letters", async () => {
   const { voiceScriptLine } = await import("../brain.mjs");
   assert.match(voiceScriptLine("voice", "अच्छा मुझे यह बताइए", "latin"), /TRANSCRIBED IN DEVANAGARI SCRIPT, BUT THEY TYPE IN LATIN LETTERS/);

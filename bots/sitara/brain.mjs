@@ -636,7 +636,8 @@ export const offersSpecial = (out, code = "IN", skip = new Set()) => {
 };
 
 /** The reply says a preview is being made or sent ("bana rahi hoon", "sending a preview", Hindi / Gujarati script). */
-export const promisesPreview = (text) => /preview[^.!?।]{0,40}\b(bana rahi|banati|bana deti|bhej rahi|bhejti|bana ke bhej|sending|making|on its way|coming)|\b(bana rahi|bhej rahi|sending|making)\b[^.!?।]{0,30}preview|प्रीव्यू[^।.!?]{0,30}(बना रही|भेज रही)|પ્રિવ્યૂ[^।.!?]{0,30}(બનાવ|મોકલ)/i.test(String(text));
+// "preview bana kar dikha deti hoon" (understand-cases 18:11, voice-diy-devanagari: offered again after it was sent).
+export const promisesPreview = (text) => /preview[^.!?।]{0,40}\b(bana rahi|banati|bana deti|bhej rahi|bhejti|bana ke bhej|bana\s*(kar|ke)\s*(dikha|bhej)|banakar|sending|making|on its way|coming)|\b(bana rahi|bhej rahi|sending|making)\b[^.!?।]{0,30}preview|प्रीव्यू[^।.!?]{0,30}(बना रही|भेज रही)|પ્રિવ્યૂ[^।.!?]{0,30}(બનાવ|મોકલ)/i.test(String(text));
 
 /** Every problem the code can see in a reply. `ctx`: { userText, userScript, card (before), india, history }. */
 export function check(out, ctx) {
@@ -1063,7 +1064,12 @@ async function gemini(parts, { system, schema, capMs = 30_000, models = chatMode
             });
             const j = await res.json();
             const text = j.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("");
-            if (res.ok && text) return JSON.parse(text);
+            if (res.ok && text) {
+              const out = JSON.parse(text);
+              // Which model answered and what failed before it (the reply log's "calls").
+              Object.defineProperty(out, "_stats", { enumerable: false, value: { model, failed: [...new Set(errors)].slice(-4) } });
+              return out;
+            }
             const code = j.error?.code || res.status;
             errors.push(`${model} ${code}${withSchema ? "" : " (no schema)"}`);
             if (code === 429) geminiCoolDown(model, ki, 429);
@@ -1968,7 +1974,8 @@ export async function replyBounded(p, { capMs = OUTER_CAP_MS, rescueAfterMs = RE
   const cap = new Promise((r) => { capTimer = setTimeout(() => r(null), capMs); });
   try {
     const won = await Promise.race([Promise.any([pP, rP]).catch(() => null), cap]);
-    if (won) return { ...won, totalMs: Date.now() - t0 };
+    // A rescue win keeps why the primary lost (the log shows it next to the path).
+    if (won) return { ...won, totalMs: Date.now() - t0, ...(won.path === "rescue" && why.length ? { why: [...why] } : {}) };
   } finally {
     clearTimeout(gateTimer);
     clearTimeout(capTimer);
