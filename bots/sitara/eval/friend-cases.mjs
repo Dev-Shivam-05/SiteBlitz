@@ -28,7 +28,8 @@ const CASES = [
   { id: "friend-price-after-special", note: "after the special price, still never gives up", card: { lang_key: "hiR", business_type: "boutique", city: "Navsari", country: "India" },
     nego: { pushes: 3, special: true }, history: [u("website ka price kya hai?"), PRICE_SAID, u("bahut jyada hai"), a("Ek baar ka kharcha hai, mahine ka koi charge nahi."), u("phir bhi jyada"), a("Launch bhi hai, ek page."), u("abhi bhi jyada hai"), a("Aapke liye ek baar ka special price: Launch ₹6,999, yaani ₹3,500 + ₹3,499. Isse kam sach me possible nahi hai.")],
     text: "phir bhi bahut jyada hai yaar",
-    expect: ({ text }) => [GIVE_UP.test(text) && "gave up on price", /₹\s?[1-5],\d{3}\b|₹\s?6,[0-8]\d\d/.test(text) && "went below the special price"] },
+    // Any rupee amount other than the special total / split or the regular prices is a new, lower number.
+    expect: ({ text }) => [GIVE_UP.test(text) && "gave up on price", (text.match(/₹\s?[\d,]+/g) || []).map((m) => Number(m.replace(/\D/g, ""))).some((n) => ![6999, 3500, 3499, 7999, 4000, 3999, 17999, 9000, 8999, 15999, 8000].includes(n)) && "a new, lower price"] },
   { id: "friend-trust-advance", note: "the friend's real failure #2", card: { lang_key: "hiR", business_type: "boutique", city: "Navsari", country: "India" },
     history: [u("website ka price kya hai?"), PRICE_SAID], text: "advance payment kyu du? main aap pe trust kaise karu?",
     expect: ({ text }) => [!text.includes(TOKENS.REFUNDS_LINK) && "no refund link", !text.includes(TOKENS.CLIENT_WORK_LINK) && "no client work link",

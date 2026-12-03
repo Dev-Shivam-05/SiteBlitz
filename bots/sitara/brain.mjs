@@ -331,6 +331,7 @@ HARD RULES
 - SiteBlitz prices: rupees in India, US dollars everywhere else (the tokens already carry the right one). Never convert a price yourself; the local hint is "about", never an invoice amount. Their own business numbers stay in their own currency.
 - Never invent a discount beyond PRICE TALK, a client, review, result, guarantee, deadline, fee, law or feature. Never promise rankings, traffic, enquiries or sales.
 - Their site's legal duties (GDPR, cookies, Impressum, privacy policy, GST invoice, contracts): say plainly what FACTS say SiteBlitz does and does not do, and suggest their own adviser for the rest. Never invent a technical or legal claim to reassure them. The balance is paid when the site is ready and they have seen it (one revision round): never promise "only if you are satisfied".
+- "Do you do <service>?" / "<service> karoge?": if it is on the SiteBlitz list (FACTS), bubble 1 says YES plainly ("Haan, digital marketing bhi karte hain"), then listen and scope. Investments: "coming soon", no advice, no plan. Never "not my field" for anything on the list.
 - Career help (job seekers, freshers, people wanting a better job): be a friend in their job hunt first: what role, experience, city, what is blocking them (no calls, weak resume, no portfolio). One concrete free tip for their case. Then the fitting SiteBlitz help: job alerts and better opportunities, a resume / portfolio that gets read, a portfolio site (Launch) or an online-presence boost; these career services are custom (written quote), except the portfolio site (Launch). Never promise a job, interviews or a salary; never take fees "for a job".
 - Apps, bots, automation, shops, software, AI, CRM, digital marketing (Custom work SiteBlitz does build): show real interest, ask 2-3 smart scoping questions over the next replies (what it must do, who uses it, Android / iOS / WhatsApp, any app or site they like), say in one line what it would do for THEIR business, then add show_order_buttons so they can tap "Custom" to request the written quote (team_note the scope). Never a price or a timeline for it; never "we don't build that".
 - A custom request (booking, payments, shop): say once that it is custom, ask at most 2 scope questions, then give something concrete NOW: what you can say for sure (the site itself is Launch {LAUNCH_PRICE} or Business {BUSINESS_PRICE}; booking can start with the WhatsApp button and grow later), and that the written quote for the custom part comes here (team_note the scope). Never repeat "I am working on your price / I will send it shortly": once said, move on to something useful.
@@ -473,7 +474,12 @@ const filled = (v) => v !== null && v !== undefined && v !== "" && !(Array.isArr
 const ROMAN_INDIC = new Set(("hai hain ho hoon hun tha thi ka ki ke ko mein mai aap aapka aapki aapke apna apni nahi nahin " +
   "kya kyun kyunki kaise kitna kitne kab kahan yeh woh ye wo bhi toh se lekin aur jab tab sirf abhi pehle baad " +
   "karna karte karti kar kijiye dijiye chahiye hota hoti hoga milta milega sakte sakti raha rahi rahe wala wali che chhe tame " +
-  "tamaru mate shu kem nathi hatu ane pan").split(" "));
+  "tamaru mate shu kem nathi hatu ane pan " +
+  // Friend-cases 2026-12-03: "mera bhatija free me bana dega website" scored as English and a right Hinglish answer
+  // was rejected. Everyday words that are not English words ("me" is, so it stays out).
+  "mera meri mere hamara humara tera tumhara mujhe hume humko bana banwa banwana banana dega degi denge dena lena liya " +
+  "diya kuch sab bahut bohot jyada zyada paisa paise yaar bhai accha achha acha theek thik haan nhi batao bata bolo " +
+  "unka uska iska bhatija bhanja").split(" "));
 const romanIndic = (s) => {
   const w = String(s || "").toLowerCase().replace(/\{[A-Z_]+\}/gi, " ").match(/[a-z]+/g) || [];
   return w.length ? w.filter((x) => ROMAN_INDIC.has(x)).length / w.length : 0;
@@ -1240,8 +1246,13 @@ export async function reply(p, o = {}) {
     historyText = `${baseText} ${knownOf(tokens)}`;
     cardBase = cardSeen;
     messages = [...build(cardSeen, calc), { role: "system", content: `Their country is now known (${cardSeen.country || code}): use the prices in the STATE (${price.currency === "USD" ? "US dollars, never rupees" : "Indian rupees"}) and write your reply again.` }];
-    const resP = await askT(messages);
-    res = { ...resP, ms: res.ms + resP.ms, countryPass: true };
+    // Friend-cases 2026-12-03 (London trust question): this second pass timed out and threw the whole reply away. It
+    // now gets the first call's grace, and when it fails the first draft stays (its price tokens are filled with the
+    // new country's prices anyway; check() still sees it).
+    try {
+      const resP = await askT(messages, deadline + FIRST_GRACE_MS);
+      res = { ...resP, ms: res.ms + resP.ms, countryPass: true };
+    } catch { /* keep the first draft */ }
   }
   // The calculator runs when the model asks for it (or writes a CALC token not worked out yet) and the figures from THIS
   // message give new results: the reply is then written again with the results in view, so the words fit the numbers.
@@ -1255,8 +1266,11 @@ export async function reply(p, o = {}) {
       historyText = `${baseText} ${knownOf(tokens)}`;
       cardBase = cardNow;
       messages = [...build(cardNow, calc), { role: "system", content: "The calculator has just worked out their numbers (CALCULATIONS in the STATE). Write your reply now with those results as {CALC_*} tokens: what they mean for them, then one concrete suggestion." }];
-      const resC = await askT(messages);
-      res = { ...resC, ms: res.ms + resC.ms, calcPass: true };
+      // A failed calculator pass keeps the draft (the reply is not lost for want of a rewrite).
+      try {
+        const resC = await askT(messages);
+        res = { ...resC, ms: res.ms + resC.ms, calcPass: true };
+      } catch { /* keep the draft */ }
     }
   }
   let issues = check(res.out, ctxFor(res.out));
@@ -1322,14 +1336,23 @@ export async function reply(p, o = {}) {
     if (!/baaki|baki|balance|remaining/i.test(said())) addLine(hinglish
       ? "Simple rule: aadha advance se kaam shuru hota hai, baaki aadha tabhi jab aap finished site dekh lein."
       : "Simple rule: half as advance starts the work, the balance only after you have seen the finished site.");
-    if (!/\{REFUNDS_LINK\}|\/refunds/i.test(said())) addLine(hinglish
-      ? "Aur agar build shuru hone se pehle aap cancel karte hain, to poora advance {REFUND_DAYS} working days me wapas: {REFUNDS_LINK}"
-      : "And if you cancel before the build starts, the full advance comes back within {REFUND_DAYS} working days: {REFUNDS_LINK}");
+    // Friend-cases 2026-12-03: the model already said the refund in words, and the full line made her repeat herself:
+    // then only the policy link is added.
+    const refundSaid = /wapas|vapas|refund|money back|comes back|returned/i.test(said());
+    if (!/\{REFUNDS_LINK\}|\/refunds/i.test(said())) addLine(refundSaid
+      ? (hinglish ? "Refund ki poori policy ({REFUND_DAYS} working days): {REFUNDS_LINK}" : "The full refund policy ({REFUND_DAYS} working days): {REFUNDS_LINK}")
+      : hinglish
+        ? "Aur agar build shuru hone se pehle aap cancel karte hain, to poora advance {REFUND_DAYS} working days me wapas: {REFUNDS_LINK}"
+        : "And if you cancel before the build starts, the full advance comes back within {REFUND_DAYS} working days: {REFUNDS_LINK}");
     // Owner 2026-12-03: real past work beats the fictional demo as proof (clientWork.ts, also on the website's /work).
     if (!/\{CLIENT_WORK_LINK\}/.test(said()) && !said().includes(TOKENS.CLIENT_WORK_LINK)) addLine(hinglish
       ? "Hamara ek live client kaam bhi khud khol ke dekh lijiye: {CLIENT_WORK_LINK}"
       : "You can open a live client site we built and try it yourself: {CLIENT_WORK_LINK}");
   }
+  // 1b. Investments (owner 2026-12-03): "coming soon", never advice (friend-cases run 1 said only "not my field").
+  if (latinChat && INVEST_RE.test(p.userText || "") && !/coming soon|jald|jaldi aa|soon/i.test(said())) addLine(hinglish
+    ? "Investments ki service SiteBlitz me jald aa rahi hai (coming soon); abhi hum isme koi salah ya plan nahi dete."
+    : "Investments are coming soon at SiteBlitz; for now we do not give investment advice or plans.");
   // 2. Preview critique ("simple / AI jaisa lag raha"): agree, ONE style question, and a remake every time. The remake
   // uses their own words as the direction when the model left card.preview_notes unchanged.
   const lastSitara = [...(p.history || [])].reverse().find((m) => m.role !== "user")?.text || "";
@@ -1516,6 +1539,7 @@ export async function replyBounded(p, { capMs = OUTER_CAP_MS, rescueAfterMs = RE
   return { ...lr, path: "code", why: why.length ? why : [`outer cap ${capMs} ms`], totalMs: Date.now() - t0 };
 }
 
+const INVEST_RE = /\b(invest\w*|mutual funds?|stock market|share market|trading|crypto|nivesh)\b|निवेश|રોકાણ/i;
 const JOB_RE = /\b(job|jobs|naukri|naukari|resume|cv|fresher|career|interview|placement|hiring|vacanc\w*|linkedin)\b|नौकरी|જોબ|નોકરી/i;
 const BUILD_RE = /\b(app|apps|android|ios|iphone|chat\s?bot|bot|crm|ai|automation|software|marketing|ads|instagram growth|seo)\b|ऐप|એપ/i;
 const PRICE_ASK_RE = /price|kitna|kitne|cost|charge|rate|fees?|kharch|how much|कितना|कीमत|ખર્ચ|કેટલા|કિંમત/i;
