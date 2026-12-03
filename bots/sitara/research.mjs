@@ -334,7 +334,9 @@ export function factsText(r) {
   if (r.kind === "search" && r.search.ok) {
     const rows = r.search.results.map((x, i) => `${i + 1}. ${x.title} - ${x.url}${x.snippet ? ` - ${x.snippet.slice(0, 140)}` : ""}`).join("\n");
     const page = r.fetch?.ok ? `\nThe first result that looks like their own site was opened:\n${factsText({ kind: "page", target: r.fetch.url, fetch: r.fetch, facts: r.facts, checklist: r.checklist }).split("\nUse these facts")[0]}` : "";
-    return `SEARCHED THE WEB just now for "${r.search.query}" (${r.search.engine}), top results:\n${rows}${page}\nSay what you found in plain words (only what these results show). If none is clearly theirs, say so and ask for their link in one line. ${r.fetch?.ok ? how : "No advice about a site you did not open."}`;
+    // Friend v2: with no result naming them, the model still wrote "maine Google par search kiya" + generic tips. Say it plainly.
+    if (!r.fetch?.ok) return `SEARCHED THE WEB just now for "${r.search.query}" (${r.search.engine}). NONE of the results is clearly their own site (none carries their name in its address), so their site was NOT found or opened:\n${rows}\nSay in one line that the search did not show their site, and ask for its exact link (or one screenshot). Answer the rest of their message normally. No findings, no advice about a site you did not open.`;
+    return `SEARCHED THE WEB just now for "${r.search.query}" (${r.search.engine}), top results:\n${rows}${page}\nSay what you found in plain words (only what these results show). ${how}`;
   }
   if (r.kind === "search") return `SEARCH FAILED just now for "${r.search.query}" (${r.search.error}). Say honestly the search did not work right now and ask for ONE thing: their website or Instagram link. Never say you are still searching.`;
   return "NOTHING TO LOOK UP: no link and no business name yet. Ask for ONE thing: their website / Instagram link or the exact business name and city.";
