@@ -5,7 +5,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { esc, previewPageHtml, previewPlan, marketFor, photosFor, heroPhoto } from "./preview-page.mjs";
+import { esc, previewPageHtml, previewPlan, marketFor, photosFor, heroPhoto, placeIn } from "./preview-page.mjs";
 
 const BASE = `
   *{box-sizing:border-box;margin:0;padding:0}
@@ -33,8 +33,10 @@ const face = (fam, file, weight, style = "normal") => {
 
 const STAGE_TEXT = {
   hiR: { title: ["Aapki website,", "aisi dikhegi."], card: "Aapki website ka preview", end: ["Pasand aaya?", "Neeche “Order” dabaiye, ya likhiye kya badalna hai."], tag: "photos, daam = sample" },
-  hi: { title: ["आपकी वेबसाइट,", "ऐसी दिखेगी।"], card: "आपकी वेबसाइट का प्रीव्यू", end: ["पसंद आया?", "नीचे “ऑर्डर” दबाइए, या लिखिए क्या बदलना है।"], tag: "फ़ोटो, दाम = सैंपल" },
-  gu: { title: ["તમારી વેબસાઇટ,", "આવી દેખાશે."], card: "તમારી વેબસાઇટનો પ્રિવ્યૂ", end: ["ગમ્યું?", "નીચે “ઓર્ડર” દબાવો, અથવા લખો શું બદલવું છે."], tag: "ફોટો, ભાવ = સેમ્પલ" },
+  hi: { title: ["आपकी वेबसाइट,", "ऐसी दिखेगी।"], card: "आपकी वेबसाइट का प्रीव्यू", end: ["पसंद आया?", "नीचे “ऑर्डर” दबाइए, या लिखिए क्या बदलना है।"], tag: "फ़ोटो, दाम = सैंपल",
+    kick: "प्रीव्यू", by: "डिज़ाइन: <b>SiteBlitz</b>", photo: "सैंपल फ़ोटो", ribbon: (n) => `${n} के लिए प्रीव्यू · डिज़ाइन: <b>SiteBlitz</b>` },
+  gu: { title: ["તમારી વેબસાઇટ,", "આવી દેખાશે."], card: "તમારી વેબસાઇટનો પ્રિવ્યૂ", end: ["ગમ્યું?", "નીચે “ઓર્ડર” દબાવો, અથવા લખો શું બદલવું છે."], tag: "ફોટો, ભાવ = સેમ્પલ",
+    kick: "પ્રીવ્યૂ", by: "ડિઝાઇન: <b>SiteBlitz</b>", photo: "સેમ્પલ ફોટો", ribbon: (n) => `${n} માટે પ્રીવ્યૂ · ડિઝાઇન: <b>SiteBlitz</b>` },
   en: { title: ["Your website,", "already started."], card: "Your website preview", end: ["Like it?", "Tap “Order” below, or tell me what to change."], tag: "photos, prices = sample" },
   ja: { title: ["あなたのウェブサイト、", "もう始まっています。"], card: "ウェブサイトのプレビュー", end: ["いかがですか？", "下のボタンでご注文、または変えたい所を教えてください。"], tag: "写真・価格はサンプル" },
   de: { title: ["Ihre Website,", "schon begonnen."], card: "Vorschau Ihrer Website", end: ["Gefällt es Ihnen?", "Tippen Sie unten auf „Order“ oder sagen Sie mir, was ich ändern soll."], tag: "Fotos, Preise = Beispiele" },
@@ -53,9 +55,13 @@ export function previewStageHtml(card, copy, key = "en") {
   const plan = previewPlan(card, copy);
   const accent = plan.accent || "#ccff00";
   const name = esc(card.business_name || "Your business");
-  const place = esc([card.area, card.city].filter(Boolean).join(", ") || card.country || "");
+  const place = esc((copy?.area_local || copy?.city_local ? [copy.area_local || card.area, copy.city_local || card.city].filter(Boolean).join(", ") : placeIn([card.area, card.city].filter(Boolean).join(", "), copy?.lang)) || card.country || "");
   // The owner reads the stage in their chat language; a Japanese / German / Portuguese page owner gets theirs.
-  const t = (key === "en" || !STAGE_TEXT[key]) && STAGE_TEXT[copy?.lang] ? STAGE_TEXT[copy.lang] : STAGE_TEXT[key] || STAGE_TEXT.en;
+  // Page and video in ONE script (review 2026-12-03): a Devanagari / Gujarati / Japanese... page gets that stage text even
+  // when they chat in Roman Hindi; an English page keeps the chat language's stage text (both Latin script).
+  const pageT = copy?.lang && copy.lang !== "en" ? STAGE_TEXT[copy.lang] : null;
+  const t = { ...STAGE_TEXT.en, kick: "Preview", by: "designed by <b>SiteBlitz</b>", photo: "sample photo", ribbon: (n) => `Preview for ${n} · designed by <b>SiteBlitz</b>`,
+    ...(pageT || ((key === "en" || !STAGE_TEXT[key]) && STAGE_TEXT[copy?.lang]) || STAGE_TEXT[key] || STAGE_TEXT.en) };
   const fonts = [
     face("Fraunces", join(here, "assets", "fonts", "fraunces.woff2"), "400 700"),
     face("Fraunces", join(here, "assets", "fonts", "fraunces-italic.woff2"), "400 600", "italic"),
@@ -104,14 +110,14 @@ export function previewStageHtml(card, copy, key = "en") {
   .end .sb b{color:#f5f5f0}
   </style></head><body><div class="glow"></div><div class="grain"></div>
   <div class="view stage">
-    <div class="top"><div class="kick">Preview · ${name}</div><div class="t">${esc(t.title[0])}<i>${esc(t.title[1])}</i></div></div>
+    <div class="top"><div class="kick">${esc(t.kick)} · ${name}</div><div class="t">${esc(t.title[0])}<i>${esc(t.title[1])}</i></div></div>
     <div class="shadow"></div>
-    <div class="foot"><div>designed by <b>SiteBlitz</b></div><div class="tag">${esc(t.tag)}</div></div>
+    <div class="foot"><div>${t.by}</div><div class="tag">${esc(t.tag)}</div></div>
   </div>
-  <div class="view title">${hero ? `<div class="bg" style="background-image:url(${hero.src})"><i>sample photo</i></div>` : ""}<div class="tx"><div class="k">${esc(t.card)}</div><div class="bar"></div><h1>${name}</h1>${place ? `<div class="p">${place}</div>` : ""}</div><div class="gl"><img data-glimpse alt=""></div>
-    <div class="sb"><span>designed by <b>SiteBlitz</b></span><span>${esc(t.tag)}</span></div></div>
+  <div class="view title">${hero ? `<div class="bg" style="background-image:url(${hero.src})"><i>${esc(t.photo)}</i></div>` : ""}<div class="tx"><div class="k">${esc(t.card)}</div><div class="bar"></div><h1>${name}</h1>${place ? `<div class="p">${place}</div>` : ""}</div><div class="gl"><img data-glimpse alt=""></div>
+    <div class="sb"><span>${t.by}</span><span>${esc(t.tag)}</span></div></div>
   <div class="view end"><div class="n">${name}</div><h2>${esc(t.end[0])}</h2><p>${esc(t.end[1])}</p>
-    <div class="sb">Preview for ${name} · designed by <b>SiteBlitz</b></div></div>
+    <div class="sb">${t.ribbon(name)}</div></div>
   </body></html>`;
 }
 

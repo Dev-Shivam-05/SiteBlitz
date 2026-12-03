@@ -605,6 +605,43 @@ const UI = {
     table: { payment: "Paiement", area: "Quartier", booking: "Réservation" },
     cta: { whatsapp: "Écrire sur WhatsApp", line: "Réserver sur LINE", book: "Prendre rendez-vous", call: "Appelez-nous", form: "Envoyer une demande" } },
 };
+// Place names in the page script (review 2026-12-03: "Lajpat Nagar में हमसे मिलें" mixed two scripts). The model may
+// give copy.area_local / copy.city_local; else this word map (common Indian cities and area words); a phrase with any
+// unknown word stays in Latin as a whole (never half-transliterated).
+const PLACE_WORDS = {
+  delhi: ["दिल्ली", "દિલ્હી"], "new delhi": ["नई दिल्ली", "નવી દિલ્હી"], mumbai: ["मुंबई", "મુંબઈ"], pune: ["पुणे", "પુણે"], surat: ["सूरत", "સુરત"],
+  ahmedabad: ["अहमदाबाद", "અમદાવાદ"], vadodara: ["वडोदरा", "વડોદરા"], baroda: ["बड़ौदा", "બરોડા"], rajkot: ["राजकोट", "રાજકોટ"], navsari: ["नवसारी", "નવસારી"],
+  bhavnagar: ["भावनगर", "ભાવનગર"], jamnagar: ["जामनगर", "જામનગર"], anand: ["आणंद", "આણંદ"], gandhinagar: ["गांधीनगर", "ગાંધીનગર"], valsad: ["वलसाड", "વલસાડ"],
+  jaipur: ["जयपुर", "જયપુર"], udaipur: ["उदयपुर", "ઉદયપુર"], jodhpur: ["जोधपुर", "જોધપુર"], lucknow: ["लखनऊ", "લખનઉ"], kanpur: ["कानपुर", "કાનપુર"],
+  varanasi: ["वाराणसी", "વારાણસી"], noida: ["नोएडा", "નોઇડા"], gurugram: ["गुरुग्राम", "ગુરુગ્રામ"], gurgaon: ["गुड़गांव", "ગુડગાંવ"], indore: ["इंदौर", "ઇન્દોર"],
+  bhopal: ["भोपाल", "ભોપાલ"], nagpur: ["नागपुर", "નાગપુર"], nashik: ["नासिक", "નાસિક"], patna: ["पटना", "પટના"], chandigarh: ["चंडीगढ़", "ચંદીગઢ"],
+  ludhiana: ["लुधियाना", "લુધિયાણા"], amritsar: ["अमृतसर", "અમૃતસર"], kolkata: ["कोलकाता", "કોલકાતા"], bengaluru: ["बेंगलुरु", "બેંગલુરુ"], bangalore: ["बैंगलोर", "બેંગલોર"],
+  hyderabad: ["हैदराबाद", "હૈદરાબાદ"], chennai: ["चेन्नई", "ચેન્નઈ"], dehradun: ["देहरादून", "દેહરાદૂન"], ranchi: ["रांची", "રાંચી"], goa: ["गोवा", "ગોવા"],
+  // area words
+  lajpat: ["लाजपत", "લાજપત"], nagar: ["नगर", "નગર"], ring: ["रिंग", "રિંગ"], road: ["रोड", "રોડ"], main: ["मेन", "મેઇન"], market: ["मार्केट", "માર્કેટ"],
+  colony: ["कॉलोनी", "કૉલોની"], sector: ["सेक्टर", "સેક્ટર"], bazaar: ["बाज़ार", "બજાર"], bazar: ["बाज़ार", "બજાર"], chowk: ["चौक", "ચોક"], gate: ["गेट", "ગેટ"],
+  east: ["ईस्ट", "ઈસ્ટ"], west: ["वेस्ट", "વેસ્ટ"], north: ["नॉर्थ", "નોર્થ"], south: ["साउथ", "સાઉથ"], old: ["पुराना", "જૂનું"], new: ["नया", "નવું"],
+  karol: ["करोल", "કરોલ"], bagh: ["बाग़", "બાગ"], saket: ["साकेत", "સાકેત"], dwarka: ["द्वारका", "દ્વારકા"], rohini: ["रोहिणी", "રોહિણી"], connaught: ["कनॉट", "કનોટ"],
+  place: ["प्लेस", "પ્લેસ"], chandni: ["चांदनी", "ચાંદની"], aundh: ["औंध", "ઔંધ"], andheri: ["अंधेरी", "અંધેરી"], bandra: ["बांद्रा", "બાંદ્રા"],
+  adajan: ["अडाजण", "અડાજણ"], vesu: ["वेसू", "વેસુ"], varachha: ["वराछा", "વરાછા"], katargam: ["कतारगाम", "કતારગામ"], piplod: ["पिपलोद", "પીપલોદ"], athwa: ["अठवा", "અઠવા"],
+  navrangpura: ["नवरंगपुरा", "નવરંગપુરા"], satellite: ["सैटेलाइट", "સેટેલાઇટ"], maninagar: ["मणिनगर", "મણિનગર"], kalawad: ["कालावड", "કાલાવડ"], alkapuri: ["अलकापुरी", "અલકાપુરી"],
+  koramangala: ["कोरमंगला", "કોરમંગલા"], indiranagar: ["इंदिरानगर", "ઇન્દિરાનગર"], hazratganj: ["हज़रतगंज", "હઝરતગંજ"], gomti: ["गोमती", "ગોમતી"], vaishali: ["वैशाली", "વૈશાલી"],
+};
+/** A place ("Lajpat Nagar, Delhi") in the page script for hi / gu pages; Latin when the page is not hi / gu or a word is unknown. */
+export function placeIn(text, lang) {
+  const s = String(text || "").trim();
+  if (!s || (lang !== "hi" && lang !== "gu")) return s;
+  const i = lang === "hi" ? 0 : 1;
+  const out = s.split(/\s*,\s*/).map((part) => {
+    const key = norm(part);
+    if (PLACE_WORDS[key]) return PLACE_WORDS[key][i];
+    const words = key.split(" ");
+    return words.every((w) => PLACE_WORDS[w]) ? words.map((w) => PLACE_WORDS[w][i]).join(" ") : null;
+  });
+  // All or nothing: "Kothrud Lane, पुणे" would mix two scripts in one line.
+  return out.every((x) => x !== null) ? out.join(", ") : s;
+}
+
 // Portfolio words (student / job seeker / freelancer page): work, contact links, no prices or opening hours.
 const PF = {
   en: { why: "How I work", about: "About me", work: "Selected work", workH: "Projects and skills", reach: "Contact", reachH: "Let's talk", cv: "Download my CV", sample: "Sample links. Your own email, LinkedIn and CV go here.",
@@ -626,8 +663,11 @@ function hash(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.codeP
 function buildCtx(card, copy, m, density, family) {
   const name = String(card.business_name || "Your business").trim();
   const sweets = family === "food" && /sweet|mithai|mithaa?i|kaju|halwai|ladd?oo|barfi|farsan|namkeen|bakery|cake/i.test([card.business_type, card.business_name, ...(card.services || [])].join(" "));
-  const area = card.area && card.area !== card.city ? String(card.area) : "";
-  const city = String(card.city || "");
+  // In the page script for a Hindi / Gujarati page (the model's own spelling first, then the word map, else Latin).
+  const rawArea = card.area && card.area !== card.city ? String(card.area) : "";
+  const both = placeIn([rawArea, card.city].filter(Boolean).join(", "), TL).split(/\s*,\s*/);
+  const area = rawArea ? String(copy.area_local || both[0]) : "";
+  const city = String(copy.city_local || (card.city ? both[both.length - 1] : ""));
   // A portfolio never borrows a shop photo (an electrician's board on a developer's page): the type hero instead.
   const pics = isPortfolio(card) ? [] : photosFor(card, family, m.iso, copy);
   const level = LEVEL[m.cur] ?? 1;

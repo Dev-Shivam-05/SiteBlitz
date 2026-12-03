@@ -49,6 +49,20 @@ and the output 486 -> 303 tokens. `feminize()` also fixes qwen's Roman Hindi sli
 keys come and go (429 most of the day); there is no smaller model on the qwen server, so the fallback stays Gemini then a
 second qwen pass then the code-written answer.
 
+**2026-12-03 round 3:** **silence check-in** (owner: "kya hua, meri kisi baat ka bura laga?"): when Sitara spoke last and
+they go quiet `SITARA_SILENCE_MIN` minutes (default 3, 0 = off) mid-chat (they wrote within 45 min), she sends ONE short
+model-written check-in in their language and script, with their real name if known; one per silence (resets when they
+write), 2 per chat per IST day, none 21:00-09:00 IST, never after stop / take-over / "said no" / an order / a founder line /
+their closing line ("bye", "baad me baat"), never while their reply is still being made; no actions or buttons. A 45 s loop
+(`silenceCheckIns` in `sitara.mjs`, rules in `store.mjs` `silenceDue`, state in kv `silence:<chat>`); the 20-30 h nudge is
+unchanged. Proof: `node --test bots/sitara/eval/silence.test.mjs` (injected clock). **Preview follows the person:** a
+Hindi (also Roman Hindi) or Gujarati chat in India gets the whole page AND the video stage in Devanagari / Gujarati (UI
+words, ribbon, hours, place names via `placeIn`, Latin only when a place word is unknown); Noto Sans / Serif Devanagari +
+Gujarati are embedded by unicode-range (`assets/fonts/noto-*`). `card.style` minimal / maximal wins over market and trade
+(maximal: warm palette + the state's motif band); a portfolio (`person_type` individual, recruiters as audience) has no
+prices, hours, map or shop photos. Proof: `node --test bots/sitara/eval/preview-person.test.mjs`; renders:
+`node bots/sitara/preview-lab.mjs --only p- --out E:/tmp/sitara-preview-check` (`SITARA_PY=<python.exe>` if `py` is not on PATH).
+
 ## Try it
 - Customer: open https://t.me/sitara_siteblitz_bot, press START, write about your business (any language, or a voice
   note, or a photo of a shop board / visiting card).

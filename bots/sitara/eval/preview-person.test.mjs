@@ -2,7 +2,8 @@
 // Run: node --test bots/sitara/eval/preview-person.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pageLanguage, previewPageHtml, previewPlan, chooseDensity, isPortfolio } from "../preview-page.mjs";
+import { pageLanguage, previewPageHtml, previewPlan, chooseDensity, isPortfolio, placeIn } from "../preview-page.mjs";
+import { previewStageHtml } from "../cards.mjs";
 import { SAMPLES } from "../preview-lab.mjs";
 
 const sample = (id) => SAMPLES.find((s) => s.id === id);
@@ -27,6 +28,19 @@ test("Hindi page: no English UI words, Devanagari fonts embedded, lang=hi", () =
     assert.ok(!text.includes(w), `English UI word on the Hindi page: ${w}`);
   }
   assert.match(text, /के लिए प्रीव्यू/);
+  assert.match(text, /लाजपत नगर, दिल्ली/, "place names in Devanagari");
+  assert.ok(!/Lajpat|Delhi/.test(text), "no Latin place names on the Hindi page");
+});
+
+test("video stage is in the page's script even for a Roman-Hindi chat; places all-or-nothing", () => {
+  const s = sample("p-min-hi");
+  const stage = visible(previewStageHtml(s.card, s.copy, "hiR"));
+  assert.match(stage, /आपकी वेबसाइट/);
+  for (const w of ["Aapki", "Pasand", "Preview", "designed by", "sample photo"]) assert.ok(!stage.includes(w), `Roman / English on the Hindi video: ${w}`);
+  assert.match(stage, /लाजपत नगर, दिल्ली/);
+  assert.equal(placeIn("Kothrud Lane, Pune", "hi"), "Kothrud Lane, Pune", "an unknown word keeps the whole place in Latin");
+  assert.equal(placeIn("Ring Road, Surat", "gu"), "રિંગ રોડ, સુરત");
+  assert.match(visible(previewStageHtml({ business_name: "X", city: "Pune", country: "India" }, { lang: "en" }, "hiR")), /Aapki website/, "English page keeps the Roman-Hindi stage (one script)");
 });
 
 test("Gujarati maximal page: Gujarati UI, bandhani motif band, Gujarati fonts", () => {
