@@ -791,7 +791,9 @@ export function check(out, ctx) {
     issues.push(`${SOFT}remake_preview without a change to make - only when they ask for a change, written in card.preview_notes`);
   }
   if (promisesPreview(text) && ctx.previewSent && !(acts.includes("remake_preview") && notesNew)) {
-    issues.push(`${SOFT}promised a preview, but their preview was already sent: talk about the one they have, or remake_preview only if they asked for changes`);
+    // Hard since owner-cases 2026-12-03 ("ek free preview bana rahi hoon, thodi der me dikhaungi" after it was sent):
+    // no new preview follows, so it is a broken promise.
+    issues.push(`promised a preview, but their preview was already sent: talk about the one they have, or remake_preview only if they asked for changes`);
   }
   // Domain registration is NOT in any package (offer.ts EXCLUSIONS): eval in-gj-ahmedabad-student, "Launch me aapka apna
   // domain ... milta hai" was a hard fail. Fine only next to "separate / alag / not included / renewal / apne naam".
