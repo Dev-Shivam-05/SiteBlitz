@@ -1469,7 +1469,21 @@ export async function replyBounded(p, { capMs = OUTER_CAP_MS, rescueAfterMs = RE
   const t0 = Date.now();
   const why = [];
   const clean = (r) => r && r.out && Array.isArray(r.out.bubbles) && r.out.bubbles.length && !(r.issues || []).length;
-  const rescueFn = rescue || ((q, ms) => reply(q, { mode: "gemini", budgetMs: ms }));
+  let primaryFailed = false;
+  // Gemini first; when Gemini is out too (both free keys answered 429 all day on 2026-12-03) and qwen's own answer
+  // already failed (not while it is still running: a second request would only queue behind it), one more qwen pass.
+  const rescueFn = rescue || (async (q, ms) => {
+    const t = Date.now();
+    try {
+      if (Date.now() < geminiLimitedUntil) throw new Error("gemini rate-limited");
+      return await reply(q, { mode: "gemini", budgetMs: ms });
+    } catch (e) {
+      if (/\b429\b/.test(String(e?.message))) geminiLimitedUntil = Date.now() + 120_000;
+      const left = ms - (Date.now() - t);
+      if (!primaryFailed || left < 15_000) throw e;
+      return reply(q, { mode: "qwen", budgetMs: left });
+    }
+  });
   const pP = Promise.resolve().then(() => primary(p)).then((r) => {
     if (clean(r)) return { ...r, path: "primary" };
     throw new Error(`checks: ${(r?.issues || ["empty"]).join("; ")}`);
@@ -1477,7 +1491,7 @@ export async function replyBounded(p, { capMs = OUTER_CAP_MS, rescueAfterMs = RE
   let open;
   const gate = new Promise((r) => { open = r; });
   const gateTimer = setTimeout(open, rescueAfterMs);
-  pP.catch((e) => { why.push(`primary: ${String(e?.message || e).slice(0, 200)}`); open(); });
+  pP.catch((e) => { primaryFailed = true; why.push(`primary: ${String(e?.message || e).slice(0, 200)}`); open(); });
   const rP = gate.then(() => {
     const left = capMs - (Date.now() - t0) - 1500;
     if (left < 6000) throw new Error("no time left for the rescue");

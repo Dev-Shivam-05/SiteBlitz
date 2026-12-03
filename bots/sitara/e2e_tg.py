@@ -399,6 +399,20 @@ def main():
                     c.shot("status-line")
                     say_db(c, "Great, so when will I see the design and what do I need to send you?", settle=6)
                     c.shot("status-followup")
+            if a.part == "friend":
+                # 2026-12-03: the owner's friend's two real failures, live. Fails on any holding line stored for the chat.
+                reset_chat()
+                c.prefix = "friend-"
+                before_all = len(db_msgs())
+                timings = []
+                for msg in ["Hi, mera boutique hai Navsari me, website ka price kya hai?", "price jyada hai",
+                            "advance payment kyu du? main aap pe trust kaise karu?"]:
+                    timings.append(say_db(c, msg, settle=6, timeout=200))
+                    c.shot(f"t{len(timings)}")
+                held = [t for r, t in db_msgs()[before_all:] if r == "assistant" and t.startswith(FALLBACK)]
+                log(f"FRIEND timings {timings} s · holding lines stored: {len(held)}")
+                if held:
+                    raise SystemExit("holding line reached the customer")
             if a.part == "admin":
                 # Needs the bot started with SITARA_SELF_ALERTS=1 (the owner is admin and customer in one chat).
                 c.say("/orders", settle=4)

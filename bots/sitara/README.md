@@ -28,6 +28,18 @@ only as a `{CALC_*}` token. Students / freelancers / job seekers get an honest p
 now lists: own logo + custom colours, first design preview within 2 working days after their details, the changes they
 ask for after seeing it (one round), every problem told openly (`src/lib/offer.ts`).
 
+**2026-12-03 (owner: "she must feel like a real human friend who listens"):** no holding line ever ("Aapka message mil
+gaya, ek minute..." is gone). `converse()` keeps Telegram's "typing..." on and calls `replyBounded()` (`brain.mjs`): qwen
+first (Gemini beside it after 25 s), a Gemini **rescue** of the same reply when qwen fails, breaks a check or is still busy at
+70 s, and at the **120 s outer cap** (`SITARA_OUTER_CAP_MS`) or when both failed, a code-written answer to what they asked
+(`lastResort`: trust, price pushback, price, career, apps / bots / marketing, or a warm question back; facts as tokens).
+Proof: `node --test bots/sitara/eval/bounded.test.mjs` (stubbed models that hang or fail). Code checks reject a holding
+line and giving up on a price objection ("mat lijiye", "aapki marzi"). The brand is now "helps people and businesses
+grow": websites, apps, career help (job alerts, resume / portfolio), chatbots, digital marketing, online-presence boost,
+AI development, CRM; investments "coming soon". Only the website packages have fixed prices; the rest is scoped by
+Sitara and quoted by the founders (`/quote`). Her card also keeps `goal`, `budget`, `timeline`. Objection / trust answers:
+`knowledge/objections.md` (two matching sections per reply). Acceptance set: `node bots/sitara/eval/friend-cases.mjs`.
+
 ## Try it
 - Customer: open https://t.me/sitara_siteblitz_bot, press START, write about your business (any language, or a voice
   note, or a photo of a shop board / visiting card).
@@ -67,7 +79,7 @@ The Ollama server comes from `AAZIKO_OLLAMA_URL` / `AAZIKO_OLLAMA_API_KEY` (user
 | Telegram loop, flows, admin | `sitara.mjs` | long polling (no public URL), per-chat queue, typing indicator, 1-3 bubbles with pauses |
 | Knowledge | `knowledge.mjs` + `knowledge/` | per reply, at most ~8,000 chars: `sales-sop.md` core + the section for the moment (opening, check-up, objection, close, individuals, their trade's value story), `countries/<ISO2>.json` (+ `in-states/*.json`; `_default.json` or a built-in line when missing), the `decisions.md` area in play, `audience-inference.md` until the audience is known; price bands and design notes are never put in chat prompts (design notes feed the preview copy) |
 | Calculator | `calc.mjs` | follows `knowledge/calc-spec.md`: figures on `card.numbers` -> `{CALC_*}` tokens in the person's currency (profit/loss, break-even per month and per day, website payback vs Launch/Business, margin, markup, minimum price, prepaid vs COD order profit, discount impact, runway, enquiry conversion, budget band, channel split by the spec's weights); an unusual figure (guard ranges) is asked back once before use; action `calculate` re-runs the reply with the results in view; unit tests in `tests/sitara-brain.test.ts` |
-| Brain | `brain.mjs` | qwen3.8:27b first (thinking, 25 s cap), Gemini only on error / cap; actions; order facts (`orderFacts`: paid so far, still to pay, ready-by date in Mon-Fri working days); facts as `{TOKENS}` from `src/lib/offer.ts`; code checks (numbers, script, odd words, "I build it") + one retry; fixed fallback |
+| Brain | `brain.mjs` | qwen3.8:27b first, Gemini beside it after 25 s; `replyBounded()` adds the Gemini rescue and the code-written last answer under a 120 s cap (never a holding line); actions; order facts (`orderFacts`: paid so far, still to pay, ready-by date in Mon-Fri working days); facts as `{TOKENS}` from `src/lib/offer.ts`; code checks (numbers, script, odd words, "I build it", holding line, giving up on price) + one retry |
 | Selling | `brain.mjs` SYSTEM | trade-specific value line, one step per reply, objection handling (price / trust / Instagram / later), one respectful zero-cost offer to a "no", then stop |
 | Follow-up | `sitara.mjs` `followUps` | ONE nudge per person, 20-30 h after their last message when Sitara spoke last, 10:00-20:00 IST; never after stop / said no / an order / take-over |
 | Memory | `store.mjs` | people (memory card: also state, audience, person_type, role, numbers, channels, checkup; code-owned audience_asked, decision_area; `mergeCard` never erases), messages, orders + stage history |
