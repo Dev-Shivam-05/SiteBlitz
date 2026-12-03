@@ -99,6 +99,20 @@ question was never answered; a two-part message got half an answer). Root causes
   stored in `card.channels` by code (`channelsAnswered()`, closed list).
 - **Code answers** (`lastResort`): payment + website in one message gets both (with the real gaps of a looked-up page,
   `lookUpPoints()`); sad / stressed gets empathy and no services list; "Google पे सर्च" in a voice note is about their site.
+- **Round 5 (evening).** *Voice notes from a Roman-Hindi typer:* the reply mirrored the Devanagari transcript and the code
+  transliterated it letter by letter ("abhee ... sarch karake aapakee saait dekhate hain"). A STATE line now asks for Latin
+  letters (`voiceScriptLine`; owner types Roman Hindi, "spoken" stays native), `roman.mjs` writes Roman Hindi the way people
+  type it (common words + Hindi schwa deletion: "abhi", "aapki site", "dekhte hain"), her own search in Devanagari or
+  Roman Hindi ("सर्च करके आपकी साइट देखते हैं", "Dekhte hain, ...") is a promise, and a name spoken before "Google पे" is the
+  search query in Latin letters ("Shivam Badoriya", matched to shivambhadoriya.com by consonants; never a one-word name).
+  *One question:* `oneQuestion()` keeps the last question and drops the others (a statement before the comma stays: "Main
+  theek hoon, aap sunao?" -> "Main theek hoon."); no retry spent on it. *Fallback chain:* `qwen-ctx.mjs` sends the
+  num_ctx qwen is already loaded with (`/api/ps`; probe 2026-12-03: loaded at 32k by another client, a fixed 12288 reloaded
+  for 7.6 s, the adopted 32768 loaded in 1 ms; cold loads use the last size seen, max 32k; the prompt stays fitted to 12288);
+  each Gemini model/key pair cools after 429 (2 min), a timeout (1 min) or 503 twice (20 s) and is skipped; the rescue waits
+  for a slow qwen and retries once if it then fails. The `reply` log line has `path` (primary / rescue / code), `why` the
+  primary lost, and `calls` (mode, ms, `load` when the model reloaded, `ctx`, Gemini model). Proof: `node --test
+  bots/sitara/eval/fallback.test.mjs`.
 Proof: `node --test bots/sitara/eval/understand.test.mjs`; live: `node bots/sitara/eval/understand-cases.mjs` (11 misreads
 from the live chat and the evals, code checks + a qwen judge per case, `eval/out/understand-<time>.md`).
 
