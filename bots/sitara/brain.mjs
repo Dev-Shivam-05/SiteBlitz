@@ -498,6 +498,15 @@ const SCRIPTS = {
   gurmukhi: /[਀-੿]/g, latin: /[A-Za-zÀ-ɏ]/g,
 };
 
+// Only a link, a number, emoji, or a system text such as "(quiet for a few minutes)": no language in it.
+const NO_LANG_RE = /^\s*(\(.*\)|(\s*(https?:\/\/\S+|www\.\S+|[\w-]+(\.[\w-]+)+\S*|[\d.,+\-:/₹$%#]+|[\p{Extended_Pictographic}‍️]+))+)\s*$/su;
+/** The text to read their language from: this message, or their last real typed message when this one has no language. */
+export function langTextOf(userText, history = []) {
+  if (!NO_LANG_RE.test(String(userText || ""))) return userText;
+  const real = [...(history || [])].reverse().find((m) => m.role === "user" && m.kind !== "voice" && m.text && !NO_LANG_RE.test(String(m.text)));
+  return real ? real.text : "";
+}
+
 export function dominantScript(s) {
   let best = "none", n = 0;
   for (const [name, re] of Object.entries(SCRIPTS)) {
@@ -699,7 +708,7 @@ export function check(out, ctx) {
     if (got !== ctx.userScript && !mixedOk) issues.push(`wrote in ${got} script but the person writes in ${ctx.userScript} script`);
   }
   // English in, Roman Hindi / Gujarati out (lab en-in 2026-12-02, Gemini): both are Latin script, so the script check is blind.
-  if (ctx.userScript === "latin" && romanIndic(ctx.userText) < 0.04 && String(ctx.userText || "").split(/\s+/).length >= 4 && romanIndic(text) > 0.12) {
+  if (ctx.userScript === "latin" && romanIndic(ctx.langText ?? ctx.userText) < 0.04 && String(ctx.langText ?? ctx.userText ?? "").split(/\s+/).length >= 4 && romanIndic(text) > 0.12) {
     issues.push("they wrote in English but you answered in Roman Hindi / Gujarati - answer in English");
   }
   // Outside India the price tokens carry US dollars now; only rupees themselves are wrong there.
@@ -1225,7 +1234,10 @@ export async function reply(p, o = {}) {
   // A voice note's transcript is always Devanagari / Gujarati script, whatever they type: a voice note gets the script
   // of their last TYPED message (owner 2026-12-03 types Roman Hindi), or the transcript's own script when they never typed.
   const typedLast = [...(p.history || [])].reverse().find((m) => m.role === "user" && m.kind !== "voice" && !["none"].includes(dominantScript(m.text)));
-  const userScript = p.kind === "voice" ? dominantScript(typedLast ? typedLast.text : p.userText) : dominantScript(p.userText);
+  // A bare link / number / emoji or a system text "(...)" says nothing about their language: read their last real text
+  // (live 2026-12-03: "shivambhadoriya.com" was taken as English and a Roman Hindi check-in was rejected).
+  const langText = langTextOf(p.userText, p.history);
+  const userScript = p.kind === "voice" ? dominantScript(typedLast ? typedLast.text : p.userText) : dominantScript(langText);
   let india = card.country ? isIndia(card.country) : undefined;
   // Pricing country: rupees for India (or no country yet), the USD tier anywhere else (offer.ts INTL_TIERS).
   // No place on the card yet: a foreign country named in this message ("bakery in Dubai Marina") sets the prices before
@@ -1288,7 +1300,7 @@ export async function reply(p, o = {}) {
       // replies into Latin letters (lab 2026-12-01).
       userScript && userScript !== "latin" && userScript !== "none" ? `THEY WROTE THIS MESSAGE IN ${userScript.toUpperCase()} SCRIPT: every bubble you write must be in ${userScript} script (only brand names like SiteBlitz, Launch, Business stay in Latin letters).` : "",
       // Live 2026-12-02 10:58: an English message in a chat that was Hinglish before got Roman Hindi twice (rejected, fallback).
-      userScript === "latin" && romanIndic(p.userText) < 0.04 && String(p.userText || "").trim().split(/\s+/).length >= 4 ? "THEY WROTE THIS MESSAGE IN ENGLISH: reply in English, even if earlier messages were in another language." : "",
+      userScript === "latin" && romanIndic(langText) < 0.04 && String(langText || "").trim().split(/\s+/).length >= 4 ? "THEY WROTE THIS MESSAGE IN ENGLISH: reply in English, even if earlier messages were in another language." : "",
       of ? "" : fillTokens(priceTalk, baseTokens),
       extrasLine && !of ? fillTokens(extrasLine, baseTokens) : "",
       c.audience_asked ? "You already asked about their audience once: never again; infer it." : "",
@@ -1325,7 +1337,7 @@ export async function reply(p, o = {}) {
   // She spoke of herself in the feminine (Roman Hindi first person): answering in the feminine is right, not an assumption.
   const userFem = /\b(bechti|karti|chahti|chalati|banati|sochti|rehti|rahti|leti|deti|rahi|sakti|gayi)\s+(hoon|hun|hu|thi)\b/i
     .test([...(p.history || []).filter((m) => m.role === "user").map((m) => m.text), p.userText].join(" "));
-  const ctxFor = (out) => ({ userText: p.userText, userScript, card, india, historyText, tokens, sitaraSaid, specialAllowed: specialAllowed(out), hasOrder: !!of,
+  const ctxFor = (out) => ({ userText: p.userText, langText, userScript, card, india, historyText, tokens, sitaraSaid, specialAllowed: specialAllowed(out), hasOrder: !!of,
     previewSent: !!p.previewSent, userFem, code, currency: price.currency,
     // The conversation only (no knowledge text): what the day-count check accepts besides the day tokens.
     convText: `${(p.history || []).filter((m) => m.role === "user").map((m) => m.text).join(" ")} ${of?.text || ""} ${p.event || ""}`,

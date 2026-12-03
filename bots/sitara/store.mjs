@@ -171,13 +171,14 @@ const CLOSING = /\b(bye|good ?night|gn|tc|take care|later|baad me(in)?|phir baat
 
 /**
  * Chats that are due ONE silence check-in at `now` (ms). Rules: Sitara's message is the last one (not a founder's
- * `[team]` line), the person has been quiet at least `minutes` since it and wrote within `maxMinutes` (mid-conversation;
+ * `[team]` line), the person has been quiet at least `minutes` since it and wrote within `maxMinutes` (default 20: mid-conversation; a
+ * 39-minute silence fired live on 2026-12-03 and is not one;
  * the 20-30 h nudge covers older silences), one check-in per silence (keyed on their last message id, so it resets when
  * they write again), at most `perDay` per chat per IST day, none 21:00-09:00 IST, never after stop / take-over (paused) /
  * "said no" / an order, never after a closing line of theirs, never while the chat is busy (`skip`). Read only: the caller
  * records a sent check-in with markSilence().
  */
-export function silenceDue(store, { now = Date.now(), minutes = 3, maxMinutes = 45, perDay = 2, skip = new Set() } = {}) {
+export function silenceDue(store, { now = Date.now(), minutes = 3, maxMinutes = 20, perDay = 2, skip = new Set() } = {}) {
   if (!(minutes > 0)) return [];
   const h = istHour(now);
   if (h < 9 || h >= 21) return [];
@@ -224,4 +225,28 @@ export function markSilence(store, chatId, userId, now = Date.now()) {
 export function silenceEvent(minutes, name) {
   const who = name ? `Their name is ${name}: use it the way they would like ("${name} ji" in Hindi / Gujarati).` : "You do not know their real name: do not use the Telegram name, do not ask for it now.";
   return `SILENCE CHECK-IN: you spoke last and they have not replied for about ${Math.round(minutes)} minutes, in the middle of the conversation. Write ONE short, warm check-in (1-2 lines, one bubble) in exactly their language and script, the way a caring friend would: pick up the open thread (your last question, their preview, their worry), and gently ask whether something you said bothered them or was unclear, so they feel you would truly miss them if they left (e.g. in Hindi: "Kya hua, aapne baat karna band kar diya - meri kisi baat ka bura laga?"). ${who} Make it easy to answer in one word. No pitch, no price, no new question about the business, no guilt trip, no "just checking in", no actions. This is the only check-in for this silence.`;
+}
+
+// The check-in when the models fail or their line is rejected (live 2026-12-03: the generic code answer sent a career
+// pitch instead). Code-written, in the chat's language / script, varied; null = skip (no line for that language).
+const CHECKIN_LINES = {
+  hiR: [(n) => `${n ? n + " ji" : "Ji"}, sab theek? Agar meri kisi baat se bura laga ho ya kuch clear nahi hua toh bas bata dijiye.`,
+    (n) => `${n ? n + " ji, " : ""}kya hua, aap achanak chup ho gaye? Meri kisi baat ka bura laga ho toh ek baar bata dijiye.`,
+    (n) => `${n ? n + " ji, " : ""}main yahin hoon. Kuch samajh nahi aaya ho ya kuch accha na laga ho toh bina jhijhak bataiye.`],
+  hi: [(n) => `${n ? n + " जी" : "जी"}, सब ठीक? अगर मेरी किसी बात से बुरा लगा हो या कुछ साफ़ नहीं हुआ तो बस बता दीजिए।`,
+    (n) => `${n ? n + " जी, " : ""}क्या हुआ, आप अचानक चुप हो गए? मेरी किसी बात का बुरा लगा हो तो एक बार बता दीजिए।`,
+    (n) => `${n ? n + " जी, " : ""}मैं यहीं हूँ। कुछ समझ नहीं आया हो या अच्छा न लगा हो तो बेझिझक बताइए।`],
+  gu: [(n) => `${n ? n + " જી" : "જી"}, બધું બરાબર? મારી કોઈ વાતનું ખોટું લાગ્યું હોય કે કંઈ સ્પષ્ટ ન થયું હોય તો જરૂર કહેજો.`,
+    (n) => `${n ? n + " જી, " : ""}શું થયું, તમે અચાનક શાંત થઈ ગયા? મારી કોઈ વાતનું ખોટું લાગ્યું હોય તો એક વાર કહેજો.`,
+    (n) => `${n ? n + " જી, " : ""}હું અહીં જ છું. કંઈ સમજાયું ન હોય કે ગમ્યું ન હોય તો બેધડક કહેજો.`],
+  en: [(n) => `${n ? n + ", " : ""}all good? If something I said bothered you or wasn't clear, just tell me.`,
+    (n) => `${n ? n + ", " : ""}you went quiet - did something I said not sit right? Just let me know.`,
+    (n) => `${n ? n + ", " : ""}I'm still here. If anything was unclear or didn't feel right, tell me honestly.`],
+};
+/** One code-written check-in line for language key `key` (hiR / hi / gu / en), varied by `seed`; null for other languages. */
+export function checkInText(key, name, seed = 0) {
+  const lines = CHECKIN_LINES[key];
+  if (!lines) return null;
+  const n = name && /^[\p{L} .'-]{1,30}$/u.test(String(name)) ? String(name).trim() : "";
+  return lines[Math.abs(Math.floor(seed)) % lines.length](n);
 }

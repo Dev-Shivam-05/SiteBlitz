@@ -7,7 +7,7 @@ import { spawn } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PACKAGES } from "../../src/lib/offer.ts";
-import { openStore, silenceDue, markSilence, silenceEvent } from "./store.mjs";
+import { openStore, silenceDue, markSilence, silenceEvent, checkInText } from "./store.mjs";
 import { replyBounded, previewCopy, statusLine, fillTokens, dominantScript, TOKENS, transcribeGemini, geminiReady, speakGemini, termsFor, splitOf, codeOf, moneyOf } from "./brain.mjs";
 import { priceFor, usd, tiers } from "./pricing.mjs";
 import { knowledgeSummary } from "./knowledge.mjs";
@@ -322,6 +322,16 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
     }, replyBounded, { log: (k, d) => log(k, chatId, d) });
   } finally { stop(); }
   if (res.path !== "primary") log("rescue", chatId, { path: res.path, totalMs: res.totalMs, why: res.why });
+  // A check-in never takes the generic code answer (live 2026-12-03 it sent a career pitch): when the models failed or
+  // their line was rejected, send a code-written check-in in their language, or nothing.
+  if (checkIn && res.path === "code") {
+    const line = checkInText(key, person.card?.name, Date.now() / 60_000);
+    log("silence check-in", chatId, line ? "code-written" : "skipped (no line for this language)", { why: res.why });
+    if (!line) return;
+    await sendBubbles(chatId, [line]);
+    store.addMessage(chatId, "assistant", line);
+    return;
+  }
   if (res.path === "code") {
     await alertAdmins(person, "⚠️ Models were slow or failing: Sitara sent a code-written answer (FYI)", `<b>They wrote:</b> ${esc(text)}
 <b>Why:</b> ${esc((res.why || []).join("; "))}`);

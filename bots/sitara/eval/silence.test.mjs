@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { openStore, silenceDue, markSilence, silenceEvent, istHour } from "../store.mjs";
+import { openStore, silenceDue, markSilence, silenceEvent, istHour, checkInText } from "../store.mjs";
+import { langTextOf, dominantScript } from "../brain.mjs";
 
 // 2026-12-03 13:12 UTC = 18:42 IST (inside the 09:00-21:00 window).
 const T0 = Date.parse("2026-12-03T13:12:00.000Z");
@@ -130,4 +131,51 @@ test("the event prompt asks for one warm, model-written check-in with their name
   assert.match(e, /their language and script/);
   assert.match(e, /no actions/);
   assert.doesNotMatch(silenceEvent(3, null), /ji"/);
+});
+
+// ---------- live bug 2026-12-03 14:07 (chat 5589536490): 39-min silence, URL read as English, career pitch sent ----------
+test("live bug 3: only a 3-20 minute silence is mid-conversation (39 min is not)", () => {
+  const { store, done } = scratch();
+  try {
+    chat(store, 30, { name: "Shivam", lang_key: "hiR" });
+    msg(store, 30, "user", "shivambhadoriya.com", T0);
+    msg(store, 30, "assistant", "Main abhi aapki website dekh rahi hoon", T0 + 20_000);
+    assert.equal(silenceDue(store, { now: T0 + 39 * MIN, minutes: 3 }).length, 0, "39 min: no check-in");
+    assert.equal(silenceDue(store, { now: T0 + 21 * MIN, minutes: 3 }).length, 0, "21 min: no check-in");
+    assert.equal(silenceDue(store, { now: T0 + 10 * MIN, minutes: 3 }).length, 1, "10 min: check-in");
+  } finally { done(); }
+});
+
+test("live bug 2: a bare URL / number / emoji / system text is not 'English' - their last real text decides", () => {
+  const history = [
+    { role: "user", kind: "text", text: "mujhe apni website ke baare me baat karni hai" },
+    { role: "assistant", kind: "text", text: "Zaroor, website ka link bhejiye" },
+    { role: "user", kind: "text", text: "shivambhadoriya.com" },
+  ];
+  assert.equal(langTextOf("shivambhadoriya.com", history.slice(0, 2)), "mujhe apni website ke baare me baat karni hai");
+  assert.equal(langTextOf("(quiet for a few minutes)", history), "mujhe apni website ke baare me baat karni hai");
+  assert.equal(langTextOf("https://shivambhadoriya.com/work 👍", history), "mujhe apni website ke baare me baat karni hai");
+  assert.equal(langTextOf("9876543210", history), "mujhe apni website ke baare me baat karni hai");
+  assert.equal(langTextOf("🙏", []), "", "nothing real: no language claim");
+  assert.equal(langTextOf("can you check my site", history), "can you check my site", "a real English message stays English");
+  assert.equal(dominantScript(langTextOf("shivambhadoriya.com", history)), "latin");
+});
+
+test("live bug 1: the check-in fallback is a code-written check-in in their script, varied, never a pitch", () => {
+  const PITCH = /career|job|package|price|website ban|launch|order|₹|\d/i;
+  const seen = new Set();
+  for (let seed = 0; seed < 3; seed++) {
+    const r = checkInText("hiR", "Shivam", seed);
+    assert.match(r, /^Shivam ji/);
+    assert.match(r, /bura laga|accha na laga/);
+    assert.doesNotMatch(r, PITCH);
+    seen.add(r);
+  }
+  assert.equal(seen.size, 3, "varied");
+  assert.match(checkInText("hi", "Shivam", 0), /^Shivam जी, सब ठीक\?/);
+  assert.match(checkInText("hi", null, 1), /[ऀ-ॿ]/);
+  assert.match(checkInText("gu", "Bharat", 2), /[઀-૿]/);
+  assert.match(checkInText("en", "Layal", 0), /^Layal, all good\?/);
+  assert.doesNotMatch(checkInText("hiR", null, 0), /undefined|null/);
+  assert.equal(checkInText("ja", "健一", 0), null, "no line for that language: skip");
 });
