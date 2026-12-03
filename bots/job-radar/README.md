@@ -92,6 +92,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File bots\job-radar\task\install-
 powershell -NoProfile -ExecutionPolicy Bypass -File bots\job-radar\task\install-task.ps1 -Register   # create
 ```
 
+## Measured 2026-12-03, round 2 (run by the scheduled task, `schtasks /run`)
+
+28,706 roles from 311 boards + 9 feeds + 4 partner pages → 240 passed the rules → 218 unique → **58 queued, every one
+of the 10 categories at 3 or more** (IT 8, UI/UX 5, Graphic 3, Sales 8, Marketing 8, Support 8, Delivery 3,
+Part-time 3, Remote 8, Freshers 4); 58/58 apply links answered HTTP 200; 0 repeats against the 53 already queued.
+UI/UX and Freshers needed the 8-14 day fill-in. Delivery is partner sign-up pages only: no allowed source had an
+India delivery or warehouse posting from the last 14 days.
+
 ## Measured 2026-12-03 (first real run)
 
 26,718 roles read from 301 boards + 4 feeds → 218 passed the rules → 203 unique → **53 queued over 8 categories**,
