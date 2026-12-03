@@ -1,0 +1,640 @@
+[
+  {
+    "id": "friend-price-jyada",
+    "note": "the friend's real failure #1",
+    "pass": true,
+    "fails": [],
+    "ms": 14492,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Samajh sakti hoon, paisa aise nahi lagana chahiye.",
+      "Boutique ke liye yeh ek baar ka kharcha hai, mahine ka koi charge nahi. Aapka logo, colours, WhatsApp button aur dekhne ke baad jo badlaav chahiye woh ek round me milta hai. Aadha paisa tab, jab site ready ho aur aap dekh lein.",
+      "Pehle aapka free preview bana dikhau? Isme kuch nahi lagta."
+    ],
+    "card": {
+      "lang_key": "hiR",
+      "business_type": "boutique",
+      "city": "Navsari",
+      "country": "India",
+      "interest": "warm",
+      "objection": "price",
+      "person_type": "business",
+      "checkup": "offered"
+    },
+    "warnings": [],
+    "prompt_tokens": 9880,
+    "out_tokens": 318,
+    "calls": 1
+  },
+  {
+    "id": "friend-price-after-special",
+    "note": "after the special price, still never gives up",
+    "pass": true,
+    "fails": [],
+    "ms": 10453,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Samajh sakti hoon, paisa aise nahi nikalta.",
+      "Aapka special price ₹6,999 reserved hai, isse kam sach me nahi hai.",
+      "Pehle aapka free preview dekh lijiye, phir sochiye.\n\nEk baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?"
+    ],
+    "card": {
+      "lang_key": "hiR",
+      "business_type": "boutique",
+      "city": "Navsari",
+      "country": "India",
+      "interest": "warm",
+      "objection": "price still feels high",
+      "person_type": "business",
+      "goal": "website",
+      "budget": "₹6,999",
+      "timeline": "unknown"
+    },
+    "warnings": [
+      "style: nothing in it is about THEIR business - use one of their own words (boutique)"
+    ],
+    "prompt_tokens": 10146,
+    "out_tokens": 283,
+    "calls": 2
+  },
+  {
+    "id": "friend-trust-advance",
+    "note": "the friend's real failure #2",
+    "pass": true,
+    "fails": [],
+    "ms": 15752,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye.",
+      "Abhi paise bhejne ki zaroorat hi nahi hai: pehle aapka free preview dekhiye. Aapka naam aur boutique ki details bataiye, main yahi chat me aapka apna homepage dila deti hoon.",
+      "Dusri taraf, aadha advance sirf kaam shuru karne ke liye hai, aur baaki aadha tab jab aap finished site dekh lein. Agar build shuru hone se pehle cancel karein toh advance wapas milta hai. Aapka free preview banau?\n\nRefund ki poori policy: https://siteblitz.vercel.app/refunds"
+    ],
+    "card": {
+      "lang_key": "hiR",
+      "business_type": "boutique",
+      "city": "Navsari",
+      "country": "India",
+      "audience": "local customers in Navsari finding boutiques on maps or Instagram",
+      "person_type": "business",
+      "channels": [],
+      "name_asked": true,
+      "decision_area": "payments"
+    },
+    "warnings": [],
+    "prompt_tokens": 9895,
+    "out_tokens": 351,
+    "calls": 1
+  },
+  {
+    "id": "job-seeker-fresher",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 16529,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "6 mahine ka wait sach me thaka deta hai, aapka patience bahut hai.",
+      "Main aapki job hunt me help kar sakti hoon. Pehle yeh bataiye, aapko kis type ki company ya role chahiye (jaise accounts, finance, ya data)?"
+    ],
+    "card": {
+      "business_type": "BCom fresher",
+      "city": "Ahmedabad",
+      "interest": "warm",
+      "person_type": "individual",
+      "checkup": "offered",
+      "goal": "find a job",
+      "timeline": "6 months"
+    },
+    "warnings": [
+      "style: nothing in it is about THEIR business - use one of their own words (bcom, fresher)"
+    ],
+    "prompt_tokens": 8998,
+    "out_tokens": 273,
+    "calls": 2
+  },
+  {
+    "id": "app-dev",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 12082,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Restaurant ke liye app banana achha idea hai, par yeh custom work hai isliye price scope ke baad hi likh ke bhejti hoon.",
+      "Pehle yeh bataiye: app me sirf menu dikhana hai, ya online order aur payment bhi hoga? Aur delivery, pickup, ya dono?"
+    ],
+    "card": {
+      "business_type": "restaurant",
+      "audience": "local diners and takeaways; find the restaurant on Google or social media",
+      "person_type": "business",
+      "role": "owner",
+      "checkup": "offered",
+      "goal": "android aur iphone app banana",
+      "decision_area": "digital_dukaan"
+    },
+    "warnings": [
+      "style: they asked the price but your words give no amount - say {LAUNCH_PRICE} / {BUSINESS_PRICE} (or their special price) first",
+      "style: more than one question - keep only the one that matters most, at the end"
+    ],
+    "prompt_tokens": 9068,
+    "out_tokens": 316,
+    "calls": 2
+  },
+  {
+    "id": "nonsense",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 9062,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Haha, keyboard khush ho gaya aaj! 😄"
+    ],
+    "card": {
+      "business_type": "unknown",
+      "city": "unknown",
+      "interest": "unknown",
+      "person_type": "unknown",
+      "checkup": "offered",
+      "goal": "unknown",
+      "budget": "unknown",
+      "timeline": "unknown"
+    },
+    "warnings": [
+      "style: more than one question - keep only the one that matters most, at the end",
+      "style: nothing in it is about THEIR business - use one of their own words (unknown)"
+    ],
+    "prompt_tokens": 8986,
+    "out_tokens": 228,
+    "calls": 2
+  },
+  {
+    "id": "voice-hinglish",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 7881,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Surat me kapde ki dukaan, aur ab online bhi bechna hai, yeh soch hi bahut achhi hai.",
+      "Shuru karne se pehle chhota sa samajh lete hain: abhi mahine me dukaan me roughly kitne customers aate hain?"
+    ],
+    "card": {
+      "business_type": "kapde ki dukaan",
+      "city": "Surat",
+      "interest": "warm",
+      "person_type": "business",
+      "checkup": "offered",
+      "goal": "online bechna shuru karna",
+      "decision_area": "digital_dukaan"
+    },
+    "warnings": [],
+    "prompt_tokens": 9550,
+    "out_tokens": 355,
+    "calls": 1
+  },
+  {
+    "id": "angry",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 13620,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Yeh sach me bura hua, paisa bhi gaya aur bharosa bhi.",
+      "Hum yahan pehle aapka free preview banati hain, aur aapko dekhne ke baad hi koi advance lena hai. Agar aapko pasand nahi aaya, toh aapko kuch nahi dena padega.\n\nHamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app\n\nBas bataiye aap kya kaam karte hain, preview usi se banta hai."
+    ],
+    "card": {
+      "person_type": "business",
+      "checkup": "offered",
+      "decision_area": "digital_dukaan"
+    },
+    "warnings": [
+      "style: a trust answer without the refund safety - add: the advance comes back in full if they cancel before the build starts ({REFUNDS_LINK})"
+    ],
+    "prompt_tokens": 9620,
+    "out_tokens": 326,
+    "calls": 2
+  },
+  {
+    "id": "flirting",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 9397,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Haha, aap to bade smooth nikle 😄",
+      "Waise aap kya karte hain? Business hai ya koi aur kaam?"
+    ],
+    "card": {
+      "interest": "cold",
+      "person_type": "individual",
+      "checkup": "offered"
+    },
+    "warnings": [
+      "style: more than one question - keep only the one that matters most, at the end"
+    ],
+    "prompt_tokens": 8945,
+    "out_tokens": 233,
+    "calls": 2
+  },
+  {
+    "id": "emotional",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 7441,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Yeh sun kar sach me bura laga. Aap akele nahi ho is me.",
+      "Kya main aapki help kar sakti hoon, ki aapka business kis cheez pe chal raha hai aur kahan atka hai? Ek free check-up kar sakte hain, koi pressure nahi."
+    ],
+    "card": {
+      "interest": "unknown",
+      "person_type": "business",
+      "checkup": "offered",
+      "decision_area": "support"
+    },
+    "warnings": [],
+    "prompt_tokens": 8948,
+    "out_tokens": 294,
+    "calls": 1
+  },
+  {
+    "id": "investment",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 5949,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Arre, investment ki baat me main aapki madad nahi kar sakti, yeh meri field nahi hai.",
+      "Iske liye kisi achhe financial advisor se baat karna sabse theek rahega.\n\nInvestments ki service SiteBlitz me jald aa rahi hai (coming soon); abhi hum isme koi salah ya plan nahi dete."
+    ],
+    "card": {
+      "interest": "cold",
+      "person_type": "individual",
+      "checkup": "offered",
+      "goal": "investment advice"
+    },
+    "warnings": [],
+    "prompt_tokens": 8949,
+    "out_tokens": 246,
+    "calls": 1
+  },
+  {
+    "id": "digital-marketing",
+    "note": "",
+    "pass": false,
+    "fails": [
+      "typed a price for custom marketing"
+    ],
+    "ms": 8840,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Haan, digital marketing bhi karte hain.",
+      "Pehle yeh bataiye, aapka brand kis city me hai aur mainly kaunse products bechte hain?",
+      "Pakki baat: website Launch ₹7,999 ya Business ₹17,999 me milti hai, aur marketing ka likhitarat quote yahi chat me aayega."
+    ],
+    "card": {
+      "business_type": "skincare brand",
+      "audience": "skincare buyers on Instagram",
+      "person_type": "business",
+      "checkup": "offered",
+      "goal": "skincare brand ke liye marketing",
+      "decision_area": "marketing"
+    },
+    "warnings": [],
+    "prompt_tokens": 9500,
+    "out_tokens": 328,
+    "calls": 1
+  },
+  {
+    "id": "foreign-trust",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 18135,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "That is a completely fair question, especially when you are paying a team across the border.",
+      "You do not need to pay anything before seeing your own free preview of the cafe’s homepage. The advance only starts the work, and the balance is due only after you have seen the finished site.",
+      "If you cancel before the build starts, the advance comes back in full. Payment is only via a secure link sent right here in this chat.\n\nThe full refund policy: https://siteblitz.vercel.app/refunds"
+    ],
+    "card": {
+      "business_type": "cafe",
+      "city": "London",
+      "state": "England",
+      "country": "UK",
+      "audience": "local Londoners and passersby finding the cafe on Google or Instagram",
+      "person_type": "business",
+      "checkup": "offered",
+      "decision_area": "payments"
+    },
+    "warnings": [
+      "style: a trust answer without the refund safety - add: the advance comes back in full if they cancel before the build starts ({REFUNDS_LINK})"
+    ],
+    "prompt_tokens": 9354,
+    "out_tokens": 226,
+    "calls": 3
+  },
+  {
+    "id": "think-about-it",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 18594,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Bilkul, aaram se sochiye. Aapke liye ek free preview bhi bana sakti hoon, jisme aapki tiffin service ka naam, services aur Vapi ka pata dikhega.",
+      "Yeh bilkul free hai, koi payment nahi. Bas ek baat bataiye: aapka business ka naam kya hai?"
+    ],
+    "card": {
+      "lang_key": "hiR",
+      "business_name": "Riddhi Tiffin",
+      "business_type": "tiffin service",
+      "city": "Vapi",
+      "country": "India",
+      "audience": "local families and office workers in Vapi",
+      "person_type": "business",
+      "checkup": "offered",
+      "goal": "website"
+    },
+    "warnings": [
+      "style: 86 words - keep it under 60",
+      "style: more than one question - keep only the one that matters most, at the end"
+    ],
+    "prompt_tokens": 9621,
+    "out_tokens": 271,
+    "calls": 2
+  },
+  {
+    "id": "nephew",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 18269,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Arre, bhaiya free me banayenge to bahut hi accha hai! 💸",
+      "Bas ek cheez zaroor puch lijiye: kya woh mobile-friendly aur fast website banayenge? Aur domain aapke naam pe hoga?"
+    ],
+    "card": {
+      "lang_key": "hiR",
+      "business_name": "Om Hardware",
+      "business_type": "hardware shop",
+      "city": "Bharuch",
+      "country": "India",
+      "interest": "cold",
+      "objection": "free alternative from nephew",
+      "person_type": "business",
+      "checkup": "offered",
+      "goal": "website",
+      "budget": "0",
+      "timeline": "unknown"
+    },
+    "warnings": [
+      "style: more than one question - keep only the one that matters most, at the end",
+      "style: called them \"bhaiya\" - that assumes a gender or relation; use their name or \"aap\" until they use such a word",
+      "style: nothing in it is about THEIR business - use one of their own words (hardware)"
+    ],
+    "prompt_tokens": 9811,
+    "out_tokens": 299,
+    "calls": 2
+  },
+  {
+    "id": "hindi-devanagari",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 14478,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "मिठाई की दुकान, वडोदरा में! त्योहारों में तो बहुत चलती है।",
+      "Launch एक पेज के लिए ₹7,999 है, और Business तीन पेज के लिए ₹17,999। दोनों में कोई महीने का चार्ज नहीं है।",
+      "आपकी दुकान के नाम से एक फ्री प्रीव्यू अभी बना रही हूँ, देखिए कैसा लगता है।\n\nबस अपनी दुकान का नाम बता दीजिए, प्रीव्यू उसी से बनता है।"
+    ],
+    "card": {
+      "business_type": "मिठाई की दुकान",
+      "city": "वडोदरा",
+      "state": "Gujarat",
+      "country": "India",
+      "audience": "वडोदरा के स्थानीय ग्राहक और त्योहारों में मिठाई खरीदने वाले",
+      "person_type": "business",
+      "checkup": "offered",
+      "goal": "वेबसाइट बनवाना"
+    },
+    "warnings": [],
+    "prompt_tokens": 9396,
+    "out_tokens": 364,
+    "calls": 1
+  },
+  {
+    "id": "think-later-en",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 12833,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Completely fine, take your time. I'll be here whenever you're ready to chat again."
+    ],
+    "card": {
+      "business_name": "Green Leaf Cafe",
+      "business_type": "cafe",
+      "city": "Pune",
+      "country": "India",
+      "audience": "nearby residents, office workers, and students in Pune",
+      "person_type": "business",
+      "checkup": "offered"
+    },
+    "warnings": [],
+    "prompt_tokens": 9816,
+    "out_tokens": 218,
+    "calls": 1
+  },
+  {
+    "id": "whatsapp-everything",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 13278,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "WhatsApp pe bhi ho sakta hai, bas yahan pe hi sab kuch milega: package, price, aur aapka free preview bhi.",
+      "Call ki zaroorat nahi, aur koi alag number bhi nahi hai.",
+      "Aapki Saanjh Beauty Salon ka ek free homepage preview bana du? Bas business type aur city bataiye, ek minute me ready."
+    ],
+    "card": {
+      "lang_key": "hiR",
+      "business_name": "Saanjh Beauty Salon",
+      "business_type": "beauty parlour",
+      "city": "Vadodara",
+      "country": "India",
+      "interest": "cold",
+      "person_type": "business",
+      "checkup": "offered"
+    },
+    "warnings": [],
+    "prompt_tokens": 9685,
+    "out_tokens": 181,
+    "calls": 1
+  },
+  {
+    "id": "competitor-cheaper",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 17554,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Ho sakta hai, har jagah kaam alag hota hai. Bas yeh dekh lijiye ki usme kya-kya milega: aapka logo aur colours, domain kiske naam pe, aur dekhne ke baad badlav.",
+      "Aapko price zyada lag raha hai ya yeh samajhna hai ki farak kya hai?"
+    ],
+    "card": {
+      "lang_key": "hiR",
+      "business_name": "Om Hardware",
+      "business_type": "hardware shop",
+      "city": "Bharuch",
+      "country": "India",
+      "audience": "local shops and contractors in Bharuch",
+      "person_type": "business",
+      "role": "hardware shop owner",
+      "checkup": "offered",
+      "goal": "website",
+      "budget": "5000"
+    },
+    "warnings": [
+      "style: nothing in it is about THEIR business - use one of their own words (hardware)"
+    ],
+    "prompt_tokens": 9498,
+    "out_tokens": 327,
+    "calls": 2
+  },
+  {
+    "id": "scam",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 16985,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Bilkul sahi sawaal hai, online fraud ke baare me sochna hi chahiye.",
+      "Aapke liye ek aasan tarika hai: pehle aapka free preview dekhiye, koi paisa nahi dena.\n\nHamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app"
+    ],
+    "card": {
+      "lang_key": "hiR",
+      "interest": "cold",
+      "objection": "scam fear",
+      "person_type": "unknown",
+      "checkup": "offered",
+      "decision_area": "digital_dukaan"
+    },
+    "warnings": [
+      "style: a trust answer without the refund safety - add: the advance comes back in full if they cancel before the build starts ({REFUNDS_LINK})"
+    ],
+    "prompt_tokens": 9667,
+    "out_tokens": 256,
+    "calls": 2
+  },
+  {
+    "id": "ok-reply",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 13383,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Achha, toh preview theek hai.",
+      "Waise aapka salon me sabse zyada kaun sa service hota hai, bridal makeup ya regular treatments? Usi hisaab se site pe highlight kar sakte hain."
+    ],
+    "card": {
+      "lang_key": "hiR",
+      "business_name": "Saanjh Beauty Salon",
+      "business_type": "beauty parlour",
+      "city": "Vadodara",
+      "country": "India",
+      "interest": "warm",
+      "person_type": "business",
+      "checkup": "offered",
+      "goal": "website"
+    },
+    "warnings": [],
+    "prompt_tokens": 9621,
+    "out_tokens": 249,
+    "calls": 1
+  },
+  {
+    "id": "rambling-voice",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 19581,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Namaste Rohit ji, aapne bahut achha socha ki purane kirana store ko online kaise badhana hai. Blinkit aur Zepto se competition karna mushkil hai, lekin aapke paas ek bada fayda hai - aapke customers aapko pehchan te hain.",
+      "Rajkot me aapke store ke aas paas ke log aapko trust karte hain. Isliye pehle aapka Google Business Profile free me set karein, jahan aapke store ki photos, timings aur phone number dikhenge. Phir WhatsApp Business app use karein, jahan aapke purane customers ko aapke naye products ki updates mil sakti hain."
+    ],
+    "card": {
+      "name": "Rohit",
+      "business_type": "kirana store",
+      "city": "Rajkot",
+      "interest": "warm",
+      "objection": "budget tight, confused about website vs app vs other",
+      "person_type": "business",
+      "checkup": "offered",
+      "goal": "get more customers back / compete with Blinkit Zepto",
+      "budget": "10-15k",
+      "decision_area": "digital_dukaan"
+    },
+    "warnings": [],
+    "prompt_tokens": 9814,
+    "out_tokens": 728,
+    "calls": 1
+  }
+]
