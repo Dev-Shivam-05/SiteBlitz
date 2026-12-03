@@ -106,6 +106,8 @@ test("tidyAddress: a name question next to another question goes; alone it stays
   assert.equal(two.droppedNameAsk, true);
   assert.doesNotMatch(two.bubbles.join(" "), /naam/);
   assert.match(two.bubbles.join(" "), /kaisa laga\?/);
+  const asli = tidyAddress(["Aapka portfolio preview upar chat me hai, kya aapne use dekha? Waise aapka asli naam kya hai, main aapko kya bulaun?"], {});
+  assert.equal(asli.bubbles[0], "Aapka portfolio preview upar chat me hai, kya aapne use dekha?");
   const alone = tidyAddress(["Badhiya! Waise aapka naam kya hai?"], {});
   assert.equal(alone.droppedNameAsk, false);
   assert.match(alone.bubbles[0], /naam/);

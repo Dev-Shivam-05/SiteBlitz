@@ -1321,7 +1321,7 @@ export function chatState({ history = [], card = {}, previewSent = false, userTe
 // and the retry still wrote "...kuch badalna chahenge? Ek baat bataiye, aapka naam kya hai? Waise aap developer hain,
 // sahi?" and "Shivam ji, Om Hardware ke liye ..." (friend v2 eval). Code tidies the final bubbles: a name question next to
 // another question goes (it can come in a later, quieter reply), and the display name goes when they never wrote it.
-const NAME_ASK_RE = /\b(aapka|apka|tumhara|tumhaara|aapki|apki) (naam|name)\b|\bkaise bula(un|oon|u|yein|ein)\b|what should i call you|\byour name\b|आपका नाम|तुम्हारा नाम|તમારું નામ/i;
+const NAME_ASK_RE = /\b(aapka|apka|tumhara|tumhaara|aapki|apki)\s+((asli|real|poora|pura|sahi)\s+)?(naam|name)\b|\b(kaise|kya)\s+bula(un|aun|oon|u|yein|ein)\b|what should i call you|\byour name\b|आपका नाम|तुम्हारा नाम|તમારું નામ/i;
 export function tidyAddress(bubbles, { tgName = "", ownWords = "", card = {} } = {}) {
   let out = (bubbles || []).map(String);
   const split = (b) => b.match(/[^.!?？؟।\n]+(?:[.!?？؟।]+|\n|$)\s*/g) || [b];
@@ -1747,7 +1747,7 @@ export async function reply(p, o = {}) {
   const merged = mergeCard(cardBase, res.out.card, CARD_FIELDS);
   if (!issues.length && String(res.out.asks_for || "").toLowerCase() === "audience") merged.audience_asked = true;
   // Their real name is asked at most once (owner 2026-12-03); a name they gave clears the need.
-  if (!issues.length && (String(res.out.asks_for || "").toLowerCase() === "name" || /\b(aapka|apka|tumhara) (naam|name)\b|what should i call you|your name\b/i.test(res.out.bubbles.join(" ")))) merged.name_asked = true;
+  if (!issues.length && (String(res.out.asks_for || "").toLowerCase() === "name" || NAME_ASK_RE.test(res.out.bubbles.join(" ")))) merged.name_asked = true;
   if (AREAS[res.out.topic]) merged.decision_area = res.out.topic;
   const toCheck = unconfirmed(merged);
   if (toCheck.length) merged.figures_checked = { ...(merged.figures_checked || {}), ...Object.fromEntries(toCheck.map((k) => [k, merged.numbers[k]])) };
