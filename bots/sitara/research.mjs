@@ -14,6 +14,7 @@ import zlib from "node:zlib";
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { toRomanHindi, COMMON } from "./roman.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const LIMITS = { timeoutMs: 8000, maxBytes: 1_500_000, maxRedirects: 3 };
@@ -270,6 +271,16 @@ export function searchQueryFor(text, card = {}) {
   // lo"): fuller than the card's first name, which matched other people's sites.
   const typed = /((?:\p{Lu}[\p{L}'.-]+\s+){0,3}\p{Lu}[\p{L}'.-]+)\s+(?:ko\s+)?(?:[Gg]oogle|गूगल)\s*(?:pe|par|me|mein|पे|पर|में)/u.exec(t)?.[1];
   if (typed && !/^(google|aap|main|mera|meri|i|my)$/i.test(typed)) return typed;
+  // Spoken: a voice note is transcribed in Devanagari, which has no capitals ("... चेक कर सकते है शिवम बदोरिया Google पे
+  // सर्च करके", understand-cases 17:15: the search fell back to the card's "Shivam" and found other people's sites).
+  // The last 1-3 words before "Google पे" that are not everyday words, in Latin letters.
+  const spoken = /((?:[ऀ-ॿ]+\s+){0,5}[ऀ-ॿ]+)\s+(?:को\s+)?(?:[Gg]oogle|गूगल)\s*(?:pe|par|पे|पर|में)/u.exec(t)?.[1];
+  if (spoken) {
+    const words = spoken.split(/\s+/);
+    const name = [];
+    for (let i = words.length - 1; i >= 0 && name.length < 3 && !COMMON[words[i]]; i--) name.unshift(words[i]);
+    if (name.length) return name.map((w) => { const r = toRomanHindi(w); return r.charAt(0).toUpperCase() + r.slice(1); }).join(" ");
+  }
   const name = card.business_name || (card.person_type === "individual" ? card.name : "") || "";
   if (!name) return null;
   return [name, card.city || card.state || ""].filter(Boolean).join(" ");
@@ -352,7 +363,13 @@ export function namesThem(result, name) {
   try { host = new URL(result.url).hostname.toLowerCase().replace(/^www\./, ""); } catch { /* not a URL */ }
   const title = String(result.title || "").toLowerCase();
   // A one-word name ("Shivam") in a title is anyone's ("Login : Shivam Medisoft Services"): it must be in the domain.
-  return (words.join("").length >= 4 && host.replace(/[^a-z0-9]/g, "").includes(words.join(""))) || (words.length >= 2 && words.every((w) => title.includes(w)));
+  if ((words.join("").length >= 4 && host.replace(/[^a-z0-9]/g, "").includes(words.join(""))) || (words.length >= 2 && words.every((w) => title.includes(w)))) return true;
+  // A full name heard in a voice note is spelt the way it sounded ("Shivam Badoriya" for shivambhadoriya.com): two or
+  // more words compare by their consonants (no h, vowels or y; w = v, z = j), never a one-word name.
+  const skel = (s) => String(s).toLowerCase().replace(/[^a-z]/g, "").replace(/h/g, "").replace(/w/g, "v").replace(/z/g, "j")
+    .replace(/q/g, "k").replace(/[aeiouy]/g, "").replace(/(.)\1+/g, "$1");
+  const key = skel(words.join(""));
+  return words.length >= 2 && key.length >= 5 && (skel(host).includes(key) || skel(title).includes(key));
 }
 
 /** Fetch a link or search a name. -> { kind: "page"|"search"|"none", target, fetch?, facts?, search?, checklist, ms, text } */

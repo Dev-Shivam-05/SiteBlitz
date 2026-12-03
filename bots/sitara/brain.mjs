@@ -14,6 +14,7 @@ import { computeAll, NUMBER_FIELDS, suspects, segmentOf } from "./calc.mjs";
 import { knowledgeFor, currencyOf, calcWeights, isIndianPlace, designHint, AREAS, countryCode, citiesIn, BUDGET_CHARS as KNOWLEDGE_CHARS } from "./knowledge.mjs";
 import { mergeCard } from "./store.mjs";
 import { pageLanguage } from "./preview-page.mjs";
+import { toRomanHindi } from "./roman.mjs";
 
 export const MODEL = process.env.SITARA_MODEL || "qwen3.8:27b";
 const THINK_CAP_MS = Number(process.env.SITARA_THINK_CAP_MS || 25_000);
@@ -479,6 +480,13 @@ export const PROMISES = [
   /\b(khol|open|load)\s*(kar\s*)?(rahi|raha)\s+(hoon|hun|hu)\b|खोल\s*रही\s*हू[ँं]/i,
   /\blet me (check|look|see|find out|verify)\b|\bi('ll| will) (check|look into|find out|verify|update you|get back|confirm (it|this|and))|\bget back to you\b|\bi('m| am) (checking|looking at|going through|reviewing) (your|the|it)\b/i,
   /चेक\s*कर(के|कर)|अपडेट\s*कर(ती|ूंगी|ूँगी|ने)|पता\s*कर(के|कर)\s*बता|देख\s*रही\s*हू[ँं]|देखकर\s*बताती/,
+  // Understand-cases 17:15 (Gemini, Devanagari to a voice note): "देखते हैं, अभी Google पर ... सर्च करके आपकी साइट देखते
+  // हैं" passed every check, then went out transliterated as "dekhate hain, abhee ... sarch karake". A search / check
+  // she will do, or "let's see" opening the reply, in Devanagari and in Roman Hindi (also the old transliteration).
+  // Advice about customers ("log Google pe search karke reviews dekhte hain") is not a promise: her own search only
+  // (their site / name as the object, or "abhi / main" with no people word in the sentence).
+  /(सर्च|चेक)\s*कर(के|कर)?\s+(आपकी|आपका|आपके|आपको)\s+\S+\s+(देखते|देखती|देखूँगी|देखूंगी|देख\s*लेती)|(अभी|मैं)\s(?![^।?!]*(लोग|ग्राहक|कस्टमर))[^।?!]{0,40}(सर्च|चेक|गूगल)[^।?!]{0,50}(देखते|देखती|देखूँगी|देखूंगी|बताती|बताऊँगी|बताउंगी)|(^|[।.!?]\s*)(चलिए\s+|चलो\s+|अच्छा,?\s+)?देखते\s+हैं\s*[,।.!]/,
+  /\b(search|sarch|serch|check)\w*\s+kar(ke|a?ke|kar)?\s+(aapk\w*|aapak\w*|apk\w*|your|tumhar\w*)\s+\S+\s+dekh(a)?t[ei]\s+(hain|hai|hoon|hun|hu)\b|\b(abhi|main|mai)\s(?![^.!?]*\b(log|logon|customers?|grahak|people|clients?)\b)[^.!?]{0,40}\b(search|sarch|serch|check|google)\w*\b[^.!?]{0,50}\bdekh(a)?t[ei]\s+(hain|hoon|hun|hu)\b|(^|[.!?]\s*)(chaliye\s+|chalo\s+|accha,?\s+|achha,?\s+)?dekh(a)?te\s+hain\s*[,.!]/i,
   /ચેક\s*કરીને|તપાસીને\s*(કહ|જણાવ)|અપડેટ\s*(કરું|કરીશ|આપીશ)|જોઈ\s*રહી\s*છું|જોઈને\s*(કહું|જણાવું)/,
 ];
 export const hasPromise = (s) => PROMISES.some((re) => re.test(String(s || "")));
@@ -582,39 +590,9 @@ const devanagariShare = (s) => {
   const lat = (String(s).match(/[A-Za-z]/g) || []).length;
   return dev + lat ? dev / (dev + lat) : 0;
 };
-// Last resort when a retry still wrote Devanagari to a Roman-Hindi reader: a plain letter-by-letter transliteration
-// (no library on purpose; "kaam", "paisa" come out close enough to read). Final inherent "a" is dropped as people write.
-const DV_CONS = { "क": "k", "ख": "kh", "ग": "g", "घ": "gh", "ङ": "n", "च": "ch", "छ": "chh", "ज": "j", "झ": "jh", "ञ": "n",
-  "ट": "t", "ठ": "th", "ड": "d", "ढ": "dh", "ण": "n", "त": "t", "थ": "th", "द": "d", "ध": "dh", "न": "n", "प": "p", "फ": "ph",
-  "ब": "b", "भ": "bh", "म": "m", "य": "y", "र": "r", "ल": "l", "व": "v", "श": "sh", "ष": "sh", "स": "s", "ह": "h",
-  "क़": "q", "ख़": "kh", "ग़": "g", "ज़": "z", "ड़": "d", "ढ़": "rh", "फ़": "f" };
-const DV_VOW = { "अ": "a", "आ": "aa", "इ": "i", "ई": "ee", "उ": "u", "ऊ": "oo", "ऋ": "ri", "ए": "e", "ऐ": "ai", "ओ": "o", "औ": "au", "ऑ": "o" };
-const DV_MATRA = { "ा": "aa", "ि": "i", "ी": "ee", "ु": "u", "ू": "oo", "ृ": "ri", "े": "e", "ै": "ai", "ो": "o", "ौ": "au", "ॉ": "o" };
-export function toRomanHindi(s) {
-  const chars = [...String(s).normalize("NFC")];
-  let out = "";
-  for (let i = 0; i < chars.length; i++) {
-    let c = chars[i];
-    if (chars[i + 1] === "़" && DV_CONS[c + "़"]) { c = c + "़"; i++; }
-    if (DV_CONS[c]) {
-      const nx = chars[i + 1];
-      if (nx === "्") { out += DV_CONS[c]; i++; continue; }
-      if (DV_MATRA[nx]) { out += DV_CONS[c] + DV_MATRA[nx]; i++; continue; }
-      // Inherent "a", except at the end of a word.
-      const endOfWord = !nx || !/[ऀ-ॿ]/.test(nx);
-      out += DV_CONS[c] + (endOfWord ? "" : "a");
-      continue;
-    }
-    if (DV_VOW[c]) { out += DV_VOW[c]; continue; }
-    if (c === "ं" || c === "ँ") { out += "n"; continue; }
-    if (c === "ः") { out += "h"; continue; }
-    if (c === "।") { out += "."; continue; }
-    if (/[०-९]/.test(c)) { out += String("०१२३४५६७८९".indexOf(c)); continue; }
-    out += c;
-  }
-  // "paisaa", "hogaa" read as people type them: "paisa", "hoga".
-  return out.replace(/aa(?![a-z])/g, "a");
-}
+// Last resort when a retry still wrote Devanagari to a Roman-Hindi reader: roman.mjs writes it the way people type
+// ("abhi", "aapki site", "dekhte hain"; the old letter-by-letter version wrote "abhee ... saait dekhate hain").
+export { toRomanHindi };
 // A trust question in Roman Hindi / English ("bharosa kaise karu", "pehle paisa kyu", "fraud to nahi"), whatever the
 // model labels it; and a critique of the preview's look ("simple / AI jaisa lag raha").
 const TRUST_RE = /bharos|bharoas|vishwas|bhrosa|fraud|scam|dhokha|thag|trust|vanish|bhaag ja|bhag ja|guarantee|pehle\s+(hi\s+)?(paisa|paise|payment|advance)|advance\s+kyu|paise?\s+(pehle\s+)?kyu|why\s+(pay\s+)?(first|upfront|advance)|safe\s+hai|legit/i;
@@ -1411,6 +1389,17 @@ const ASKED_SALES_RE = /price|kitna|kitne|cost|package|preview|order|book|kharch
  * Returns { out, ms, mode, issues, warnings, tries, nego, knowledge, calc } or throws when no model is reachable (the
  * caller sends the fallback). out.card is the merged memory card to store; issues non-empty = do not send.
  */
+/**
+ * The STATE line for a voice note transcribed in another script than they type (understand-cases 17:15: the model
+ * mirrored the Devanagari transcript and the code had to transliterate it). Owner 2026-12-03: he types Roman Hindi, so
+ * the bubbles are Roman Hindi; "spoken" (the voice note out) stays in the native script. "" when it does not apply.
+ */
+export function voiceScriptLine(kind, userText, userScript) {
+  const heard = kind === "voice" ? dominantScript(userText) : "none";
+  if (userScript !== "latin" || ["latin", "none"].includes(heard)) return "";
+  return `THIS VOICE NOTE CAME TRANSCRIBED IN ${heard.toUpperCase()} SCRIPT, BUT THEY TYPE IN LATIN LETTERS: write every bubble in Latin letters the way they type (Roman Hindi such as "aapki site", "abhi", "dekhiye"), never ${heard} script in the bubbles.`;
+}
+
 export async function reply(p, o = {}) {
   // Every model call of this reply with its timing and prompt size (for the log, the lab and the eval).
   const calls = [];
@@ -1445,6 +1434,7 @@ export async function reply(p, o = {}) {
   // (live 2026-12-03: "shivambhadoriya.com" was taken as English and a Roman Hindi check-in was rejected).
   const langText = langTextOf(p.userText, p.history);
   const userScript = p.kind === "voice" ? dominantScript(typedLast ? typedLast.text : p.userText) : dominantScript(langText);
+  const voiceLine = voiceScriptLine(p.kind, p.userText, userScript);
   let india = card.country ? isIndia(card.country) : undefined;
   // Pricing country: rupees for India (or no country yet), the USD tier anywhere else (offer.ts INTL_TIERS).
   // No place on the card yet: a foreign country named in this message ("bakery in Dubai Marina") sets the prices before
@@ -1517,6 +1507,10 @@ export async function reply(p, o = {}) {
       userScript && userScript !== "latin" && userScript !== "none" ? `THEY WROTE THIS MESSAGE IN ${userScript.toUpperCase()} SCRIPT: every bubble you write must be in ${userScript} script (only brand names like SiteBlitz, Launch, Business stay in Latin letters).` : "",
       // Live 2026-12-02 10:58: an English message in a chat that was Hinglish before got Roman Hindi twice (rejected, fallback).
       userScript === "latin" && writesEnglish(langText) ? "THEY WROTE THIS MESSAGE IN ENGLISH: reply in English, even if earlier messages were in another language." : "",
+      // Understand-cases 17:15: a voice note from someone who types Roman Hindi comes transcribed in Devanagari, and the
+      // model mirrored that script (Gemini wrote Devanagari, the code transliterated it). Owner 2026-12-03: he types
+      // Roman Hindi, so the reply is Roman Hindi; "spoken" stays in the native script.
+      voiceLine,
       of ? "" : fillTokens(priceTalk, baseTokens),
       extrasLine && !of ? fillTokens(extrasLine, baseTokens) : "",
       c.audience_asked ? "You already asked about their audience once: never again; infer it." : "",

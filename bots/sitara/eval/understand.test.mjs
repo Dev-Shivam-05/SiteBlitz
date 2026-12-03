@@ -214,3 +214,46 @@ test("oneQuestion: a '?' inside a link is not a question; one question is left a
   assert.deepEqual(oneQuestion(["Bilkul. Aapka shop kahan hai?"]).bubbles, ["Bilkul. Aapka shop kahan hai?"]);
   assert.deepEqual(oneQuestion(["No question here."]).bubbles, ["No question here."]);
 });
+
+// Fix 1 (Director 2026-12-03 evening): the Devanagari voice note "... शिवम बदोरिया Google पे सर्च करके ... क्या
+// इम्प्रूवमेंट?" (understand-cases 17:15) got a Gemini promise "देखते हैं, अभी Google पर ... सर्च करके आपकी साइट देखते हैं"
+// that no check caught, sent as "dekhate hain, abhee ... sarch karake aapakee saait".
+test("toRomanHindi: Devanagari reads the way people type Roman Hindi (no 'abhee', 'saait', 'karake')", async () => {
+  const { toRomanHindi } = await import("../brain.mjs");
+  assert.equal(toRomanHindi("अगर आपके पास पहले से साइट है, तो आप खुद भी रख सकते हैं या हमारी मदद ले सकते हैं—दोनों ठीक हैं।"),
+    "Agar aapke paas pehle se site hai, to aap khud bhi rakh sakte hain ya hamari madad le sakte hain—dono theek hain.");
+  const t = toRomanHindi("आपके पोर्टफोलियो में प्रोजेक्ट्स के स्क्रीनशॉट डालिए, {LAUNCH_PRICE} में समझते हैं। मंगलवार को दुकान बंद रहती है।");
+  assert.equal(t, "Aapke portfolio mein projects ke screenshot daaliye, {LAUNCH_PRICE} mein samajhte hain. Mangalwaar ko dukaan band rahti hai.");
+  assert.doesNotMatch(toRomanHindi("अभी सर्च करके आपकी साइट"), /abhee|saait|sarch|karake|aapakee/);
+  assert.equal(toRomanHindi("शिवम भदौरिया"), "Shivam bhadauriya");
+});
+
+test("hasPromise: her own search in Devanagari / Roman Hindi is a promise; advice about customers searching is not", async () => {
+  const { hasPromise } = await import("../brain.mjs");
+  assert.ok(hasPromise("देखते हैं, अभी Google पर 'Shivam Bhadoria' सर्च करके आपकी साइट देखते हैं।"));
+  assert.ok(hasPromise("अभी गूगल पर आपका नाम सर्च करके देखती हूँ"));
+  assert.ok(hasPromise("dekhate hain, abhee Google par 'Shivam Bhadoria' sarch karake aapakee saait dekhate hain."));
+  assert.ok(hasPromise("Abhi Google pe search karke aapki site dekhte hain."));
+  assert.ok(!hasPromise("Log pehle Google pe search karke reviews dekhte hain, isliye Google profile zaroori hai."));
+  assert.ok(!hasPromise("लोग गूगल पर सर्च करके रिव्यू देखते हैं, इसलिए प्रोफाइल ज़रूरी है।"));
+  assert.ok(!hasPromise("Recruiters aapki site pe pehle projects dekhte hain."));
+});
+
+test("voiceScriptLine: a Devanagari voice note from someone who types Roman Hindi asks for Latin letters", async () => {
+  const { voiceScriptLine } = await import("../brain.mjs");
+  assert.match(voiceScriptLine("voice", "अच्छा मुझे यह बताइए", "latin"), /TRANSCRIBED IN DEVANAGARI SCRIPT, BUT THEY TYPE IN LATIN LETTERS/);
+  assert.equal(voiceScriptLine("voice", "अच्छा मुझे यह बताइए", "devanagari"), "");
+  assert.equal(voiceScriptLine("text", "achha mujhe batao", "latin"), "");
+});
+
+test("search: a name spoken in a Devanagari voice note before 'Google पे' is the query, in Latin letters; it matches the real domain", async () => {
+  const { searchQueryFor, namesThem } = await import("../research.mjs");
+  const voice = "बट पोर्टफोलियो वेबसाइट ऑलरेडी मेरे पास है अगर आपको यकीन ना हो तो आप चेक कर सकते है शिवम बदोरिया Google पे सर्च करके आप चेक कर सकते है।";
+  assert.equal(searchQueryFor(voice, { business_name: "Shivam" }), "Shivam Badoriya");
+  assert.equal(searchQueryFor("मेरा नाम गूगल पे सर्च करो", { business_name: "Om Hardware" }), "Om Hardware");
+  assert.equal(namesThem({ url: "https://shivambhadoriya.com/", title: "Portfolio" }, "Shivam Badoriya"), true);
+  assert.equal(namesThem({ url: "https://example.com/", title: "Shivam Bhadoriya | Developer" }, "Shivam Badoriya"), true);
+  assert.equal(namesThem({ url: "https://shivammedisoft.com/", title: "Login" }, "Shivam Badoriya"), false);
+  // A one-word name never matches by sound.
+  assert.equal(namesThem({ url: "https://shivamm.com/", title: "Home" }, "Shivaam"), false);
+});
