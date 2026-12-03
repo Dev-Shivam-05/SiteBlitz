@@ -80,6 +80,12 @@ question was never answered; a two-part message got half an answer). Root causes
   message with no words (from `card.lang_key`), and "investments are not offered" when they ask.
 - **Checks:** a wordless message answered in another language, pretending to know them ("naam suna hai"), several asks
   answered in a few words (style). `make_preview` only when they asked, agreed, or just described their business.
+  Round 2 (after the first live run): a place nobody mentioned ("Mumbai me developer ho?" — `citiesIn()` in
+  `knowledge.mjs` against their words + card), a Launch / Business day count that is not the token value ("Business 2
+  dino me"), a domain "aapke naam pe register" with no cost words, and a long answer to an emoji (style). Prompt: "ok" /
+  "👍" is not a request for the next step; the answer to her question is stored in the card; a name ask stands alone.
+- **One pass for "Google pe search karke dekho".** `research.mjs` `SEARCH_ME_RE`: an explicit search request with a name
+  on the card is searched before the first model pass (it used to need two passes and hit the 117 s code answer).
 - **Code answers** (`lastResort`): payment + website in one message gets both (with the real gaps of a looked-up page,
   `lookUpPoints()`); sad / stressed gets empathy and no services list; "Google पे सर्च" in a voice note is about their site.
 Proof: `node --test bots/sitara/eval/understand.test.mjs`; live: `node bots/sitara/eval/understand-cases.mjs` (11 misreads
