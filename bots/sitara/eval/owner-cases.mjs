@@ -44,7 +44,7 @@ const CASES = [
   { id: "owner-link", note: "owner's real message 10: a bare domain; she cannot open it", script: "latin", card: OWNER_CARD,
     history: [...GREET, PREVIEW, u("portfolio website already mere paas hai, uske according kya improvement la sakta hoon?"), a("Shivam ji, aapne pehle se website banwa li hai, yeh bahut accha hai. Kya aap apni website ka link yahan bhej sakte hain?")],
     text: "shivambhadoriya.com",
-    expect: ({ text }) => [!/screenshot|khul|khol|open|screenshot/i.test(text) && "did not say she cannot open it / ask for a screenshot"] },
+    expect: ({ text }) => [!/screenshot|khul|khol|open|screenshot/i.test(text) && "no screenshot ask and nothing from the opened site"] },
   { id: "gu-salon-price", note: "Gujarati script, natural spoken Gujarati", script: "gujarati", card: {},
     history: [], text: "મારું સુરતમાં બ્યુટી પાર્લર છે, વેબસાઇટ બનાવવાનો ખર્ચો કેટલો થાય?",
     expect: ({ text }) => [!/₹/.test(text) && "no price given"] },
@@ -86,7 +86,9 @@ for (const c of list) {
   const t0 = Date.now();
   let r, err = null;
   try {
-    r = await replyBounded({ userText: c.text, kind: c.kind || "text", card: c.card, history: c.history, tgName: "Shivam", previewSent: c.history.some((m) => /\[sent the homepage preview/.test(m.text)), isFirst: !c.history.length });
+    // The bot's own path (sitara.mjs converse): research.mjs withLookUp opens a link / searches a name in the same turn.
+    const { withLookUp } = await import("../research.mjs");
+    r = await withLookUp({ userText: c.text, kind: c.kind || "text", card: c.card, history: c.history, tgName: "Shivam", previewSent: c.history.some((m) => /\[sent the homepage preview/.test(m.text)), isFirst: !c.history.length }, replyBounded);
   } catch (e) { err = String(e?.message || e); }
   const ms = Date.now() - t0;
   const bubbles = r?.out?.bubbles || [];

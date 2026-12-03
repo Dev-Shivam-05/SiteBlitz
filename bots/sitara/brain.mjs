@@ -457,6 +457,8 @@ export const PROMISES = [
   /\b(dekh|check|search|pata)\s*(kar\s*)?(lungi|loongi|lugi|lunga|leti\s+hoon)\b|\bbaad\s+me\s+(bata|batati|bataungi|update)/i,
   // Run 2: "Main abhi aapka naam search karke dekhti hoon".
   /\b(search|check|google)\s*kar(ke|kar)?\s+(dekhti|dekhungi|dekh\s+leti)\b/i,
+  // Run 3: "Link mil gaya hai, abhi look up kar rahi hoon."
+  /\blook\s*-?\s*up\s+kar\s+(rahi|raha|rahe)\b|\b(search|check)\s+kar\s+rahi\s+(hoon|hun|hu)\b/i,
   /\blet me (check|look|see|find out|verify)\b|\bi('ll| will) (check|look into|find out|verify|update you|get back|confirm (it|this|and))|\bget back to you\b|\bi('m| am) (checking|looking at|going through|reviewing) (your|the|it)\b/i,
   /चेक\s*कर(के|कर)|अपडेट\s*कर(ती|ूंगी|ूँगी|ने)|पता\s*कर(के|कर)\s*बता|देख\s*रही\s*हू[ँं]|देखकर\s*बताती/,
   /ચેક\s*કરીને|તપાસીને\s*(કહ|જણાવ)|અપડેટ\s*(કરું|કરીશ|આપીશ)|જોઈ\s*રહી\s*છું|જોઈને\s*(કહું|જણાવું)/,
