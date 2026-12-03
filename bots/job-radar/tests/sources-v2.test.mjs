@@ -86,6 +86,9 @@ test('worldwide boards: US-licensed clinical roles and US-region titles are not 
   assert.equal(l('Virtual IOP Clinician – Florida or Texas'), null);
   assert.equal(l('Customer Success Engineer, Northeast'), null);
   assert.equal(l('Licensed Mental Health Practitioner - Remote'), null);
+  assert.equal(locationClass({ title: 'Senior Startups Growth Account Executive (NYC)', location: 'Distributed', text: '' }), null);
+  assert.equal(locationClass({ title: 'Senior Named Account Executive, Austin/San Antonio', location: 'Distributed', text: '' }), null);
+  assert.equal(locationClass({ title: 'Associate, Content Compliance (US Hours)', location: 'Mumbai, India' }), 'india');
   assert.equal(l('Legal Intern (Practicante / Becario de Derecho)'), null);
   assert.equal(l('Product Designer'), 'open');
   assert.equal(locationClass({ title: 'Staff Nurse', location: 'Pune, India' }), 'india');
