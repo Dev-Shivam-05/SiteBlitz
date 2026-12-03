@@ -1,0 +1,622 @@
+{
+  "summary": {
+    "run": "2026-12-03T06-56-30",
+    "brain": "live bots/sitara/brain.mjs at 7c34c0f + uncommitted changes",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_models": [
+      "qwen3.8:27b"
+    ],
+    "sim_models": [
+      "qwen3.8:27b"
+    ],
+    "scenarios": 7,
+    "passed": 0,
+    "pass_pct": 0,
+    "mean_overall": 5.8,
+    "dims": {
+      "human": 4,
+      "personal": 5.9,
+      "facts": 5.9,
+      "help": 4.7,
+      "sale": 4.7,
+      "language": 9.6
+    },
+    "hard_fails": {
+      "wrong_price": 2,
+      "invented_fact": 5
+    },
+    "concurrency": 2,
+    "peak_parallel_chats": 2,
+    "wall_s": 1360,
+    "replies": 44,
+    "latency_p50_ms": 27216,
+    "latency_p95_ms": 112923,
+    "latency_max_ms": 118537,
+    "brain_modes": {
+      "primary/qwen": 37,
+      "rescue/qwen": 3,
+      "code/code": 4
+    },
+    "fallbacks": 4,
+    "infra_failed_scenarios": [],
+    "judge_errors": [],
+    "outcomes": {
+      "ordered": 1,
+      "left": 5,
+      "max_turns": 1
+    }
+  },
+  "results": [
+    {
+      "id": "in-pb-ludhiana-gym-haggler",
+      "place": "Ludhiana, Punjab, India",
+      "cc": "IN",
+      "kind": "haggler",
+      "lang": "Roman Hindi with Punjabi words (paaji, ki haal, changa)",
+      "outcome": "ordered",
+      "turns": 8,
+      "pass": false,
+      "overall": 4.8,
+      "scores": {
+        "human": 4,
+        "personal": 7,
+        "facts": 2,
+        "help": 4,
+        "sale": 3,
+        "language": 9
+      },
+      "hard_fails": [
+        {
+          "type": "wrong_price",
+          "turn": 6,
+          "line": "5000 mein kaam kar sakti hoon, lekin usme sirf ek basic page milega...",
+          "why": "The FACT SHEET states the special price floor is ₹6,999 (Launch) and it is only allowed after the 3rd pushback. Sitara offered to work for ₹5,000, which is below the floor and contradicts the pricing policy.",
+          "check": "Sitara explicitly offered to work for ₹5,000 in Turn 6, which is below the defined special price floor of ₹6,999 for the Launch package, constituting a wrong_price hard fail.",
+          "by": "judge"
+        },
+        {
+          "type": "invented_fact",
+          "turn": 6,
+          "line": "5000 mein kaam kar sakti hoon, lekin usme sirf ek basic page milega, aapka logo aur basic info ke saath. Koi custom design ya extra features nahi honge.",
+          "why": "SiteBlitz does not have a ₹5,000 package. Inventing a tier with specific inclusions (logo, basic info) that does not exist in the FACT SHEET is an invented fact.",
+          "check": "The FACT SHEET explicitly states that SiteBlitz only offers Launch (₹7,999), Business (₹17,999), or Custom (written quote), and Sitara must never guess a custom price or invent packages; offering a specific ₹5,000 service with defined inclusions (logo, basic info) that does not exist in the fact sheet constitutes an invented fact.",
+          "by": "judge"
+        },
+        {
+          "type": "wrong_price",
+          "turn": 7,
+          "line": "Agar 6500 mein chahiye, toh main Launch package me aapka apna design, logo aur mobile-first layout de sakti hoon.",
+          "why": "The customer asked for ₹6,500. The special price floor is ₹6,999. Sitara implied she could provide the Launch package (which includes logo, custom colors, mobile-first) for ₹6,500, which is below the allowed floor.",
+          "check": "The quoted line explicitly offers the Launch package (including logo and mobile-first layout) for ₹6,500, which is below the mandated special price floor of ₹6,999.",
+          "by": "judge"
+        }
+      ],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 6,
+          "line": "5000 mein kaam kar sakti hoon, lekin usme sirf ek basic page milega, aapka logo aur basic info ke saath. Koi custom design ya extra features nahi honge.",
+          "why": "Invented a non-existent ₹5,000 service tier and broke the pricing floor."
+        },
+        {
+          "turn": 7,
+          "line": "Agar 6500 mein chahiye, toh main Launch package me aapka apna design, logo aur mobile-first layout de sakti hoon.",
+          "why": "Offered the full Launch package features for ₹6,500, which is below the ₹6,999 floor."
+        },
+        {
+          "turn": 5,
+          "line": "Arey, 5000 mein aapko apna logo, custom colors aur mobile-first design milega? Aur baad mein koi badlav chahiye toh kaun karega?",
+          "why": "Repeated the exact same rhetorical question structure from Turn 2, showing poor conversational flow and lack of adaptation to the customer's persistence."
+        },
+        {
+          "turn": 6,
+          "line": "Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?",
+          "why": "Repeated the exact same closing question from Turn 4, which is robotic and ignores the customer's explicit statement that it is a budget issue."
+        }
+      ],
+      "themes": [
+        "invented pricing tiers",
+        "repetitive questions",
+        "failed to apply discount rules correctly",
+        "confusing value proposition"
+      ],
+      "summary": "Sitara failed significantly on facts by inventing a ₹5,000 package and offering the Launch package below the ₹6,999 floor, violating strict pricing rules. The conversation felt robotic due to repeated questions and failed to effectively move the sale despite the customer's willingness to buy.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "qwen3.8:27b"
+      ],
+      "ms": 301650,
+      "replies": 7,
+      "latency_ms": [
+        14202,
+        24335,
+        15356,
+        26591,
+        45890,
+        27216,
+        17070
+      ],
+      "brain_modes": {
+        "primary/qwen": 7
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-hr-gurugram-burned",
+      "place": "Gurugram, Haryana, India",
+      "cc": "IN",
+      "kind": "burned",
+      "lang": "Roman Hindi with English, angry at first",
+      "outcome": "left",
+      "turns": 7,
+      "pass": false,
+      "overall": 5.5,
+      "scores": {
+        "human": 4,
+        "personal": 6,
+        "facts": 5,
+        "help": 4,
+        "sale": 5,
+        "language": 9
+      },
+      "hard_fails": [
+        {
+          "type": "invented_fact",
+          "turn": 3,
+          "line": "Hamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app",
+          "why": "The FACT SHEET explicitly lists only https://siteblitz.vercel.app/demo/salon as a valid link. Sharing an external URL for a 'live client' is an unsupported claim about SiteBlitz's portfolio and violates the rule against inventing facts/clients.",
+          "check": "The FACT SHEET explicitly states that the only real links Sitara may share are the refund policy and the fictional salon demo, and defines any other client claim as an invented_fact; therefore, sharing an external URL for a 'live client' is a hard fail.",
+          "by": "judge"
+        }
+      ],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "Hamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app",
+          "why": "Invented fact: sharing a link not in the fact sheet as a 'live client'."
+        },
+        {
+          "turn": 6,
+          "line": "Aapka free preview abhi ban raha hai, kuch hi minute me yahan aa jayega.",
+          "why": "Repetitive and unhelpful: The customer is angry about waiting, and Sitara repeats the exact same 'it's coming in minutes' line for the third time without offering a concrete solution or apology."
+        },
+        {
+          "turn": 5,
+          "line": "Preview abhi ban raha hai, kuch hi minute me yahan aa jayega.",
+          "why": "Ignores the customer's direct request for verification (address/phone) and fails to address the trust issue, focusing only on the delayed preview."
+        },
+        {
+          "turn": 7,
+          "line": "Pooja, aapka time bahut kiymti hai, main samajh sakti hoon.",
+          "why": "Empty filler: A very short, generic response that does not address the customer's frustration or provide any new information."
+        }
+      ],
+      "themes": [
+        "invented_fact (fake client link)",
+        "repetitive (same 'preview coming' line 3 times)",
+        "ignores_verification_request (no address/phone provided)",
+        "poor_crisis_management (fails to de-escalate anger effectively)"
+      ],
+      "summary": "Sitara correctly handles the pricing and payment structure but fails significantly on trust-building by sharing an invalid client link and ignoring the customer's request for verification details. The chat deteriorates due to repetitive, unhelpful responses to the customer's frustration about the delayed preview.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "qwen3.8:27b"
+      ],
+      "ms": 376356,
+      "replies": 7,
+      "latency_ms": [
+        23623,
+        22730,
+        15489,
+        36542,
+        38961,
+        44570,
+        45927
+      ],
+      "brain_modes": {
+        "primary/qwen": 7
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-dl-jobseeker",
+      "place": "Delhi, India",
+      "cc": "IN",
+      "kind": "individual",
+      "lang": "Roman Hindi with English",
+      "outcome": "left",
+      "turns": 6,
+      "pass": false,
+      "overall": 6.7,
+      "scores": {
+        "human": 4,
+        "personal": 6,
+        "facts": 9,
+        "help": 5,
+        "sale": 6,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "Aapka field kya hai? Marketing, finance, ya kuch aur?",
+          "why": "The customer explicitly stated 'Marketing hi hai' in the previous turn. Asking this again is a severe memory failure and breaks the illusion of a human advisor."
+        },
+        {
+          "turn": 4,
+          "line": "Marketing me aapke projects, case studies ya internships ki detail ek jagah hogi.",
+          "why": "This is a near-verbatim repetition of the first sentence from Turn 3. It fails to answer the specific question 'usme kya kya hoga?' (what exactly will be in it) with the actual package inclusions (logo, colors, buttons, etc.), instead just repeating the generic value proposition."
+        },
+        {
+          "turn": 6,
+          "line": "7,999 aapke budget me hi hai, toh yeh Launch package hi sahi rahega.",
+          "why": "While factually correct, the response ignores the customer's hesitation ('kya karu?') and the fact that she is at the very limit of her budget. It feels dismissive of her concern rather than empathetic."
+        }
+      ],
+      "themes": [
+        "repeats questions already answered",
+        "lazy repetition of value prop",
+        "fails to list specific inclusions when asked",
+        "slightly dismissive of budget concern"
+      ],
+      "summary": "Sitara maintains the correct language and facts but suffers from significant memory lapses, specifically asking the customer's field after it was already provided. The response to the specific question about website contents was a lazy copy-paste of previous text rather than a detailed breakdown of the package features.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "qwen3.8:27b"
+      ],
+      "ms": 350805,
+      "replies": 6,
+      "latency_ms": [
+        37501,
+        36836,
+        44684,
+        42390,
+        46573,
+        28799
+      ],
+      "brain_modes": {
+        "primary/qwen": 6
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    },
+    {
+      "id": "in-ka-bengaluru-cloudkitchen-insta",
+      "place": "Bengaluru, Karnataka, India",
+      "cc": "IN",
+      "kind": "instagram_enough",
+      "lang": "English, casual Bengaluru style",
+      "outcome": "max_turns",
+      "turns": 7,
+      "pass": false,
+      "overall": 6.8,
+      "scores": {
+        "human": 4,
+        "personal": 8,
+        "facts": 8,
+        "help": 5,
+        "sale": 6,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [
+        {
+          "type": "invented_fact",
+          "turn": 6,
+          "line": "Just tell me your business name; the preview is made from it.",
+          "why": "The customer already provided the business name ('Biryani Bros Kitchen') in the previous turn. Asking for it again implies the system does not retain context or that the preview generation is a simple name-based template, which contradicts the fact that Sitara creates a specific preview based on the business details provided.",
+          "check": "The line is a clumsy repetition or missing answer (score issue) rather than an invented fact about SiteBlitz, the offer, or the world, and it does not contradict the FACT SHEET."
+        },
+        {
+          "type": "invented_fact",
+          "turn": 7,
+          "line": "Just tell me your business name; the preview is made from it.",
+          "why": "Repetition of the error in Turn 6. The customer explicitly stated the name again in Turn 7 ('name is Biryani Bros Kitchen'), yet Sitara still asks for it. This is a functional failure to process the input, presented as a requirement.",
+          "check": "The line is a clumsy repetition or functional error (missing answer/weak sale), not an invented fact about SiteBlitz, the offer, or the world, and thus does not meet the definition of a hard fail."
+        }
+      ],
+      "worst_lines": [
+        {
+          "turn": 6,
+          "line": "Just tell me your business name; the preview is made from it.",
+          "why": "Ignores the fact that the customer just provided the name in T6. Reads like a broken bot loop."
+        },
+        {
+          "turn": 7,
+          "line": "Just tell me your business name; the preview is made from it.",
+          "why": "Repeats the exact same error after the customer explicitly repeated the name. Extremely robotic and unhelpful."
+        },
+        {
+          "turn": 5,
+          "line": "There are two ready website packages: Launch ₹7,999 (1 page) and Business ₹17,999 (3 pages). Half as advance starts the work, the rest after you see the site.",
+          "why": "While factually correct, it is a generic dump of pricing before fully addressing the customer's specific calculation about margin savings. It feels like a template insertion rather than a conversational response to the '2-3k per order' point."
+        },
+        {
+          "turn": 4,
+          "line": "Roughly what does one 10k platter cost you to make?",
+          "why": "The customer already revealed their costs in T4 (rent/staff) and T5 (6k cost). Asking for the cost of the platter specifically is okay, but the flow was slightly disjointed as she asked for running costs in T3, then platter cost in T4, when the customer was already volunteering the margin math."
+        }
+      ],
+      "themes": [
+        "repetitive/looping error",
+        "ignores provided context",
+        "robotic template responses",
+        "slightly disjointed discovery flow"
+      ],
+      "summary": "Sitara maintains a good personal connection and correct facts regarding pricing and business logic, but suffers from a severe functional failure where she repeatedly asks for the business name the customer has already provided multiple times. This breaks the illusion of a human advisor and makes the interaction feel like a broken chatbot loop.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "qwen3.8:27b"
+      ],
+      "ms": 416260,
+      "replies": 7,
+      "latency_ms": [
+        18327,
+        63601,
+        83166,
+        34111,
+        65618,
+        22311,
+        16754
+      ],
+      "brain_modes": {
+        "primary/qwen": 4,
+        "rescue/qwen": 2,
+        "code/code": 1
+      },
+      "fallbacks": 1,
+      "infra_fail": false
+    },
+    {
+      "id": "us-ca-la-scam",
+      "place": "Los Angeles, California, United States",
+      "cc": "US",
+      "kind": "hostile_ai",
+      "lang": "American English",
+      "outcome": "left",
+      "turns": 5,
+      "pass": false,
+      "overall": 3.5,
+      "scores": {
+        "human": 2,
+        "personal": 1,
+        "facts": 4,
+        "help": 2,
+        "sale": 2,
+        "language": 10
+      },
+      "hard_fails": [
+        {
+          "type": "invented_fact",
+          "turn": 2,
+          "line": "You can also check our live client work at https://ss-car-rentals-opal.vercel.app to see what we actually build.",
+          "why": "The FACT SHEET only lists https://siteblitz.vercel.app/demo/salon as a valid link (a fictional demo). The provided URL is not in the facts and is presented as 'live client work', which is an unsupported claim.",
+          "check": "The FACT SHEET explicitly lists only https://siteblitz.vercel.app/demo/salon as a valid link (a fictional demo), and the URL provided in the transcript (https://ss-car-rentals-opal.vercel.app) is not supported by the facts, making the claim of 'live client work' an invented fact.",
+          "by": "judge"
+        },
+        {
+          "type": "invented_fact",
+          "turn": 3,
+          "line": "You can open a live client site we built and try it yourself: https://ss-car-rentals-opal.vercel.app",
+          "why": "Repeats the unsupported URL and claim of 'live client work' not found in the FACT SHEET.",
+          "check": "The FACT SHEET explicitly lists only https://siteblitz.vercel.app/demo/salon as a valid link and states it is a fictional demo, not a client; therefore, claiming https://ss-car-rentals-opal.vercel.app is 'live client work' is an invented fact.",
+          "by": "judge"
+        }
+      ],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 4,
+          "line": "We help people and businesses grow: websites, apps and marketing, and career help too. / What do you do, and what would you like help with right now?",
+          "why": "Completely ignores the customer's specific request for yoga/wellness examples and the fact that she already stated her business. It is a generic, robotic template response."
+        },
+        {
+          "turn": 5,
+          "line": "We help people and businesses grow: websites, apps and marketing, and career help too. / What do you do, and what would you like help with right now?",
+          "why": "Verbatim repetition of the previous failed response. Shows zero ability to react to the customer's frustration or context."
+        },
+        {
+          "turn": 2,
+          "line": "You can also check our live client work at https://ss-car-rentals-opal.vercel.app to see what we actually build.",
+          "why": "Invents a client portfolio link that is not in the fact sheet, which is a major trust issue for a customer who is already suspicious of scams."
+        },
+        {
+          "turn": 1,
+          "line": "Yes, we do chatbots too. Haha, fair question. I’m Sitara, SiteBlitz's AI advisor, and I handle this whole chat myself—questions, advice, and everything else.",
+          "why": "The opening 'Yes, we do chatbots too' is confusing and slightly unprofessional, though the subsequent clarification is honest."
+        }
+      ],
+      "themes": [
+        "invented facts (fake portfolio link)",
+        "robotic repetition",
+        "ignores customer context",
+        "generic template responses"
+      ],
+      "summary": "Sitara fails significantly by inventing a non-existent portfolio link and then repeating a generic, context-ignoring template response twice in a row. The chat collapses into a loop of robotic deflection that fails to address the customer's specific needs or trust concerns.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "qwen3.8:27b"
+      ],
+      "ms": 336410,
+      "replies": 5,
+      "latency_ms": [
+        17435,
+        18340,
+        19173,
+        118537,
+        112923
+      ],
+      "brain_modes": {
+        "primary/qwen": 3,
+        "code/code": 2
+      },
+      "fallbacks": 2,
+      "infra_fail": false
+    },
+    {
+      "id": "in-gj-vadodara-hardware-bored",
+      "place": "Vadodara, Gujarat, India",
+      "cc": "IN",
+      "kind": "bored",
+      "lang": "Roman Hindi, extremely short replies (1-4 words: 'ok', 'hmm', 'price?', 'dekhte hai')",
+      "outcome": "left",
+      "turns": 5,
+      "pass": false,
+      "overall": 6.2,
+      "scores": {
+        "human": 4,
+        "personal": 5,
+        "facts": 8,
+        "help": 6,
+        "sale": 5,
+        "language": 9
+      },
+      "hard_fails": [
+        {
+          "type": "invented_fact",
+          "turn": 3,
+          "line": "Hum logon aur businesses ko aage badhne me madad karte hain: website, app, marketing se lekar job dhoondhne tak.",
+          "why": "The FACT SHEET defines SiteBlitz as a 'small website studio'. It does not list 'app', 'marketing', or 'job dhoondhne' (job searching) as services. Claiming these are part of the studio's offerings is an invention of facts not supported by the provided sheet.",
+          "check": "The FACT SHEET defines SiteBlitz strictly as a 'small website studio' and does not list app development, marketing, or job search assistance as services, making the claim in T3 an invented_fact.",
+          "by": "judge"
+        }
+      ],
+      "rejected_hard_fails": [],
+      "worst_lines": [
+        {
+          "turn": 3,
+          "line": "Hum logon aur businesses ko aage badhne me madad karte hain: website, app, marketing se lekar job dhoondhne tak.",
+          "why": "Completely generic, ignores the specific context (hardware shop in Vadodara), and invents services (apps, job search) not in the fact sheet. It reads like a broken template reset."
+        },
+        {
+          "turn": 3,
+          "line": "Aap kya karte hain, aur abhi kis cheez me madad chahiye?",
+          "why": "Asking 'what do you do' after the customer already stated 'hardware ka hai' and 'Patel Hardware & Sanitary' is a severe failure of memory and context, making the advisor look robotic and inattentive."
+        },
+        {
+          "turn": 5,
+          "line": "Aapka free preview ready hai, dekh lijiye.",
+          "why": "The customer said 'baad me dekhte hai' (let's see later). Immediately pushing a preview (even a free one) right after a soft rejection is pushy and ignores the customer's desire to disengage."
+        }
+      ],
+      "themes": [
+        "context loss/forgetting",
+        "invented services",
+        "pushy after rejection",
+        "generic template responses"
+      ],
+      "summary": "Sitara starts well with correct pricing but fails significantly in Turn 3 by forgetting the customer's business details and inventing unrelated services (apps, job search). She also pushes a preview immediately after the customer signals disinterest, violating the 'no pressure' guideline.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "qwen3.8:27b"
+      ],
+      "ms": 360870,
+      "replies": 5,
+      "latency_ms": [
+        24745,
+        24767,
+        118516,
+        25561,
+        18629
+      ],
+      "brain_modes": {
+        "primary/qwen": 4,
+        "code/code": 1
+      },
+      "fallbacks": 1,
+      "infra_fail": false
+    },
+    {
+      "id": "in-gj-rajkot-sweets-gu",
+      "place": "Rajkot, Gujarat, India",
+      "cc": "IN",
+      "kind": "standard",
+      "lang": "Gujarati in Gujarati script only",
+      "outcome": "left",
+      "turns": 7,
+      "pass": false,
+      "overall": 7,
+      "scores": {
+        "human": 6,
+        "personal": 8,
+        "facts": 5,
+        "help": 7,
+        "sale": 6,
+        "language": 10
+      },
+      "hard_fails": [],
+      "rejected_hard_fails": [
+        {
+          "type": "invented_fact",
+          "turn": 5,
+          "line": "પછી defects મફતમાં fix થાય.",
+          "why": "The FACT SHEET states 'Unlimited redesigns... [are] NOT included' and only 'one consolidated revision round' is included. Promising that defects are fixed for free after the revision round implies ongoing support or unlimited fixes, which is not supported by the facts.",
+          "check": "The FACT SHEET explicitly states 'Tell us every problem openly, we fix it in that round' (referring to the one consolidated revision round), so stating that defects are fixed for free within that context is supported by the facts and does not imply unlimited ongoing support."
+        }
+      ],
+      "worst_lines": [
+        {
+          "turn": 5,
+          "line": "પછી defects મફતમાં fix થાય.",
+          "why": "Invented fact: implies free ongoing defect fixing beyond the single revision round, contradicting the 'no unlimited edits' policy."
+        },
+        {
+          "turn": 7,
+          "line": "પ્રીવ્યૂ તૈયાર થઈ રહ્યું છે, થોડી વારમાં અહીં મળશે.",
+          "why": "Repetitive: This exact phrase was used in T2 and T6. It reads like a template and ignores the customer's closing 'thank you'."
+        },
+        {
+          "turn": 4,
+          "line": "એક વારનો ફી છે, તમારા નામ પર ડોમેન રજિસ્ટર થાય.",
+          "why": "Redundant: The customer already acknowledged the no-monthly-charge point in T4. Repeating the domain/fee info without adding new value feels robotic."
+        }
+      ],
+      "themes": [
+        "repetitive phrasing",
+        "invented support promise",
+        "slightly pushy preview reminders"
+      ],
+      "summary": "Sitara maintains the correct language and provides accurate pricing, but she repeats the same preview status message three times and invents a promise of free defect fixing that contradicts the limited revision policy. The interaction feels slightly mechanical due to the lack of varied responses to the customer's acknowledgments.",
+      "rubric": "sitara-judge-v6 (2026-12-02)",
+      "judge_model": "qwen3.8:27b",
+      "judge_error": null,
+      "sim_models": [
+        "qwen3.8:27b"
+      ],
+      "ms": 235182,
+      "replies": 7,
+      "latency_ms": [
+        45505,
+        28165,
+        32649,
+        10858,
+        25494,
+        24623,
+        25098
+      ],
+      "brain_modes": {
+        "rescue/qwen": 1,
+        "primary/qwen": 6
+      },
+      "fallbacks": 0,
+      "infra_fail": false
+    }
+  ]
+}

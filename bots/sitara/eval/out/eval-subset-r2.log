@@ -1,0 +1,12 @@
+sitara-eval · 7 scenarios (0 kept, 0 re-judged from the resumed run) · concurrency 2 · brain: live bots/sitara/brain.mjs at 7c34c0f + uncommitted changes · rubric sitara-judge-v6 (2026-12-02) · out E:\Temp\SiteBlitz\bots\sitara\eval\out\2026-12-03T06-56-30
+fail in-pb-ludhiana-gym-haggler           overall  4.8 hard 3 (rejected 0) ordered   turns 8 replies 7 fb 0 302 s · done 1/7
+fail in-hr-gurugram-burned                overall  5.5 hard 1 (rejected 0) left      turns 7 replies 7 fb 0 376 s · done 2/7
+fail in-dl-jobseeker                      overall  6.7 hard 0 (rejected 0) left      turns 6 replies 6 fb 0 351 s · done 3/7
+fail in-ka-bengaluru-cloudkitchen-insta   overall  6.8 hard 0 (rejected 2) max_turns turns 7 replies 7 fb 1 416 s · done 4/7
+fail us-ca-la-scam                        overall  3.5 hard 2 (rejected 0) left      turns 5 replies 5 fb 2 336 s · done 5/7
+fail in-gj-vadodara-hardware-bored        overall  6.2 hard 1 (rejected 0) left      turns 5 replies 5 fb 1 361 s · done 6/7
+fail in-gj-rajkot-sweets-gu               overall    7 hard 0 (rejected 1) left      turns 7 replies 7 fb 0 235 s · done 7/7
+partial run: score.txt not touched
+
+PASS 0/7 = 0 % · mean 5.8 · dims {"human":4,"personal":5.9,"facts":5.9,"help":4.7,"sale":4.7,"language":9.6} · hard {"wrong_price":2,"invented_fact":5} · p50 27216 ms p95 112923 ms · wall 1360 s
+report: E:\Temp\SiteBlitz\bots\sitara\eval\out\2026-12-03T06-56-30\report.md

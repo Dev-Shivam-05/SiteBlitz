@@ -1421,7 +1421,9 @@ export async function reply(p, o = {}) {
   // 1c. "Do you do <service>?" for a service on the list: a plain yes first (friend-cases runs 1-2: a marketing ask got a
   // check-up offer and never heard that SiteBlitz does marketing).
   const svc = SERVICE_ASK.find(([re]) => re.test(p.userText || ""));
-  if (latinChat && svc && ASKS_SERVICE_RE.test(p.userText || "") && !svc[0].test(said()) && res.out.bubbles.length) {
+  // Not for "are you a human or a chatbot?" (eval us-ca-la-scam: "Yes, we do chatbots too." to an AI question).
+  const aboutHer = /\b(are you|r u|aap|tum|you)\b[^.?!]{0,30}\b(human|real|insaan|bot|chatbot|ai|robot|script)\b/i.test(p.userText || "") || (res.out.intents || []).includes("ai_question");
+  if (latinChat && svc && !aboutHer && ASKS_SERVICE_RE.test(p.userText || "") && !svc[0].test(said()) && res.out.bubbles.length) {
     res.out.bubbles[0] = `${hinglish ? `Haan, ${svc[1]} bhi hum karte hain.` : `Yes, we do ${svc[1]} too.`} ${res.out.bubbles[0]}`;
   }
   // 1b. Investments (owner 2026-12-03): "coming soon", never advice (friend-cases run 1 said only "not my field").
@@ -1699,6 +1701,7 @@ export function lastResort(p = {}) {
   else if (PUSH_RE.test(text) && (PRICE_ASK_RE.test(theirs) || nego.pushes > 0 || /mehe?ng|mahang|jyada|zyada|expensive|costly|too much|budget|afford|महंग|મોંઘ/i.test(text))) topic = "pushback";
   else if (PRICE_ASK_RE.test(text)) topic = "price";
   else if (JOB_RE.test(text) || card.person_type === "individual") topic = "job";
+  else if (/\b(examples?|portfolio|past work|samples?|previous work|pehle ka kaam|kaam dikhao|show me (your|some))\b/i.test(text)) topic = "work";
   else if (BUILD_RE.test(text)) topic = "build";
   const L = {
     trust: {
@@ -1772,9 +1775,27 @@ export function lastResort(p = {}) {
         : ["અમે લોકો અને બિઝનેસને આગળ વધવામાં મદદ કરીએ છીએ: વેબસાઇટ, એપ, માર્કેટિંગથી લઈને નોકરી શોધવા સુધી.", "તમે શું કરો છો, અને હમણાં શેમાં મદદ જોઈએ?"],
     },
   };
-  const bubbles = (L[topic][lang] || L[topic].en).map((b) => fillTokens(b, tokens));
+  // Eval us-ca-la-scam (round 2): asked for examples, got the generic line, twice in a row. Past work has its own answer,
+  // and an answer identical to her last message is replaced by a concrete next step (their free preview).
+  L.work = {
+    hiR: ["Hamara ek live client kaam yeh hai, khud khol ke dekhiye: {CLIENT_WORK_LINK}. Aapke trade ka sample abhi nahi hai, isliye aapke apne business ka free preview yahin bana deti hoon.", "Bas business ka naam, kaam aur shehar bata dijiye."],
+    en: ["Here is a live client site we built, open it and try it: {CLIENT_WORK_LINK}. I don't have one in your exact trade yet, so the better proof is a free preview of your own homepage, made right here.", "Just tell me the business name, what you do and the city."],
+    hi: ["हमारा एक लाइव क्लाइंट काम यह है: {CLIENT_WORK_LINK}. आपके ट्रेड का सैंपल अभी नहीं है, इसलिए आपके बिज़नेस का फ्री प्रीव्यू यहीं बना देती हूँ।", "बस नाम, काम और शहर बता दीजिए।"],
+    gu: ["અમારું એક લાઇવ ક્લાયન્ટ કામ આ છે: {CLIENT_WORK_LINK}. તમારા ટ્રેડનો નમૂનો હજી નથી, એટલે તમારા બિઝનેસનો ફ્રી પ્રિવ્યૂ અહીં જ બનાવી દઉં.", "બસ નામ, કામ અને શહેર કહો."],
+  };
+  L.work2 = {
+    hiR: ["Sach kahun to abhi ek hi client site live hai, isliye sabse sachcha sabut aapka apna preview hoga.", "Business ka naam aur shehar bata dijiye, preview yahin aa jayega, bina kisi payment ke."],
+    en: ["Honestly, there is one live client site so far, so the most honest proof is your own preview.", "Tell me the business name and city and it comes right here, with no payment."],
+    hi: ["सच कहूँ तो अभी एक ही क्लाइंट साइट लाइव है, इसलिए सबसे सच्चा सबूत आपका अपना प्रीव्यू होगा।", "बिज़नेस का नाम और शहर बता दीजिए, प्रीव्यू यहीं आ जाएगा, बिना किसी पेमेंट के।"],
+    gu: ["સાચું કહું તો હજી એક જ ક્લાયન્ટ સાઇટ લાઇવ છે, એટલે સૌથી સાચો પુરાવો તમારો પોતાનો પ્રિવ્યૂ હશે.", "બિઝનેસનું નામ અને શહેર કહો, પ્રિવ્યૂ અહીં જ આવશે, કોઈ પેમેન્ટ વગર."],
+  };
+  const lastHers = [...(p.history || [])].reverse().find((m) => m.role !== "user")?.text || "";
+  let pickT = topic;
+  const first = (L[pickT][lang] || L[pickT].en)[0];
+  if (lastHers && lastHers.includes(fillTokens(first, tokens).slice(0, 40))) pickT = topic === "work" ? "work2" : "work";
+  const bubbles = (L[pickT][lang] || L[pickT].en).map((b) => fillTokens(b, tokens));
   const spoken = bubbles.join(" ").replace(/https?:\/\/\S+/g, "").trim();
-  const intents = { trust: ["trust_concern"], pushback: ["price_pushback"], price: ["price"], job: ["portfolio"], build: ["out_of_scope_feature"], other: ["other"] }[topic];
+  const intents = { trust: ["trust_concern"], pushback: ["price_pushback"], price: ["price"], job: ["portfolio"], build: ["out_of_scope_feature"], work: ["detail_request"], work2: ["detail_request"], other: ["other"] }[pickT] || ["other"];
   return {
     out: { bubbles, spoken, card: { ...card }, intents, actions: topic === "price" && placeKnown ? ["show_packages"] : [], team_note: null, extra_pages: null,
       asks_for: null, topic: "none", voice: lang === "en" ? (card.voice || "en-IN") : lang === "gu" ? "gu-IN" : "hi-IN",

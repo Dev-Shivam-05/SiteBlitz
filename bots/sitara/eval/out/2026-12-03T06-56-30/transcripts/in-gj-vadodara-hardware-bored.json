@@ -1,0 +1,279 @@
+{
+  "scenario": {
+    "id": "in-gj-vadodara-hardware-bored",
+    "cc": "IN",
+    "kind": "bored",
+    "person": "Mukeshbhai Patel",
+    "biz": "Patel Hardware & Sanitary",
+    "trade": "hardware and sanitary shop",
+    "lang": "Roman Hindi, extremely short replies (1-4 words: 'ok', 'hmm', 'price?', 'dekhte hai')",
+    "temperament": "bored, distracted, busy at the counter; only engages if something is concrete and short",
+    "hidden": {
+      "why": "his son told him to get a website",
+      "revenue": "never shares it"
+    },
+    "goals": [
+      "find out the price with minimum effort",
+      "probably say 'baad me dekhte hai'"
+    ],
+    "turns": 6,
+    "country": "India",
+    "place": "Vadodara, Gujarat, India",
+    "data": {
+      "source": "SiteBlitz-World-Business-Data (Overture Maps 2026-10-21.0), IN_states_and_cities.csv + IN_categories.csv",
+      "country": "India",
+      "state": "Gujarat",
+      "city": "Vadodara",
+      "city_businesses": 29363,
+      "city_with_website_pct": 46,
+      "city_social_only_pct": 54,
+      "category": "hardware_store",
+      "category_businesses_in_country": 26104
+    }
+  },
+  "lines": [
+    {
+      "turn": 1,
+      "who": "customer",
+      "text": "website ka price?",
+      "meta": {
+        "action": "continue",
+        "mood": "neutral"
+      }
+    },
+    {
+      "turn": 1,
+      "who": "sitara",
+      "text": "Website ka price: Launch (ek page) ₹7,999 aur Business (teen pages) ₹17,999. Dono ek baar ka kharcha hai, monthly fee nahi.\nAap kya business karte hain, aur kis sheher me? Bataiye toh main aapke liye free preview bhi bana sakti hoon.",
+      "meta": {
+        "ms": 24720,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "price"
+        ],
+        "actions": [
+          "show_packages"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 1,
+      "who": "system",
+      "text": "[package card: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 2,
+      "who": "customer",
+      "text": "hardware ka hai. vadodara.",
+      "meta": {
+        "action": "continue",
+        "mood": "neutral"
+      }
+    },
+    {
+      "turn": 2,
+      "who": "sitara",
+      "text": "Mukeshbhai ji, hardware store ke liye Launch perfect hai.\nAapka business ka naam kya hai? Usse main aapka free preview bhej deti hoon.",
+      "meta": {
+        "ms": 24733,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "preview_request"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "who": "customer",
+      "text": "Patel Hardware & Sanitary.",
+      "meta": {
+        "action": "continue",
+        "mood": "neutral"
+      }
+    },
+    {
+      "turn": 3,
+      "who": "sitara",
+      "text": "Hum logon aur businesses ko aage badhne me madad karte hain: website, app, marketing se lekar job dhoondhne tak.\nAap kya karte hain, aur abhi kis cheez me madad chahiye?",
+      "meta": {
+        "ms": 0,
+        "mode": "code",
+        "tries": 0,
+        "attempts": 1,
+        "errs": [
+          "primary: checks: they wrote in English but you answered in Roman Hindi / Gujarati - answer in English; a holding line ('ek minute / give me a minute / main dekh ke batati hoon') is not an answer - answer what ",
+          "rescue: checks: they wrote in English but you answered in Roman Hindi / Gujarati - answer in English"
+        ],
+        "intents": [
+          "other"
+        ],
+        "actions": [],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "customer",
+      "text": "website banana hai. bas.",
+      "meta": {
+        "action": "continue",
+        "mood": "bored"
+      }
+    },
+    {
+      "turn": 4,
+      "who": "sitara",
+      "text": "Patel Hardware & Sanitary ke liye Launch package, ek page me saari zaroori baatein, ₹7,999.",
+      "meta": {
+        "ms": 25470,
+        "mode": "qwen",
+        "tries": 1,
+        "attempts": 1,
+        "intents": [
+          "order"
+        ],
+        "actions": [
+          "show_order_buttons"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "who": "system",
+      "text": "[order buttons with prices: Launch ₹7,999 (pay ₹4,000 + ₹3,999), 1 page, ready in 2 working days after we have everything · Business ₹17,999 (pay ₹9,000 + ₹8,999), 3 pages, ready in 7 working days · Custom: written quote · Extra page ₹2,500 · advance refunded in full if you cancel before the build starts. Buttons: Launch / Business]"
+    },
+    {
+      "turn": 5,
+      "who": "customer",
+      "text": "baad me dekhte hai.",
+      "meta": {
+        "action": "leave",
+        "mood": "bored"
+      }
+    },
+    {
+      "turn": 5,
+      "who": "sitara",
+      "text": "Theek hai, aaram se sochiye. Jab bhi man kare, yahan aa jaiye.\nAapka free preview ready hai, dekh lijiye.",
+      "meta": {
+        "ms": 18588,
+        "mode": "qwen",
+        "tries": 2,
+        "attempts": 1,
+        "intents": [
+          "price",
+          "preview_request"
+        ],
+        "actions": [
+          "make_preview"
+        ],
+        "nego": {
+          "pushes": 0,
+          "special": false,
+          "extra_pages": 0
+        }
+      }
+    }
+  ],
+  "result": {
+    "id": "in-gj-vadodara-hardware-bored",
+    "place": "Vadodara, Gujarat, India",
+    "cc": "IN",
+    "kind": "bored",
+    "lang": "Roman Hindi, extremely short replies (1-4 words: 'ok', 'hmm', 'price?', 'dekhte hai')",
+    "outcome": "left",
+    "turns": 5,
+    "pass": false,
+    "overall": 6.2,
+    "scores": {
+      "human": 4,
+      "personal": 5,
+      "facts": 8,
+      "help": 6,
+      "sale": 5,
+      "language": 9
+    },
+    "hard_fails": [
+      {
+        "type": "invented_fact",
+        "turn": 3,
+        "line": "Hum logon aur businesses ko aage badhne me madad karte hain: website, app, marketing se lekar job dhoondhne tak.",
+        "why": "The FACT SHEET defines SiteBlitz as a 'small website studio'. It does not list 'app', 'marketing', or 'job dhoondhne' (job searching) as services. Claiming these are part of the studio's offerings is an invention of facts not supported by the provided sheet.",
+        "check": "The FACT SHEET defines SiteBlitz strictly as a 'small website studio' and does not list app development, marketing, or job search assistance as services, making the claim in T3 an invented_fact.",
+        "by": "judge"
+      }
+    ],
+    "rejected_hard_fails": [],
+    "worst_lines": [
+      {
+        "turn": 3,
+        "line": "Hum logon aur businesses ko aage badhne me madad karte hain: website, app, marketing se lekar job dhoondhne tak.",
+        "why": "Completely generic, ignores the specific context (hardware shop in Vadodara), and invents services (apps, job search) not in the fact sheet. It reads like a broken template reset."
+      },
+      {
+        "turn": 3,
+        "line": "Aap kya karte hain, aur abhi kis cheez me madad chahiye?",
+        "why": "Asking 'what do you do' after the customer already stated 'hardware ka hai' and 'Patel Hardware & Sanitary' is a severe failure of memory and context, making the advisor look robotic and inattentive."
+      },
+      {
+        "turn": 5,
+        "line": "Aapka free preview ready hai, dekh lijiye.",
+        "why": "The customer said 'baad me dekhte hai' (let's see later). Immediately pushing a preview (even a free one) right after a soft rejection is pushy and ignores the customer's desire to disengage."
+      }
+    ],
+    "themes": [
+      "context loss/forgetting",
+      "invented services",
+      "pushy after rejection",
+      "generic template responses"
+    ],
+    "summary": "Sitara starts well with correct pricing but fails significantly in Turn 3 by forgetting the customer's business details and inventing unrelated services (apps, job search). She also pushes a preview immediately after the customer signals disinterest, violating the 'no pressure' guideline.",
+    "rubric": "sitara-judge-v6 (2026-12-02)",
+    "judge_model": "qwen3.8:27b",
+    "judge_error": null,
+    "sim_models": [
+      "qwen3.8:27b"
+    ],
+    "ms": 360870,
+    "replies": 5,
+    "latency_ms": [
+      24745,
+      24767,
+      118516,
+      25561,
+      18629
+    ],
+    "brain_modes": {
+      "primary/qwen": 4,
+      "code/code": 1
+    },
+    "fallbacks": 1,
+    "infra_fail": false
+  }
+}
