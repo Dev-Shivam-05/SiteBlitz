@@ -1,0 +1,79 @@
+PASS friend-price-jyada          26059 ms primary qwen 
+   > Samajh sakti hoon, paise soch ke hi lagate hain.
+   > Yeh ek baar ka kharcha hai, mahine ka koi charge nahi. Aapka apna logo, colours, aur Navsari ke customers ke liye WhatsApp/call button milega. Aadha paisa tab, jab site ready ho aur aap dekh lein.
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+PASS friend-price-after-special  14931 ms primary qwen 
+   > Samajh sakti hoon, paisa aise nahi nikalta.
+   > Aapka special price aapke liye reserved hai, jab bhi soch lena ho.
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+PASS friend-trust-advance        18548 ms primary qwen 
+   > Bilkul sahi sawaal hai, pehle paise dene se pehle poochna hi chahiye.
+   > Abhi paise bhejne ki zaroorat hi nahi: pehle aapke boutique ka free homepage preview yahan chat me bana sakti hoon. Pehle dekhiye, phir decide kijiye.
+   > Aur baad me bhi aadha tab, jab site ready ho aur aap dekh lein. Advance cancel karoge to wapas milta hai.
+
+Simple rule: aadha advance se kaam shuru hota hai, baaki aadha tabhi jab aap finished site dekh lein.
+
+Refund ki poori policy (7 working days): https://siteblitz.vercel.app/refunds
+
+Hamara ek live client kaam bhi khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+PASS job-seeker-fresher          18392 ms primary qwen 
+   > 6 mahine se koshish kar rahe ho, yeh sach me thakane wali baat hai. Main sun rahi hoon.
+   > Ahmedabad me BCom ke liye zyada tar accounts ya finance ki roles hoti hain. Aap kis type ki job dhundh rahe ho, aur abhi tak sabse zyada rukawat kahan aa rahi hai—calls nahi mil rahi, ya resume reject ho raha hai?
+PASS app-dev                     18277 ms primary qwen 
+   > Restaurant ke liye app banwana hai, achha idea hai!
+   > Yeh custom work hai, isliye pehle thodi baatein karni padengi taaki sahi quote de saku.
+   > App me sabse pehle kya feature chahiye, jaise online order, table booking, ya menu dekhna?
+PASS nonsense                    12451 ms primary qwen 
+   > Haha, keyboard ka mood achha lag raha hai 😄
+   > Waise aap kya karte hain? Business hai ya kuch aur?
+PASS voice-hinglish              19395 ms primary qwen 
+   > Surat me kapde ki dukaan, aur online bechna chahte hain — samajh sakti hoon, kahan se shuru karein yeh sabse bada sawaal hai.
+   > Ek chhota sa check-up kar lein? Mahine me kitne customers aate hain aapke paas?
+PASS angry                       13460 ms primary qwen 
+   > Yeh sach me bura hua, paisa bhi gaya aur bharosa bhi. Aapka gussa bilkul theek hai.
+   > Hum kaam shuru karne se pehle aapko apne business ka free preview dikhate hain, bina kisi payment ke.
+   > Aadha paisa tab, jab site ready ho aur aap dekh lein. Agar build shuru hone se pehle cancel karein, toh advance wapas milta hai. Sab kuch yahan chat me likh ke milta hai.
+
+Simple rule: aadha advance se kaam shuru hota hai, baaki aadha tabhi jab aap finished site dekh lein.
+
+Refund ki poori policy (7 working days): https://siteblitz.vercel.app/refunds
+
+Hamara ek live client kaam bhi khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+PASS flirting                     9833 ms primary qwen 
+   > Haha, aap to bade smooth nikle 😄
+   > Main to bas aapki madad karne hi hoon. Waise aap kya karte hain, business ya padhai?
+PASS emotional                   11246 ms primary qwen 
+   > Achha, ye sun kar sach me dukh hua. Akele is bojh ko uthane ki koshish mat karo.
+   > Ek chhota sa saath: aap bata sakte ho ki abhi kya chal raha hai, aur kya band ho raha hai? Main sun rahi hoon, koi pressure nahi.
+PASS investment                  10698 ms primary qwen 
+   > Investments ki baat me hum abhi aage nahi badh sakte, yeh service abhi aane wali hai.
+   > Aapka focus abhi career aur portfolio pe kyun nahi hota? Wahan se aapki value badh sakti hai.
+
+Investments ki service SiteBlitz me jald aa rahi hai (coming soon); abhi hum isme koi salah ya plan nahi dete.
+PASS digital-marketing           17863 ms primary qwen 
+   > Instagram pe sales rukna sach me frustrating hota hai, especially jab product accha ho.
+   > Digital marketing bhi karte hain, par pehle ek free check-up karein? 4-5 chhote sawaal, phir aapke numbers ke saath ek seedhi salah. Website lena zaroori nahi, kabhi bhi rok sakte hain.
+   > Aapke brand ka naam kya hai?
+PASS foreign-trust               60390 ms rescue  qwen 
+   > That is a completely fair question, Test.
+   > No payment is needed right now. I can show you a free preview of your own cafe's homepage first.
+   > If you go ahead, the advance starts the work, and the balance is only due after you see the finished site. The advance is also fully refundable if you cancel before we start building.
+
+The full refund policy (7 working days): https://siteblitz.vercel.app/refunds
+
+You can open a live client site we built and try it yourself: https://ss-car-rentals-opal.vercel.app
+PASS think-about-it              20597 ms primary qwen 
+   > Bilkul, aaram se sochiye. Jab bhi ready ho, yahan baat karte hain.
+   > Vapi ke liye ek free homepage preview bhi bana sakti hoon, dekh ke decide kar sakte hain.
+PASS nephew                      23164 ms primary qwen 
+   > Achha, agar woh aapki zaroorat ke hisaab se bana de to paise kharch karne ki zaroorat nahi.
+   > Aapne usko bataya hai ki website me kya-kya chahiye? Jaise mobile pe kaise dikhega, domain aapke naam ka ho, aur baad me kaun update karega?
+PASS hindi-devanagari            20857 ms primary qwen 
+   > मिठाई की दुकान, वडोदरा में — क्या अच्छा काम है!
+   > Launch package ₹7,999 में है, और Business package ₹17,999 में। यह एक बार का खर्चा है, कोई monthly fee नहीं।
+   > दोनों में आपका अपना logo, custom colours और WhatsApp button मिलता है। Business में 3 pages होते हैं, Launch में 1 page।
+
+16/16 pass · holding lines 0 · code answers 0 · median 18392 ms · max 60390 ms
+out: bots/sitara/eval/out/friend-2026-12-03T06-14-54.md
