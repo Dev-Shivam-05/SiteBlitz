@@ -40,7 +40,9 @@ const CASES = [
   { id: "owner-portfolio-google", note: "owner's real message 8: already has a portfolio, 'Google pe search karo'", script: "latin", card: OWNER_CARD,
     history: [...GREET, PREVIEW, u("Kese ho kya chal raha hai koi update"), a("Main bilkul theek hoon, aap kaise ho?")],
     text: "achha mujhe ye bataiye ki main portfolio website banau ya aap logo se banwau? but portfolio website already mere paas hai, yakeen na ho to Shivam Bhadoriya Google pe search karke check kar sakte ho. to uske according main kya aur improvement la sakta hoon?",
-    expect: ({ text }) => [!/link|screenshot|url/i.test(text) && "did not ask for the link / a screenshot"] },
+    // Since friend v2 the typed name is searched and his own site opened: then the reply must use what was found.
+    expect: ({ text, lookUp }) => [lookUp?.ok ? !/whatsapp|mobile|phone|title|heading|button|contact|github|linkedin|project|description/i.test(text) && "said nothing from the looked-up site"
+      : !/link|screenshot|url/i.test(text) && "did not ask for the link / a screenshot"] },
   { id: "owner-link", note: "owner's real message 10: a bare domain; she cannot open it", script: "latin", card: OWNER_CARD,
     history: [...GREET, PREVIEW, u("portfolio website already mere paas hai, uske according kya improvement la sakta hoon?"), a("Shivam ji, aapne pehle se website banwa li hai, yeh bahut accha hai. Kya aap apni website ka link yahan bhej sakte hain?")],
     text: "shivambhadoriya.com",

@@ -148,6 +148,14 @@ test("channelsAnswered: the answer to her 'kahan se aate hain' question is store
   assert.deepEqual(channelsAnswered([a("Aapko Google pe dikhna hai?")], "haan google pe"), []);
 });
 
+test("checks: 'site khol rahi hoon, bas ek minute' is a promise + holding line (owner re-run passed every check)", async () => {
+  const { HOLDING, hasPromise } = await import("../brain.mjs");
+  const t = "Main abhi Google pe “Shivam Bhadoriya” search karke aapki site khol rahi hoon, bas ek minute.";
+  assert.ok(hasPromise(t));
+  assert.ok(HOLDING.some((re) => re.test(t)));
+  assert.ok(!hasPromise("Aapki site khuli: title saaf hai, par WhatsApp button nahi hai."));
+});
+
 const EVENT = `LOOKED UP (fetched by the code just now): https://example.com/, HTTP 200, answered in 0.2 s, HTML 40 KB.
 Title (what Google shows): "Shivam | Developer" (18 characters). Meta description: MISSING.
 Contact: phone link none; phone in the text none; WhatsApp link NONE; email none; contact form none; action buttons "Hire me".`;

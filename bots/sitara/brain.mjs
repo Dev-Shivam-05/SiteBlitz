@@ -457,6 +457,8 @@ export const HOLDING = [
   /\b(main|mai|me)\s+(abhi\s+)?(dekh|check)\s*(ke|kar(ke)?)\s+(batati|bataungi|jawab deti)\b/i,
   /\bi('ll| will) (get back to you|look (into|at) (it|this) and (reply|answer|get back))\b/i,
   /एक मिनट[^।]{0,40}(जवाब|बताती)/, /મેસેજ મળી ગયો|એક મિનિટ/,
+  // Friend v2 owner re-run: "...search karke aapki site khol rahi hoon, bas ek minute." passed every check.
+  /\b(bas|just|sirf)\s+(ek|one|a)\s+(minute|min|second|sec|moment|pal)\b|बस\s+एक\s+मिनट/i,
 ];
 // Promises of later work she can never do (owner's live chat 2026-12-03: "Mujhe thoda check karke aapko update karne
 // deti hoon" about his advance, "main abhi aapki website dekh rahi hoon" and then nothing). She cannot open links, search
@@ -473,6 +475,8 @@ export const PROMISES = [
   /\b(search|check|google)\s*kar(ke|kar)?\s+(dekhti|dekhungi|dekh\s+leti)\b/i,
   // Run 3: "Link mil gaya hai, abhi look up kar rahi hoon."
   /\blook\s*-?\s*up\s+kar\s+(rahi|raha|rahe)\b|\b(search|check)\s+kar\s+rahi\s+(hoon|hun|hu)\b/i,
+  // Friend v2 owner re-run: "aapki site khol rahi hoon" - opening it now, i.e. the answer comes later.
+  /\b(khol|open|load)\s*(kar\s*)?(rahi|raha)\s+(hoon|hun|hu)\b|खोल\s*रही\s*हू[ँं]/i,
   /\blet me (check|look|see|find out|verify)\b|\bi('ll| will) (check|look into|find out|verify|update you|get back|confirm (it|this|and))|\bget back to you\b|\bi('m| am) (checking|looking at|going through|reviewing) (your|the|it)\b/i,
   /चेक\s*कर(के|कर)|अपडेट\s*कर(ती|ूंगी|ूँगी|ने)|पता\s*कर(के|कर)\s*बता|देख\s*रही\s*हू[ँं]|देखकर\s*बताती/,
   /ચેક\s*કરીને|તપાસીને\s*(કહ|જણાવ)|અપડેટ\s*(કરું|કરીશ|આપીશ)|જોઈ\s*રહી\s*છું|જોઈને\s*(કહું|જણાવું)/,
