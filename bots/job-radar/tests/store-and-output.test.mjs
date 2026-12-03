@@ -112,6 +112,8 @@ test('live link check: 200 passes, 404 fails, a redirect to a closed-job page fa
     if (req.url === '/moved') return res.writeHead(301, { location: '/ok' }).end();
     if (req.url === '/closed') return res.writeHead(302, { location: '/board?error=true' }).end();
     if (req.url.startsWith('/board')) return res.writeHead(200).end('board');
+    if (req.url === '/waf') return res.writeHead(202, { 'x-amzn-waf-action': 'challenge' }).end();
+    if (req.url === '/cf') return res.writeHead(200, { 'cf-mitigated': 'challenge' }).end('Just a moment...');
     return res.writeHead(404).end('gone');
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
@@ -124,6 +126,10 @@ test('live link check: 200 passes, 404 fails, a redirect to a closed-job page fa
     assert.equal(closed.ok, false);
     assert.equal(closed.closed, true);
     assert.equal((await checkLink('javascript:alert(1)')).ok, false);
+    const waf = await checkLink(`${base}/waf`);
+    assert.equal(waf.ok, false);
+    assert.equal(waf.status, 'challenge-202');
+    assert.equal((await checkLink(`${base}/cf`)).ok, false);
   } finally {
     server.close();
   }

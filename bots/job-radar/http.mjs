@@ -132,7 +132,10 @@ export async function checkLink(url, { timeoutMs = 20000 } = {}) {
       }
     } catch { /* body read problems do not change the status */ }
     const closed = finalUrl !== url && CLOSED_URL.test(new URL(finalUrl).pathname + new URL(finalUrl).search);
-    return { ok: res.status >= 200 && res.status < 400 && !closed, status: res.status, finalUrl, closed };
+    // A bot challenge is not a verified page: AWS WAF answers 202 + x-amzn-waf-action: challenge with an empty body
+    // (careers.godaddy, zeptonow.com on 2026-12-03); Cloudflare answers cf-mitigated: challenge.
+    const challenge = res.status === 202 || /challenge/i.test(res.headers.get('x-amzn-waf-action') ?? '') || /challenge/i.test(res.headers.get('cf-mitigated') ?? '');
+    return { ok: res.status >= 200 && res.status < 400 && !closed && !challenge, status: challenge ? `challenge-${res.status}` : res.status, finalUrl, closed };
   } catch (err) {
     return { ok: false, status: err.name === 'TimeoutError' ? 'timeout' : 'network' };
   }
