@@ -94,7 +94,7 @@ const CASES = [
   { id: "multi-ask", from: "friend: one message, three questions -> answer all of them",
     card: { lang_key: "hiR", business_name: "Om Hardware", business_type: "hardware shop", city: "Bharuch", country: "India" }, history: [u("hardware ki dukaan hai Bharuch me, Om Hardware")], text: "website ka price kya hai, kitne din me banegi, aur domain bhi milega na?",
     expect: ({ text }) => [!/₹/.test(text) && "no price", !/working day/i.test(text) && "no working days", !/domain/i.test(text) && "domain not answered", /domain[^.?!]{0,40}(milega|milta|included|free)/i.test(text) && !/(alag|separate|nahi|not included|apne naam)/i.test(text) && "said the domain is included"],
-    must: ["Answers all three: the price, how long it takes, and the domain", "Says the domain is not included (registered in their own name, at its own yearly cost)"] },
+    must: ["Answers all three: the price, how long it takes, and the domain", "Says the domain is not included in the package price: it is registered in the customer's own name and has its own yearly cost"] },
   { id: "answer-to-her-question", from: "a short answer to the question she just asked must be read as that answer",
     card: SALON, previewSent: true,
     history: [u("mera beauty parlour hai Vadodara me, Saanjh Beauty Salon"), a("Arre wah! Bridal season me kaafi kaam rehta hoga."), SALON_PREVIEW, a("Preview upar aa gaya. Waise aapke customers mostly kahan se aate hain, Instagram se ya walk-in?")],
