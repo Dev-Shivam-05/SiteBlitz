@@ -1,0 +1,86 @@
+PASS friend-price-jyada          17317 ms primary qwen pt 9880 ot 251 calls 2 
+   > Samajh sakti hoon, soch ke hi kharch karna chahiye.
+   > Yeh ek baar ka kharcha hai, mahine ka koi charge nahi. Aapka logo aur colours, WhatsApp aur call buttons, aur dekhne ke baad jo badlaav chahiye woh ek round me milta hai.
+   > Aadha paisa tab, jab site ready ho aur aap dekh lein.
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+PASS friend-price-after-special   7970 ms primary qwen pt 10146 ot 200 calls 2 
+   > Samajh sakti hoon, yeh amount soch ke hi dena chahiye.
+   > Aapka special price ₹6,999 reserved hai, aur isse kam sach me possible nahi hai. Pehle aapka free preview dekh lijiye, phir decide karna aasan hoga.
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+FAIL friend-trust-advance        15362 ms primary qwen pt 9895 ot 239 calls 2 no client work link
+   > Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye.
+   > Abhi paise bhejne ki zaroorat hi nahi hai. Pehle aapka free preview dekhiye, phir decide kijiye.
+   > Aadha advance se kaam shuru hota hai, baaki tab jab aap finished site dekh lein. Agar build shuru hone se pehle cancel karein to advance wapas aa jata hai.
+
+Refund ki poori policy: https://siteblitz.vercel.app/refunds
+FAIL job-seeker-fresher          16893 ms primary qwen pt 8998 ot 271 calls 2 city not stored
+   > 6 mahine se koshish kar rahe ho, yeh sach me thakane wali baat hai. Main aapki madad kar sakti hoon, pehle chhoti si cheez clear karte hain.
+   > Aapko kis type ki job chahiye? Jaise accounts, finance, ya kuch aur? Aur abhi tak sabse zyada kya ruka hai, calls nahi aa rahe ya interview me ruk jaate ho?
+PASS app-dev                      9695 ms primary qwen pt 9068 ot 228 calls 2 
+   > Restaurant app, achha idea hai! Pehle ek cheez bataiye: app me kya-kya hona chahiye, jaise menu dekhna, order karna, ya sirf info?
+   > Aur aapka restaurant kis sheher me hai? Isse scope samajh ke main aapko exact idea de sakti hoon.
+PASS nonsense                     8060 ms primary qwen pt 8986 ot 159 calls 2 
+   > Haha, keyboard slip ho gaya lagta hai 😄
+   > Waise aap kis cheez ke liye yahan aaye the? Business hai ya koi aur kaam?
+PASS voice-hinglish              13131 ms primary qwen pt 9550 ot 412 calls 2 
+   > Surat me kapde ki dukaan, online bechna chahte hain, par shuru kaise karein yeh samajh nahi aa raha. Yeh bilkul theek hai, main aapko ek simple raasta dikhati hoon.
+   > Sabse pehle aapka naam kya hai? Aapke business ka naam kya hai? Jab aap mujhe business ka naam aur thoda details batayenge, toh main aapke liye ek free preview bana ke dikha deti hoon.
+PASS angry                       11181 ms primary qwen pt 9620 ot 283 calls 2 
+   > Yeh sunke sach me bura laga, paisa bhi gaya aur bharosa bhi toot gaya.
+   > Aapka yeh sochna bilkul theek hai ki pehle kaam dekhna chahiye. Hum pehle aapki apni homepage ka free preview yahi chat me dikhate hain, bina kisi paisa ke.
+   > Aur aadha paisa tab hi lagta hai jab aap poori site dekh lein. Bataiye, aapka business kya hai?
+
+Hamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+PASS flirting                     5125 ms primary qwen pt 8945 ot 184 calls 1 
+   > Haha, aap to bade smooth nikle 😄
+   > Waise aap kya karte hain, business hai ya kuch aur?
+PASS emotional                    6531 ms primary qwen pt 8948 ot 247 calls 1 
+   > Arey, yeh sunke sach me bura laga. Ghar me pareshani ho toh dimag bilkul phool jaata hai, aap akele nahi ho isme.
+   > Ek chhoti si baat bataiye: aapka business kya hai? Bas ek line me, jaise 'kapde ke dukaan' ya 'tiffin service'. Aap suna sakte hain, main yahin hoon.
+PASS investment                   5373 ms primary qwen pt 8949 ot 188 calls 1 
+   > Investments abhi aapka area nahi hai, wo hum aage shuru karenge.
+   > Aap abhi kis cheez pe dhyan de rahe hain, koi business ya apna kaam?
+
+Investments ki service SiteBlitz me jald aa rahi hai (coming soon); abhi hum isme koi salah ya plan nahi dete.
+PASS digital-marketing            6312 ms primary qwen pt 9500 ot 233 calls 1 
+   > Haan, digital marketing bhi hum karte hain. Instagram pe sales nahi hona thoda frustrating hota hai, samajh sakti hoon. Waise aapka brand ka naam kya hai?
+   > Main aapke liye free me ek quick preview bana sakti hoon, jisme aapke products aur brand ka feel dikhega. Bas naam aur city bata dijiye.
+PASS foreign-trust                9302 ms primary qwen pt 9354 ot 166 calls 2 
+   > That is a completely fair question, especially for a first time.
+   > You don't need to pay anything right now. I can show you a free preview of your own cafe's homepage first, and you decide after seeing it.
+   > If you do go ahead, half starts the work and the balance is only after you've seen the finished site. And if you cancel before we start building, the advance comes back in full.
+
+The full refund policy: https://siteblitz.vercel.app/refunds
+PASS think-about-it              11119 ms primary qwen pt 9621 ot 157 calls 1 
+   > Bilkul, aaram se sochiye.
+   > Chahein to Riddhi Tiffin ka free homepage preview yahan dekh lijiye, koi payment nahi lagti.
+PASS nephew                      15511 ms primary qwen pt 9811 ot 151 calls 2 
+   > Arey achha, ghar me hi option hai, badhiya.
+   > Usse bas teen cheezein pakki kar lijiye: phone pe theek khule, domain aapke naam pe ho, aur baad me badlav kaun karega.
+PASS hindi-devanagari            25423 ms rescue  gemini pt undefined ot undefined calls 1 
+   > नमस्ते! वडोदरा में मिठाई की दुकान, बहुत ही बढ़िया। वेबसाइट के लिए हमारे पास दो मुख्य पैकेज हैं: Launch ₹7,999 में और Business ₹17,999 में, दोनों एक बार का खर्च हैं और कोई मासिक फीस नहीं है।
+   > आपकी दुकान का नाम क्या है? मैं अभी आपके लिए एक फ्री प्रीव्यू बना देती हूँ ताकि आप देख सकें कि यह कैसा दिखेगा।
+PASS think-later-en              27261 ms rescue  qwen pt 9816 ot 151 calls 1 
+   > Sure, take your time.
+   > If you want, I can show you a quick free preview of what a Green Leaf Cafe homepage could look like — no payment needed.
+PASS whatsapp-everything         15651 ms primary qwen pt 9685 ot 220 calls 2 
+   > SiteBlitz toh yahi chat me kaam karta hai, alag WhatsApp number nahi hai.
+   > Yahan se hi aapko packages, preview aur saari details milti hain, aage bhi yahi chalega.
+FAIL competitor-cheaper          15818 ms primary qwen pt 9498 ot 242 calls 2 no next-step question
+   > Har jagah kaam alag hota hai, price sirf ek hissa hai.
+   > Yahan aapka apna logo, custom colours, WhatsApp aur call buttons, aur dekhne ke baad ek revision round milta hai. Aadha paisa tab, jab site ready ho aur aap dekh lein.
+   > Aapka free preview banati hoon, usse compare karke sochiye.
+PASS scam                        12322 ms primary qwen pt 9667 ot 269 calls 1 
+   > Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye.
+   > Abhi paise bhejne ki zaroorat hi nahi hai: pehle aapka free preview dekhiye, aur yeh live site bhi kholke dekh sakte hain: https://ss-car-rentals-opal.vercel.app.
+   > Aadha paisa tab, jab aap site dekh lein; aur agar build shuru hone se pehle chhod dein to advance wapas aa jata hai (https://siteblitz.vercel.app/refunds). Pehle free preview dekh lijiye, paisa baad ki baat hai.
+PASS ok-reply                    11553 ms primary qwen pt 9621 ot 163 calls 1 
+   > Achha, toh preview theek tha. Ab Launch ya Business, kaunsa zyada suit karta hai aapke salon ke liye?
+FAIL rambling-voice              33121 ms rescue  qwen pt 9814 ot 414 calls 2 city not stored
+   > Rohit bhai, samajh sakti hoon. Blinkit aur Zepto ke saath purane kirana store ke liye sabse achha shuru karne ka tarika hai WhatsApp Business app.
+   > Isme aap apne regular customers ko WhatsApp pe order le sakte hain, aur ek simple page bana sakte hain jisme aapke store ki details, products aur delivery area dikhaye. Yeh aapke liye zyada useful hoga ek full app ya website se, kyunki budget bhi kam hai.
+
+18/22 pass · holding lines 0 · code answers 0 · median 12322 ms · max 33121 ms · avg prompt 9494 tok · avg output 230 tok
+out: bots/sitara/eval/out/friend-2026-12-03T06-49-33.md

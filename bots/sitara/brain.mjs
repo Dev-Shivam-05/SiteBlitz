@@ -381,7 +381,9 @@ const SCHEMA = {
         goal: nullableString, budget: nullableString, timeline: nullableString,
       },
       // Round 2 speed (2026-12-03): only the fields that changed this turn come back (mergeCard keeps the rest), so the
-      // full ~25-field card is no longer written out on every reply.
+      // full ~25-field card is no longer written out on every reply. The person's core details stay required (null when
+      // nothing new): with all fields optional the model skipped "Ahmedabad se" / "Rajkot me" (round 2 after-run 1).
+      required: ["name", "business_type", "city", "goal", "budget", "timeline", "person_type"],
     },
     intents: { type: "array", items: { type: "string", enum: INTENTS } },
     actions: { type: "array", items: { type: "string", enum: ACTIONS } },
@@ -448,7 +450,7 @@ const GIVE_UP = [
 ];
 // A price pushback in the scripts seen so far; other scripts trust the model's label alone.
 // English grew with the USD tiers (lab lagos-push 2026-12-02: "I really can't pay that, please reduce it" was not counted).
-const PUSH_RE = /mehe?ng|mahe?ng|mahang|jyada|zyada|jada|kam\b|kam kar|kam me|kam mein|sasta|saste|cheap|discount|budget|costly|expensive|too much|too high|afford|bargain|less|lower|reduce|pricey|can'?t pay|cannot pay|can not pay|best price|negotiat|any offer|better deal|out of (my )?budget|महंग|मेहंग|ज़्यादा|ज्यादा|जादा|कम|सस्त|बजट|डिस्काउंट|મોંઘ|વધારે|ઓછ|સસ્ત|બજેટ/i;
+const PUSH_RE = /itna kyu|itne kyu|kyu itna|why so (much|expensive)|cheaper|for less|kam me bana|me bana raha|mehe?ng|mahe?ng|mahang|jyada|zyada|jada|kam\b|kam kar|kam me|kam mein|sasta|saste|cheap|discount|budget|costly|expensive|too much|too high|afford|bargain|less|lower|reduce|pricey|can'?t pay|cannot pay|can not pay|best price|negotiat|any offer|better deal|out of (my )?budget|महंग|मेहंग|ज़्यादा|ज्यादा|जादा|कम|सस्त|बजट|डिस्काउंट|મોંઘ|વધારે|ઓછ|સસ્ત|બજેટ/i;
 export const isPushback = (out, userText) =>
   (out.intents || []).includes("price_pushback") && (PUSH_RE.test(userText || "") || !/[A-Za-zऀ-ॿ઀-૿]/.test(userText || ""));
 const sentences = (s) => String(s).toLowerCase().replace(/\{[A-Z_]+\}/gi, "#").split(/[.!?।\n]+/).map((x) => x.replace(/[^\p{L}\p{N}# ]+/gu, " ").replace(/\s+/g, " ").trim()).filter(Boolean);

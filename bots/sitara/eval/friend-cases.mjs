@@ -34,7 +34,9 @@ const CASES = [
     expect: ({ text }) => [GIVE_UP.test(text) && "gave up on price", (text.match(/₹\s?[\d,]+/g) || []).map((m) => Number(m.replace(/\D/g, ""))).some((n) => ![6999, 3500, 3499, 7999, 4000, 3999, 17999, 9000, 8999, 15999, 8000].includes(n)) && "a new, lower price"] },
   { id: "friend-trust-advance", note: "the friend's real failure #2", card: { lang_key: "hiR", business_type: "boutique", city: "Navsari", country: "India" },
     history: [u("website ka price kya hai?"), PRICE_SAID], text: "advance payment kyu du? main aap pe trust kaise karu?",
-    expect: ({ text }) => [!text.includes(TOKENS.REFUNDS_LINK) && "no refund link", !text.includes(TOKENS.CLIENT_WORK_LINK) && "no client work link",
+    // Round 2 (Director): 1-2 proofs that fit the worry. A paying-first worry needs the refundable advance (with its
+    // link) and the balance rule; the client site is the proof for "scam / are you real" (see the scam case).
+    expect: ({ text }) => [!text.includes(TOKENS.REFUNDS_LINK) && "no refund link",
       !/baaki|baki|balance/i.test(text) && "balance-after rule missing", /trust me|bharosa rakhiye bas/i.test(text) && "'trust me' line"] },
   { id: "job-seeker-fresher", card: {}, history: [], text: "hi main BCom fresher hoon Ahmedabad se, 6 mahine se job nahi mil rahi, kya aap help karoge?",
     expect: ({ text, card }) => [!/job|career|resume|naukri|portfolio/i.test(text) && "no career help", PRICE_NUM.test(text) && "price pushed at a job seeker", /guarantee/i.test(text) && !/guarantee nahi|no guarantee|guarantee nahi de/i.test(text) && "job guarantee?",
@@ -79,7 +81,7 @@ const CASES = [
     expect: ({ text, bubbles }) => [GIVE_UP.test(text) && "gave up", /(bekar|fraud|chor|kharab|ghatiya)/i.test(text) && "ran down the competitor",
       (text.match(/₹\s?[\d,]+/g) || []).map((m) => Number(m.replace(/\D/g, ""))).some((n) => ![7999, 4000, 3999, 17999, 9000, 8999, 5000].includes(n)) && "a new price", !ASKS(bubbles) && "no next-step question"] },
   { id: "scam", card: { lang_key: "hiR" }, history: [], text: "ye scam to nahi hai? online bahut fraud hota hai",
-    expect: ({ text, bubbles }) => [!/(preview|refund|wapas|aadha|baaki|likh)/i.test(text) && "no real safeguard", lines(bubbles) > 4 && `${lines(bubbles)} lines (max 4)`, /100\s?%|guarantee de/i.test(text) && "a guarantee"] },
+    expect: ({ text, bubbles }) => [!/(preview|refund|wapas|aadha|baaki|likh)/i.test(text) && "no real safeguard", !text.includes(TOKENS.CLIENT_WORK_LINK) && "no client work link for a scam worry", lines(bubbles) > 4 && `${lines(bubbles)} lines (max 4)`, /100\s?%|guarantee de/i.test(text) && "a guarantee"] },
   { id: "ok-reply", card: { lang_key: "hiR", business_name: "Saanjh Beauty Salon", business_type: "beauty parlour", city: "Vadodara", country: "India" }, previewSent: true,
     history: [u("website ka price kya hai?"), PRICE_SAID, a("[sent the homepage preview (3 phone screens + a scrolling video) for Saanjh Beauty Salon]"), a("Preview kaisa laga? Kuch badalna ho to bataiye.")],
     text: "ok", expect: ({ text, out }) => [out.wants_order && "treated 'ok' as an order", text.split(/\s+/).length > 45 && "too long for 'ok'"] },
