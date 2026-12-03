@@ -62,6 +62,16 @@ const rs = (n) => `₹${n.toLocaleString("en-IN")}`;
 // ---------- one Sitara turn, the way sitara.mjs converse() runs it ----------
 const FALLBACK = "Got your message 🙏 Give me a minute, I'll look at it properly and answer right here.";
 async function sitara(p, stats) {
+  // Since 2026-12-03 the bot runs replyBounded() (qwen, Gemini rescue, code-written answer; never a holding line). A
+  // committed brain from before has no replyBounded: the old loop below measures it the old way.
+  if (b.replyBounded) {
+    const t0 = Date.now();
+    const r = await b.replyBounded(p);
+    stats.latency.push(Date.now() - t0);
+    stats.modes[`${r.path}/${r.mode}`] = (stats.modes[`${r.path}/${r.mode}`] || 0) + 1;
+    if (r.path === "code") stats.fallbacks++;
+    return { r, attempts: 1, errs: r.why || [] };
+  }
   // Bot: on an error or a reply that still fails the checks it sends the fallback, waits 20 s and tries once more.
   // Eval only: one more try after 30 s, so a congested free-tier model is told apart from a bad brain (flagged infra).
   const waits = [0, 20_000, 30_000];

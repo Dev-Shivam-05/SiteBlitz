@@ -296,6 +296,19 @@ export function knowledgeFor(card = {}, { userText = "", history = [], budget = 
     add("SELLING STYLE (SiteBlitz SOP, the source of truth: follow it)", [core, ...extra].join("\n\n"), budget * 0.35, "sales-sop.md");
   }
 
+  // 1b. Objection and trust answers (objections.md, 2026-12-03: ChatGPT research round, judged): the at most two
+  // "## " sections whose "keys:" line matches this message. Each section: keys, what is behind it, the human answer, never.
+  const obj = readCached(join(kdir(), "objections.md"));
+  if (obj) {
+    const hits = sections(obj).filter((s) => s.title !== "intro").map((s) => {
+      const k = s.body.match(/^keys:\s*(.+)$/m);
+      let re = null;
+      try { re = k ? new RegExp(k[1].trim(), "iu") : null; } catch { re = null; }
+      return re && re.test(String(userText || "")) ? `${s.title}\n${s.body.replace(/^keys:.*\n?/m, "").trim()}` : null;
+    }).filter(Boolean).slice(0, 2);
+    if (hits.length) add("OBJECTION / TRUST ANSWERS (real objections and the best human answers; use the idea in your own words, facts only from FACTS)", hits.join("\n\n"), budget * 0.2, "objections.md");
+  }
+
   // 2. The place: country card (+ Indian state card).
   const code = countryCode(card.country, card.city);
   const cards = countryCards();

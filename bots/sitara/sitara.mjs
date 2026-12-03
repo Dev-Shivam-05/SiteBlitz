@@ -263,7 +263,7 @@ function cardLines(person) {
     ["Who", who], ["Name", c.name], ["Business", c.business_name], ["Type", c.business_type],
     ["Where", [...new Set([c.area, c.city, c.state, c.country].filter(Boolean).join(", ").split(/,\s*/))].join(", ")], ["Services", (c.services || []).join(", ")],
     ["Person", c.person_type === "individual" ? `individual${c.role ? `, ${c.role}` : ""}` : null], ["Audience", c.audience],
-    ["Wants", c.wants], ["Worry", c.worry], ["Stage", c.stage],
+    ["Wants", c.wants], ["Goal", c.goal], ["Budget", c.budget], ["Timeline", c.timeline], ["Worry", c.worry], ["Stage", c.stage],
     ["Numbers", c.numbers && Object.keys(c.numbers).length ? Object.entries(c.numbers).map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`).join(", ") : null],
     ["Check-up", c.checkup && c.checkup !== "none" ? c.checkup : null], ["Phone", person.phone],
   ];
