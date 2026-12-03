@@ -455,6 +455,8 @@ export const PROMISES = [
   /\b(dekh|check)\s*(ke|kar(ke)?)\s+(aapko\s+)?(bata|batati|bataungi|batau|update|jawab)/i,
   // Owner-cases live run 1 (Gemini): "main zaroor dekh lungi ki usme kya aur behtar ho sakta hai".
   /\b(dekh|check|search|pata)\s*(kar\s*)?(lungi|loongi|lugi|lunga|leti\s+hoon)\b|\bbaad\s+me\s+(bata|batati|bataungi|update)/i,
+  // Run 2: "Main abhi aapka naam search karke dekhti hoon".
+  /\b(search|check|google)\s*kar(ke|kar)?\s+(dekhti|dekhungi|dekh\s+leti)\b/i,
   /\blet me (check|look|see|find out|verify)\b|\bi('ll| will) (check|look into|find out|verify|update you|get back|confirm (it|this|and))|\bget back to you\b|\bi('m| am) (checking|looking at|going through|reviewing) (your|the|it)\b/i,
   /चेक\s*कर(के|कर)|अपडेट\s*कर(ती|ूंगी|ूँगी|ने)|पता\s*कर(के|कर)\s*बता|देख\s*रही\s*हू[ँं]|देखकर\s*बताती/,
   /ચેક\s*કરીને|તપાસીને\s*(કહ|જણાવ)|અપડેટ\s*(કરું|કરીશ|આપીશ)|જોઈ\s*રહી\s*છું|જોઈને\s*(કહું|જણાવું)/,
@@ -722,6 +724,12 @@ export function check(out, ctx) {
   // Owner-cases live run 1: "shivambhadoriya.com" got "Kya aap apni website ka link yahan bhej sakte hain?" again.
   if (LINK_RE.test(ctx.userText || "") && /\blink\b[^.?!]{0,30}\b(bhej|share|de\s*(do|dijiye|sakte))|\b(send|share)\b[^.?!]{0,15}\b(link|url)\b|लिंक[^।?]{0,20}भेज|લિંક[^.?]{0,20}મોકલ/i.test(text)) {
     issues.push("asked for the link they just sent - it is in their message: talk about it (look_up), or say it did not open and ask for one screenshot");
+  }
+  // Owner-cases runs 1-2: "Maine abhi aapka naam Google par search kiya hai", "Aapki website khul rahi hai" with nothing
+  // looked up. Saying she saw their site / searched is true only when research.mjs put LOOKED UP / search facts in the EVENT.
+  const lookedUp = /LOOKED UP|SEARCHED|search results/i.test(ctx.convText || "");
+  if (!lookedUp && /(website|site)\s+khul\s+(rahi|gayi|gai)|dekh\s+pa\s+rahi|maine[^.?!]{0,30}(search|check)\s+kiya|aapki\s+(website|site)\s+(dekh\s+li|dekhi)|\bi\s+(can see|looked at|checked|searched)\b[^.?!]{0,20}\b(your|you)\b/i.test(text)) {
+    issues.push("said you saw / searched their site, but nothing was looked up - say it did not open and ask for one screenshot, or use look_up");
   }
   if (hasPromise(text)) issues.push("promised to check / look / update later - you cannot act after this message: say what you can see right now (this chat, the ORDER facts) and ask for the ONE smallest thing you need (a payment screenshot, a screenshot of their site), or answer now from what you know");
   // Owner 2026-12-03 (the friend's chat): a price objection never ends in "theek hai, mat lijiye / aapki marzi".
