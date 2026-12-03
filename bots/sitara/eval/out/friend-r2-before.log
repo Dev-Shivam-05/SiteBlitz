@@ -1,0 +1,99 @@
+PASS friend-price-jyada          25046 ms primary qwen pt 9835 ot 350 calls 1 
+   > Samajh sakti hoon, Navsari me boutique ke liye yeh ek baar ka kharcha hai, mahine ka koi charge nahi.
+   > ₹7,999 me aapka apna logo, custom colours, WhatsApp aur call buttons, aur pehle design dekhne ke baad ek round me changes. Aadha paisa tab, jab site ready ho aur aap dekh lein.
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+PASS friend-price-after-special  13820 ms primary qwen pt 10101 ot 426 calls 2 
+   > Aapka special price abhi bhi reserved hai, ₹6,999.
+   > Aadha abhi, baaki site dekhne ke baad. Pehle free preview dekh lein, koi payment nahi.
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+FAIL friend-trust-advance        23599 ms primary qwen pt 9883 ot 603 calls 2 stored the Telegram name as their real name; trust answer 6 lines (max 4)
+   > Bilkul sahi sawaal hai, Test. Pehli baar kisi ko paisa dene se pehle poochna hi chahiye.
+   > Abhi paise bhejne ki zaroorat hi nahi hai. Pehle aapka free preview dekhiye, Navsari ki aapki boutique ka sample homepage yahan bana rahi hoon.
+   > Aur yeh bhi: aadha paisa tab, jab site ready ho aur aap dekh lein. Pehle kuch nahi dena.
+
+Simple rule: aadha advance se kaam shuru hota hai, baaki aadha tabhi jab aap finished site dekh lein.
+
+Aur agar build shuru hone se pehle aap cancel karte hain, to poora advance 7 working days me wapas: https://siteblitz.vercel.app/refunds
+
+Hamara ek live client kaam bhi khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+FAIL job-seeker-fresher          22870 ms primary qwen pt 8764 ot 564 calls 2 stored the Telegram name as their real name
+   > Ahmedabad me BCom fresher ke liye 6 mahine ka wait sach me frustrating hota hai, aapka gussa samajh sakti hoon.
+   > Pehle ek free cheez: aapko kya role chahiye (accounts, audit, ya finance)? Aapke paas kya projects ya internships dikhane ke liye hain?
+   > Agar resume ya portfolio weak hai, toh main aapko ek free tip de sakti hoon aaj hi.
+PASS app-dev                     20724 ms primary qwen pt 8753 ot 468 calls 2 
+   > App ka price likh ke aata hai jab scope clear ho jata hai, isliye abhi koi number nahi de sakti.
+   > Pehle yeh bataiye: app me kya karna hai? Menu dekhna, WhatsApp pe order karna, ya table booking bhi?
+FAIL nonsense                    12442 ms primary qwen pt 8671 ot 357 calls 2 stored the Telegram name as their real name
+   > Haha, keyboard test ho gaya 😄
+   > Waise aap kya karte hain? Business chalate hain ya koi aur kaam?
+FAIL voice-hinglish              18495 ms primary qwen pt 9384 ot 630 calls 2 stored the Telegram name as their real name
+   > Surat me kapde ki dukaan, aur ab online bechna bhi shuru karna hai. Achha soch rahe hain aap.
+   > Ek chhota sa check-up kar lein? Mahine me kitna kharcha hota hai, rent, staff, bijli sab milake?
+   > Isse pata chalega ki online bechna kitna fayda de sakta hai.
+FAIL angry                       17676 ms primary qwen pt 9361 ot 544 calls 2 stored the Telegram name as their real name
+   > Yeh sach me bura hua, paisa bhi gaya aur bharosa bhi. Aapka darr bilkul sahi hai.
+   > Hum yahan pehle aapki apni homepage ki free preview dikhate hain, bina kisi paise ke. Bas aapka naam aur kaam bataiye, main abhi bana kar dikhati hoon.
+
+Simple rule: aadha advance se kaam shuru hota hai, baaki aadha tabhi jab aap finished site dekh lein.
+
+Aur agar build shuru hone se pehle aap cancel karte hain, to poora advance 7 working days me wapas: https://siteblitz.vercel.app/refunds
+
+Hamara ek live client kaam bhi khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+FAIL flirting                    13172 ms primary qwen pt 8630 ot 397 calls 2 stored the Telegram name as their real name
+   > Haha, aap to bade smooth nikle 😄
+   > Main yahan aapke kaam ke liye hoon. Bataiye, aap kya karte hain? Business chalate ho ya koi aur kaam?
+FAIL emotional                    9781 ms primary qwen pt 8633 ot 465 calls 1 stored the Telegram name as their real name
+   > Yeh waqt sach me bahut bura hota hai, aap akele nahi ho isme.
+   > Agar aap bataiye ki aapka business kya hai, toh main aapke saath thoda sa saaf-suthra soch kar dekh sakti hoon.
+FAIL investment                  10914 ms primary qwen pt 8634 ot 541 calls 1 stored the Telegram name as their real name
+   > Haan, SiteBlitz me investments bhi aate hain, bas wo abhi 'coming soon' hai.
+   > Mutual fund ya share me kaha paisa lagau, iska advice main nahi de sakti, kyunki yeh mere field me nahi hai.
+   > Aapka apna CA ya financial advisor se baat karna sabse safe rahega. Agar aapka koi business hai, toh uske liye website ya online presence me main help kar sakti hoon.
+FAIL digital-marketing           12555 ms primary qwen pt 9325 ot 568 calls 1 stored the Telegram name as their real name
+   > Instagram pe sales nahi ho rahi, samajh sakti hoon — yeh aajkal kaafi brands ke saath ho raha hai.
+   > Main SiteBlitz ki Sitara hoon, hum digital marketing aur websites dono karte hain. Aapka brand ka naam kya hai?
+   > Pehle ek free check-up karte hain: aapke numbers dekh ke hum ek seedhi salah denge, phir aap decide karein ki marketing ya website zyada kaam aayegi.
+FAIL foreign-trust               27130 ms primary qwen pt 9239 ot 677 calls 3 stored the Telegram name as their real name
+   > That is a completely fair question, and honestly, you should ask before sending a single penny.
+   > You do not pay anything first. I can show you a free preview of your own cafe's homepage here in this chat, with your name and London, before any money moves.
+   > When you are ready, half starts the work and the balance is only paid after you have seen the finished site. If you cancel before the build starts, the advance comes back in full within 7 working days (https://siteblitz.vercel.app/refunds).
+
+You can open a live client site we built and try it yourself: https://ss-car-rentals-opal.vercel.app
+FAIL think-about-it              16776 ms primary qwen pt 9367 ot 380 calls 1 stored the Telegram name as their real name
+   > Haan bilkul, aaram se sochiye. Main aapke liye ek free preview bhi bana sakti hoon, jisme Riddhi Tiffin ka naam aur services dikhenge. Pehle dekhiye, phir decide kijiye. Chahiye toh bataiye, main abhi bhej deti hoon.
+FAIL nephew                      22931 ms primary qwen pt 9754 ot 433 calls 2 stored the Telegram name as their real name
+   > Arey achha, agar woh aapki zaroorat ke hisaab se bana de to paise kharch karne ki zaroorat nahi.
+   > Aapne usko bataya hai ki website me kya-kya chahiye? Jaise mobile pe kaise dikhe, domain aapke naam pe ho, aur baad me kaun change kare.
+   > Main bhi aapke liye ek free preview bana sakti hoon, aap dono ko dekh ke compare kar sakte hain.
+FAIL hindi-devanagari            19025 ms primary qwen pt 9098 ot 630 calls 1 stored the Telegram name as their real name
+   > मिठाई की दुकान के लिए एक पृष्ठ की वेबसाइट ₹7,999 में बनती है, और तीन पृष्ठों वाली ₹17,999 में।
+   > यह एक बार का खर्च है, वेबसाइट पर कोई मासिक शुल्क नहीं।
+   > आपकी दुकान का नाम क्या है? मैं आपकी अपनी होमपेज की एक मुफ्त झलक अभी यहीं दिखा देती हूँ।
+FAIL think-later-en              19044 ms primary qwen pt 9767 ot 232 calls 2 stored the Telegram name as their real name
+   > No pressure at all, take your time.
+   > Your free preview is still here whenever you are ready to look.
+FAIL whatsapp-everything         22363 ms primary qwen pt 9470 ot 497 calls 2 stored the Telegram name as their real name
+   > Namaste! Main SiteBlitz ki Sitara hoon, yahan chat pe hi saari details aur free preview de sakti hoon.
+   > WhatsApp pe aapke salon ka free homepage preview bana sakti hoon, pehle dekh lijiye phir decide kijiye.
+FAIL competitor-cheaper          17259 ms primary qwen pt 9288 ot 529 calls 1 no next-step question
+   > 5000 me shayad sirf ek basic page milega, aapka logo aur custom colours nahi honge.
+   > Hum me aapka naam, Bharuch ka address, aur WhatsApp button set karte hain taaki local contractors aapko easily dhund sakein.
+   > Pehle Om Hardware ka free preview dekhiye, phir decide kijiye.
+FAIL scam                        22107 ms primary qwen pt 9536 ot 362 calls 2 stored the Telegram name as their real name; trust answer 5 lines (max 4); 5 lines (max 4)
+   > Bilkul sahi sawaal hai, Test, pehli baar kisi ko paisa dene se pehle poochna hi chahiye.
+   > Aapka free preview pehle, phir aadha paisa, aur baaki sirf tab jab aap site dekh lein. Advance cancel karo to wapas milta hai.
+   > Aapka business kya hai, main aapka free preview bana dungi?
+
+Refund ki poori policy (7 working days): https://siteblitz.vercel.app/refunds
+
+Hamara ek live client kaam bhi khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+FAIL ok-reply                    26895 ms primary qwen pt 9406 ot 237 calls 3 stored the Telegram name as their real name
+   > Preview kaisa laga? Kuch badalna ho to bataiye.
+PASS rambling-voice              29492 ms primary qwen pt 9683 ot 793 calls 2 
+   > Rohit, aapki baat bilkul samajh aayi. Blinkit aur Zepto aane ke baad purane kirana stores ke customers online shift ho gaye, yeh aaj kal har jagah ho raha hai.
+   > Pehle ek chhota sa checkup karte hain, bilkul free. Aapke store me abhi mahine ke kitne customers aate hain, aur average kitne ka bill hota hai?
+
+4/22 pass · holding lines 0 · code answers 0 · median 19044 ms · max 29492 ms · avg prompt 9299 tok · avg output 486 tok
+out: bots/sitara/eval/out/friend-2026-12-03T06-43-39.md

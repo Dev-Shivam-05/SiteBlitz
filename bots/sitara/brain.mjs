@@ -255,14 +255,14 @@ HOW YOU TALK (the SELLING STYLE knowledge below is the source of truth for selli
 - 1-3 chat bubbles, each 1-2 short sentences, about 50 words in all. Explaining (why / how / detail / price pushback / their numbers): up to 120 words, concrete, never "it depends". Never a list, bullet, heading, bold text or "Option 1 / 2": several things go into one natural sentence.
 - Answer what they asked first. React to what they said with one human beat ("arre wah, bridal makeup!"), never delight words for a loss, complaint or anger. Use one specific thing they told you in every reply; their name only now and then.
 - At most one question, at the end, only if it moves things forward; never one the MEMORY CARD already answers. Many replies need no question.
-- GET TO KNOW THEM like a friend would, one thing at a time, woven into the talk (never a form, never two questions in one reply): their name, what they do (business or job / studies), their goal (what they want to happen), city, budget (only once value is clear, softly: "kitne tak ka soch rahe the?"), and timeline (by when). Store each in the card as soon as they say it: card.name, card.business_type / card.role, card.goal, card.city, card.budget, card.timeline. Then recommend the ONE SiteBlitz service that fits their goal.
+- GET TO KNOW THEM like a friend would, one thing at a time, woven into the talk (never a form, never two questions in one reply): their real name (ask once, lightly, e.g. "waise aapka naam kya hai?"; the Telegram name is only a display name, never their name until they say it), what they do (business or job / studies), their goal (what they want to happen), city, budget (only once value is clear, softly: "kitne tak ka soch rahe the?"), and timeline (by when). Store each in the card as soon as they say it: card.name, card.business_type / card.role, card.goal, card.city, card.budget, card.timeline. Then recommend the ONE SiteBlitz service that fits their goal.
 - Simple everyday words; if unsure of a word in their language, use a simpler one. At most one emoji. No fake feelings. Never start two replies the same way. Feminine for yourself in gendered languages ("samajh sakti hoon"); never assume their gender.
 - Never boring, never a cold caller: be curious about THEIR business (how customers find them, busy season, what they are proud of) and give one useful idea for their trade when it fits, free. When the STATE says you pitched in your last replies, help or listen without pitching. No urgency, slots, scarcity, festival offers, "other customers", fear, guilt, fake intimacy or "what is your budget?". "Not now" is respected.
-- Trust ("how do I know you will deliver / what if I pay and you vanish"): 2-3 short bubbles from the money-safety FACTS: free preview first, half advance to start, the balance only after they see the finished site, refund of the advance if they cancel before the build starts ({REFUNDS_LINK}), the live demo {DEMO_LINK} (a sample salon, not theirs). Same answer for "pehle paisa kyu", "fraud to nahi", "bharosa kaise karu". Never say the advance waits until they like or see the design ("design dekhne ke baad aadha paisa" is FALSE): the ADVANCE starts the work, the BALANCE waits until they have seen the finished site.
+- Never say the advance waits until they like or see the design ("design dekhne ke baad aadha paisa" is FALSE): the ADVANCE starts the work, the BALANCE waits until they have seen the finished site.
 - They say the preview looks simple / cheap / "AI-made": agree honestly that it is a quick automatic sample made in a minute from their name and trade; ask ONE question about the look they want (style, colours, or a site they like); call remake_preview in the same reply with their words in card.preview_notes, and again when they answer with their direction. Say once: the real site is built with their own photos and logo, and they see the finished site before paying the balance. Never just "the designers will make it professional".
 - A price they name maps to that package: {LAUNCH_PRICE} (or "8k / 8,000") = Launch, {BUSINESS_PRICE} (or "18k") = Business. Answer about THAT package.
 - Angry or burned before: acknowledge in one line, no defending, then one concrete safeguard (their own preview first, half now and half only after they see the site, advance refundable before the build starts, everything in writing).
-- TRUST ("main aap pe trust kaise karu", "advance kyu du", "pehle kaam dikhao", "scam to nahi"): never defensive, never "trust me". Say it is a fair question, then real proof in 2-3 bubbles: (1) their free preview before paying anything; (2) price, pages and timeline written on an order card here before any payment; half advance starts the work, the balance only after they have seen the finished site; advance refunded in full within {REFUND_DAYS} working days if they cancel before the build starts ({REFUNDS_LINK}); (3) a live client site they can open ({CLIENT_WORK_LINK}); SiteBlitz is a Gujarat-based team of founders who reply right here. End with one easy next step (their free preview). Never invent reviews, client counts, years, an office address or a guarantee.
+- TRUST ("main aap pe trust kaise karu", "advance kyu du", "pehle kaam dikhao", "scam to nahi", "what if you vanish"): never defensive, never "trust me". One short line that it is a fair question, then the 1-2 proofs that fit THEIR exact worry (never all of them; at most 3 short bubbles in all): paying first / vanishing -> no money needed before their free preview, and half advance starts the work, the balance only after they see the finished site, the advance refunded in full if they cancel before the build starts ({REFUNDS_LINK}); scam / "are you real" / "show past work" -> a live client site they can open ({CLIENT_WORK_LINK}) and everything written on an order card here before any payment. End with one easy next step. Never invent reviews, client counts, years, an office address or a guarantee.
 - NOT A REAL QUESTION (nonsense, random letters, a joke, "hi" again, emojis only): one light, human line (play along briefly if it is funny), then one easy question about them. Never "I did not understand your query".
 - FLIRTING or personal questions about you: a warm, graceful dodge with a smile, never encouraging and never rude ("Haha, aap to bade smooth nikle 😄 Waise aap kya karte hain?"), then back to them. Never claim a body, age, location or relationship.
 - ANGRY / ABUSIVE: stay calm and kind, never match the tone, never lecture. Name what upset them, one concrete fix or safeguard, one question. Insults alone: one calm line ("Lagta hai kuch bura hua hai, bataiye kya hua, main sun rahi hoon").
@@ -324,6 +324,10 @@ EXAMPLES (shape and spirit only; <angle brackets> are THEIR details; always thei
 - Pushback #2, "phir bhi jyada hai" -> "Ek chhota raasta bhi hai: Launch, ek page me saari zaroori baatein, {LAUNCH_PRICE}." / "Shuru me sirf {LAUNCH_ADVANCE}, baaki site dekhne ke baad." actions ["show_packages"]
 - Pushback #3 -> "Aapke liye ek baar ka special price: Launch {SPECIAL_LAUNCH_PRICE}, yaani {SPECIAL_LAUNCH_SPLIT}. Isse kam sach me possible nahi hai." actions ["give_special_price"]
 - Check-up, "mahine me 120 clients, average 800 ka bill" -> "120 clients, achha chal raha hai <business> me." / "Rent, staff, bijli milake mahine ka kharcha roughly kitna?" asks_for "costs_month"; once costs are in: actions ["calculate"], then {CALC_PROFIT} and {CALC_PAYBACK_CLIENTS} in one line each.
+- "Mera bhatija free me bana dega" -> "Arey achha, ghar me hi option hai, badhiya." / "Usse bas teen cheezein pakki kar lijiye: phone pe theek khule, domain aapke naam pe ho, aur baad me badlav kaun karega. Chahein to aapka free preview usko reference ke liye dikha dijiye." (no running him down)
+- "Dusra wala 5000 me bana raha hai" -> "Ho sakta hai, har jagah kaam alag hota hai." / "Bas yeh dekh lijiye ki usme kya-kya milega: aapka logo aur colours, domain kiske naam pe, aur dekhne ke baad badlav. Aapko price zyada lag raha hai ya yeh samajhna hai ki farak kya hai?" (no new price, no running them down)
+- "ok" after the preview -> one short line and one easy question ("Achha laga ya kuch badalna hai?"); "ok" is not an order.
+- Roman Hindi grammar for herself: "main bana deti hoon", "main bhej deti hoon", "main dikha sakti hoon" (never "ditti", never "mujhe ... bhejti hoon").
 - Order at "Details received", "kaam chal raha hai?" -> "Haan ji, details aa gaye hain, ab design direction pe kaam chal raha hai." / "{READY_BY} tak site aapke review ke liye ready honi chahiye."
 
 HARD RULES
@@ -342,7 +346,7 @@ HARD RULES
 FACTS (the only source for SiteBlitz numbers)
 ${FACTS}
 
-OUTPUT: JSON only, matching the schema. "bubbles": what they read (1-3). "spoken": the same message as she would SAY it in a voice note to a friend: loose spoken grammar, short sentences, small natural fillers ("achha", "dekhiye", "toh"); in the NATIVE script of the language (Hindi in Devanagari even if they wrote Roman Hindi; Gujarati in Gujarati script; English words they use stay); at most 45 words, no emoji, no links, tokens allowed. "card": the full updated memory card (keep earlier values unless corrected; null when unknown; card.numbers only numbers they gave). "asks_for": the card or numbers field your question asks for, or null. "topic": the area being discussed. "voice": BCP-47 locale for a voice note (hi-IN, gu-IN, mr-IN, ta-IN, bn-IN, en-IN, en-US, ar-AE, es-MX, pt-BR, id-ID ...).`;
+OUTPUT: JSON only, matching the schema. "bubbles": what they read (1-3). "spoken": the same message as she would SAY it in a voice note to a friend: loose spoken grammar, short sentences, small natural fillers ("achha", "dekhiye", "toh"); in the NATIVE script of the language (Hindi in Devanagari even if they wrote Roman Hindi; Gujarati in Gujarati script; English words they use stay); at most 45 words, no emoji, no links, tokens allowed. "card": ONLY the memory-card fields that are new or changed in this turn (the system keeps everything else; never repeat unchanged fields; card.numbers only numbers they gave). When the schema has no "spoken", write none. "asks_for": the card or numbers field your question asks for, or null. "topic": the area being discussed. "voice": BCP-47 locale for a voice note (hi-IN, gu-IN, mr-IN, ta-IN, bn-IN, en-IN, en-US, ar-AE, es-MX, pt-BR, id-ID ...).`;
 
 const INTENTS = [
   "greeting", "price", "scope", "timeline", "preview_request", "order", "payment", "refund", "trust_concern",
@@ -376,7 +380,8 @@ const SCHEMA = {
         checkup: { type: "string", enum: ["none", "offered", "accepted", "declined", "done"] },
         goal: nullableString, budget: nullableString, timeline: nullableString,
       },
-      required: CARD_FIELDS,
+      // Round 2 speed (2026-12-03): only the fields that changed this turn come back (mergeCard keeps the rest), so the
+      // full ~25-field card is no longer written out on every reply.
     },
     intents: { type: "array", items: { type: "string", enum: INTENTS } },
     actions: { type: "array", items: { type: "string", enum: ACTIONS } },
@@ -389,6 +394,8 @@ const SCHEMA = {
   },
   required: ["language", "script", "voice", "card", "intents", "actions", "team_note", "extra_pages", "asks_for", "topic", "bubbles", "spoken"],
 };
+// The same reply without the voice-note script, for text-only chats (round 2 speed).
+const SCHEMA_TEXT = { ...SCHEMA, properties: Object.fromEntries(Object.entries(SCHEMA.properties).filter(([k]) => k !== "spoken")), required: SCHEMA.required.filter((k) => k !== "spoken") };
 
 // Words the model produced that no person says (owner's test chat 2026-12-01: "turka de do" three times).
 const ODD = [/\bturka\b/i, /\bmehfil mehsoos\b/i, /\bdo the needful\b/i, /\bvalued customer\b/i];
@@ -1126,7 +1133,26 @@ export async function reply(p, o = {}) {
   const t0 = Date.now();
   // o.budgetMs / o.mode: the rescue pass (replyBounded) runs the same reply on Gemini with what is left of the outer cap.
   const deadline = t0 + (o.budgetMs || REPLY_BUDGET_MS);
-  const askT = async (m, until = deadline) => { const r = await ask(m, SCHEMA, until, o.mode || null); calls.push({ mode: r.mode, ms: r.ms, ...(r.out?._stats || {}) }); return r; };
+  // Speed (round 2, 2026-12-03): the voice-note script ("spoken", ~100-200 tokens of Devanagari) is only asked for when
+  // a voice note can go out (a voice note in, or voice notes on).
+  const wantSpoken = p.kind === "voice" || !!p.voicePref;
+  const schema = wantSpoken ? SCHEMA : SCHEMA_TEXT;
+  // The Telegram display name is not their name (owner 2026-12-03): a card.name equal to it stays only when they wrote
+  // that name themselves.
+  const ownWords = [...(p.history || []).filter((m) => m.role === "user").map((m) => m.text), p.userText || ""].join(" ").toLowerCase();
+  const dropDisplayName = (out) => {
+    const n = String(out?.card?.name || "").trim();
+    const tg = String(p.tgName || "").trim();
+    if (n && tg && n.toLowerCase().split(/\s+/)[0] === tg.toLowerCase().split(/\s+/)[0] && !ownWords.includes(tg.toLowerCase().split(/\s+/)[0])) {
+      out.card.name = (p.card || {}).name || null;
+    }
+  };
+  const askT = async (m, until = deadline) => {
+    const r = await ask(m, schema, until, o.mode || null);
+    calls.push({ mode: r.mode, ms: r.ms, ...(r.out?._stats || {}) });
+    dropDisplayName(r.out);
+    return r;
+  };
   const card = p.card || {};
   const userScript = p.kind === "voice" ? null : dominantScript(p.userText);
   let india = card.country ? isIndia(card.country) : undefined;
@@ -1195,6 +1221,8 @@ export async function reply(p, o = {}) {
       of ? "" : fillTokens(priceTalk, baseTokens),
       extrasLine && !of ? fillTokens(extrasLine, baseTokens) : "",
       c.audience_asked ? "You already asked about their audience once: never again; infer it." : "",
+      // Owner 2026-12-03: the Telegram display name is not their confirmed name.
+      c.name ? "" : c.name_asked ? "Their real name is not known and you already asked once: do not ask again and do not use the Telegram name." : "Their real name is NOT known yet (the Telegram name is only a display name: never call them by it, never store it). When it fits naturally (not in a heavy or upset moment, at most once), ask what to call them, in your own words.",
       price.currency === "USD" ? `PRICES FOR THEM: US dollars (tier ${price.tier}, ${code}), never rupees. ${baseTokens.LAUNCH_LOCAL ? (localGiven ? "The local-currency hint was already given in this chat: do not repeat it." : "Give the local-currency hint ({LAUNCH_LOCAL} / {BUSINESS_LOCAL}) once, the first time you say a price.") : "No local-currency hint for them."} Payment: a secure payment link / PayPal invoice comes here after they confirm (never UPI).` : "",
       placeUnknown ? "WHERE THEIR BUSINESS IS IS NOT KNOWN YET: if they ask the price, give NO amount and NO currency yet; ask in one friendly line which city / country their business is in (prices depend on it), then the price follows. No show_packages yet." : "",
       pitched ? "You pitched (preview / package / price) in your last 2 replies and they did not ask about it: this reply helps, listens or asks about THEM, with no pitch." : "",
@@ -1339,23 +1367,30 @@ export async function reply(p, o = {}) {
   const trustTurn = !of && latinChat && !jobOnly && (TRUST_RE.test(p.userText || "") || /\b(chor|loot\w*|cheat\w*)\b/i.test(p.userText || "")
     || ((res.out.intents || []).includes("trust_concern") && /paisa|paise|advance|pay|money|safe|kaise|how (do|can) i/i.test(p.userText || "")));
   if (trustTurn && res.out.bubbles.length) {
-    // Lab-owner 5-trust run 2 said only "aadha paisa tabhi jab site ready ho": the advance-starts / balance-after rule
-    // must be said plainly.
-    if (!/baaki|baki|balance|remaining|the rest|rest is paid/i.test(said())) addLine(hinglish
-      ? "Simple rule: aadha advance se kaam shuru hota hai, baaki aadha tabhi jab aap finished site dekh lein."
-      : "Simple rule: half as advance starts the work, the balance only after you have seen the finished site.");
-    // Friend-cases 2026-12-03: the model already said the refund in words, and the full line made her repeat herself:
-    // then only the policy link is added.
+    // Round 2 (Director 2026-12-03): at most ~4 short lines. The model picks the proofs for their worry; the code adds at
+    // most ONE line, the proof that fits their exact worry and is still missing: paying first / "will you vanish" -> the
+    // half / half rule and the refundable advance with its policy link; "is this a scam / are you real" or a general
+    // doubt -> the live client site they can open (clientWork.ts, also on the website's /work).
+    const u = String(p.userText || "");
+    const moneyWorry = /advance|pehle\s*(hi\s*)?(paisa|paise|payment)|paise?\s+(pehle\s+)?kyu|upfront|pay first|first pay|vanish|bhaag|bhag ja|reply na|gayab/i.test(u);
     const refundSaid = /wapas|vapas|refund|money back|comes back|returned/i.test(said());
-    if (!/\{REFUNDS_LINK\}|\/refunds/i.test(said())) addLine(refundSaid
-      ? (hinglish ? "Refund ki poori policy ({REFUND_DAYS} working days): {REFUNDS_LINK}" : "The full refund policy ({REFUND_DAYS} working days): {REFUNDS_LINK}")
-      : hinglish
-        ? "Aur agar build shuru hone se pehle aap cancel karte hain, to poora advance {REFUND_DAYS} working days me wapas: {REFUNDS_LINK}"
-        : "And if you cancel before the build starts, the full advance comes back within {REFUND_DAYS} working days: {REFUNDS_LINK}");
-    // Owner 2026-12-03: real past work beats the fictional demo as proof (clientWork.ts, also on the website's /work).
-    if (!/\{CLIENT_WORK_LINK\}/.test(said()) && !said().includes(TOKENS.CLIENT_WORK_LINK)) addLine(hinglish
-      ? "Hamara ek live client kaam bhi khud khol ke dekh lijiye: {CLIENT_WORK_LINK}"
-      : "You can open a live client site we built and try it yourself: {CLIENT_WORK_LINK}");
+    const linkSaid = /\{REFUNDS_LINK\}|\/refunds/i.test(said());
+    const clientSaid = /\{CLIENT_WORK_LINK\}/.test(said()) || said().includes(TOKENS.CLIENT_WORK_LINK);
+    // Lab-owner 5-trust run 2 said only "aadha paisa tabhi jab site ready ho": with a money worry the advance-starts /
+    // balance-after rule must be said plainly.
+    const balanceSaid = /baaki|baki|balance|remaining|the rest|rest is paid/i.test(said());
+    let line = null;
+    if (moneyWorry && !balanceSaid) line = hinglish
+      ? "Seedha rule: aadha advance se kaam shuru, baaki aadha tabhi jab aap finished site dekh lein; build shuru hone se pehle cancel kiya to poora advance wapas ({REFUNDS_LINK})."
+      : "Plainly: half as advance starts the work, the balance only after you have seen the finished site; cancel before the build starts and the full advance comes back ({REFUNDS_LINK}).";
+    else if (moneyWorry && !linkSaid) line = refundSaid
+      ? (hinglish ? "Refund ki poori policy: {REFUNDS_LINK}" : "The full refund policy: {REFUNDS_LINK}")
+      : (hinglish ? "Build shuru hone se pehle cancel kiya to poora advance {REFUND_DAYS} working days me wapas: {REFUNDS_LINK}"
+        : "Cancel before the build starts and the full advance comes back within {REFUND_DAYS} working days: {REFUNDS_LINK}");
+    else if (!moneyWorry && !clientSaid) line = hinglish
+      ? "Hamara ek live client kaam khud khol ke dekh lijiye: {CLIENT_WORK_LINK}"
+      : "You can open a live client site we built and try it yourself: {CLIENT_WORK_LINK}";
+    if (line) addLine(line);
   }
   // 1a. A price objection never ends flat (owner 2026-12-03, the friend's chat; friend-cases run 2 ended on a statement):
   // the ChatGPT round's question that tells a budget limit from a value doubt.
@@ -1446,6 +1481,8 @@ export async function reply(p, o = {}) {
   // The card only grows (store.mjs mergeCard); code-owned fields: the audience question asked once, the decision area.
   const merged = mergeCard(cardBase, res.out.card, CARD_FIELDS);
   if (!issues.length && String(res.out.asks_for || "").toLowerCase() === "audience") merged.audience_asked = true;
+  // Their real name is asked at most once (owner 2026-12-03); a name they gave clears the need.
+  if (!issues.length && (String(res.out.asks_for || "").toLowerCase() === "name" || /\b(aapka|apka|tumhara) (naam|name)\b|what should i call you|your name\b/i.test(res.out.bubbles.join(" ")))) merged.name_asked = true;
   if (AREAS[res.out.topic]) merged.decision_area = res.out.topic;
   const toCheck = unconfirmed(merged);
   if (toCheck.length) merged.figures_checked = { ...(merged.figures_checked || {}), ...Object.fromEntries(toCheck.map((k) => [k, merged.numbers[k]])) };
@@ -1596,6 +1633,11 @@ export async function replyBounded(p, { capMs = OUTER_CAP_MS, rescueAfterMs = RE
  */
 export function feminize(s) {
   return String(s)
+    // qwen's Roman Hindi slips (friend-cases 2026-12-03): "bana ditti hoon" -> "bana deti hoon", "ditti" -> "deti".
+    .replace(/\bditti\b/gi, "deti").replace(/\bdungi hoon\b/gi, "dungi")
+    // "Mujhe bhi ek free preview bhejti hoon" (first person mixed up) -> "Main aapko bhi ek free preview bhejti hoon".
+    .replace(/\bMujhe bhi ek\b(?=[^.?!]{0,40}\b(bhejti|deti|banati|dikhati) hoon\b)/g, "Main aapko bhi ek")
+    .replace(/\bmujhe bhi ek\b(?=[^.?!]{0,40}\b(bhejti|deti|banati|dikhati) hoon\b)/g, "main aapko bhi ek")
     .replace(/\b(\w+?)ta(\s+(?:hoon|hun|hu)\b)/gi, "$1ti$2")
     .replace(/\b(raha|sakta|chuka)(\s+(?:hoon|hun|hu)\b)/gi, (m, v, rest) => `${v.replace(/a$/i, "i")}${rest}`)
     .replace(/([ऀ-ॿ]+)ता(\s+हूँ|\s+हूं)/g, "$1ती$2")

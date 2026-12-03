@@ -16,7 +16,8 @@ export const DIR = join(dirname(fileURLToPath(import.meta.url)), "knowledge");
 // Read per call so tests (and a second knowledge set) can point elsewhere without a restart.
 const kdir = () => process.env.SITARA_KNOWLEDGE_DIR || DIR;
 // About 2,000 tokens of English text (4 chars a token): the rest of the prompt is ~7k tokens of a 16k window.
-export const BUDGET_CHARS = Number(process.env.SITARA_KNOWLEDGE_CHARS || 8000);
+// Round 2 speed (2026-12-03): 8000 -> 6500 chars (~400 fewer prompt tokens a reply); objections.md still gets its share.
+export const BUDGET_CHARS = Number(process.env.SITARA_KNOWLEDGE_CHARS || 6500);
 
 // ---------- cached reads (a file written by another session is picked up on its next change) ----------
 const cache = new Map();

@@ -361,7 +361,8 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   const textOut = out.bubbles.map(fillTokens);
   const wantsVoice = kind === "voice" || !!person.voice_pref;
   let sent = false;
-  if (wantsVoice) sent = await sendVoice(chatId, out.spoken, textOut.join("\n\n"), out.voice, markup);
+  // Round 2: the voice script is only written when voice was expected; voice switched on in this very turn speaks the text.
+  if (wantsVoice) sent = await sendVoice(chatId, out.spoken || textOut.join(" "), textOut.join("\n\n"), out.voice, markup);
   if (!sent) await sendBubbles(chatId, out.bubbles, markup);
   store.addMessage(chatId, "assistant", textOut.join("\n"));
 
