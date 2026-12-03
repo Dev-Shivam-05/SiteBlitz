@@ -4,6 +4,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { pickCtx, noteLoaded } from "../qwen-ctx.mjs";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const keys = () => String(process.env.GEMINI_API_KEYS || "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -77,6 +78,8 @@ function qwenServer() {
 /** Same contract as geminiJson, on the qwen server (EVAL_LLM=qwen). */
 export async function qwenJson(contents, { system, schema, temperature = 0, seed = 7, capMs = 120_000 }) {
   const { url, key } = qwenServer();
+  // The context size the model is loaded with (qwen-ctx.mjs, shared with the brain): no reload between judge and brain.
+  const { ctx } = await pickCtx({ url, key, model: "qwen3.8:27b" });
   const messages = [...(system ? [{ role: "system", content: system }] : []),
     ...contents.map((c) => ({ role: c.role === "model" ? "assistant" : "user", content: c.parts.map((p) => p.text).join("\n") }))];
   const res = await fetch(`${url}/api/chat`, {
@@ -85,11 +88,12 @@ export async function qwenJson(contents, { system, schema, temperature = 0, seed
     // measured 2026-12-02 as 55.6 s of load time in a 57.7 s trivial call while the eval ran.
     // num_predict caps a runaway answer (a judge reply once ran to 27k characters and broke its JSON); it is a
     // per-request option, so it does not reload the model.
-    body: JSON.stringify({ model: "qwen3.8:27b", stream: false, think: false, format: schema, options: { temperature, seed, num_ctx: Number(process.env.SITARA_NUM_CTX || 12288), num_predict: 3072 }, messages }),
+    body: JSON.stringify({ model: "qwen3.8:27b", stream: false, think: false, format: schema, options: { temperature, seed, num_ctx: ctx, num_predict: 3072 }, messages }),
     signal: AbortSignal.timeout(capMs),
   });
   const j = await res.json();
   if (!res.ok) throw new Error(`qwen HTTP ${res.status}`);
+  noteLoaded(ctx);
   return { out: JSON.parse(j.message.content), model: "qwen3.8:27b" };
 }
 

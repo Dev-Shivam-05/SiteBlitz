@@ -340,7 +340,11 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   }
   const out = res.out;
   // What she understood (friend v2): the first thing to read in the log when a reply looks wrong.
-  log("reply", chatId, { ms: res.ms, mode: res.mode, tries: res.tries, heard: out.heard, asks: out.their_asks?.length ? out.their_asks : undefined, intents: out.intents, actions: out.actions, topic: out.topic, interest: out.card?.interest, nego: res.nego,
+  // path = who answered (primary qwen / gemini beside it, rescue, or the code answer); calls = each model call with its
+  // time, a reload (load_ms) and the num_ctx sent (Director 2026-12-03: "log which path answered").
+  log("reply", chatId, { path: res.path, totalMs: res.totalMs, ms: res.ms, mode: res.mode, tries: res.tries,
+    calls: (res.calls || []).map((c) => [c.mode, c.ms, c.load_ms > 1500 ? `load ${c.load_ms}` : null, c.ctx ? `ctx ${c.ctx}` : null, c.prompt_tokens ? `in ${c.prompt_tokens}` : null].filter(Boolean).join(" ")),
+    heard: out.heard, asks: out.their_asks?.length ? out.their_asks : undefined, intents: out.intents, actions: out.actions, topic: out.topic, interest: out.card?.interest, nego: res.nego,
     knowledge: res.knowledge?.sources?.length ? res.knowledge.sources : undefined, calc: res.calc && Object.keys(res.calc).length ? Object.keys(res.calc) : undefined, warn: res.warnings?.length ? res.warnings : undefined });
   const card = { ...out.card, lang_key: key === "en" && person.card?.lang_key ? person.card.lang_key : key, voice: out.voice };
   store.setCard(chatId, card);

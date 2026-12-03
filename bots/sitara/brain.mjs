@@ -15,6 +15,7 @@ import { knowledgeFor, currencyOf, calcWeights, isIndianPlace, designHint, AREAS
 import { mergeCard } from "./store.mjs";
 import { pageLanguage } from "./preview-page.mjs";
 import { toRomanHindi } from "./roman.mjs";
+import { pickCtx, noteLoaded } from "./qwen-ctx.mjs";
 
 export const MODEL = process.env.SITARA_MODEL || "qwen3.8:27b";
 const THINK_CAP_MS = Number(process.env.SITARA_THINK_CAP_MS || 25_000);
@@ -23,8 +24,9 @@ const HEDGE_MS = Number(process.env.SITARA_HEDGE_MS || 7_000);
 // No thinking pass by default (lab 2026-12-01 with the actions prompt: thinking took 22-50 s a reply and often hit the
 // 25 s cap, so Gemini answered instead; without it qwen answered in 6-8 s, all clean). SITARA_THINK=1 turns it back on.
 const THINK = process.env.SITARA_THINK === "1";
-// 16384 timed out on the temporary server and any change forces a ~20 s model reload (lab 2026-12-02): keep 12288, the
-// same as every other caller, and keep the prompt lean (SYSTEM ~5k tokens, knowledge <= ~2k).
+// The prompt is fitted to 12288 tokens (lean: SYSTEM ~5k tokens, knowledge <= ~2k). The num_ctx SENT is chosen by
+// qwen-ctx.mjs: the size the model is already loaded with when that is at least this, so another client's 32k load no
+// longer costs a ~20-55 s reload on every switch (Director 2026-12-03).
 const NUM_CTX = Number(process.env.SITARA_NUM_CTX || 12288);
 // Tokens kept free for the answer itself (heard + card + bubbles + spoken is ~300-700): a prompt that leaves less makes
 // the server shift its context mid-answer (friend v2, 2026-12-03).
@@ -1016,16 +1018,34 @@ const chatModels = () => String(process.env.SITARA_GEMINI_MODELS || "gemini-3.5-
 const STT_MODELS = ["gemini-3.5-transcribe", "gemini-3.1-flash-lite", "gemini-3.5-flash-lite"];
 export const geminiReady = () => geminiKeys().length > 0;
 
+// Free-tier keys answer 429 (quota) for minutes to hours and 503 (busy) for seconds (2026-12-03: 429 most of the day,
+// "gemini-3.1-flash-lite 503" ended a rescue). Each (model, key) pair that failed cools down, so a reply does not spend
+// its seconds asking a pair that just said no: 429 -> 2 min, a timeout -> 1 min, 503 / 5xx twice in one call -> 20 s.
+// When every pair is cooling, Gemini is skipped at once and the chain moves on (second qwen pass or the code answer).
+const geminiCool = new Map();
+const COOL_MS = { 429: 120_000, timeout: 60_000, busy: 20_000 };
+const pairId = (model, i) => `${model}#${i}`;
+/** True when at least one Gemini model/key pair is usable now. */
+export const geminiAvailable = (now = Date.now()) => geminiReady()
+  && chatModels().some((m) => geminiKeys().some((_, i) => (geminiCool.get(pairId(m, i)) || 0) <= now));
+/** For tests: mark a pair as failed (code 429 / 503 / "timeout"), or clear all with no arguments. */
+export function geminiCoolDown(model, keyIndex, code, now = Date.now()) {
+  if (model === undefined) return geminiCool.clear();
+  geminiCool.set(pairId(model, keyIndex), now + (code === 429 ? COOL_MS[429] : code === "timeout" ? COOL_MS.timeout : COOL_MS.busy));
+}
+
 async function gemini(parts, { system, schema, capMs = 30_000, models = chatModels(), deadline = 0 }) {
   const GEMINI_KEYS = geminiKeys();
   const errors = [];
   const t0 = Date.now();
   const stopAt = deadline || t0 + 45_000;
+  const busyOnce = new Set();
   // Two passes: busy models (503) and per-minute limits (429) often clear within seconds.
   for (let pass = 0; pass < 2; pass++) {
     if (pass) await new Promise((r) => setTimeout(r, 2500));
     for (const model of models) {
-      for (const key of GEMINI_KEYS) {
+      for (const [ki, key] of GEMINI_KEYS.entries()) {
+        if ((geminiCool.get(pairId(model, ki)) || 0) > Date.now()) { errors.push(`${model} cooling`); continue; }
         if (Date.now() > stopAt - 1500) throw new Error(`gemini failed: ${errors.slice(-4).join(", ") || "no time left"}`);
         // A 400 means this model rejected the schema: the same call in plain JSON mode (the prompt describes the shape).
         for (const withSchema of schema ? [true, false] : [false]) {
@@ -1038,23 +1058,29 @@ async function gemini(parts, { system, schema, capMs = 30_000, models = chatMode
                 contents: parts,
                 generationConfig: { temperature: 0.5, responseMimeType: "application/json", ...(withSchema ? { responseJsonSchema: schema } : {}) },
               }),
-              signal: AbortSignal.timeout(Math.max(1000, Math.min(capMs, stopAt - Date.now()))),
+              // One hung model must not take the whole budget: at most 22 s per attempt.
+              signal: AbortSignal.timeout(Math.max(1000, Math.min(capMs, 22_000, stopAt - Date.now()))),
             });
             const j = await res.json();
             const text = j.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("");
             if (res.ok && text) return JSON.parse(text);
             const code = j.error?.code || res.status;
             errors.push(`${model} ${code}${withSchema ? "" : " (no schema)"}`);
+            if (code === 429) geminiCoolDown(model, ki, 429);
+            else if (code >= 500) { if (busyOnce.has(pairId(model, ki))) geminiCoolDown(model, ki, 503); busyOnce.add(pairId(model, ki)); }
             if (code !== 400) break;
           } catch (e) {
             errors.push(`${model} ${e.name}`);
+            if (e.name === "TimeoutError") geminiCoolDown(model, ki, "timeout");
             break;
           }
         }
       }
     }
+    // Everything left is cooling: a second pass would only repeat that.
+    if (!models.some((m) => GEMINI_KEYS.some((_, i) => (geminiCool.get(pairId(m, i)) || 0) <= Date.now()))) break;
   }
-  throw new Error(`gemini failed: ${errors.slice(-4).join(", ")}`);
+  throw new Error(`gemini failed: ${[...new Set(errors)].slice(-4).join(", ")}`);
 }
 
 /** Voice note -> { text, language }. Fast path; the caller falls back to local whisper. */
@@ -1131,24 +1157,28 @@ function toGemini(messages) {
 // ---------- model call ----------
 async function callModel(messages, { think, capMs, format = SCHEMA, signal }) {
   const { url, key } = server();
+  // The context size the model is already loaded with (qwen-ctx.mjs): a different num_ctx reloads it (~20-55 s).
+  // The prompt itself stays fitted to NUM_CTX.
+  const { ctx } = await pickCtx({ url, key, model: MODEL });
   const res = await fetch(`${url}/api/chat`, {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
     body: JSON.stringify({
       model: MODEL, stream: false, think, format,
-      options: { temperature: 0.5, num_ctx: NUM_CTX, num_predict: NUM_PREDICT },
+      options: { temperature: 0.5, num_ctx: ctx, num_predict: NUM_PREDICT },
       messages,
     }),
     signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(capMs)]) : AbortSignal.timeout(capMs),
   });
   const raw = await res.json();
   if (!res.ok) throw new Error(`model HTTP ${res.status}: ${JSON.stringify(raw).slice(0, 160)}`);
+  noteLoaded(ctx);
   const out = JSON.parse(raw.message.content);
   // Prompt size and where the time went (load = the server reloaded the model, e.g. after a num_ctx change).
   const ms = (ns) => Math.round((ns || 0) / 1e6);
   Object.defineProperty(out, "_stats", { enumerable: false, value: {
     prompt_tokens: raw.prompt_eval_count, prompt_ms: ms(raw.prompt_eval_duration), out_tokens: raw.eval_count,
-    out_ms: ms(raw.eval_duration), load_ms: ms(raw.load_duration) } });
+    out_ms: ms(raw.eval_duration), load_ms: ms(raw.load_duration), ctx } });
   return out;
 }
 
@@ -1156,8 +1186,7 @@ async function callModel(messages, { think, capMs, format = SCHEMA, signal }) {
  * Thinking on with a cap; past the cap, the same request without thinking (spec D22 row 8).
  * Server down or erroring: the same request to Gemini, so a customer still gets a real answer.
  */
-// Gemini keys answered 429 (quota) recently: do not spend a reply's time on them.
-let geminiLimitedUntil = 0;
+// Gemini pairs that answered 429 / 503 / timed out recently are cooling (geminiAvailable): no reply time is spent on them.
 async function ask(messages, format = SCHEMA, deadline = 0, forceMode = null) {
   const t0 = Date.now();
   // Without a deadline (preview copy, status lines) the old caps apply; with one, no call outlives the reply budget.
@@ -1202,11 +1231,8 @@ async function ask(messages, format = SCHEMA, deadline = 0, forceMode = null) {
     const startG = new Promise((r) => { timer = setTimeout(r, THINK_CAP_MS); q.catch((e) => { qErr = e; r(); }); });
     const g = startG.then(async () => {
       if (done) throw new Error("qwen answered");
-      if (Date.now() < geminiLimitedUntil) throw qErr || new Error("gemini rate-limited");
-      try { return await viaGemini(qErr || new Error("qwen slow")); } catch (e) {
-        if (/\b429\b/.test(String(e?.message))) geminiLimitedUntil = Date.now() + 120_000;
-        throw e;
-      }
+      if (!geminiAvailable()) throw qErr || new Error("gemini cooling (429 / 503)");
+      return viaGemini(qErr || new Error("qwen slow"));
     });
     try {
       const r = await Promise.any([q, g]);
@@ -1909,10 +1935,13 @@ export async function replyBounded(p, { capMs = OUTER_CAP_MS, rescueAfterMs = RE
   const rescueFn = rescue || (async (q, ms) => {
     const t = Date.now();
     try {
-      if (Date.now() < geminiLimitedUntil) throw new Error("gemini rate-limited");
+      if (!geminiAvailable()) throw new Error("gemini cooling (429 / 503)");
       return await reply(q, { mode: "gemini", budgetMs: ms });
     } catch (e) {
-      if (/\b429\b/.test(String(e?.message))) geminiLimitedUntil = Date.now() + 120_000;
+      // Gemini out while qwen is still on the first answer: wait for it (a second request would queue behind it); when
+      // it then fails (error or a broken check), one more qwen pass with the time left. Before, the rescue gave up here
+      // and a late qwen failure went straight to the code answer.
+      if (!primaryFailed) await pP.then(() => {}, () => {});
       const left = ms - (Date.now() - t);
       if (!primaryFailed || left < 15_000) throw e;
       return reply(q, { mode: "qwen", budgetMs: left });
