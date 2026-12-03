@@ -14,6 +14,13 @@ node bots/sitara/eval/run.mjs --only in-pb-ludhiana-gym-haggler,jp-osaka-izakaya
 node bots/sitara/eval/build-scenarios.mjs          # rebuild scenarios.json from the world data
 ```
 
+Focused single-reply sets (one case at a time, real reply path, minutes not hours; run them ONE AT A TIME: three in
+parallel congested the shared qwen server on 2026-12-03 and 5 replies timed out into code answers):
+`owner-cases.mjs` (the owner's live chat), `friend-cases.mjs` (the friend acceptance set), `understand-cases.mjs`
+(misreads: wave, "kaise ho", DIY-or-hire voice note, two questions in one, preview offered again, a fact from the first
+of 16 Devanagari messages, three asks, a short answer to her question, sarcasm, a correction, 👍; code checks + a qwen
+judge with yes / no lines per case).
+
 | File | What |
 |---|---|
 | `build-scenarios.mjs` | persona archetypes, each anchored to a real city + business category from `E:\SiteBlitz-World-Business-Data` (counts only; business and person names are fictional because fixtures go to an outside model and into git) |

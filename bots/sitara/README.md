@@ -63,6 +63,28 @@ Gujarati are embedded by unicode-range (`assets/fonts/noto-*`). `card.style` min
 prices, hours, map or shop photos. Proof: `node --test bots/sitara/eval/preview-person.test.mjs`; renders:
 `node bots/sitara/preview-lab.mjs --only p- --out E:/tmp/sitara-preview-check` (`SITARA_PY=<python.exe>` if `py` is not on PATH).
 
+**2026-12-03 friend v2 (Director: "her understanding and replies are weak"):** the owner's live chat showed her answering
+the nearest rule instead of the person ("👋" got an English portfolio pitch and an unasked preview; "kese ho, koi update"
+got "preview taiyaar ho raha hai" after it was sent; "banau ya aap se banwau?" got "aapne website banwa li hai" and the
+question was never answered; a two-part message got half an answer). Root causes and fixes (`brain.mjs`):
+- **Read them first.** The reply JSON starts with `heard` (what this message means in this chat, read against her last
+  message and their mood) and `their_asks` (every question in it); the bubbles come after and must answer each ask. Both
+  are logged (`reply ... "heard":...`) and never shown to the person.
+- **Context window.** Rules + facts + knowledge were ~10k of the 12,288 tokens, so a long chat (Devanagari voice notes
+  cost 2-3x the tokens of Roman Hindi) overflowed and the server silently dropped the oldest messages. Now `fitHistory()`
+  keeps the newest messages whole and their older words as excerpts ("EARLIER IN THIS CHAT"), the knowledge shrinks
+  first (2,500 chars at least), and 900 tokens stay free for the answer. `knowledge.mjs` really keeps its budget now
+  (`clip()` with a negative max used to return almost the whole text). `sitara.mjs` reads 24 messages.
+- **Chat state from code** (`chatState()`): her last question (so "ok", "👍", a name or a link is read as the answer to
+  it), preview already above / offered N times (not offered again), their name used last time, the language of a
+  message with no words (from `card.lang_key`), and "investments are not offered" when they ask.
+- **Checks:** a wordless message answered in another language, pretending to know them ("naam suna hai"), several asks
+  answered in a few words (style). `make_preview` only when they asked, agreed, or just described their business.
+- **Code answers** (`lastResort`): payment + website in one message gets both (with the real gaps of a looked-up page,
+  `lookUpPoints()`); sad / stressed gets empathy and no services list; "Google पे सर्च" in a voice note is about their site.
+Proof: `node --test bots/sitara/eval/understand.test.mjs`; live: `node bots/sitara/eval/understand-cases.mjs` (11 misreads
+from the live chat and the evals, code checks + a qwen judge per case, `eval/out/understand-<time>.md`).
+
 ## Try it
 - Customer: open https://t.me/sitara_siteblitz_bot, press START, write about your business (any language, or a voice
   note, or a photo of a shop board / visiting card).
