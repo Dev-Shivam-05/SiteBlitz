@@ -59,6 +59,35 @@ test("check: pretending to know their business is an issue (friend-cases 13:59)"
   assert.ok(check(out, ctx({ userText: "sochke batata hoon", langText: "sochke batata hoon", userScript: "latin" })).some((i) => /pretended to know/.test(i)));
 });
 
+test("check: a city nobody mentioned is an issue; one they said is fine (run 1: 'Mumbai me developer ...')", () => {
+  const out = { bubbles: ["Hi Shivam! Mumbai me developer kaam kar rahe ho, sahi?"], intents: ["greeting"], actions: [], card: {} };
+  assert.ok(check(out, ctx({ card: { lang_key: "hiR", business_type: "portfolio - developer" } })).some((i) => /place nobody mentioned \(mumbai\)/.test(i)));
+  const said = { bubbles: ["Baroda me parlour, badhiya! Bridal season me kaafi kaam hota hoga."], intents: [], actions: [], card: {} };
+  assert.ok(!check(said, ctx({ userText: "mera parlour Vadodara me hai", langText: "mera parlour Vadodara me hai", userScript: "latin" })).some((i) => /place nobody/.test(i)));
+});
+
+test("check: a wrong day count for Business and a domain that sounds included are issues (run 1 multi-ask)", () => {
+  const out = { bubbles: ["Launch {LAUNCH_DAYS} working days me aur Business 2 dino me ready ho jaati hai, aur domain aapke hi naam pe register hota hai."], intents: ["timeline"], actions: [], card: {} };
+  const issues = check(out, ctx({ userText: "kitne din me banegi, domain milega?", langText: "kitne din me banegi, domain milega?", userScript: "latin" }));
+  assert.ok(issues.some((i) => /wrong day count for Business \(2\)/.test(i)), issues.join(" | "));
+  assert.ok(issues.some((i) => /domain sounds included/.test(i)));
+  const ok = { bubbles: ["Business {BUSINESS_DAYS} working days me ready, aur domain aapke naam pe register hota hai, uska saal ka kharcha alag hai."], intents: ["timeline"], actions: [], card: {} };
+  assert.ok(!check(ok, ctx({ userText: "kitne din?", langText: "kitne din?", userScript: "latin" })).some((i) => /day count for|domain sounds/.test(i)));
+});
+
+test("look-up: 'Google pe search karke check karo' with a name on the card is searched BEFORE the reply (one model pass)", async () => {
+  const { withLookUp } = await import("../research.mjs");
+  const seen = [];
+  const run = async (p) => { seen.push(p); return { out: { bubbles: ["ok"], actions: [] }, path: "primary" }; };
+  const net = { resolve: async () => ["93.184.216.34"], get: async () => ({ status: 200, headers: { "content-type": "text/html" }, body: "" }) };
+  await withLookUp({ userText: "mera naam Google pe search karke check kar lo", card: { business_name: "Shivam Bhadoriya", person_type: "individual" }, history: [] }, run, { net });
+  assert.equal(seen.length, 1, "one model pass");
+  assert.match(seen[0].event, /SEARCH/);
+  seen.length = 0;
+  await withLookUp({ userText: "mujhe sirf Google pe dikhna hai", card: { business_name: "Om Hardware" }, history: [] }, run, { net });
+  assert.ok(!seen[0].event, "a wish to show on Google is not a search request");
+});
+
 const EVENT = `LOOKED UP (fetched by the code just now): https://example.com/, HTTP 200, answered in 0.2 s, HTML 40 KB.
 Title (what Google shows): "Shivam | Developer" (18 characters). Meta description: MISSING.
 Contact: phone link none; phone in the text none; WhatsApp link NONE; email none; contact form none; action buttons "Hire me".`;

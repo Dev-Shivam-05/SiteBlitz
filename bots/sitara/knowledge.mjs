@@ -108,6 +108,26 @@ const IN_STATES = {
   CG: ["chhattisgarh", "raipur", "bilaspur"], UK: ["uttarakhand", "dehradun", "haridwar", "rishikesh"], HP: ["himachal", "himachal pradesh", "shimla"],
   GA: ["goa", "panaji", "margao"], JK: ["jammu", "kashmir", "srinagar"], CH: ["chandigarh"],
 };
+// City names a reply may mention, for the "a place nobody mentioned" check in brain.mjs (friend v2, 2026-12-03:
+// "Mumbai me developer kaam kar rahe ho, sahi?" and "aap Surat me hi ho?" with no city anywhere in the chat). State
+// names and names that are everyday words ("gaya" = went, "anand") are left out; a few native names map to Latin.
+const STATE_WORDS = new Set(["gujarat", "gujrat", "ગુજરાત", "maharashtra", "महाराष्ट्र", "rajasthan", "madhya pradesh", "uttar pradesh", "karnataka", "tamil nadu", "தமிழ்நாடு",
+  "kerala", "telangana", "andhra pradesh", "west bengal", "পশ্চিমবঙ্গ", "punjab", "haryana", "bihar", "odisha", "orissa", "assam", "jharkhand", "chhattisgarh",
+  "uttarakhand", "himachal", "himachal pradesh", "jammu", "kashmir", "ncr", "goa"]);
+const NOT_PLACES = new Set(["gaya", "anand", "kota", "salem"]);
+const SAME_PLACE = { "સુરત": "surat", "અમદાવાદ": "ahmedabad", "વડોદરા": "vadodara", "રાજકોટ": "rajkot", "दिल्ली": "delhi", "কলকাতা": "kolkata", baroda: "vadodara",
+  bangalore: "bengaluru", mysore: "mysuru", cochin: "kochi", trivandrum: "thiruvananthapuram", calcutta: "kolkata", gurgaon: "gurugram", vizag: "visakhapatnam", "new delhi": "delhi" };
+/** Indian city names in a text, normalised ("Baroda" -> "vadodara"). */
+export function citiesIn(text) {
+  const hay = norm(text);
+  if (!hay) return [];
+  const out = new Set();
+  for (const names of Object.values(IN_STATES)) for (const n of names) {
+    if (STATE_WORDS.has(n) || NOT_PLACES.has(n)) continue;
+    if (hasWord(hay, n)) out.add(SAME_PLACE[n] || n);
+  }
+  return [...out];
+}
 // Vowel signs (\p{M}) stay: without them "ভারত" became "ভরত" and never matched.
 const norm = (s) => String(s || "").toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{M}\p{N} .'-]+/gu, " ").replace(/\s+/g, " ").trim();
 // Non-Latin names match inside words: Indic and CJK attach suffixes / particles ("কলকাতার" = of Kolkata, "大阪の").

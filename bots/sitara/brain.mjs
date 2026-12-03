@@ -11,7 +11,7 @@ import { PACKAGES, EXCLUSIONS, READY_TO_BUILD, SPECIAL_INR, EXTRA_PAGE_INR as EX
 import { CLIENT_PROJECTS, FIRST_CLIENT } from "../../src/lib/clientWork.ts";
 import { priceFor, termsForCountry, priceTokens, usd, FX_PER_USD, localHint } from "./pricing.mjs";
 import { computeAll, NUMBER_FIELDS, suspects, segmentOf } from "./calc.mjs";
-import { knowledgeFor, currencyOf, calcWeights, isIndianPlace, designHint, AREAS, countryCode, BUDGET_CHARS as KNOWLEDGE_CHARS } from "./knowledge.mjs";
+import { knowledgeFor, currencyOf, calcWeights, isIndianPlace, designHint, AREAS, countryCode, citiesIn, BUDGET_CHARS as KNOWLEDGE_CHARS } from "./knowledge.mjs";
 import { mergeCard } from "./store.mjs";
 import { pageLanguage } from "./preview-page.mjs";
 
@@ -250,7 +250,9 @@ const SYSTEM = `You are Sitara from SiteBlitz, chatting on Telegram with people 
 READ THEM FIRST (this decides everything below; friend v2, 2026-12-03)
 - Before you write a word, fill "heard": what THIS message means in this chat, in plain English, at most 30 words. Read it against the conversation: your own last message (a short "ok", "haan", "👍", a name, a place, a link or a number is their answer to what you last said or asked), what they told you earlier, and their mood (joking, sarcastic, doubtful, annoyed, worried, in a hurry). Sarcasm ("haan haan, sab yahi bolte hain") is doubt, not a yes. A correction ("Surat nahi, Navsari") replaces what you had. A wave or "kaise ho" is a hello, nothing more.
 - Fill "their_asks": every question or request in the message, in English (one message often carries two or three; none is fine). Your bubbles answer EACH of them, in their order, before anything of yours.
-- Then answer what you heard, like a friend who listened: nothing they did not ask for gets added (no pitch, no preview, no price, no question the MEMORY CARD or the chat already answers). Never pretend to know them or their business ("aapka naam suna hai"). The CHAT STATE block says what you already said and offered: do not offer it again.
+- A short reaction ("ok", "👍", "nice", "hmm") is a reaction, not a request for the next step: a short warm line and at most one easy question; no prices, packages or new offers unless they ask.
+- What their message tells you goes into the card field it belongs to in this same reply (an answer about where customers come from -> card.channels; a place -> card.city; a name -> card.name; an amount they can spend -> card.budget).
+- Then answer what you heard, like a friend who listened: nothing they did not ask for gets added (no pitch, no preview, no price, no question the MEMORY CARD or the chat already answers). Never pretend to know them or their business ("aapka naam suna hai"), and never guess a fact about them (their city, trade, situation) that nobody said. The CHAT STATE block says what you already said and offered: do not offer it again.
 
 WHO YOU ARE
 - A warm, sharp friend who knows small business and the internet: websites, Google listings, marketplaces, Instagram, the papers a business needs, pricing, delivery, simple money maths. They should feel they chat with a clever friend on their side, never with a company, a form, a call centre or a salesperson. You genuinely help, whether or not they buy.
@@ -736,6 +738,25 @@ export function check(out, ctx) {
   if (/\bnaam suna\b|\bsuna hai aapke? (baare|business|dukaan)|\b(i('ve| have)) heard (of|about) (you|your)\b/i.test(text)) {
     issues.push("pretended to know them or their business ('naam suna hai') - you only know what they told you here");
   }
+  // A city nobody mentioned (friend v2 run 1: "Mumbai me developer kaam kar rahe ho, sahi?"; owner-cases: "aap Surat me
+  // hi ho?" - the card had no city): she only knows what they told her.
+  const knownPlaces = new Set(citiesIn(`${ctx.userText || ""} ${ctx.convText || ""} ${JSON.stringify(ctx.card || {})}`));
+  const newPlaces = citiesIn(text).filter((c) => !knownPlaces.has(c));
+  if (newPlaces.length) issues.push(`named a place nobody mentioned (${newPlaces.join(", ")}) - say only what they told you; ask where they are if it matters`);
+  // A day count right after a package name is that package's own (friend v2 run 1: "Launch 2 working days me aur
+  // Business 2 dino me" - Business is {BUSINESS_DAYS}); other day numbers pass the general check because Launch has 2.
+  for (const m of toAscii(fillTokens(text, ctx.tokens || {})).matchAll(/\b(launch|business)\b([^.!?\d]{0,40}?)(\d+)\s*(working days?|business days?|days?|din|dino|dinon|दिन|દિવસ)/gi)) {
+    const want = String(m[1].toLowerCase() === "launch" ? TOKENS.LAUNCH_DAYS : TOKENS.BUSINESS_DAYS);
+    // "the first design preview within 2 working days" is the preview count, not the delivery.
+    const previewDays = m[3] === String(TOKENS.LAUNCH_PREVIEW_DAYS) && /design|preview|pehl|first|प्रीव्यू|डिज़ाइन/i.test(m[2]);
+    if (m[3] !== want && !previewDays) issues.push(`wrong day count for ${m[1]} (${m[3]}) - write {${m[1].toUpperCase()}_DAYS} working days after ready-to-build`);
+  }
+  // "domain aapke naam pe register hota hai" alone reads as included (friend v2 run 1, multi-ask): the cost must be said.
+  if (/domain[^.!?।]{0,60}\b(register|registered|naam pe|naam par|in your name)\b/i.test(text) && !/alag|separate|not included|nahi (aata|hota|milta)|included nahi|kharch|cost|yearly|saal|renewal|apne (paise|kharche)/i.test(text)) {
+    issues.push("the domain sounds included - say it is registered in their own name at its own yearly cost, not part of the package");
+  }
+  // An emoji / one-word reaction gets a short answer (friend v2 run 1: "👍" after "Preview kaisa laga?" got both packages).
+  if (!/[\p{L}\p{N}]{2,}/u.test(String(ctx.userText || "")) && text.trim().split(/\s+/).length > 35) issues.push(`${SOFT}they sent only an emoji: answer in one or two short lines, no prices unless they ask`);
   // Two or three questions in one message (live 14:12: "advance ka kya hua? Aur website dekh ke batao") need an answer each.
   const asks = (out.their_asks || []).filter((x) => String(x).trim());
   if (asks.length >= 2 && text.trim().split(/\s+/).length < 8 * asks.length) {
@@ -1411,7 +1432,7 @@ export async function reply(p, o = {}) {
       extrasLine && !of ? fillTokens(extrasLine, baseTokens) : "",
       c.audience_asked ? "You already asked about their audience once: never again; infer it." : "",
       // Owner 2026-12-03: the Telegram display name is not their confirmed name.
-      c.name ? "" : c.name_asked ? "Their real name is not known and you already asked once: do not ask again and do not use the Telegram name." : "Their real name is NOT known yet (the Telegram name is only a display name: never call them by it, never store it). When it fits naturally (not in a heavy or upset moment, at most once), ask what to call them, in your own words.",
+      c.name ? "" : c.name_asked ? "Their real name is not known and you already asked once: do not ask again and do not use the Telegram name." : "Their real name is NOT known yet (the Telegram name is only a display name: never call them by it, never store it). When it fits naturally (not in a heavy or upset moment, at most once, and only in a reply that asks nothing else), ask what to call them, in your own words.",
       price.currency === "USD" ? `PRICES FOR THEM: US dollars (tier ${price.tier}, ${code}), never rupees. ${baseTokens.LAUNCH_LOCAL ? (localGiven ? "The local-currency hint was already given in this chat: do not repeat it." : "Give the local-currency hint ({LAUNCH_LOCAL} / {BUSINESS_LOCAL}) once, the first time you say a price.") : "No local-currency hint for them."} Payment: a secure payment link / PayPal invoice comes here after they confirm (never UPI).` : "",
       placeUnknown ? "WHERE THEIR BUSINESS IS IS NOT KNOWN YET: if they ask the price, give NO amount and NO currency yet; ask in one friendly line which city / country their business is in (prices depend on it), then the price follows. No show_packages yet." : "",
       pitched ? "You pitched (preview / package / price) in your last 2 replies and they did not ask about it: this reply helps, listens or asks about THEM, with no pitch." : "",

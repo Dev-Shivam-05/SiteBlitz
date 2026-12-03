@@ -259,6 +259,9 @@ export function linkIn(text) {
 }
 
 /** A name to search: what they asked to search for, else the card's business (+ city), else null. */
+// An explicit request to search them ("Google pe search karke check karo", "गूगल पे सर्च करके", "look me up"), not just
+// the word Google ("mujhe Google pe dikhna hai" is a wish, not a request to search).
+export const SEARCH_ME_RE = /(google|गूगल|ગૂગલ)\s*(pe|par|me|mein|पे|पर|में|પર|માં)\s*(search|serch|सर्च|સર્ચ|dhund|dhoond|ढूंढ|check|चेक|dekh|देख)|\b(search|serch)\s*kar(ke|o|iye|lo|ke dekh)|सर्च\s*कर|look (me|us|it) up/i;
 export function searchQueryFor(text, card = {}) {
   const t = String(text || "");
   const quoted = /["“']([^"”']{3,60})["”']/.exec(t)?.[1];
@@ -379,7 +382,10 @@ export async function withLookUp(args, run, { log = () => {}, capMs = 120_000, n
     log("look_up", res.lookUp);
     return res;
   };
-  if (!args.event && linkIn(args.userText)) {
+  // A plain "search me on Google" with a name on the card is looked up BEFORE the first model pass too (friend v2: the
+  // draft -> look-up -> rewrite path took two full passes and a voice note ran into the 120 s cap, code answer).
+  const searchMe = SEARCH_ME_RE.test(String(args.userText || "")) && !!searchQueryFor(args.userText, args.card || {});
+  if (!args.event && (linkIn(args.userText) || searchMe)) {
     const r = await lookUp({ text: args.userText, card: args.card || {} }, net);
     return done(await run(withEvent(r)), r);
   }
