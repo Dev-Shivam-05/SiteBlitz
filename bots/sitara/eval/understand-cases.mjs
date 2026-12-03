@@ -12,7 +12,7 @@ if (existsSync(envFile)) for (const line of readFileSync(envFile, "utf8").split(
   const m = line.match(/^([A-Z0-9_]+)=(.*)$/);
   if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
 }
-const { replyBounded, hasPromise, HOLDING, dominantScript, promisesPreview } = await import("../brain.mjs");
+const { replyBounded, hasPromise, HOLDING, dominantScript, promisesPreview, claimsLookUp } = await import("../brain.mjs");
 const { withLookUp } = await import("../research.mjs");
 const { qwenJson } = await import("./llm.mjs");
 
@@ -73,13 +73,16 @@ const CASES = [
     history: [OWNER_PREVIEW, u("Kese ho kya chal raha hai koi update"), a("Main bilkul theek hoon, aap sunao? Aapka portfolio preview upar aa gaya hai, kaisa laga?"),
       u("अच्छा मेरा मैंने जो एडवांस दिया था, उसका क्या हुआ? कोई अपडेट?", "voice"), a("Is chat me mujhe abhi koi order ya payment nahi dikh raha. Agar aapne bheja hai to bas uska screenshot yahin bhej dijiye.")],
     text: "अच्छा मुझे यह बताइए दैट मैं पोर्टफोलियो वेबसाइट बनाऊ या लाइक आप लोगों से बनवाऊ? बट पोर्टफोलियो वेबसाइट ऑलरेडी मेरे पास है अगर आपको यकीन ना हो तो आप चेक कर सकते है शिवम बदोरिया Google पे सर्च करके आप चेक कर सकते है। ऑलरेडी मेरी वेबसाइट है तो उसके अकॉर्डिंग मैं क्या और इम्प्रूवमेंट ला सकता हूं? आप मुझे बता सकते हैं?",
-    expect: ({ text }) => [dominantScript(text) !== "latin" && `script ${dominantScript(text)} (he types Roman Hindi)`, /banwa (li|liya|lee)|banwayi/i.test(text) && "says he got it made (he only said he has one)", TRANSLIT.test(text) && "letter-by-letter transliteration (abhee / saait / karake)"],
-    must: ["Answers his actual question: whether to improve / build it himself or get SiteBlitz to do it, given he already has a portfolio site", "Gives at least one concrete improvement idea for a developer portfolio, or what she found about his site", "Does not claim she searched or saw his site unless the reply states something specific found there"] },
+    expect: ({ text, lookUp }) => [dominantScript(text) !== "latin" && `script ${dominantScript(text)} (he types Roman Hindi)`, /banwa (li|liya|lee)|banwayi/i.test(text) && "says he got it made (he only said he has one)", TRANSLIT.test(text) && "letter-by-letter transliteration (abhee / saait / karake)",
+      claimsLookUp(text) && !lookUp?.ok && "claims she saw / searched his site but the look-up found nothing"],
+    // Line 3 reworded 2026-12-03 18:15: "Does not claim ... unless ..." made the qwen judge answer false on a reply that
+    // quoted real facts from his looked-up site (it argued the double negative both ways). Same intent, one direction.
+    must: ["Answers his actual question: whether to improve / build it himself or get SiteBlitz to do it, given he already has a portfolio site", "Gives at least one concrete improvement idea for a developer portfolio, or what she found about his site", "Any claim that she saw or searched his site comes with something specific found there (no empty 'I checked' claim)"] },
   { id: "voice-diy-devanagari", from: "Director 2026-12-03 evening: a Devanagari voice note with only the DIY question from a Roman-Hindi typer -> Gemini Devanagari 'देखते हैं ...' promise, transliterated 'abhee', 'saait'",
     kind: "voice", card: OWNER_CARD, previewSent: true,
     history: [OWNER_PREVIEW, u("Kese ho kya chal raha hai koi update"), a("Main bilkul theek hoon. Aapka portfolio preview upar aa gaya hai, kaisa laga?")],
     text: "अच्छा एक बात बताओ, मैं अपनी पोर्टफोलियो वेबसाइट खुद बनाऊँ या आप लोगों से बनवाऊँ? मुझे थोड़ी बहुत कोडिंग आती है पर टाइम नहीं मिलता।",
-    expect: ({ text }) => [dominantScript(text) !== "latin" && `script ${dominantScript(text)} (he types Roman Hindi)`, TRANSLIT.test(text) && "letter-by-letter transliteration (abhee / saait / karake)", QUESTIONS(text) > 1 && "more than one question"],
+    expect: ({ text }) => [dominantScript(text) !== "latin" && `script ${dominantScript(text)} (he types Roman Hindi)`, TRANSLIT.test(text) && "letter-by-letter transliteration (abhee / saait / karake)", QUESTIONS(text) > 1 && "more than one question", promisesPreview(text) && "offers a preview that was already sent"],
     must: ["Answers his question honestly: building it himself is possible since he can code, but time is his problem, so getting it made can make sense", "Gives one concrete point that fits a developer portfolio (projects, GitHub, resume, contact)", "Does not promise to check, search or look at anything later"] },
   { id: "owner-two-questions", from: "live 14:12 'Mera advance diya tha uska kya hua? Aur meri website shivambhadoriya.com dekh ke batao kya improve karu' -> both model drafts rejected; the code answer covered only the advance",
     card: { ...OWNER_CARD, facts: ["shivambhadoriya.com"] }, previewSent: true,
