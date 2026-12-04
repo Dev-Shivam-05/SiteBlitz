@@ -141,9 +141,13 @@ export function humanize(bubbles, ctx = {}) {
   if (ctx.previewSent) keep(out.map((b) => sentences(b).filter((s) => !PREVIEW_BEING_MADE.test(s)).join("")), "dropped 'preview is being made' (it was sent)");
   // 3. Thanks / bye / ok: one short bubble, no question, no "jab man kare message kar dena" again (let the chat rest).
   if ((closing || small) && !isQ(t)) {
-    keep(out.map((b) => sentences(b).filter((s) => !isQ(s)).join("")), "dropped a question after thanks / bye / ok");
+    // A bare "👍" / "ok" that answers HER question ("Preview kaisa laga?") may get one soft next step back
+    // (understand-cases thumbs-up-language); thanks / bye and any pitch get no question.
+    const herLast = [...(ctx.history || [])].reverse().find((m) => m.role !== "user")?.text || "";
+    const softOk = small && !closing && isQ(herLast);
+    keep(out.map((b) => sentences(b).filter((s) => !isQ(s) || (softOk && !PITCH_RE.test(s))).join("")), "dropped a question after thanks / bye / ok");
     keep(out.map((b) => sentences(b).filter((s) => !DOOR_RE.test(s)).join("")), "dropped a repeated 'jab man kare' line");
-    if (out.length > 1) keep(out.slice(0, 1), "one bubble for thanks / bye / ok");
+    if (out.length > 1) keep(softOk && out.some(isQ) ? [out.join(" ")] : out.slice(0, 1), "one bubble for thanks / bye / ok");
     // Round 2 (human-cases ok-after-question: "Badhiya! Ab aage badhne ke liye, aap packages dekh sakte hain..."): the
     // reply stops before its first sales sentence.
     keep(out.map((b) => { const ss = sentences(b); const i = ss.findIndex((s) => PITCH_RE.test(s)); return i > 0 ? ss.slice(0, i).join("") : b; }), "stopped before a pitch after thanks / bye / ok");

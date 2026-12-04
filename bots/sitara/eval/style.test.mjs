@@ -126,6 +126,10 @@ test("humanize round 2: emojis mirror theirs, none on money or anger; price push
   assert.deepEqual(humanize(["Badhiya! Ab aage badhne ke liye, aap packages dekh sakte hain. Isme saari zaroori cheezein hain."], { userText: "ok", history: hist }).bubbles, ["Badhiya!"]);
   // A soft next step about the preview stays after "👍" (understand-cases thumbs-up-language wants one easy next step).
   assert.deepEqual(humanize(["Achha laga sunke 😊 Kuch badalna ho to bata dena."], { userText: "👍", history: hist }).bubbles, ["Achha laga sunke 😊 Kuch badalna ho to bata dena."]);
+  const asked = [...hist, { role: "assistant", text: "Preview kaisa laga? Kuch badalna ho to bataiye." }];
+  assert.ok(humanize(["Achha laga 😊", "Koi rang ya photo badalna hai?"], { userText: "👍", history: asked }).bubbles.join(" ").includes("badalna hai?"), "soft next step kept");
+  assert.ok(!humanize(["Achha laga 😊", "Package dekhna hai?"], { userText: "ok", history: asked }).bubbles.join(" ").includes("Package"), "a pitch question goes");
+  assert.deepEqual(humanize(["Khushi hui 😊", "Kuch aur?"], { userText: "thanks 🙏", history: asked }).bubbles, ["Khushi hui 😊"]);
   // The AI answer, then stop (debate round 4, R6).
   assert.deepEqual(humanize(["Haha 😄 haan, main Sitara hoon, SiteBlitz ki AI advisor.", "Aap sunao, aaj kya chal raha hai?"], { userText: "itna fast reply? tum bot ho kya 😂" }).bubbles, ["Haha 😄 haan, main Sitara hoon, SiteBlitz ki AI advisor."]);
   // A sent preview never "arrives in a minute" (AFTER-2 ok-after-question); a price question keeps 2 bubbles.
