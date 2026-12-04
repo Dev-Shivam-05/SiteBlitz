@@ -1,0 +1,129 @@
+[
+  {
+    "id": "sweets",
+    "label": "Gujarati sweet shop (chats in Gujarati)",
+    "ok": true,
+    "density": "balanced",
+    "family": "food",
+    "photos": [
+      "food-mithai-1",
+      "food-mithai-2",
+      "food-mithai-3",
+      "food-mithai-4"
+    ],
+    "html_ms": 1692,
+    "html_kb": 1266,
+    "render_ms": 14988,
+    "video_s": 12.45,
+    "timings": {
+      "page": 3.4,
+      "hero": 8.83,
+      "stage": 10.37,
+      "slices": 10.45,
+      "video": 14.88
+    }
+  },
+  {
+    "id": "salon",
+    "label": "Hindi-speaking salon (chats in Hindi)",
+    "ok": true,
+    "density": "balanced",
+    "family": "beauty",
+    "photos": [
+      "salon",
+      "mehndi",
+      "basin",
+      "beauty-brushes-1",
+      "beauty-palette-1",
+      "beauty-brushes-2",
+      "beauty-nails-1"
+    ],
+    "html_ms": 1209,
+    "html_kb": 860,
+    "render_ms": 11426,
+    "video_s": 12.45,
+    "timings": {
+      "page": 1.17,
+      "hero": 5.75,
+      "stage": 7.27,
+      "slices": 7.34,
+      "video": 11.37
+    }
+  },
+  {
+    "id": "ca",
+    "label": "English CA firm (chats in English)",
+    "ok": true,
+    "density": "dense",
+    "family": "services",
+    "photos": [],
+    "html_ms": 3,
+    "html_kb": 399,
+    "render_ms": 10422,
+    "video_s": 12.45,
+    "timings": {
+      "page": 0.64,
+      "hero": 5.16,
+      "stage": 6.52,
+      "slices": 6.57,
+      "video": 10.4
+    }
+  },
+  {
+    "id": "carrental",
+    "label": "Car rental (chats in Roman Hindi)",
+    "ok": true,
+    "density": "balanced",
+    "family": "services",
+    "photos": [],
+    "html_ms": 566,
+    "html_kb": 671,
+    "render_ms": 17438,
+    "video_s": 10.7,
+    "timings": {
+      "page": 0.65,
+      "hero": 5.3,
+      "stage": 7.58,
+      "slices": 7.82,
+      "video": 17.41
+    }
+  },
+  {
+    "id": "clinic",
+    "label": "Family clinic (chats in English)",
+    "ok": true,
+    "density": "dense",
+    "family": "health",
+    "photos": [],
+    "html_ms": 2,
+    "html_kb": 399,
+    "render_ms": 13335,
+    "video_s": 12.45,
+    "timings": {
+      "page": 1.2,
+      "hero": 6.68,
+      "stage": 7.67,
+      "slices": 7.72,
+      "video": 13.31
+    }
+  },
+  {
+    "id": "portfolio",
+    "label": "Job seeker portfolio (chats in English)",
+    "ok": true,
+    "density": "minimal",
+    "family": "services",
+    "photos": [],
+    "html_ms": 6,
+    "html_kb": 243,
+    "render_ms": 11288,
+    "video_s": 12.45,
+    "timings": {
+      "page": 1.03,
+      "hero": 6.82,
+      "stage": 7.75,
+      "slices": 7.79,
+      "video": 11.27
+    }
+  }
+]

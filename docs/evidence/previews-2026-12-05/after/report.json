@@ -1,0 +1,151 @@
+[
+  {
+    "id": "sweets",
+    "label": "Gujarati sweet shop (chats in Gujarati)",
+    "ok": true,
+    "density": "balanced",
+    "family": "food",
+    "photos": [
+      "food-mithai-1",
+      "food-mithai-2",
+      "food-mithai-3",
+      "food-mithai-4"
+    ],
+    "html_ms": 30,
+    "html_kb": 1193,
+    "mobile_w": 390,
+    "mobile_h": 5521,
+    "render_ms": 15109,
+    "video_s": 12.45,
+    "timings": {
+      "page": 3.49,
+      "hero": 8.89,
+      "stage": 10.62,
+      "slices": 10.7,
+      "video": 14.94
+    }
+  },
+  {
+    "id": "salon",
+    "label": "Hindi-speaking salon (chats in Hindi)",
+    "ok": true,
+    "density": "balanced",
+    "family": "beauty",
+    "photos": [
+      "salon",
+      "mehndi",
+      "basin",
+      "beauty-brushes-1",
+      "beauty-palette-1",
+      "beauty-brushes-2",
+      "beauty-nails-1"
+    ],
+    "html_ms": 30,
+    "html_kb": 1109,
+    "mobile_w": 390,
+    "mobile_h": 6008,
+    "render_ms": 13184,
+    "video_s": 12.45,
+    "timings": {
+      "page": 2.51,
+      "hero": 7.07,
+      "stage": 8.74,
+      "slices": 8.85,
+      "video": 13.12
+    }
+  },
+  {
+    "id": "ca",
+    "label": "English CA firm (chats in English)",
+    "ok": true,
+    "density": "dense",
+    "family": "services",
+    "photos": [
+      "services-accounts-1",
+      "services-accounts-2"
+    ],
+    "html_ms": 40,
+    "html_kb": 505,
+    "mobile_w": 390,
+    "mobile_h": 5476,
+    "render_ms": 12441,
+    "video_s": 12.45,
+    "timings": {
+      "page": 1.95,
+      "hero": 6.25,
+      "stage": 7.49,
+      "slices": 7.56,
+      "video": 12.38
+    }
+  },
+  {
+    "id": "carrental",
+    "label": "Car rental (chats in Roman Hindi)",
+    "ok": true,
+    "density": "balanced",
+    "family": "services",
+    "photos": [
+      "services-car-1",
+      "services-car-2"
+    ],
+    "html_ms": 44,
+    "html_kb": 664,
+    "mobile_w": 390,
+    "mobile_h": 5153,
+    "render_ms": 13917,
+    "video_s": 12.45,
+    "timings": {
+      "page": 2.13,
+      "hero": 6.74,
+      "stage": 8.38,
+      "slices": 8.47,
+      "video": 13.86
+    }
+  },
+  {
+    "id": "clinic",
+    "label": "Family clinic (chats in English)",
+    "ok": true,
+    "density": "dense",
+    "family": "health",
+    "photos": [
+      "health-clinic-1",
+      "health-clinic-2",
+      "health-clinic-3"
+    ],
+    "html_ms": 39,
+    "html_kb": 518,
+    "mobile_w": 390,
+    "mobile_h": 5286,
+    "render_ms": 12825,
+    "video_s": 12.45,
+    "timings": {
+      "page": 1.31,
+      "hero": 5.97,
+      "stage": 7.24,
+      "slices": 7.32,
+      "video": 12.8
+    }
+  },
+  {
+    "id": "portfolio",
+    "label": "Job seeker portfolio (chats in English)",
+    "ok": true,
+    "density": "minimal",
+    "family": "services",
+    "photos": [],
+    "html_ms": 12,
+    "html_kb": 254,
+    "mobile_w": 390,
+    "mobile_h": 3437,
+    "render_ms": 13789,
+    "video_s": 10.7,
+    "timings": {
+      "page": 1.39,
+      "hero": 7.29,
+      "stage": 8.43,
+      "slices": 10.33,
+      "video": 13.77
+    }
+  }
+]
