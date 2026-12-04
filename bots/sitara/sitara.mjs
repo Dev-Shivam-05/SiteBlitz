@@ -234,16 +234,20 @@ const COPY = {
   filmCaption: {
     hiR: (b) => `✨ <b>${esc(b)}</b> — aapki website ka free preview.
 
-<i>Photos aur services abhi sample hain. Rang, naam, kuch bhi badalna ho to bas likh dijiye.</i>`,
+<i>Photos, services aur prices abhi sample hain. Rang, naam, kuch bhi badalna ho to bas likh dijiye.
+Launch price me third-party hosting / subscription charges shamil nahi.</i>`,
     hi: (b) => `✨ <b>${esc(b)}</b> — आपकी वेबसाइट का फ्री प्रीव्यू।
 
-<i>फ़ोटो और सर्विसेज़ अभी सैंपल हैं। रंग, नाम, कुछ भी बदलना हो तो बस लिख दीजिए।</i>`,
+<i>फ़ोटो, सर्विसेज़ और दाम अभी सैंपल हैं। रंग, नाम, कुछ भी बदलना हो तो बस लिख दीजिए।
+Launch प्राइस में थर्ड-पार्टी होस्टिंग / सब्सक्रिप्शन चार्ज शामिल नहीं।</i>`,
     gu: (b) => `✨ <b>${esc(b)}</b> — તમારી વેબસાઇટનો ફ્રી પ્રિવ્યૂ.
 
-<i>ફોટા અને સર્વિસ હજી સેમ્પલ છે. રંગ, નામ, કંઈ પણ બદલવું હોય તો લખી દો.</i>`,
+<i>ફોટા, સર્વિસ અને ભાવ હજી સેમ્પલ છે. રંગ, નામ, કંઈ પણ બદલવું હોય તો લખી દો.
+Launch ભાવમાં થર્ડ-પાર્ટી હોસ્ટિંગ / સબ્સ્ક્રિપ્શન ચાર્જ સામેલ નથી.</i>`,
     en: (b) => `✨ <b>${esc(b)}</b>: a free preview of your website.
 
-<i>Photos and services are samples for now. Want other colours, a different name, anything? Just tell me.</i>`,
+<i>Photos, services and prices are samples for now. Want other colours, a different name, anything? Just tell me.
+The Launch price does not include third-party hosting or subscription charges.</i>`,
   },
   previewCaption: {
     hiR: (b) => `✨ <b>${esc(b)}</b> — aise scroll hogi aapki website.\n\n<i>Services aur photos abhi sample hain; asli wale aapke honge. Kuch badalna ho to bas likh dijiye.</i>`,
@@ -267,6 +271,8 @@ const BTN = {
   skip: { hiR: "Abhi nahi", hi: "अभी नहीं", gu: "હમણાં નહીં", en: "Not now" },
   // The Change menu under a preview (harsh review 2026-12-05: the old button only produced the same question twice).
   recolour: { hiR: "🎨 Doosra colour", hi: "🎨 दूसरा रंग", gu: "🎨 બીજો રંગ", en: "🎨 Another colour" },
+  liked: { hiR: "✅ Pasand aaya", hi: "✅ पसंद आया", gu: "✅ ગમ્યું", en: "✅ I like it" },
+  more_change: { hiR: "🎨 Aur badlein", hi: "🎨 और बदलें", gu: "🎨 હજી બદલો", en: "🎨 Change more" },
   other_change: { hiR: "✏️ Naam / text / services", hi: "✏️ नाम / टेक्स्ट / सर्विस", gu: "✏️ નામ / ટેક્સ્ટ / સર્વિસ", en: "✏️ Name / text / services" },
 };
 // Said the moment "Another colour" is tapped, so the wait has a reason (the film follows in about 15 s).
@@ -534,14 +540,16 @@ async function sendPreview(chatId, opts = {}) {
     try { lastPal = JSON.parse(store.get(`pvpal:${chatId}`) || "null"); } catch {}
     const card = { ...person.card, _last_palette: lastPal, _rotate: !!opts.recolour };
     const plan = previewPlan(card, copy);
-    const buttons = kb([[{ text: b("order", key), callback_data: "ord" }], [{ text: b("change", key), callback_data: "chg" }, { text: b("packages", key), callback_data: "pk" }]]);
+    // After "Another colour" the question is the new colour, not the sale (harsh review round 2): Liked it / Change more.
+    const buttons = opts.recolour ? kb([[{ text: b("liked", key), callback_data: "ord" }], [{ text: b("more_change", key), callback_data: "chg" }]])
+      : kb([[{ text: b("order", key), callback_data: "ord" }], [{ text: b("change", key), callback_data: "chg" }, { text: b("packages", key), callback_data: "pk" }]]);
     // v3 (harsh review 2026-12-05): ONE message, the ~16 s film (their name as the thumbnail, phone + laptop, callouts,
     // the Launch price and the next step) with the buttons. SITARA_PREVIEW_FILM=0 or a failed film falls back to the
     // album + 12 s scroll video, so a preview is never lost to a film bug.
     let r = null, how = "film";
     if (process.env.SITARA_PREVIEW_FILM !== "0") {
       r = await work("film", {
-        page_html: previewPageHtml(card, copy), film_html: previewFilmHtml(card, copy, key, filmOffer(card)), bezel_html: previewBezelHtml(),
+        page_html: previewPageHtml(card, copy), film_html: previewFilmHtml(card, copy, key, { ...filmOffer(card), mode: opts.recolour ? "recolour" : "" }), bezel_html: previewBezelHtml(),
         hole: FILM_HOLE, laptop: LAPTOP, out_dir: join(DATA, "media"), stem, slices: false,
       }, 90_000);
       if (r.ok) {
