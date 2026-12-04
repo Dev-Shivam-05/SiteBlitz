@@ -5,6 +5,8 @@
 #   {"id":3,"op":"render","html":"<html>..","out":"x.png","width":1080,"height":1350} -> {"id":3,"ok":true,"path":"x.png"}
 #   {"id":4,"op":"preview","page_html":..,"stage_html":..,"bezel_html":..,"screen":{..},"out_dir":..,"stem":..}
 #        -> {"id":4,"ok":true,"slices":[jpg..],"video":"x.mp4","page":"x-page.png"}
+#   {"id":5,"op":"film","page_html":..,"film_html":..,"hole":{..},"laptop":{..},"out_dir":..,"stem":..}
+#        -> {"id":5,"ok":true,"video":"x.mp4" (720x1280, ~16 s),"slices":[jpg..],"page":"x-page.png"}
 # Run with `py -3 -I worker.py` (isolated mode, so nothing in this folder can shadow a library).
 import asyncio
 import json
@@ -317,6 +319,205 @@ async def preview(msg):
             "stops": stops, "timings": {k: round(v, 2) for k, v in tm.items()}}
 
 
+async def film(msg):
+    """Preview FILM v4 (harsh review 2026-12-05): a ~16 s 720x1280 film of THEIR site, see cards.mjs previewFilmHtml.
+    msg: page_html (their homepage), film_html (layers, html[data-mode]), hole {x,y,w,h} and laptop {x,y,w,h} in 1080x1920
+    CSS px, out_dir, stem, slices (bool, default false: 3 phone screens for an album fallback).
+    P (9.4 s): their site fills the frame from frame 0 under their name (the thumbnail), a slow zoom out of the hero, the
+    WhatsApp button called out, an eased scroll to their services, an EXAMPLE WhatsApp message sliding up.
+    L (2.4 s): the desktop site in a laptop + a small phone. E (4.6 s): the offer and the next step over their dimmed site.
+    Chrome renders each layer once; ffmpeg makes all motion (no per-frame screenshots)."""
+    from PIL import Image, ImageDraw, ImageFilter
+    import base64
+    import io
+    import shutil
+
+    t_start = time.time()
+    tm = {}
+    out_dir, stem, hole, lap = msg["out_dir"], msg["stem"], msg["hole"], msg["laptop"]
+    tmp = tempfile.mkdtemp(prefix=stem + "-", dir=out_dir)
+    P = lambda n: os.path.join(tmp, n)  # noqa: E731
+    page_png = os.path.join(out_dir, stem + "-page.png")
+    S = 2 / 3                      # 1080x1920 CSS -> 720x1280 video
+    OW, OH, fps = 720, 1280, 30
+    hx, hy, hw, hh = round(hole["x"] * S), round(hole["y"] * S), round(hole["w"] * S), round(hole["h"] * S)
+    hw -= hw % 2
+    hh -= hh % 2
+
+    # 1. Their page at phone width, 2x: full screenshot, the action bar cut out, section tops.
+    page = await _page(msg["page_html"], 390, 844, 2)
+    try:
+        await page.evaluate("document.getAnimations().forEach(a => a.finish())")
+        has_bar = await page.evaluate("!!document.querySelector('[data-actbar]')")
+        bar_h = 0
+        if has_bar:
+            await page.locator("[data-actbar]").screenshot(path=P("bar.png"))
+            bar_h = await page.evaluate("document.querySelector('[data-actbar]').getBoundingClientRect().height")
+            await page.evaluate("document.querySelector('[data-actbar]').style.display='none'")
+        tops = await page.evaluate(
+            "[...document.querySelectorAll('body > *, body > * > section, main > *, section')].filter(e => e.offsetHeight > 140).map(e => e.getBoundingClientRect().top + scrollY)")
+        # Bottom of the hero headline: frame 0 must show the whole headline (it was cut at the action bar).
+        h1_bottom = await page.evaluate("(() => { const h = document.querySelector('h1'); return h ? h.getBoundingClientRect().bottom + scrollY : 0; })()")
+        await page.screenshot(path=page_png, type="png", full_page=True)
+    finally:
+        await page.close()
+    tm["page"] = time.time() - t_start
+
+    # 2. The same page at desktop width (top 1.9 screens) for the laptop.
+    b = await browser()
+    dpage = await b.new_page(viewport={"width": 1280, "height": 800})
+    try:
+        await dpage.set_content(msg["page_html"], wait_until="load")
+        await dpage.evaluate("document.fonts.ready.then(() => 1)")
+        await dpage.evaluate("document.getAnimations().forEach(a => a.finish())")
+        await dpage.evaluate("(() => { const b = document.querySelector('[data-actbar]'); if (b) b.style.display = 'none'; })()")
+        await dpage.screenshot(path=P("desk_full.png"), type="png", clip={"x": 0, "y": 0, "width": 1280, "height": 1520})
+    finally:
+        await dpage.close()
+    tm["desk"] = time.time() - t_start
+
+    # 3. From the phone page: the hero crop (zoom source), the small phone, the dimmed end-card background.
+    k = hw / 390                                   # video px per CSS px of their page
+    view_css = hh / k - (bar_h if has_bar else 0)  # page height visible above the action bar
+    y0_css = max(0, h1_bottom + 56 - view_css) if h1_bottom else 0
+    with Image.open(page_png) as full:
+        pw, ph = full.size
+        src_h = round(hh * pw / hw)
+        y0_src = min(max(0, ph - src_h), round(y0_css * pw / 390))
+        hero = full.convert("RGB").crop((0, y0_src, pw, min(ph, y0_src + src_h)))
+    y0v = round(y0_src * hw / pw)                  # the same offset in video px (start of the scroll)
+    hero.save(P("hero.png"))
+    first = hero.crop((0, 0, pw, min(hero.height, round(pw * 844 / 390))))
+    mini_w, mini_h, rim = 196, 424, 8
+    shot = first.resize((mini_w, round(first.height * mini_w / first.width))).crop((0, 0, mini_w, mini_h))
+    mini = Image.new("RGBA", (mini_w + 2 * rim, mini_h + 2 * rim), (0, 0, 0, 0))
+    ImageDraw.Draw(mini).rounded_rectangle((0, 0, mini.width - 1, mini.height - 1), radius=34, fill=(17, 18, 20, 255))
+    mask = Image.new("L", (mini_w, mini_h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, mini_w - 1, mini_h - 1), radius=27, fill=255)
+    mini.paste(shot, (rim, rim), mask)
+    mini.save(P("mini.png"))
+    bgimg = hero.copy()
+    bgimg.thumbnail((540, 960))
+    bgimg = bgimg.filter(ImageFilter.GaussianBlur(2))
+    buf = io.BytesIO()
+    bgimg.save(buf, "JPEG", quality=80)
+    end_bg = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+    # 4. Every layer of the film from one page load, at 720x1280.
+    fpage = await b.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=S)
+    try:
+        await fpage.set_content(msg["film_html"], wait_until="load")
+        await fpage.evaluate("document.fonts.ready.then(() => 1)")
+        await fpage.evaluate("u => document.documentElement.style.setProperty('--bg', `url(${u})`)", end_bg)
+        for mode, transparent in (("frame", True), ("cw", True), ("chat", True), ("desk", False), ("end", False)):
+            await fpage.evaluate(f"document.documentElement.dataset.mode = '{mode}'")
+            await fpage.screenshot(path=P(f"{mode}.png"), type="png", omit_background=transparent)
+    finally:
+        await fpage.close()
+    tm["stills"] = time.time() - t_start
+
+    # 5. Album fallback (off by default: the film is the preview now).
+    slices = []
+    if msg.get("slices", False):
+        img = Image.open(page_png).convert("RGB")
+        w, h = img.size
+        bar_img = Image.open(P("bar.png")).convert("RGB") if has_bar and os.path.exists(P("bar.png")) else None
+        span_css = max(0, h / 2 - 844)
+        want = [0, span_css * 0.38, span_css * 0.72] if h > 1688 else [0]
+        tops_px = []
+        for f in want:
+            near = min(tops, key=lambda y: abs(y - f)) if tops and f > 0 else f
+            y = near if abs(near - f) < 300 else f
+            tops_px.append(int(min(max(0, h - 1688), max(0, y * 2))))
+        for i, top in enumerate(dict.fromkeys(tops_px)):
+            part = os.path.join(out_dir, f"{stem}-s{i + 1}.jpg")
+            cut = img.crop((0, top, w, min(h, top + 1688)))
+            if bar_img is not None and cut.height == 1688:
+                bh = round(bar_img.height * w / bar_img.width)
+                cut.paste(bar_img.resize((w, bh)), (0, 1688 - bh))
+            cut.save(part, "JPEG", quality=88)
+            slices.append(part)
+
+    # 6. Timeline and the ffmpeg graph.
+    scaled_h = round(ph * hw / pw / 2) * 2
+    span = max(0, scaled_h - hh)
+    after_hero = sorted(t for t in tops if t > max(420, h1_bottom + 40))
+    y1 = min(span, round(after_hero[0] * k) - 30) if after_hero else round(span * 0.35)
+    # Stops are relative to y0v (where the hero frame left off).
+    stops = [max(0, y1 - y0v)] if span > y0v else []
+    Z, xf = 3.0, 0.3                               # hero zoom; cross-fades
+    t0, move, hold, chat = 0.2, 1.0, 1.8, 3.4
+    Sg = t0 + move + hold + chat                   # scroll + chat segment
+    Pt = Z + Sg
+    L, E = 2.4, 4.6
+    total = Pt + L + E - 2 * xf
+    lx, ly, lw, lh = round(lap["x"] * S), round(lap["y"] * S), round(lap["w"] * S), round(lap["h"] * S)
+    lw -= lw % 2
+    lh -= lh % 2
+    with Image.open(P("desk_full.png")) as dimg:
+        dh = round(dimg.height * lw / dimg.width / 2) * 2
+    pan = max(0, min(dh - lh, 220))
+    bar_vh = round(bar_h * k) if has_bar else 0
+    chat_at = Z + t0 + move + hold - 0.1
+    video = os.path.join(out_dir, stem + ".mp4")
+    norm = f"fps={fps},format=yuv420p,setsar=1"
+    zf = int(Z * fps)
+
+    def still(i, secs, pre="", fmt="format=yuv420p,"):
+        return f"[{i}:v]{pre}{fmt}loop=loop=-1:size=1:start=0,settb=1/{fps},setpts=N,trim=duration={secs:.3f},fps={fps},setsar=1"
+
+    inputs = []
+
+    def inp(path):
+        inputs.extend(["-i", path])
+        return len(inputs) // 2 - 1
+
+    i_hero, i_page, i_frame, i_cw, i_chat = inp(P("hero.png")), inp(page_png), inp(P("frame.png")), inp(P("cw.png")), inp(P("chat.png"))
+    i_desk, i_dshot, i_mini, i_end = inp(P("desk.png")), inp(P("desk_full.png")), inp(P("mini.png")), inp(P("end.png"))
+    i_bar = inp(P("bar.png")) if has_bar else None
+    ease_chat = smoother(f"clip((t-{chat_at:.2f})/0.5,0,1)")
+    fc = [
+        # P: the hero zooms out slowly to the exact first scroll frame, then the eased scroll to their services.
+        f"[{i_hero}:v]scale={hw}:-2,zoompan=z='1.07-0.07*{smoother(f'min(on/{zf - 1},1)')}':x='iw/2-iw/zoom/2':y=0:d={zf}:s={hw}x{hh}:fps={fps},{norm}[z]",
+        still(i_page, Sg, f"scale={hw}:{scaled_h},") + f",crop={hw}:{hh}:0:'{y0v}+{scroll_expr(stops, t0, move, hold)}'[sc]",
+        "[z][sc]concat=n=2:v=1:a=0[site]",
+        f"color=c=0x0a0a0c:s={OW}x{OH}:r={fps}:d={Pt:.3f},format=yuv420p[p0]",
+        f"[p0][site]overlay={hx}:{hy}:shortest=1[p1]",
+    ]
+    if has_bar:
+        fc += [still(i_bar, Pt, f"scale={hw}:{bar_vh},", "") + "[bar]", f"[p1][bar]overlay={hx}:{hy + hh - bar_vh}[p2]"]
+    else:
+        fc.append("[p1]null[p2]")
+    fc += [
+        still(i_frame, Pt, "", "format=rgba,") + "[fr]",
+        "[p2][fr]overlay=0:0[p3]",
+        still(i_cw, Pt, "", "format=rgba,") + f",fade=t=in:st=0.9:d=0.3:alpha=1,fade=t=out:st={Z + 1.4:.2f}:d=0.3:alpha=1[cw]",
+        f"[p3][cw]overlay=0:'16*(1-clip((t-0.9)/0.3,0,1))'[p4]",
+        still(i_chat, Pt, "", "format=rgba,") + f",fade=t=in:st={chat_at:.2f}:d=0.35:alpha=1[ch]",
+        f"[p4][ch]overlay=0:'260*(1-{ease_chat})',{norm}[P]",
+        # L: their desktop site in the laptop, panning; a small phone slides in at the front.
+        still(i_desk, L) + "[l0]",
+        still(i_dshot, L, f"scale={lw}:{dh},") + f",crop={lw}:{lh}:0:'{pan}*{smoother(f'clip((t-0.3)/{L - 0.6},0,1)')}'[ds]",
+        f"[l0][ds]overlay={lx}:{ly}[l1]",
+        still(i_mini, L, "", "format=rgba,") + "[mn]",
+        f"[l1][mn]overlay='-260+320*{smoother('clip((t-0.2)/0.5,0,1)')}':{OH - 440 - 150},{norm}[L]",
+        # E: the offer and the next step over their own (dimmed) site.
+        still(i_end, E) + f",{norm}[E]",
+        f"[P][L]xfade=transition=slideleft:duration={xf}:offset={Pt - xf:.3f}[PL]",
+        f"[PL][E]xfade=transition=fade:duration={xf}:offset={Pt + L - 2 * xf:.3f},format=yuv420p[o]",
+    ]
+    subprocess.run(
+        [FFMPEG, "-nostdin", "-y", "-loglevel", "error", *inputs,
+         "-filter_complex", ";".join(fc), "-map", "[o]", "-t", f"{total:.3f}", "-r", str(fps),
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-threads", "0", "-movflags", "+faststart", video],
+        check=True, capture_output=True, stdin=subprocess.DEVNULL,
+    )
+    tm["video"] = time.time() - t_start
+    shutil.rmtree(tmp, ignore_errors=True)
+    return {"page": page_png, "slices": slices, "video": video, "width": OW, "height": OH, "seconds": round(total, 2),
+            "stops": stops, "timings": {k2: round(v, 2) for k2, v in tm.items()}}
+
+
 async def handle(msg):
     op = msg.get("op")
     t0 = time.time()
@@ -329,6 +530,8 @@ async def handle(msg):
                            float(msg.get("dpr", 1)), bool(msg.get("full")), bool(msg.get("transparent")))
     elif op == "preview":
         res = await preview(msg)
+    elif op == "film":
+        res = await film(msg)
     elif op == "ping":
         res = {"pong": True}
     elif op == "warm":

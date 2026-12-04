@@ -6,6 +6,8 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { esc, previewPageHtml, previewPlan, marketFor, photosFor, heroPhoto, placeIn } from "./preview-page.mjs";
+import { priceFor, inr, usd } from "./pricing.mjs";
+import { PACKAGES } from "../../src/lib/offer.ts";
 
 const BASE = `
   *{box-sizing:border-box;margin:0;padding:0}
@@ -132,6 +134,143 @@ export function previewBezelHtml() {
   <div class="btn" style="left:${PHONE.x - 6}px;top:${PHONE.y + 250}px;height:90px"></div><div class="btn" style="left:${PHONE.x - 6}px;top:${PHONE.y + 360}px;height:90px"></div>
   <div class="btn" style="left:${PHONE.x + PHONE.w}px;top:${PHONE.y + 300}px;height:140px"></div></body></html>`;
 }
+
+// ---------- the preview FILM (v4, harsh review 2026-12-05) ----------
+// The friend called the 12 s scroll video "bht bekar, design ke naam pe kuch nahi"; ChatGPT's harsh review (round 1) said:
+// show the WEBSITE from frame 0 (no separate title card), let it fill ~90 % of the frame, no device intro, "1 tap order" is
+// false (a tap opens WhatsApp), no value card (show value inside the site), laptop <= 2.5 s, keep the site visible behind the
+// price. So the film is: their site full-frame with their name above it (= the Telegram thumbnail), a slow zoom, the
+// WhatsApp button called out, an eased scroll to their services, an EXAMPLE WhatsApp message from a customer of their trade
+// (labelled "example"), the same site on a laptop, then the Launch price + delivery term + next step over their dimmed site.
+// One HTML page holds every layer (html[data-mode]); worker.py `film` shoots each once and ffmpeg does all motion, 720x1280.
+// Every claim is an offer.ts fact; prices come from the caller (filmOffer).
+const FILM_TEXT = {
+  hiR: { kick: "Aapki website ka free preview", wa: "Customer seedha WhatsApp pe", ex: "Example", chatNote: "aisa message aap tak aayega", desk: ["Computer pe bhi,", "wahi website."],
+    end: "Yeh aapki website ho sakti hai.", price: (p) => `Launch · ${p} · 1 page`, split: "Aadha abhi, aadha site dekhne ke baad", days: (d) => `Details milne ke ${d} working days me taiyaar`, cta: "Neeche “Order” dabaiye", alt: "ya likhiye kya badlein", sample: "photos, services = sample" },
+  hi: { kick: "आपकी वेबसाइट का फ्री प्रीव्यू", wa: "ग्राहक सीधा WhatsApp पर", ex: "उदाहरण", chatNote: "ऐसा मैसेज आप तक आएगा", desk: ["कंप्यूटर पर भी,", "वही वेबसाइट।"],
+    end: "यह आपकी वेबसाइट हो सकती है।", price: (p) => `Launch · ${p} · 1 पेज`, split: "आधा अभी, आधा साइट देखने के बाद", days: (d) => `डिटेल्स मिलने के ${d} वर्किंग डे में तैयार`, cta: "नीचे “Order” दबाइए", alt: "या लिखिए क्या बदलें", sample: "फ़ोटो, सर्विस = सैंपल" },
+  gu: { kick: "તમારી વેબસાઇટનો ફ્રી પ્રિવ્યૂ", wa: "ગ્રાહક સીધા WhatsApp પર", ex: "ઉદાહરણ", chatNote: "આવો મેસેજ તમારા સુધી આવશે", desk: ["કમ્પ્યુટર પર પણ,", "એ જ વેબસાઇટ."],
+    end: "આ તમારી વેબસાઇટ બની શકે.", price: (p) => `Launch · ${p} · 1 પેજ`, split: "અડધા હમણાં, અડધા સાઇટ જોયા પછી", days: (d) => `વિગતો મળ્યાના ${d} વર્કિંગ દિવસમાં તૈયાર`, cta: "નીચે “Order” દબાવો", alt: "અથવા લખો શું બદલવું", sample: "ફોટો, સર્વિસ = સેમ્પલ" },
+  en: { kick: "Your free website preview", wa: "Customers message you on WhatsApp", ex: "Example", chatNote: "a message like this reaches you", desk: ["On a computer too,", "the same site."],
+    end: "This could be your website.", price: (p) => `Launch · ${p} · 1 page`, split: "Half now, half after you see the site", days: (d) => `Ready ${d} working days after your details`, cta: "Tap “Order” below", alt: "or tell me what to change", sample: "photos, services = sample" },
+};
+// The example customer message per trade family (what a real customer of THIS kind of business writes on WhatsApp).
+const CHAT_EXAMPLE = {
+  food: { hiR: "Namaste, aaj raat 4 logon ke liye thali milegi? 8 baje aate hain", hi: "नमस्ते, आज रात 4 लोगों के लिए थाली मिलेगी? 8 बजे आते हैं", gu: "નમસ્તે, આજે રાત્રે 4 જણ માટે થાળી મળશે? 8 વાગ્યે આવીએ", en: "Hi, can we get a table for 4 tonight at 8?" },
+  beauty: { hiR: "Hi, kal shaam 5 baje haircut ka slot milega?", hi: "हाय, कल शाम 5 बजे हेयरकट का स्लॉट मिलेगा?", gu: "હાય, કાલે સાંજે 5 વાગ્યે હેરકટનો સ્લોટ મળશે?", en: "Hi, do you have a haircut slot tomorrow at 5?" },
+  education: { hiR: "Namaste, class 9 ka naya batch kab se shuru hai?", hi: "नमस्ते, कक्षा 9 का नया बैच कब से शुरू है?", gu: "નમસ્તે, ધોરણ 9 ની નવી બેચ ક્યારથી શરૂ છે?", en: "Hello, when does the next class 9 batch start?" },
+  retail: { hiR: "Ye design aur kis colour me hai? Rate bata dijiye", hi: "ये डिज़ाइन और किस रंग में है? रेट बता दीजिए", gu: "આ ડિઝાઇન બીજા કયા રંગમાં છે? ભાવ કહેજો", en: "Does this come in other colours? What's the price?" },
+  health: { hiR: "Namaste, kal subah checkup ke liye time mil sakta hai?", hi: "नमस्ते, कल सुबह चेकअप के लिए समय मिल सकता है?", gu: "નમસ્તે, કાલે સવારે ચેકઅપ માટે સમય મળશે?", en: "Hello, can I book a checkup tomorrow morning?" },
+  fitness: { hiR: "Hi, monthly membership ke baare me batayenge?", hi: "हाय, मंथली मेंबरशिप के बारे में बताएंगे?", gu: "હાય, મંથલી મેમ્બરશિપ વિશે કહેશો?", en: "Hi, can you tell me about the monthly membership?" },
+  services: { hiR: "Namaste, aaj ghar pe aa sakte hain? Kaam hai", hi: "नमस्ते, आज घर पर आ सकते हैं? काम है", gu: "નમસ્તે, આજે ઘરે આવી શકશો? કામ છે", en: "Hi, could you come over today? I have a job for you" },
+};
+
+/**
+ * All layers of the preview film in one 1080 x 1920 page; the worker switches html[data-mode] between
+ * frame | cw | chat (transparent overlays) and desk | end (opaque). `offer` = { price, days } in the person's own
+ * currency / terms (omit it and the end card has no price line). The end card's background is their own site (the
+ * worker sets --bg to a dimmed capture of their hero).
+ */
+export function previewFilmHtml(card, copy, key = "en", offer = null) {
+  const plan = previewPlan(card, copy);
+  const accent = plan.accent || "#ccff00";
+  const name = esc(card.business_name || "Your business");
+  // Same script rule as the stage: a Devanagari / Gujarati page gets that script; else the chat language; else English.
+  const lang = (copy?.lang && copy.lang !== "en" && FILM_TEXT[copy.lang]) ? copy.lang : FILM_TEXT[key] ? key : "en";
+  const t = { ...FILM_TEXT.en, ...FILM_TEXT[lang] };
+  const family = FAMILIES_FILM.includes(copy?.family) ? copy.family : "services";
+  const example = CHAT_EXAMPLE[family][lang] || CHAT_EXAMPLE[family].en;
+  const fonts = [
+    face("Fraunces", join(here, "assets", "fonts", "fraunces.woff2"), "400 700"),
+    face("Fraunces", join(here, "assets", "fonts", "fraunces-italic.woff2"), "400 600", "italic"),
+    face("Mona Sans", join(here, "..", "..", "src", "fonts", "mona-sans-600-800.woff2"), "600 800"),
+    face("DM Sans", join(here, "..", "..", "src", "fonts", "dm-sans-400-600.woff2"), "400 600"),
+  ].join("");
+  const scripts = `"Nirmala UI","Yu Gothic UI","Dubai","Segoe UI",system-ui,sans-serif`;
+  const long = (card.business_name || "").length;
+  const nameSize = long > 26 ? 58 : long > 18 ? 68 : 80;
+  const onAccent = (() => { const n = parseInt(accent.slice(1), 16); const l = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; return l > 0.55 ? "#0a0a0c" : "#ffffff"; })();
+  const H = FILM_HOLE;
+  const waIcon = `<svg viewBox="0 0 24 24" width="44" height="44" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/><path fill="#fff" d="M16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>`;
+  const initial = esc((card.business_name || "S").replace(/^(the|shree|shri|sri)\s+/i, "").charAt(0).toUpperCase());
+  return `<!doctype html><html data-mode="frame"><head><meta charset="utf-8"><style>${fonts}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0a0c;color:#f5f5f0;font-family:"DM Sans",${scripts}}
+  html[data-mode="frame"],html[data-mode="frame"] body,html[data-mode="cw"],html[data-mode="cw"] body,html[data-mode="chat"],html[data-mode="chat"] body{background:transparent}
+  .view{position:absolute;inset:0;display:none}
+  html[data-mode="frame"] .frame,html[data-mode="cw"] .cw,html[data-mode="chat"] .chat,html[data-mode="desk"] .desk,html[data-mode="end"] .end{display:block}
+  .glow{position:absolute;inset:0;background:radial-gradient(820px 700px at 82% 30%,${accent}55,transparent 70%),radial-gradient(760px 640px at 8% 95%,${accent}2a,transparent 70%)}
+  .frame .hole{position:absolute;left:${H.x}px;top:${H.y}px;width:${H.w}px;height:${H.h}px;border-radius:44px;box-shadow:0 0 0 3000px #0a0a0c,0 0 0 3006px ${accent}55}
+  .frame .top{position:absolute;left:${H.x + 6}px;right:${1080 - H.x - H.w + 6}px;top:44px;display:flex;align-items:center;gap:26px}
+  .frame .lg{flex:none;width:118px;height:118px;border-radius:30px;background:${accent};color:${onAccent};display:grid;place-items:center;font:600 70px/1 "Fraunces",${scripts}}
+  .frame .k{font:700 31px/1.2 "DM Sans",${scripts};letter-spacing:.14em;text-transform:uppercase;color:${accent}}
+  .frame h1{font:600 ${nameSize}px/1 "Fraunces",${scripts};letter-spacing:-.02em;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:780px}
+  .frame .bot{position:absolute;left:${H.x + 6}px;right:${1080 - H.x - H.w + 6}px;top:${H.y + H.h + 22}px;display:flex;justify-content:space-between;font:500 36px/1.2 "DM Sans",${scripts};color:#cfcfc6}
+  .frame .bot b{color:#f5f5f0}
+  .co{position:absolute;display:flex;align-items:center;gap:18px;background:#ffffff;color:#0a0a0c;font:700 44px/1.1 "DM Sans",${scripts};padding:26px 34px;border-radius:28px;box-shadow:0 24px 70px #000c,0 0 0 5px ${accent}}
+  .co:after{content:"";position:absolute;right:96px;bottom:-40px;border:22px solid transparent;border-top-color:#ffffff;border-bottom:0}
+  .cw .co{right:${1080 - H.x - H.w + 30}px;top:${H.y + H.h - 300}px;font-size:40px;padding:20px 28px}
+  .chat .panel{position:absolute;left:${H.x + 40}px;right:${1080 - H.x - H.w + 40}px;top:${H.y + H.h - 860}px;height:620px;border-radius:44px;overflow:hidden;background:#efe7dd;box-shadow:0 40px 120px #000d,0 0 0 4px #ffffff22}
+  .chat .hd{height:150px;background:#075e54;display:flex;align-items:center;gap:24px;padding:0 36px;color:#fff}
+  .chat .av{width:86px;height:86px;border-radius:50%;background:${accent};color:${onAccent};display:grid;place-items:center;font:600 46px/1 "Fraunces",${scripts}}
+  .chat .nm{font:700 42px/1.1 "DM Sans",${scripts}}
+  .chat .st{font:500 28px/1.2 "DM Sans",${scripts};opacity:.85;margin-top:6px}
+  .chat .tag{margin-left:auto;font:700 26px/1 "DM Sans",${scripts};letter-spacing:.12em;text-transform:uppercase;background:#ffffff26;padding:12px 18px;border-radius:999px}
+  .chat .body{padding:46px 40px;background-image:radial-gradient(#d9cfc2 1.5px,transparent 2px);background-size:26px 26px;height:470px}
+  .chat .msg{max-width:780px;background:#fff;color:#111;border-radius:0 30px 30px 30px;padding:30px 34px 22px;font:500 46px/1.32 "DM Sans",${scripts};box-shadow:0 2px 0 #0000001a}
+  .chat .msg small{display:block;text-align:right;font:500 26px/1 "DM Sans",${scripts};color:#888;margin-top:14px}
+  .chat .note{margin-top:40px;display:inline-block;background:#00000014;color:#3b3b3b;border-radius:18px;padding:16px 24px;font:600 34px/1.25 "DM Sans",${scripts}}
+  .cap{position:absolute;left:84px;right:84px;top:84px}
+  .cap .kk{font:700 27px/1.2 "DM Sans",${scripts};letter-spacing:.2em;text-transform:uppercase;color:${accent};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cap .tt{font:800 74px/1.04 "Mona Sans",${scripts};font-stretch:112%;margin-top:14px;letter-spacing:-.02em}
+  .cap .tt i{display:block;font:italic 500 78px/1.1 "Fraunces",${scripts};color:${accent};letter-spacing:-.01em}
+  .lap{position:absolute;left:40px;top:560px;width:1000px}
+  .lap .scr{width:1000px;height:640px;background:#000;border:18px solid #17171a;border-bottom-width:26px;border-radius:30px 30px 0 0;box-shadow:0 0 0 2px #3a3a42,0 60px 140px #000d,0 0 120px ${accent}30}
+  .lap .base{width:1080px;margin-left:-40px;height:38px;background:linear-gradient(#2a2a30,#121214);border-radius:0 0 40px 40px;box-shadow:0 20px 60px #000c}
+  .lap .base:before{content:"";display:block;width:180px;height:12px;margin:0 auto;background:#0b0b0d;border-radius:0 0 14px 14px}
+  .foot{position:absolute;left:84px;right:84px;bottom:34px;display:flex;justify-content:space-between;font:500 34px/1.2 "DM Sans",${scripts};color:#bdbdb4}
+  .end .bg{position:absolute;inset:0;background:var(--bg,#121214) center/cover no-repeat}
+  .end .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a0a0cb3 0%,#0a0a0ce0 38%,#0a0a0cf5 100%)}
+  .end .vk{position:absolute;left:96px;right:96px;top:220px;display:flex;align-items:center;gap:22px;font:600 52px/1.1 "Fraunces",${scripts}}
+  .end .vk span{flex:none;width:86px;height:86px;border-radius:24px;background:${accent};color:${onAccent};display:grid;place-items:center;font:600 50px/1 "Fraunces",${scripts}}
+  .end h2{position:absolute;left:96px;right:96px;top:400px;font:600 116px/1 "Fraunces",${scripts};letter-spacing:-.03em}
+  .end .offer{position:absolute;left:96px;right:96px;top:870px;padding:46px 50px;border-radius:40px;background:#16161aeb;border:3px solid ${accent}}
+  .end .offer .pr{font:800 60px/1.05 "Mona Sans",${scripts};font-stretch:110%;color:${accent}}
+  .end .offer .ln{font:500 42px/1.35 "DM Sans",${scripts};color:#ecece4;margin-top:20px}
+  .end .cta{position:absolute;left:96px;right:96px;bottom:270px;display:flex;align-items:center;gap:26px;color:${onAccent};background:${accent};padding:34px 44px;border-radius:30px}
+  .end .cta b{display:block;font:800 54px/1.15 "DM Sans",${scripts}}
+  .end .cta i{display:block;font:500 36px/1.2 "DM Sans",${scripts};font-style:normal;opacity:.85;margin-top:6px}
+  .end .cta svg{flex:none}
+  .end .rb{position:absolute;left:96px;right:96px;bottom:110px;font:500 32px/1.3 "DM Sans",${scripts};color:#bdbdb4}
+  .end .rb b{color:#f5f5f0}
+  </style></head><body>
+  <div class="view frame"><div class="hole"></div><div class="top"><div class="lg">${initial}</div><div><div class="k">✦ ${esc(t.kick)}</div><h1>${name}</h1></div></div>
+    <div class="bot"><span>${esc(t.sample)}</span><span>by <b>SiteBlitz</b></span></div></div>
+  <div class="view cw"><div class="co">${waIcon}<span>${esc(t.wa)}</span></div></div>
+  <div class="view chat"><div class="panel"><div class="hd"><div class="av">${initial}</div><div><div class="nm">${name}</div><div class="st">WhatsApp</div></div><div class="tag">${esc(t.ex)}</div></div>
+    <div class="body"><div class="msg">${esc(example)}<small>8:04 pm</small></div><div class="note">↑ ${esc(t.chatNote)}</div></div></div></div>
+  <div class="view desk"><div class="glow"></div><div class="cap"><div class="kk">${name}</div><div class="tt">${esc(t.desk[0])}<i>${esc(t.desk[1])}</i></div></div>
+    <div class="lap"><div class="scr"></div><div class="base"></div></div><div class="foot"><span>${esc(t.sample)}</span><span>by <b>SiteBlitz</b></span></div></div>
+  <div class="view end"><div class="bg"></div><div class="vk"><span>${initial}</span>${name}</div><h2>${esc(t.end)}</h2>
+    ${offer?.price ? `<div class="offer"><div class="pr">${esc(t.price(offer.price))}</div><div class="ln">${esc(t.split)}</div>${offer.days ? `<div class="ln">${esc(t.days(offer.days))}</div>` : ""}</div>` : ""}
+    <div class="cta"><svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg><div><b>${esc(t.cta)}</b><i>${esc(t.alt)}</i></div></div>
+    <div class="rb">${(STAGE_TEXT[copy?.lang]?.ribbon || ((n) => `Preview for ${n} · designed by <b>SiteBlitz</b>`))(name)}</div></div>
+  </body></html>`;
+}
+const FAMILIES_FILM = ["beauty", "food", "education", "retail", "health", "fitness", "services"];
+
+/** The film's end-card offer for this card: the regular Launch price in their currency and the Launch delivery term. */
+export function filmOffer(card = {}) {
+  const iso = marketFor(card).iso;
+  const p = priceFor(iso === "XX" ? "IN" : iso);
+  const days = (PACKAGES[0].delivery.match(/\d+/) || [null])[0];
+  return { price: p.currency === "USD" ? usd(p.launch) : inr(p.launch), days };
+}
+
+/** Where their site shows on the film (1080 x 1920 CSS px): ~92 % of the width, the name band above, the sample line below. */
+export const FILM_HOLE = { x: 45, y: 226, w: 990, h: 1596 };
+/** Laptop screen hole on the film's desk scene, in 1080 x 1920 CSS px (the worker lays the desktop screenshot here). */
+export const LAPTOP = { x: 58, y: 578, w: 964, h: 596 };
 
 /** Order summary: what they are about to confirm. */
 export function orderHtml({ orderId, card, pkg, customerName, terms }) {
