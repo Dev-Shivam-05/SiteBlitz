@@ -10,6 +10,7 @@
 export const MIN_CTX = Number(process.env.SITARA_NUM_CTX || 12288);
 const MAX_COLD = Number(process.env.SITARA_NUM_CTX_MAX || 32768);
 const TTL_MS = 5_000;
+const STALE_MS = 120_000;
 
 const state = { at: 0, ctx: 0, remembered: 0, loaded: null, inflight: null };
 
@@ -24,8 +25,17 @@ export function chooseCtx(loaded, remembered = 0, min = MIN_CTX, maxCold = MAX_C
 }
 
 /** num_ctx for the next call. `fetchImpl` / `now` are injectable for tests. -> { ctx, loaded, source } */
-export async function pickCtx({ url, key, model, fetchImpl = fetch, now = Date.now, timeoutMs = 2500 } = {}) {
+export async function pickCtx({ url, key, model, fetchImpl = fetch, now = Date.now, timeoutMs = 2500, wait = true } = {}) {
   if (state.ctx && now() - state.at < TTL_MS) return { ctx: state.ctx, loaded: state.loaded, source: "cache" };
+  // Speed (S2 2026-12-04): /api/ps is one more round trip to the server (0.4 s warm, 1.5 s with a new TLS connection)
+  // in front of every reply that came more than 5 s after the last one. With a size already known, that size is used at
+  // once (wait: false, the reply path) and /api/ps refreshes it in the background; only the very first call waits.
+  // At most 2 minutes old: a wrong size costs a 20-55 s reload, so an older answer is checked first.
+  if (state.ctx && !wait && now() - state.at < STALE_MS) {
+    const known = { ctx: state.ctx, loaded: state.loaded, source: "stale" };
+    if (!state.inflight) pickCtx({ url, key, model, fetchImpl, now, timeoutMs, wait: true }).catch(() => {});
+    return known;
+  }
   state.inflight ||= (async () => {
     let loaded = null;
     try {

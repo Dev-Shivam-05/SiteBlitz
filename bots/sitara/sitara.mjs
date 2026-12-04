@@ -259,7 +259,7 @@ function keyOf(person) {
 }
 
 // ---------- sending like a person ----------
-async function sendBubbles(chatId, bubbles, markup) {
+async function sendBubbles(chatId, bubbles, markup, onSent = null) {
   const list = bubbles.map((s) => fillTokens(s).trim()).filter(Boolean);
   for (let i = 0; i < list.length; i++) {
     if (i > 0) {
@@ -271,7 +271,8 @@ async function sendBubbles(chatId, bubbles, markup) {
     // A *bold* line (human feel, 2026-12-04) goes as Telegram HTML; if Telegram refuses the HTML, the plain text goes.
     const { html, bold } = toTelegramHtml(list[i]);
     const ok = bold ? await tg("sendMessage", { ...base, text: html, parse_mode: "HTML" }) : null;
-    if (!ok) await tg("sendMessage", { ...base, text: bold ? plainText(list[i]) : list[i] });
+    const ok2 = ok || await tg("sendMessage", { ...base, text: bold ? plainText(list[i]) : list[i] });
+    if (ok2 && onSent) onSent();
   }
 }
 
@@ -347,6 +348,8 @@ async function hello(person, chatId, text) {
 }
 
 async function converse(person, chatId, { text, kind = "text", imageB64 = null, event = null, checkIn = false }) {
+  // Speed log (S2): from here to the first bubble or voice note Telegram accepted ("delivered" line).
+  const startedAt = Date.now();
   const isFirst = store.countMessages(chatId) <= 1 && !event;
   // The current message is passed separately: drop it from the history when the caller already stored it. Old holding
   // lines in the stored history are left out, so the model never copies them.
@@ -391,7 +394,10 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   // path = who answered (primary qwen / gemini beside it, rescue, or the code answer); calls = each model call with its
   // time, a reload (load_ms) and the num_ctx sent (Director 2026-12-03: "log which path answered").
   log("reply", chatId, { path: res.path, totalMs: res.totalMs, ms: res.ms, mode: res.mode, tries: res.tries,
-    calls: (res.calls || []).map((c) => [c.mode, c.ms, c.load_ms > 1500 ? `load ${c.load_ms}` : null, c.ctx ? `ctx ${c.ctx}` : null, c.prompt_tokens ? `in ${c.prompt_tokens}` : null].filter(Boolean).join(" ")),
+    // Per stage (S2): pe = prompt eval ms (0.2-1.2 s when the server's cache holds the prompt, ~9 s cold), out = output
+    // tokens / ms, the Gemini model that answered.
+    calls: (res.calls || []).map((c) => [c.mode, c.ms, c.model || null, c.load_ms > 1500 ? `load ${c.load_ms}` : null, c.ctx ? `ctx ${c.ctx}` : null, c.prompt_tokens ? `in ${c.prompt_tokens}` : null,
+      c.prompt_ms != null ? `pe ${c.prompt_ms}` : null, c.out_tokens ? `out ${c.out_tokens}/${c.out_ms}` : null].filter(Boolean).join(" ")),
     heard: out.heard, asks: out.their_asks?.length ? out.their_asks : undefined, intents: out.intents, actions: out.actions, topic: out.topic, interest: out.card?.interest, nego: res.nego,
     knowledge: res.knowledge?.sources?.length ? res.knowledge.sources : undefined, calc: res.calc && Object.keys(res.calc).length ? Object.keys(res.calc) : undefined, warn: res.warnings?.length ? res.warnings : undefined });
   const card = { ...out.card, lang_key: key === "en" && person.card?.lang_key ? person.card.lang_key : key, voice: out.voice };
@@ -438,8 +444,12 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   const wantsVoice = kind === "voice" || !!person.voice_pref;
   let sent = false;
   // Round 2: the voice script is only written when voice was expected; voice switched on in this very turn speaks the text.
+  const brainDone = Date.now();
+  let first = 0;
   if (wantsVoice) sent = await sendVoice(chatId, out.spoken || textOut.join(" "), textOut.join("\n\n"), out.voice, markup);
-  if (!sent) await sendBubbles(chatId, out.bubbles, markup);
+  if (sent) first = Date.now();
+  if (!sent) await sendBubbles(chatId, out.bubbles, markup, () => { first ||= Date.now(); });
+  log("delivered", chatId, { brainMs: brainDone - startedAt, firstMs: first ? first - startedAt : null, allMs: Date.now() - startedAt, voice: sent });
   store.addMessage(chatId, "assistant", textOut.join("\n"));
 
   if (isFirst) await alertAdmins(person, "🌟 New conversation", `<b>First message:</b> ${esc(text)}`);

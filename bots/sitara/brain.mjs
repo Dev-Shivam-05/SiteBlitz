@@ -35,9 +35,19 @@ const NUM_CTX = Number(process.env.SITARA_NUM_CTX || 12288);
 const OUT_RESERVE = 900;
 // Speed (owner-lab 2026-12-02, shared server: median 64 s, max 129 s, 2 timeouts): one reply, all its model calls and its
 // retry, must finish inside this budget. Each call gets what is left; a style-only retry is skipped when time is short.
-const REPLY_BUDGET_MS = Number(process.env.SITARA_REPLY_BUDGET_MS || 58_000);
+// Speed (S2, 2026-12-04, bench/latency.mjs on 20 real owner turns: p50 25.5 s, p90 70 s, 2/20 within 10 s). One warm
+// qwen call is 5-9 s (prompt 0.2-1.2 s cached / 9 s cold, ~300 output tokens at ~75 tok/s); the rest was style-only
+// re-asks (+5-20 s), a Gemini hedge that waited 25 s and a 58 s + 30 s budget before the rescue. Budgets now: 30 s for
+// the reply (+10 s grace on the first call), Gemini beside qwen from 6.5 s.
+const REPLY_BUDGET_MS = Number(process.env.SITARA_REPLY_BUDGET_MS || 30_000);
 // A reply JSON (bubbles + spoken + card) is ~250-600 tokens; the cap stops a runaway generation from eating the budget.
-const FIRST_GRACE_MS = Number(process.env.SITARA_FIRST_GRACE_MS || 30_000);
+const FIRST_GRACE_MS = Number(process.env.SITARA_FIRST_GRACE_MS || 10_000);
+// Gemini starts beside a qwen call that has not answered by then (queue on the shared server, a cold prompt cache).
+const HEDGE_AFTER_MS = Number(process.env.SITARA_HEDGE_AFTER_MS || 6_500);
+// A style-only re-ask costs a whole second model call (5-12 s) and fixed its warning in few bench turns: it runs only when
+// the first answer came this fast, or when the style issue changes what the person learns (MUST_FIX_SOFT).
+const SOFT_RETRY_WITHIN_MS = Number(process.env.SITARA_SOFT_RETRY_WITHIN_MS || 4_000);
+const MUST_FIX_SOFT = /asked the price but|trust answer without|they asked \d+ things|already promised to send|an internal word|assumed the customer is a woman|called them "|to say "tum"/;
 const NUM_PREDICT = Number(process.env.SITARA_NUM_PREDICT || 1100);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -1075,7 +1085,13 @@ export function check(out, ctx) {
 // Read on every call, not at import time: sitara.mjs loads .env after its imports run, so import-time values were
 // empty and Gemini (fallback brain + speech-to-text) silently never ran in the bot until 2026-12-01.
 const geminiKeys = () => String(process.env.GEMINI_API_KEYS || "").split(",").map((s) => s.trim()).filter(Boolean);
-const chatModels = () => String(process.env.SITARA_GEMINI_MODELS || "gemini-3.5-flash,gemini-3.1-flash-lite,gemini-3.5-flash-lite").split(",");
+// Fastest first (S2 2026-12-04, real 12k-token prompt: 3.5-flash-lite 4.4 s, 3.1-flash-lite 5.5-9.5 s; 3.5-flash was
+// 429 on its daily quota on both keys). Gemini only answers beside a slow qwen call or as the rescue.
+const chatModels = () => String(process.env.SITARA_GEMINI_MODELS || "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.5-flash").split(",");
+// The least thinking each model accepts (a lite model with default thinking took 9.5 s vs 5.5 s minimal). A model that
+// rejects the level (400 "Thinking level ... not supported") is asked again without it and remembered.
+const thinkingFor = (model) => (!/flash/.test(model) ? null : /lite/.test(model) ? { thinkingLevel: "minimal" } : /^gemini-3/.test(model) ? { thinkingLevel: "low" } : null);
+const noThinking = new Set();
 // gemini-3.5-transcribe heard a Hindi note word for word in ~2.5 s (2026-12-01); the flash models are the backup.
 const STT_MODELS = ["gemini-3.5-transcribe", "gemini-3.1-flash-lite", "gemini-3.5-flash-lite"];
 export const geminiReady = () => geminiKeys().length > 0;
@@ -1085,7 +1101,8 @@ export const geminiReady = () => geminiKeys().length > 0;
 // its seconds asking a pair that just said no: 429 -> 2 min, a timeout -> 1 min, 503 / 5xx twice in one call -> 20 s.
 // When every pair is cooling, Gemini is skipped at once and the chain moves on (second qwen pass or the code answer).
 const geminiCool = new Map();
-const COOL_MS = { 429: 120_000, timeout: 60_000, busy: 20_000 };
+// A 429 on the DAILY free quota (quotaId ...PerDay...) does not clear in 2 minutes: that pair rests an hour.
+const COOL_MS = { 429: 120_000, daily: 3_600_000, timeout: 60_000, busy: 20_000 };
 const pairId = (model, i) => `${model}#${i}`;
 /** True when at least one Gemini model/key pair is usable now. */
 export const geminiAvailable = (now = Date.now()) => geminiReady()
@@ -1093,7 +1110,7 @@ export const geminiAvailable = (now = Date.now()) => geminiReady()
 /** For tests: mark a pair as failed (code 429 / 503 / "timeout"), or clear all with no arguments. */
 export function geminiCoolDown(model, keyIndex, code, now = Date.now()) {
   if (model === undefined) return geminiCool.clear();
-  geminiCool.set(pairId(model, keyIndex), now + (code === 429 ? COOL_MS[429] : code === "timeout" ? COOL_MS.timeout : COOL_MS.busy));
+  geminiCool.set(pairId(model, keyIndex), now + (code === 429 ? COOL_MS[429] : code === "daily" ? COOL_MS.daily : code === "timeout" ? COOL_MS.timeout : COOL_MS.busy));
 }
 
 async function gemini(parts, { system, schema, capMs = 30_000, models = chatModels(), deadline = 0 }) {
@@ -1110,7 +1127,10 @@ async function gemini(parts, { system, schema, capMs = 30_000, models = chatMode
         if ((geminiCool.get(pairId(model, ki)) || 0) > Date.now()) { errors.push(`${model} cooling`); continue; }
         if (Date.now() > stopAt - 1500) throw new Error(`gemini failed: ${errors.slice(-4).join(", ") || "no time left"}`);
         // A 400 means this model rejected the schema: the same call in plain JSON mode (the prompt describes the shape).
-        for (const withSchema of schema ? [true, false] : [false]) {
+        const shapes = schema ? [true, false] : [false];
+        for (let si = 0; si < shapes.length; si++) {
+          const withSchema = shapes[si];
+          const think = noThinking.has(model) ? null : thinkingFor(model);
           try {
             const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
               method: "POST",
@@ -1118,12 +1138,14 @@ async function gemini(parts, { system, schema, capMs = 30_000, models = chatMode
               body: JSON.stringify({
                 ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
                 contents: parts,
-                generationConfig: { temperature: 0.5, responseMimeType: "application/json", ...(withSchema ? { responseJsonSchema: schema } : {}) },
+                generationConfig: { temperature: 0.5, responseMimeType: "application/json", ...(withSchema ? { responseJsonSchema: schema } : {}), ...(think ? { thinkingConfig: think } : {}) },
               }),
               // One hung model must not take the whole budget: at most 22 s per attempt.
               signal: AbortSignal.timeout(Math.max(1000, Math.min(capMs, 22_000, stopAt - Date.now()))),
             });
             const j = await res.json();
+            // This model takes no such thinking level: the same call without one (remembered for this process).
+            if (!res.ok && think && /thinking/i.test(String(j.error?.message || ""))) { noThinking.add(model); si--; continue; }
             const text = j.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("");
             if (res.ok && text) {
               const out = JSON.parse(text);
@@ -1133,7 +1155,7 @@ async function gemini(parts, { system, schema, capMs = 30_000, models = chatMode
             }
             const code = j.error?.code || res.status;
             errors.push(`${model} ${code}${withSchema ? "" : " (no schema)"}`);
-            if (code === 429) geminiCoolDown(model, ki, 429);
+            if (code === 429) geminiCoolDown(model, ki, /PerDay/i.test(JSON.stringify(j.error?.details || "")) ? "daily" : 429);
             else if (code >= 500) { if (busyOnce.has(pairId(model, ki))) geminiCoolDown(model, ki, 503); busyOnce.add(pairId(model, ki)); }
             if (code !== 400) break;
           } catch (e) {
@@ -1226,7 +1248,8 @@ async function callModel(messages, { think, capMs, format = SCHEMA, signal }) {
   const { url, key } = server();
   // The context size the model is already loaded with (qwen-ctx.mjs): a different num_ctx reloads it (~20-55 s).
   // The prompt itself stays fitted to NUM_CTX.
-  const { ctx } = await pickCtx({ url, key, model: MODEL });
+  // wait: false - a size seen in the last 2 minutes is used at once, /api/ps refreshes it in the background (S2).
+  const { ctx } = await pickCtx({ url, key, model: MODEL, wait: false });
   const res = await fetch(`${url}/api/chat`, {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
@@ -1263,7 +1286,8 @@ async function ask(messages, format = SCHEMA, deadline = 0, forceMode = null) {
     if (!geminiReady()) throw why;
     if (left() < 4000) throw why;
     const { system, contents } = toGemini(messages);
-    const out = await gemini(contents, { system, schema: format, capMs: cap(30_000), deadline: deadline || 0 });
+    // 12 s per model / key attempt: a hung or overloaded pair hands over to the next one quickly.
+    const out = await gemini(contents, { system, schema: format, capMs: cap(12_000), deadline: deadline || 0 });
     return { out, ms: Date.now() - t0, mode: "gemini" };
   };
   const viaQwen = async () => {
@@ -1295,7 +1319,8 @@ async function ask(messages, format = SCHEMA, deadline = 0, forceMode = null) {
     let done = false, qErr = null, timer;
     const q = callModel(messages, { think: THINK, capMs: deadline ? Math.max(5000, left()) : THINK_CAP_MS + PLAIN_CAP_MS, format, signal: ctrl.signal })
       .then((out) => ({ out, ms: Date.now() - t0, mode: THINK ? "think" : "qwen" }));
-    const startG = new Promise((r) => { timer = setTimeout(r, THINK_CAP_MS); q.catch((e) => { qErr = e; r(); }); });
+    // A chat reply (it has a deadline) hedges at HEDGE_AFTER_MS; preview copy and status lines keep the long cap.
+    const startG = new Promise((r) => { timer = setTimeout(r, deadline ? HEDGE_AFTER_MS : THINK_CAP_MS); q.catch((e) => { qErr = e; r(); }); });
     const g = startG.then(async () => {
       if (done) throw new Error("qwen answered");
       if (!geminiAvailable()) throw qErr || new Error("gemini cooling (429 / 503)");
@@ -1696,11 +1721,14 @@ export async function reply(p, o = {}) {
   }
   let issues = check(res.out, ctxFor(res.out));
   let tries = 1 + (res.calcPass ? 1 : 0) + (res.countryPass ? 1 : 0);
-  // A retry for a broken rule always runs while time is left; a style-only retry (SOFT) only with 25 s left, so a slow
-  // first call is not doubled. A retry that fails or runs out of time keeps the first draft and its issues.
+  // A retry for a broken rule always runs while time is left. A style-only retry (SOFT) runs only when the first answer
+  // came within SOFT_RETRY_WITHIN_MS or a style issue changes what they learn (MUST_FIX_SOFT): the bench's re-asks for
+  // "nothing about THEIR business" cost 5-12 s each and the warning mostly stayed. A retry that fails or runs out of
+  // time keeps the first draft and its issues.
   const hardOf = (list) => list.filter((i) => !i.startsWith(SOFT));
   const leftMs = () => deadline - Date.now();
-  if (issues.length && (hardOf(issues).length ? leftMs() > 6000 : leftMs() > 25_000)) {
+  const softWorthIt = () => Date.now() - t0 < SOFT_RETRY_WITHIN_MS || issues.some((i) => i.startsWith(SOFT) && MUST_FIX_SOFT.test(i));
+  if (issues.length && (hardOf(issues).length ? leftMs() > 6000 : leftMs() > 8000 && softWorthIt())) {
     const retry = [...messages, { role: "assistant", content: JSON.stringify(res.out) },
       { role: "system", content: `Your reply broke these rules: ${issues.join("; ")}. Write it again, fixing only that.` }];
     try {
@@ -2000,8 +2028,10 @@ export async function statusLine(card, stage, language) {
 // tried again 20 s later (up to ~6 min in all). Now: qwen (with Gemini beside it, see ask()) answers; when it fails or
 // is still busy at RESCUE_AFTER_MS, the same reply runs on Gemini (the rescue); the first clean answer wins. At the
 // outer cap, or when both failed, a code-written answer for what they asked goes out (lastResort): never a holding line.
-export const OUTER_CAP_MS = Number(process.env.SITARA_OUTER_CAP_MS || 120_000);
-const RESCUE_AFTER_MS = Number(process.env.SITARA_RESCUE_AFTER_MS || 70_000);
+// S2 2026-12-04: the primary's first call now ends by 40 s (30 s budget + 10 s grace), so the rescue starts at 35 s
+// (was 70 s) and the code answer comes at 75 s at the latest (was 120 s).
+export const OUTER_CAP_MS = Number(process.env.SITARA_OUTER_CAP_MS || 75_000);
+const RESCUE_AFTER_MS = Number(process.env.SITARA_RESCUE_AFTER_MS || 35_000);
 
 /**
  * reply() with a hard wall-clock cap. Always resolves (never throws) within capMs plus a few ms, with a sendable answer:
