@@ -134,12 +134,14 @@ async function main() {
       // Mobile + desktop full pages of the same HTML.
       await work("render", { html: still(page), out: join(out, `${c.id}-mobile.png`), width: 390, height: 844, dpr: 1, full: true });
       toJpg(join(out, `${c.id}-mobile.png`), join(out, `${c.id}-mobile.jpg`));
+      // A full-page shot wider than 390 px means the page scrolls sideways on a phone.
+      const probe = spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", join(out, `${c.id}-mobile.jpg`)], { encoding: "utf8" }).stdout.trim().split(",").map(Number);
       await work("render", { html: still(page), out: join(out, `${c.id}-desktop.png`), width: 1440, height: 900, dpr: 1, full: true });
       toJpg(join(out, `${c.id}-desktop.png`), join(out, `${c.id}-desktop.jpg`), 1440);
       const plan = previewPlan(c.card, c.copy);
       const kb = Math.round(Buffer.byteLength(page) / 1024);
-      console.log(`${c.id.padEnd(10)} ${plan.density.padEnd(9)} ${plan.family.padEnd(9)} lang=${c.copy.lang} photos=${plan.photos.join(",") || "-"} html ${htmlMs} ms ${kb} KB · album+video ${(renderMs / 1000).toFixed(1)} s (video ${r.seconds} s)`);
-      report.push({ id: c.id, label: c.label, ok: true, density: plan.density, family: plan.family, photos: plan.photos, html_ms: htmlMs, html_kb: kb, render_ms: renderMs, video_s: r.seconds, timings: r.timings });
+      console.log(`${c.id.padEnd(10)} mobile ${probe[0]}x${probe[1]}${probe[0] > 390 ? " OVERFLOW" : ""} ${plan.density.padEnd(9)} ${plan.family.padEnd(9)} lang=${c.copy.lang} photos=${plan.photos.join(",") || "-"} html ${htmlMs} ms ${kb} KB · album+video ${(renderMs / 1000).toFixed(1)} s (video ${r.seconds} s)`);
+      report.push({ id: c.id, label: c.label, ok: true, density: plan.density, family: plan.family, photos: plan.photos, html_ms: htmlMs, html_kb: kb, mobile_w: probe[0], mobile_h: probe[1], render_ms: renderMs, video_s: r.seconds, timings: r.timings });
     }
   } finally {
     await close();

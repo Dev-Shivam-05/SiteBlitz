@@ -14,6 +14,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stateCard } from "./knowledge.mjs";
+import { renderV2 } from "./preview-v2.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const KDIR = process.env.SITARA_KNOWLEDGE_DIR || join(here, "knowledge");
@@ -289,20 +290,36 @@ const TAG_WORDS = [
   [/ankara|aso ?ebi|wax print|lace|african print|fabric|textile/, ["ankara"]], [/sari|saree|kurti|dupatta|chaniya|lehenga/, ["textile"]],
   [/electric|elektr|wiring|rewir|switchboard|inverter|breaker|solar/, ["electrician"]],
   [/gym|fitness|crossfit|workout|strength|bodybuild|personal train/, ["gym"]],
-  [/salon|parlou?r|beauty|spa|unisex/, ["salon"]], [/hair/, ["salon", "hair"]], [/makeup|make-up|cosmetic/, ["makeup"]], [/nail|manicure|pedicure/, ["nails"]],
-  [/bridal|bride|mehndi|mehendi|henna|dulhan/, ["bridal", "mehndi"]],
+  [/salon|parlou?r|beauty|spa|unisex/, ["salon"]], [/hair|हेयर|હેર/, ["salon", "hair"]], [/makeup|make-up|cosmetic|मेकअप|મેકઅપ/, ["makeup"]], [/nail|manicure|pedicure|नेल|નેઇલ|નેલ/, ["nails"]],
+  // Hindi / Gujarati words too: the copy's service titles are in the page language (v2 pairs a service with its photo).
+  [/bridal|bride|mehndi|mehendi|henna|dulhan|ब्राइडल|दुल्हन|मेहंदी|બ્રાઇડલ|દુલ્હન|મહેંદી/, ["bridal", "mehndi"]],
   [/coaching|tuition|classes|academy|institute|school|tutor/, ["classroom", "coaching"]], [/furniture|sofa|interior|decor/, ["furniture"]],
+  // S3 2026-12-05: a car rental, a CA firm and a family clinic had no photograph at all (type-led pages with a giant letter).
+  [/car rental|rent a car|self.?drive|taxi|cab service|cabs|travels|car hire|chauffeur/, ["car"]],
+  [/chartered accountant|accountan|bookkeep|tax consult|audit|gst/, ["accounts"]],
+  [/clinic|doctor|physician|general practi|paediatric|pediatric|polyclinic|medical cent/, ["clinic"]],
 ];
+/** Photo tags a piece of text points at (v2 pairs a featured service with the photograph of the same thing). */
+export function tagsIn(text) {
+  const s = new Set();
+  for (const [re, add] of TAG_WORDS) if (re.test(norm(text))) add.forEach((x) => s.add(x));
+  return s;
+}
 // Trades whose photographs only fit when a tag matches (else no photograph: a type-led hero).
 const STRICT = new Set(["services", "retail", "food", "health"]);
 
 /** Ordered stand-ins for this business: [hero, ...details] (may be empty). */
 // A photograph that needs one of these tags (else it is never dealt), or that may lead only when its subject IS the trade.
 const JP = ["japan", "ramen", "sushi"];
-const AVOID = { "retail-boutique-1": ["ankara"], "retail-boutique-2": ["ankara"], "retail-boutique-3": ["ankara"] };
+const AVOID = { "retail-boutique-1": ["ankara"], "retail-boutique-2": ["ankara"], "retail-boutique-3": ["ankara"],
+  "health-clinic-1": ["dentist"], "health-clinic-2": ["dentist"], "health-clinic-3": ["dentist"] };
 const NEEDS = { "retail-asooke-1": ["ankara"], "retail-asooke-2": ["ankara"], "retail-asooke-3": ["ankara"], "retail-abaya-1": ["abaya", "gulf"], "retail-abaya-2": ["abaya", "gulf"], "food-ramen-1": JP, "food-teishoku-1": JP, "food-sushi-1": JP,
   "food-jp-room-1": JP, "food-jp-counter-1": JP, "food-mithai-1": ["mithai"], "food-mithai-2": ["mithai"], "food-mithai-3": ["mithai"], "food-mithai-4": ["mithai"],
-  thali: ["thali"], "retail-ankara-1": ["ankara"], "retail-ankara-2": ["ankara"] };
+  thali: ["thali"], "retail-ankara-1": ["ankara"], "retail-ankara-2": ["ankara"],
+  // A family clinic never gets a dental chair; a dentist never gets the GP's stethoscope (AVOID below).
+  "health-dental-1": ["dentist"], "health-dental-2": ["dentist"], "health-dental-3": ["dentist"],
+  "health-clinic-1": ["clinic"], "health-clinic-2": ["clinic"], "health-clinic-3": ["clinic"],
+  "services-car-1": ["car"], "services-car-2": ["car"], "services-accounts-1": ["accounts"], "services-accounts-2": ["accounts"] };
 const HERO_IF = { mehndi: ["bridal", "mehndi"], "beauty-nails-1": ["nails"], "beauty-palette-1": ["makeup"], "beauty-brushes-1": ["makeup"], "beauty-brushes-2": ["makeup", "salon"] };
 
 /** Ordered stand-ins for this business: [hero, ...details] (may be empty). What the business IS weighs 3, its country 2, a service 1. */
@@ -331,7 +348,7 @@ export function photosFor(card, family, iso, copy = {}) {
   const canLead = ({ p }) => p.role === "hero" && (!HERO_IF[p.id] || HERO_IF[p.id].some((x) => typeTags.has(x)));
   const hero = scored.find(canLead) || scored[0];
   const rest = scored.filter((x) => x !== hero);
-  return [hero, ...rest].map(({ p }) => ({ id: p.id, src: dataUri(p), focus: p.focus || "50% 50%", tone: p.tone || "mid" }));
+  return [hero, ...rest].map(({ p }) => ({ id: p.id, src: dataUri(p), focus: p.focus || "50% 50%", tone: p.tone || "mid", author: p.author || "", licence: p.licence || "", tags: p.tags || [] }));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -536,7 +553,7 @@ const PAYW = {
 };
 const UI = {
   en: { from: "from", fromSuffix: "", samplePrices: "Sample prices. Your own list goes here.", sampleHours: "Sample hours.", sampleHoursPay: "Sample hours and payment methods.",
-    samplePhoto: "sample photo", popular: "Popular", footer: "${esc(T.footer)}", call: "Call", directions: "Directions", message: "Message",
+    samplePhoto: "sample photo", popular: "Popular", footer: "Photos, prices, hours and buttons are samples.", call: "Call", directions: "Directions", message: "Message",
     phone: "Phone", book: "Book", orCall: "or call us", orMessage: "or send a message", whatWeDo: "What we do", whatWeServe: "What we serve", onTheMenu: "On the menu",
     whatYoullFind: "What you'll find", whatWeCanDo: "What we can do for you", threeSteps: "Booked in three steps", findUsIn: (x) => `Find us in ${x}`, findUs: "Find us",
     inX: (x) => `In ${x}`, talkToday: "Talk to us today", comeSee: "Come and see us", visitUs: "Visit us", theKind: { retail: "collection", food: "menu", other: "services" },
@@ -1234,7 +1251,19 @@ export function previewPageHtml(card = {}, copy = {}, opts = {}) {
   SCRIPTS_USED = { deva: TL === "hi" || /[ऀ-ॿ]/.test(text), gujr: TL === "gu" || /[઀-૿]/.test(text) };
   const density = DENSITIES.includes(opts.density) ? opts.density : densityOf(card, copy, m).density;
   const family = FAMILIES.includes(copy.family) ? copy.family : "services";
+  // v2 (S3 2026-12-05, preview-v2.mjs): one responsive engine with trade packs is the default. The four 390 px density
+  // templates stay as engine "v1" (opts.engine or SITARA_PREVIEW_ENGINE=v1) and as the fallback when v2 throws, so a
+  // preview is never lost to a v2 bug.
+  const engine = opts.engine || process.env.SITARA_PREVIEW_ENGINE || "v2";
+  if (engine !== "v1") {
+    try { return renderV2(buildCtx(card, copy, m, density, family), kit()); } catch (e) { console.error("[preview v2 failed, v1 used]", e?.stack || e); }
+  }
   return TEMPLATES[density](buildCtx(card, copy, m, density, family));
+}
+
+// What preview-v2.mjs needs from this file, read at render time (T / TL are the page being rendered).
+function kit() {
+  return { esc, T, TL, LABELS, PF, I, fontFaces, SCRIPTS, money, nice, LEVEL, mix, lum, mapSvg, day, UI, tagsIn };
 }
 
 /**
