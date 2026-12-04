@@ -77,6 +77,7 @@ const ABUSE_RE = /\b(nudes?|sexy|sex|boobs?|xxx|porn|horny|randi|chut|lund|bhosd
 const CLOSE_RE = /^(ok(ay)?\s+)?(thanks?|thank\s*you|thanku|thx|tysm|shukriya|dhanyavad|dhanyawad|bye+|tata|good\s*night|gn)(\s+(for\s+this|for\s+the\s+info|so\s+much|a\s+lot|ji|sitara|bye|dear|again))?[\s!.🙏😊👍]*$|^🙏+$|^(धन्यवाद|शुक्रिया|આભાર)[\s!🙏]*$/i;
 const ACK_RE = /^(hmm+|hm+|ok+|okay|k|achha|acha|accha|achchha|theek\s*hai|thik\s*hai|theek|thik|ji|oh+|ohh+|i\s*see|samjha|samajh\s*gaya|samajh\s*gayi)[\s.!]*$/i;
 const ANGRY_RE =/\b(bakwas|faltu|bekaa?r|ghatiya|time\s*waste|bewakoof|stupid|useless|worst|pagal|chutiya)\b|😡|🤬|😠/i;
+const CHECKIN_RE = /^(haan\s+|han\s+|ha\s+|ji\s+|aur\s+)?(bolo|boliye|batao|bataiye|kya\s+scene(\s+hai)?|kya\s+haal(\s+hai)?|kya\s+chal\s+raha(\s+hai)?|what'?s\s+up|tell\s+me|i'?m\s+back)([\s,]+(kya\s+scene(\s+hai)?|kya\s+haal(\s+hai)?|ji|sitara))?[\s?!.😊🙏]*$/i;
 const GOOD_EMOJI_RE =/^[\s👍👌🙏😊🙂❤️♥️🔥💯✅👏😍]+$/u;
 const HELLO_RE = /^(hi+|hii+|hello+|helo|hey+|namaste|namaskar|namaskaar|kem\s*chho|jai\s+shree\s+krishna|jsk|ram\s+ram|good\s+(morning|afternoon|evening)|नमस्ते|नमस्कार|હેલો|નમસ્તે|કેમ\s*છો)([\s,!.]+(ji|sitara|mam|ma'?am|didi|there))?[\s!.😊🙏👋]*$/i;
 
@@ -111,6 +112,9 @@ export function fastTopic(p = {}) {
   if (n <= 8 && CLOSE_RE.test(t)) return "closing";
   if (GOOD_EMOJI_RE.test(t) && p.previewSent) return "emoji";
   if (n <= 5 && HELLO_RE.test(t)) return "greeting";
+  // Back after a gap with the preview already sent ("haan bolo, kya scene hai"): pick up at the preview (harsh
+  // back-after-2-days; Groq asked a goal question twice instead).
+  if (p.previewSent && n <= 6 && CHECKIN_RE.test(t)) return "checkin";
   // A bare reaction ("hmm", "ok", "achha") to a message of hers that asked nothing (harsh one-word: both models
   // answered only "👍", rejected, and the generic code question went out at 23.6 s). After a question of hers,
   // "haan" / "ok" is an answer: the model's.
@@ -207,6 +211,14 @@ export function fastReply(p = {}) {
     } : {
       hiR: "Theek hai 😊 Jo bhi poochna ho, bas likhiye.", en: "Sure 😊 Ask me anything, just write.",
       hi: "ठीक है 😊 जो भी पूछना हो, बस लिखिए।", gu: "સારું 😊 જે પૂછવું હોય, બસ લખો.",
+    }, lang)];
+  } else if (topic === "checkin") {
+    intents = ["small_talk"];
+    bubbles = [pick({
+      hiR: "Haan ji 😊 Aapka preview upar aa chuka hai: usme kya achha laga, aur kya badalna chahenge?",
+      en: "Hi again 😊 Your preview is just above: what do you like in it, and what would you change?",
+      hi: "हाँ जी 😊 आपका प्रीव्यू ऊपर आ चुका है: उसमें क्या अच्छा लगा, और क्या बदलना चाहेंगे?",
+      gu: "હા જી 😊 તમારો પ્રિવ્યૂ ઉપર આવી ગયો છે: એમાં શું ગમ્યું, અને શું બદલવું છે?",
     }, lang)];
   } else if (topic === "greeting") {
     intents = ["greeting"];

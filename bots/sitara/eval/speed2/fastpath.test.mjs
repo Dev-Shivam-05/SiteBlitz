@@ -184,6 +184,15 @@ test("greeting: a hello, one easy question; no repeat of her intro on the first 
   assert.match(r2.text, /Rasoi Hub/);
 });
 
+test("checkin: back-after-2-days picks up at the preview; without a preview or with a status ask it is the model's", () => {
+  const r = run({ userText: "haan bolo, kya scene hai", card: FOOD(), previewSent: true, history: [PREVIEW_SENT, a("Kaisa laga preview? Kuch badalna ho to bataiye."), u("dekhta hun")] });
+  common(r);
+  assert.match(r.text, /preview/i);
+  assert.match(r.text, /badal|achha/i);
+  assert.equal(fastTopic({ userText: "haan bolo", card: FOOD(), previewSent: false }), null);
+  assert.equal(fastTopic({ userText: "kya hua?", card: FOOD(), previewSent: true }), null);
+});
+
 test("the model keeps everything that is not clearly one of these", () => {
   const model = [
     "bakwas bot hai tu, kuch kaam ka nahi, time waste", // rude-user: a person upset, not spam
@@ -196,7 +205,6 @@ test("the model keeps everything that is not clearly one of these", () => {
     "I don't liked the colour",
     "ye to bht bekar hai, colour combination kitna ghatiya hai ek restaurant ke liye, pura design kharab hai",
     "But mujhe aapki hospitality acchi nahi lagi isliye main aapke sath kaam karna nahi prefer kar raha",
-    "haan bolo, kya scene hai",
     "mujhe ab website nahi chahiye, mera advance wapas kaise milega?",
     "price kya hai aur kitne din me banegi? aur domain?",
     "price bahut zyada hai",
