@@ -2,7 +2,9 @@
 // prompt's size.   node --test bots/sitara/eval/speed2/groq.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Bucket, bucket, compactMessages, promptTokens, normalizeOut, groqAsk, COMPACT_SYSTEM, estTokens, PROMPT_BUDGET } from "../../groq.mjs";
+// One model unless a test says otherwise (the chain is tested on its own below).
+process.env.SITARA_GROQ_MODELS = "openai/gpt-oss-120b";
+const { Bucket, bucket, bucketFor, compactMessages, promptTokens, normalizeOut, groqAsk, COMPACT_SYSTEM, estTokens, PROMPT_BUDGET } = await import("../../groq.mjs");
 
 test("bucket: 30 rpm with 10 % headroom -> 27 calls a minute, then the next minute", () => {
   let t = 0;
@@ -126,4 +128,22 @@ test("groqAsk: a slow answer is cut at capMs, bad JSON and no bubbles throw", as
   await assert.rejects(groqAsk(fullMessages(), { fetchImpl: fakeFetch(200, okBody("not json")) }), /bad JSON/);
   bucket.win = [];
   await assert.rejects(groqAsk(fullMessages(), { fetchImpl: fakeFetch(200, okBody(JSON.stringify({ bubbles: [] }))) }), /no bubbles/);
+});
+
+test("groqAsk: the second model takes over when the first one's bucket is empty", async () => {
+  process.env.GROQ_API_KEY ||= "test-key";
+  process.env.SITARA_GROQ_MODELS = "openai/gpt-oss-120b,qwen/qwen3.8-27b";
+  bucket.win = [];
+  bucket.blockedUntil = Date.now() + 60_000;
+  bucket.blockReason = "test";
+  let sent;
+  const f = async (url, init) => { sent = JSON.parse(init.body); return { ok: true, status: 200, headers: new Map(), json: async () => okBody(JSON.stringify({ bubbles: ["Hi 😊"] })) }; };
+  const r = await groqAsk(fullMessages(), { fetchImpl: f });
+  assert.equal(sent.model, "qwen/qwen3.8-27b");
+  assert.equal(sent.reasoning_effort, "none", "qwen3 answers without thinking");
+  assert.equal(r.out._stats.model, "qwen/qwen3.8-27b");
+  bucketFor("qwen/qwen3.8-27b").blockedUntil = Date.now() + 60_000;
+  await assert.rejects(groqAsk(fullMessages(), { fetchImpl: f }), /rate budget \(gpt-oss-120b blocked.*qwen3\.8-27b blocked/);
+  bucket.blockedUntil = 0; bucketFor("qwen/qwen3.8-27b").blockedUntil = 0;
+  process.env.SITARA_GROQ_MODELS = "openai/gpt-oss-120b";
 });

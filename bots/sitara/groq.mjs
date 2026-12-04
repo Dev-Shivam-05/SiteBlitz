@@ -19,7 +19,16 @@ export function estTokens(s) {
 const URL_ = "https://api.groq.com/openai/v1/chat/completions";
 // Read at call time: sitara.mjs loads .env after its imports have run (CLAUDE.md D24).
 const env = (k, d) => (process.env[k] ?? d);
-export const groqModel = () => env("SITARA_GROQ_MODEL", "openai/gpt-oss-120b");
+// Models in order of preference; Groq's free limits are PER MODEL, so a second model doubles the budget. SITARA_GROQ_MODELS
+// overrides ("openai/gpt-oss-120b,qwen/qwen3.8-27b").
+export const groqModels = () => String(env("SITARA_GROQ_MODELS", "openai/gpt-oss-120b,qwen/qwen3.8-27b")).split(",").map((x) => x.trim()).filter(Boolean);
+export const groqModel = () => groqModels()[0];
+/** Per-model request options: gpt-oss thinks briefly with the reasoning hidden; qwen3 answers without thinking. */
+export function modelParams(model) {
+  if (/gpt-oss/.test(model)) return { reasoning_effort: env("SITARA_GROQ_REASONING", "low"), include_reasoning: false };
+  if (/qwen3/.test(model)) return { reasoning_effort: "none", reasoning_format: "hidden" };
+  return {};
+}
 export const groqReady = () => !!env("GROQ_API_KEY", "") && env("SITARA_GROQ", "1") !== "0";
 const CAP_MS = () => Number(env("SITARA_GROQ_CAP_MS", 6000));
 // Prompt budget (input tokens, our estimate; Groq's own count is logged per call).
@@ -88,12 +97,18 @@ export class Bucket {
   block(until, reason) { if (until > this.blockedUntil) { this.blockedUntil = until; this.blockReason = reason; } }
   state() { this.roll(); return { minuteReq: this.win.length, minuteTok: this.usedMinute(), dayReq: this.day.req, dayTok: this.day.tok, blockedMs: Math.max(0, this.blockedUntil - this.now()), why: this.why }; }
 }
-export const bucket = new Bucket({
-  rpm: Number(process.env.SITARA_GROQ_RPM || 30), tpm: Number(process.env.SITARA_GROQ_TPM || 8000),
-  rpd: Number(process.env.SITARA_GROQ_RPD || 1000), tpd: Number(process.env.SITARA_GROQ_TPD || 200_000),
-});
+const buckets = new Map();
+/** One bucket per model (the free limits are per model). */
+export function bucketFor(model) {
+  if (!buckets.has(model)) buckets.set(model, new Bucket({
+    rpm: Number(process.env.SITARA_GROQ_RPM || 30), tpm: Number(process.env.SITARA_GROQ_TPM || 8000),
+    rpd: Number(process.env.SITARA_GROQ_RPD || 1000), tpd: Number(process.env.SITARA_GROQ_TPD || 200_000),
+  }));
+  return buckets.get(model);
+}
+export const bucket = bucketFor("openai/gpt-oss-120b");
 const stats = { calls: 0, ok: 0, fail: 0, skipped: 0, promptTok: 0, outTok: 0, ms: [] };
-export const groqStats = () => ({ ...stats, ms: undefined, p50: q(stats.ms, 0.5), p90: q(stats.ms, 0.9), bucket: bucket.state() });
+export const groqStats = () => ({ ...stats, ms: undefined, p50: q(stats.ms, 0.5), p90: q(stats.ms, 0.9), buckets: Object.fromEntries([...buckets].map(([k, b]) => [k, b.state()])) });
 const q = (a, f) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor(f * s.length))] : null; };
 
 // ---------- the compact prompt ----------
@@ -198,8 +213,16 @@ export async function groqAsk(messages, { spoken = false, capMs = CAP_MS(), sign
   if (!groqReady()) throw new Error("groq: no key");
   const compact = compactMessages(messages, { spoken });
   const est = promptTokens(compact);
-  const ticket = bucket.reserve(est + 600);
-  if (!ticket) { stats.skipped += 1; throw new Error(`groq: rate budget (${bucket.why})`); }
+  // The first model with room in its bucket; none -> the caller's own path.
+  let model = null, ticket = null, bucket = null;
+  const why = [];
+  for (const m of groqModels()) {
+    const b = bucketFor(m);
+    const t = b.reserve(est + 600);
+    if (t) { model = m; ticket = t; bucket = b; break; }
+    why.push(`${m.split("/").pop()} ${b.why}`);
+  }
+  if (!ticket) { stats.skipped += 1; throw new Error(`groq: rate budget (${why.join("; ")})`); }
   stats.calls += 1;
   const timeout = AbortSignal.timeout(capMs);
   let res, raw;
@@ -208,9 +231,9 @@ export async function groqAsk(messages, { spoken = false, capMs = CAP_MS(), sign
       method: "POST",
       headers: { "content-type": "application/json", authorization: `Bearer ${env("GROQ_API_KEY", "")}` },
       body: JSON.stringify({
-        model: groqModel(), messages: compact.map(({ role, content }) => ({ role, content })),
+        model, messages: compact.map(({ role, content }) => ({ role, content })),
         response_format: { type: "json_object" }, temperature: 0.5, max_completion_tokens: OUT_TOKENS,
-        reasoning_effort: env("SITARA_GROQ_REASONING", "low"), include_reasoning: false,
+        ...modelParams(model),
       }),
       signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     });
@@ -219,13 +242,13 @@ export async function groqAsk(messages, { spoken = false, capMs = CAP_MS(), sign
   } catch (e) {
     stats.fail += 1;
     bucket.settle(ticket, est); // a timed-out call still counts its prompt
-    throw new Error(`groq: ${String(e?.name === "TimeoutError" ? `timeout ${capMs} ms` : e?.message || e)}`);
+    throw new Error(`groq ${model}: ${String(e?.name === "TimeoutError" ? `timeout ${capMs} ms` : e?.message || e)}`);
   }
   if (!res.ok) {
     stats.fail += 1;
     bucket.settle(ticket, 0);
     if (res.status === 429) bucket.block(Date.now() + 1000 * Number(res.headers.get?.("retry-after") || 20), "429");
-    throw new Error(`groq HTTP ${res.status}: ${JSON.stringify(raw?.error?.message || raw).slice(0, 200)}`);
+    throw new Error(`groq ${model} HTTP ${res.status}: ${JSON.stringify(raw?.error?.message || raw).slice(0, 200)}`);
   }
   const u = raw.usage || {};
   bucket.settle(ticket, u.total_tokens || est + 600);
@@ -237,7 +260,7 @@ export async function groqAsk(messages, { spoken = false, capMs = CAP_MS(), sign
   stats.ok += 1; stats.promptTok += u.prompt_tokens || 0; stats.outTok += u.completion_tokens || 0; stats.ms.push(ms);
   // Same stats names as brain.mjs's qwen calls, so the log / bench / evals read them unchanged.
   Object.defineProperty(out, "_stats", { enumerable: false, value: {
-    prompt_tokens: u.prompt_tokens, out_tokens: u.completion_tokens, prompt_est: est, model: groqModel(),
+    prompt_tokens: u.prompt_tokens, out_tokens: u.completion_tokens, prompt_est: est, model,
     prompt_ms: Math.round((u.prompt_time || 0) * 1000), out_ms: Math.round((u.completion_time || 0) * 1000) } });
   return { out, ms, mode: "groq" };
 }
