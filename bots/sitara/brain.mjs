@@ -1601,7 +1601,7 @@ export async function reply(p, o = {}) {
   // Knowledge for this person and this message: country / state card, the SOP core, the decision area, audience hints.
   const kn = knowledgeFor(card, { userText: `${p.userText || ""} ${p.event || ""}`, history: fullHistory, budget: knChars });
   const fit = fitHistory(fullHistory, Math.max(500, room - Math.ceil(kn.text.length / 4.0)));
-  const chatNow = chatState({ history: fullHistory, card, previewSent: !!p.previewSent, userText: p.userText, langText, hasOrder: !!of });
+  const chatNow = chatState({ history: fullHistory, card, previewSent: !!p.previewSent, userText: p.userText, langText, hasOrder: of ? p.order.state : false });
   // The calculator, on their own figures in their currency. Payback is against the package prices THEY would pay (India).
   // A figure outside its guard range (calc-spec) is used only once the owner confirmed it: it is asked back once, and the
   // same value still standing on the next turn counts as confirmed (card.figures_checked, code-owned).

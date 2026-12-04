@@ -26,8 +26,8 @@ test("the owner's live chat: after the 2nd small-talk message the reply bridges 
   const s = salesState({ card: ENGINEER, history: TALK, userText: "Na wahi routine" });
   assert.equal(s.pivot, true);
   assert.ok(s.social >= 2);
-  assert.match(s.line, /bridge to their work or goal/);
-  assert.match(s.line, /no price/);
+  assert.match(s.line, /bridges to their work or goal/);
+  assert.match(s.line, /no price/i);
 });
 
 test("first hello: no pivot yet", () => {
@@ -78,11 +78,62 @@ test("next fact: what is known is never asked; budget and decider wait for price
 
 test("introduction: the STATE asks for a real intro, and saying AI is allowed when asked who she is", () => {
   const s = salesState({ card: ENGINEER, history: TALK, userText: "Accha aap khud ko introduce nhi karoge ?" });
-  assert.match(s.line, /THEY ASK WHO YOU ARE/);
+  assert.match(s.line, /INTRO: they ask who you are/);
   const out = { bubbles: ["Main Sitara hoon, SiteBlitz ki AI advisor 😊", "Aapke AI portfolio me kya dikhana chahte ho?"], intents: [], actions: [], card: {} };
   const issues = check(out, { userText: "Accha aap khud ko introduce nhi karoge ?", card: ENGINEER, tokens: {}, historyText: "", sitaraSaid: "" });
   assert.ok(!issues.some((i) => /called yourself an AI/.test(i)), issues.join(" | "));
   // Unprompted it is still flagged.
   const issues2 = check(out, { userText: "kya chal raha hai", card: ENGINEER, tokens: {}, historyText: "", sitaraSaid: "" });
   assert.ok(issues2.some((i) => /called yourself an AI/.test(i)));
+});
+
+// Debate round 3 (ChatGPT's bug list on sales.mjs, the ones that held up against the code).
+test("round 3: short pushbacks, deadlines and no's are not small talk; intro false positives", () => {
+  for (const t of ["Bahut jyada hai.", "I have a problem.", "Mujhe kal tak chahiye.", "मुझे नहीं चाहिए.", "મને નથી જોઈતી.", "Introduce me to your designer."]) assert.ok(!isSocial(t), t);
+  for (const t of ["About your pricing.", "मुझे अपना परिचय लिखना है।"]) assert.ok(!isIntroAsk(t), t);
+  assert.ok(isIntroAsk("अपना परिचय दीजिए"));
+});
+
+test("round 3: a work question she asked counts as the bridge; empty card bridges to 'what they do'", () => {
+  const h = [u("Hi"), a("Hello!"), u("Kese ho?"), a("Badhiya! Aap kis field mein ho?")];
+  assert.equal(salesState({ card: {}, history: h, userText: "Sab mast" }).pivot, false);
+  const s = salesState({ card: {}, history: [u("hi"), a("Hey! 😊 Kaise hain aap?")], userText: "hi" });
+  assert.equal(s.pivot, true);
+  assert.match(s.line, /kya kaam karte ho/);
+  assert.doesNotMatch(s.line, /Ask if it fits/);
+});
+
+test("round 3: stages - package names are not price talk, current reply counts as seen, ordering persists, quote is deciding, a no can be reopened", () => {
+  const salon = { business_type: "beauty parlour", business_name: "Saanjh", city: "Vadodara", person_type: "business" };
+  assert.notEqual(salesState({ card: salon, history: [a("Hamare Launch aur Business do packages hain.")] }).stage, "deciding");
+  assert.equal(salesState({ card: salon, previewSent: true, history: [a("[sent the homepage preview for Saanjh]")], userText: "Nice" }).stage, "preview_seen");
+  assert.equal(salesState({ card: salon, history: [u("order karte hain"), a("Bilkul! Aapka naam?")], userText: "Ravi" }).stage, "ordering");
+  assert.notEqual(salesState({ card: salon, userText: "haan preview bana do" }).stage, "ordering");
+  assert.equal(salesState({ card: salon, hasOrder: "quote" }).stage, "deciding");
+  assert.equal(salesState({ card: salon, hasOrder: "confirmed" }).stage, "customer");
+  assert.equal(salesState({ card: { ...salon, objection: "price" }, userText: "hi" }).stage, "ready_for_preview");
+  assert.equal(salesState({ card: { ...salon, interest: "said_no" }, userText: "order karte hain" }).stage, "ordering");
+  assert.equal(salesState({ card: { ...salon, interest: "said_no" }, userText: "hi" }).stage, "closed");
+});
+
+test("round 3: goal is an outcome, not the product; a price objection is not their business pain; whitespace is empty", () => {
+  const salon = { business_type: "beauty parlour", business_name: "Saanjh", city: "Vadodara", person_type: "business" };
+  assert.equal(salesState({ card: { ...salon, wants: "website" } }).next, "goal");
+  assert.equal(salesState({ card: { ...salon, goal: "more bridal bookings", audience: "brides", channels: ["Instagram"], objection: "price too high" } }).next, "pain");
+  assert.equal(salesState({ card: { business_type: "   " } }).stage, "new");
+});
+
+test("round 3: someone who put the website off gets no unasked bridge while chatting as a friend", () => {
+  const baker = { business_type: "home bakery", business_name: "Meetha", city: "Surat", person_type: "business" };
+  const h = [u("abhi website nahi chahiye, baad me dekhenge"), a("Bilkul, koi jaldi nahi 😊"), u("Hii Sitara"), a("Hii Nidhi ji! 😊")];
+  const s = salesState({ card: baker, history: h, userText: "aaj 3 cake orders the, thak gayi" });
+  assert.equal(s.pivot, false);
+  assert.equal(s.deferred, true);
+  // ...until they bring it up themselves.
+  assert.equal(salesState({ card: baker, history: h, userText: "waise website kitne ki banti hai?" }).deferred, false);
+});
+
+test("their own work said in passing gets one curious question about it", () => {
+  const s = salesState({ card: { name: "Maya", role: "freelance graphic designer", person_type: "individual" }, history: [u("hey"), a("Hey Maya! 😊 How's it going?")], userText: "long day lol, clients are driving me crazy" });
+  assert.match(s.line, /mentioned their own work/);
 });
