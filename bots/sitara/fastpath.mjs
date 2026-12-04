@@ -52,8 +52,9 @@ export function langOf(p = {}) {
   const words = text.trim().split(/\s+/).length;
   if (share >= 0.08) return "hiR";
   // A short Latin message with no Hindi words ("ok", "Thanks for this") follows the chat's language.
+  // F14: three or more English words get English, whatever the chat was before.
   if (words <= 4 && p.card?.lang_key === "hiR" && share > 0) return "hiR";
-  if (words <= 3 && p.card?.lang_key && ["hiR", "en"].includes(p.card.lang_key)) return p.card.lang_key;
+  if (words <= 2 && p.card?.lang_key && ["hiR", "en"].includes(p.card.lang_key)) return p.card.lang_key;
   return "en";
 }
 
@@ -97,7 +98,8 @@ const firstName = (card) => String(card?.name || "").trim().split(/\s+/)[0] || "
 /** The topic a message gets a code answer for, or null. Pure: no tokens, no language. */
 export function fastTopic(p = {}) {
   const t = String(p.userText || "").trim();
-  if (!t || p.event || p.imageB64 || (p.kind && p.kind !== "text")) return null;
+  // Voice notes on: the model writes the spoken script in their native script for TTS; a code line would be read badly.
+  if (!t || p.event || p.imageB64 || p.voicePref || (p.kind && p.kind !== "text")) return null;
   // An order in progress: amounts, stages and refunds are the model's with the order facts.
   if (p.order && p.order.state && p.order.state !== "draft") return null;
   if (/^\(.*\)$/.test(t) || t.startsWith("/")) return null;
