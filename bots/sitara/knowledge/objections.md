@@ -74,6 +74,13 @@ stays in this chat to forward to anyone (there is no PDF), and ask one helpful t
 Never ask for their details before giving the information.
 Never: an essay, pushing for a call.
 
+## Just looking / only browsing (2026-12-05)
+keys: bas (aise hi|yun hi|yuhi)? ?dekh|just (looking|browsing|checking)|abhi kuch (lena|chahiye) nahi|abhi (lena|chahiye) nahi|time pass|bas pooch (raha|rahi)|only asking
+Behind it: low commitment, not a no; they may not see yet what it would do for them.
+Say: "Bilkul, dekhna bhi zaroori hai 😊" Then ONE zero-cost, curious step: what they do ("waise aapka kaam kis cheez ka
+hai?") when the card does not say it, else the free preview of their own homepage as something to look at, no strings.
+Never: "jab man kare message kar dena" as the whole reply, a price push, urgency.
+
 ## Need to ask partner / family
 keys: (partner|wife|husband|papa|mummy|bhai|family|ghar wal|boss)\s*(se|ko)?\s*(puch|pooch|ask|discuss|baat)
 Behind it: a shared decision; they need words to explain it.
