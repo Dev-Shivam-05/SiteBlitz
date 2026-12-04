@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "C:\Users\A\.claude-os\debate\chatgpt_session.py", line 656, in <module>
+    main()
+  File "C:\Users\A\.claude-os\debate\chatgpt_session.py", line 640, in main
+    sent = do_send(page, msg, out, files, dry, lead, effort_mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\A\.claude-os\debate\chatgpt_session.py", line 414, in do_send
+    effort = set_effort(page, PRO)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\A\.claude-os\debate\chatgpt_session.py", line 258, in set_effort
+    slider.focus()
+  File "C:\Users\A\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\sync_api\_generated.py", line 11768, in focus
+    self._sync(self._impl_obj.focus(timeout=to_milliseconds(timeout)))
+  File "C:\Users\A\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "C:\Users\A\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\locator.py", line 601, in focus
+    return await self._frame.focus(self._selector, strict=True, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\A\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\frame.py", line 878, in focus
+    await self._channel.focus(
+  File "C:\Users\A\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "C:\Users\A\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\A\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Locator.focus: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("[role=menuitem][aria-label=\"Power\"]").first
+
