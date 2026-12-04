@@ -8,17 +8,16 @@ All six are fictional lab samples (preview-lab.mjs). The output is one 720x1280,
 `sheet.jpg` shows all six cases. `<case>-f1..f6.jpg` are frames taken at 0, 1.8, 3.6, 7.4 and 9.6 s, then 0.8 s before the end.
 `h-navsari-food-sample.mp4` is one full video: the friend's case, a fictional Navsari restaurant that asked for "minimalist and modern" and did not like the colours.
 
-## What each frame shows
-- f1 (t=0, Telegram thumbnail): their site, with their name in the top bar and the hero headline fully visible.
-  The frame also carries "sample photo", "photos, services = sample" and "by SiteBlitz".
-- f2: the WhatsApp callout pointing at the real action bar button. The text is in their language.
-- f3: the page scrolls to services and prices.
-- f4: an example customer WhatsApp message slides up. It is labelled "EXAMPLE" and as the kind of message that reaches them.
-- f5: the same site on a laptop, with the phone beside it (2.4 s).
-- f6: the end card holds for 4.6 s. It shows their name, "This could be your website", and the real Launch price for their market (₹7,999 in India, US$299 abroad).
-  Below that come the split ("half now, half after you see the site"), "2 working days after your details" (from offer.ts), and "Tap Order below / or tell me what to change".
+## What each frame shows (v4.1)
+- f1 (t=0, the Telegram thumbnail): their site with their name in the top bar and the hero headline fully visible.
+  "sample photo", "photos, services, prices = sample" and "by SiteBlitz" are on screen.
+- f2 (1.8 s): the callout for the site's real main button (WhatsApp / LINE / Book), in their language.
+- f3 (3.6 s): an EXAMPLE customer message from a customer of their trade, labelled as an example.
+- f4 (7.4 s): the page scrolls to their services and sample prices.
+- f5 (9.6 s): the same site on a laptop, with the phone in front.
+- f6 (end): the end card shows their name, "This could be your website", the Launch price for their market, the exact split, the delivery term and the next step.
 
-## Render times (whole job: page render, desktop shot, stills, ffmpeg)
+## Render times, v4 (whole job: page render, desktop shot, stills, ffmpeg)
 | Case | Language | Market | Render, run 1 | Render, run 2 |
 |---|---|---|---|---|
 | in-salon | Roman Hindi | IN, ₹ | 15.5 s (first in the run, warm-up) | 16.8 s (first in the run) |
@@ -50,7 +49,7 @@ If the film fails, the preview falls back to the old album and video (sitara.mjs
 - After "Another colour" the end card asks "Naya colour kaisa laga?", with Liked it / Change more buttons and no Order push.
 - `themes-chooser-h-navsari-food.png` is sent on a second "Another colour" tap: three themes of their real page, picked with buttons A, B and C (render 2.0-2.5 s).
 
-| Case | v4.1 render (quiet PC, 00:00 IST) |
+| Case | v4.1 render (quiet PC, about 23:30 IST) |
 |---|---|
 | in-salon | 6.7 s (first in the run) |
 | jp-ramen | 5.2 s |
