@@ -2,7 +2,7 @@
 // node --test bots/sitara/eval/style.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buttonPlan, packagesCardOk, toTelegramHtml, plainText, humanize, isSmallTalk, isClosing, isSad, isHappyNews, wantsNextStep, staleKeyboards, keepKeyboard, hasInlineButtons } from "../style.mjs";
+import { buttonPlan, packagesCardOk, toTelegramHtml, plainText, humanize, isSmallTalk, isClosing, isSad, isHappyNews, wantsNextStep, staleKeyboards, keepKeyboard, hasInlineButtons, asksForTum, isAngry, isPricePushback } from "../style.mjs";
 import { feminize } from "../brain.mjs";
 
 const AFTER_PREVIEW = { orderState: null, wantsOrder: false, willPreview: false, ready: true, previewSent: true, showPackages: false };
@@ -99,13 +99,35 @@ test("humanize: the one question goes to the end", () => {
 test("humanize: emojis fit the mood", () => {
   assert.deepEqual(humanize(["Arre yaar 😂 aise din bhaari lagte hain 😔"], { userText: "aaj ek bhi customer nahi aaya, down feel ho raha hai" }).bubbles, ["Arre yaar aise din bhaari lagte hain 😔"]);
   assert.deepEqual(humanize(["Waah 🎉🥳🔥🙌 pehla order!"], { userText: "aaj pehla online order aaya!!!" }).bubbles, ["Waah 🎉🥳🔥 pehla order!"]);
-  assert.deepEqual(humanize(["Launch 🚀 sahi rahega 😊 ✅ 👍"], { userText: "kaunsa lu?" }).bubbles, ["Launch sahi rahega 😊 👍"]);
+  assert.deepEqual(humanize(["Launch 🚀 sahi rahega 😊 ✅ 👍"], { userText: "kaunsa lu? 🤔🤔" }).bubbles, ["Launch sahi rahega 😊 👍"]);
+});
+
+test("humanize round 2: emojis mirror theirs, none on money or anger; price pushbacks stay short; no sales question under chit-chat", () => {
+  // No emoji from them, no news: none.
+  assert.deepEqual(humanize(["Badhiya, sab theek hai 😊", "Aap sunao?"], { userText: "kaise ho? kya chal raha hai aaj" }).bubbles, ["Badhiya, sab theek hai", "Aap sunao?"]);
+  // One from them: at most one back.
+  assert.deepEqual(humanize(["Haha 😄 haan, main Sitara hoon 😊"], { userText: "tum bot ho kya 😂" }).bubbles, ["Haha 😄 haan, main Sitara hoon"]);
+  // Money and anger: none, even when they used one.
+  assert.deepEqual(humanize(["Haha 😄 sabse simple Launch hai."], { userText: "bhai sasta wala batao 😅" }).bubbles, ["Haha sabse simple Launch hai."]);
+  assert.deepEqual(humanize(["Sorry, galti meri hai 🙏"], { userText: "3 baar bola naam galat hai 😡" }).bubbles, ["Sorry, galti meri hai"]);
+  // Sad and good news keep theirs without an emoji from them.
+  assert.deepEqual(humanize(["Waah 🎉 pehla order!"], { userText: "aaj pehla order aaya!!" }).bubbles, ["Waah 🎉 pehla order!"]);
+  // Pushback: the feature list goes, two bubbles stay.
+  const r = humanize(["Samajh sakti hoon.", "Launch ek baar ka kharcha hai. Logo, colours, WhatsApp buttons, mobile view, ek round changes sab hai.", "Budget se bahar hai, ya kaam ke hisaab se zyada?"], { userText: "price jyada hai yaar" });
+  assert.deepEqual(r.bubbles, ["Samajh sakti hoon.", "Budget se bahar hai, ya kaam ke hisaab se zyada?"]);
+  // Chit-chat mid-chat: "Preview kaisa laga?" goes, the rest stays; the first message of a chat is left alone.
+  const hist = [{ role: "user", text: "gym ki website chahiye" }, { role: "assistant", text: "Preview bhej diya." }];
+  assert.deepEqual(humanize(["Haha bheed matlab gym chal pada 😄", "Preview kaisa laga?"], { userText: "kya haal boss 😎 gym me bheed thi 😂", history: hist }).bubbles, ["Haha bheed matlab gym chal pada 😄"]);
+  assert.deepEqual(humanize(["Iron Den ka preview bana rahi hoon."], { userText: "Iron Den", history: hist }).bubbles, ["Iron Den ka preview bana rahi hoon."]);
+  assert.ok(asksForTum("arre yaar aap aap mat karo, tum bolo") && asksForTum("tum bolo na") && !asksForTum("tum kaise ho"));
+  assert.ok(isAngry("time waste ho raha hai 😡") && !isAngry("thak gayi hoon"));
+  assert.ok(isPricePushback("price jyada hai yaar") && isPricePushback("too expensive") && !isPricePushback("price kya hai?"));
 });
 
 test("humanize: one bold span, none in short or casual replies", () => {
   const long = "Dekhiye, kaam ka simple rule hai: *aadha abhi, aadha site dekhne ke baad* aur **advance refundable** hai build se pehle.";
   assert.equal(humanize([long], { userText: "payment kaise hoga?" }).bubbles[0], "Dekhiye, kaam ka simple rule hai: *aadha abhi, aadha site dekhne ke baad* aur advance refundable hai build se pehle.");
-  assert.equal(humanize(["*Badhiya* aap sunao 😊"], { userText: "kaise ho" }).bubbles[0], "Badhiya aap sunao 😊");
+  assert.equal(humanize(["*Badhiya* aap sunao 😊"], { userText: "kaise ho 😊" }).bubbles[0], "Badhiya aap sunao 😊");
 });
 
 test("stale keyboards: a newer turn clears the older buttons, the same turn keeps them together (owner 2026-12-04)", () => {

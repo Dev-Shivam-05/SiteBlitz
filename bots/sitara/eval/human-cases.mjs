@@ -145,7 +145,7 @@ for (const c of list) {
   const ready = !!(card.business_name && card.business_type);
   const willPreview = ready && ((acts.has("make_preview") && !c.previewSent) || acts.has("remake_preview"));
   // packagesCardOk exists from 2026-12-04 (human feel); the BEFORE run had no gate (every show_packages sent the card).
-  const packageCard = acts.has("show_packages") && !out.wants_order && (!packagesCardOk || packagesCardOk({ intents: out.intents || [], actions: out.actions || [], userText: c.text }));
+  const packageCard = acts.has("show_packages") && !out.wants_order && !willPreview && (!packagesCardOk || packagesCardOk({ intents: out.intents || [], actions: out.actions || [], userText: c.text }));
   const plan = err ? null : buttonPlan({ orderState: null, wantsOrder: !!out.wants_order, willPreview, ready, previewSent: !!c.previewSent, showPackages: packageCard, intents: out.intents || [], userText: c.text });
   const buttons = [plan && `keyboard:${plan}`, willPreview && "preview(order/change/packages)", packageCard && "package card"].filter(Boolean);
   const hasButton = buttons.length > 0;

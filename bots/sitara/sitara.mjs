@@ -421,7 +421,8 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   // Every country has a price now (USD tiers outside India, 2026-12-02), so everyone gets the package buttons.
   // Buttons only at decision points (human feel 2026-12-04, debate round 3): the package card only when they ask the
   // price / what is included (or a special price is given), the keyboard never under small talk, thanks, bye or feelings.
-  const packageCard = acts.has("show_packages") && !out.wants_order && !ordered && packagesCardOk({ intents: out.intents, actions: out.actions, userText: text });
+  // One keyboard per turn (debate round 3 §7C): the preview already carries a Packages button.
+  const packageCard = acts.has("show_packages") && !out.wants_order && !ordered && !willPreview && packagesCardOk({ intents: out.intents, actions: out.actions, userText: text });
   const plan = buttonPlan({ orderState: existing?.state || null, wantsOrder: out.wants_order, willPreview, ready, previewSent: !!person.preview_sent,
     showPackages: packageCard, intents: out.intents, userText: text });
   log("buttons", chatId, { plan, packageCard, preview: !!willPreview });

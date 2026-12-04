@@ -50,6 +50,17 @@ export const isSad = (t) => /\b(down|sad|udaas|udas|dukhi|pareshan|tension|stres
 export const isHappyNews = (t) => !isSad(t) && /\b(pehla|first|finally|mil gaya|mil gayi|aa gaya|aaya|aayi|ho gaya|selected|placed|got (my|a|the)|won|jeet)\b[^?]{0,40}(!|🥳|🎉|😍|🔥|😄)|(🥳|🎉)/i.test(String(t || ""));
 /** They want to go ahead (order, start, pay, book): a real decision point. "pehla order aaya" is news, not this. */
 export const wantsNextStep = (t) => /\b(aage\s+kya|ab\s+kya\s+(karna|karu|karun|karein|karen)|kaise\s+(shuru|start|order|book|aage)|order\s+(karna|karte|karo|kar\s*(do|du|dun|deta|deti|denge|na)|dena|de\s*do|place)|book\s+kar|confirm\s+kar|bana\s+do|banwa\s+(do|deta|lunga|lungi|leti)|chalo\s+(karte|shuru|bana)|let'?s\s+(do|go|start|begin)|go\s+ahead|how\s+(do|can)\s+i\s+(order|start|pay|book|proceed)|next\s+step|payment\s+kaise|advance\s+kaise|kahan\s+(pay|bhej)|i('?ll| will)\s+take\s+it|i\s+want\s+(it|this|the\s+\w+\s+package))\b/i.test(String(t || ""));
+/** Angry or fed up ("3 baar bola", "time waste", 😡): no emoji, no joke, no bold. */
+export const isAngry = (t) => /\b(bakwas|faltu|bekaar|bekar|worst|pathetic|ridiculous|time\s*waste|waste\s*(of|kar|ho)|kitni\s*baar|\d+\s*baar\s*bola|kab\s*se\s*bol|ghatiya|fraud|cheat\w*|irritat\w*|gussa|angry|annoyed)\b|😡|🤬|😠|😤/i.test(String(t || ""));
+/** A price objection, not a question ("price jyada hai yaar", "too expensive"). */
+export const isPricePushback = (t) => !/[?？]/.test(String(t || "")) && /\b(price|rate|rates|kharcha|paisa|paise|cost|budget|charges?|fees?)\b[^.!?]{0,25}\b(jyada|zyada|jada|bahut|high|mehnga|mehenga|mehngi|costly|expensive)\b|\btoo\s+(much|expensive|costly)\b|\b(mehnga|mehenga|mehngi)\s+(hai|he|lag)/i.test(String(t || ""));
+/** They asked to be called "tum" ("tum bolo", "aap aap mat karo", "call me tum"). */
+export const asksForTum = (t) => /\b(tum\s*(bolo|bol|kaho|keh|se\s*baat|hi\s*bolo|chalega)|aap\s*aap\s*mat|aap\s*mat\s*(bolo|kaho|karo)|aap\s*nahi\s*tum)\b/i.test(String(t || ""));
+// Words that make a message about the work (website, preview, price, ...), not chit-chat.
+const BUSINESS_TALK = /\b(website|site|web|preview|price|rate|package|packages|design|page|pages|logo|payment|pay|advance|domain|hosting|kharcha|cost|order\s*kar|banwa|bana\s*do|seo|google|app|launch|plan)\b|₹/i;
+// Sentences that steer back to the sale.
+const FUNNEL_RE = /\b(preview|order|package|packages|launch|website|site|payment|advance)\b|₹/i;
+
 /** They ask the price or what is included. */
 export const asksPrice = (t) => /\b(price|prices|pricing|rate|rates|cost|kitna|kitne|kitni|kharcha|kharch|charges?|fees?|budget|sasta|sasti|package|packages|plan|plans|how much)\b|₹|कितना|कीमत|ખર્ચ|કેટલા/i.test(String(t || ""));
 
@@ -141,18 +152,36 @@ export function humanize(bubbles, ctx = {}) {
       if (moved.every((b) => /[\p{L}\p{N}]/u.test(b))) keep([...moved.slice(0, -1), `${moved[moved.length - 1].trim()} ${s.trim()}`], "moved the question to the end");
     }
   }
-  // 4. Emojis: banned ones go; none that laughs at sad news; at most 3 on good news, else 2.
+  // 3c. Chit-chat mid-chat ("kya haal boss, gym me bheed thi"): answer it, no "preview kaisa laga?" tacked on
+  // (human-cases round 2, male-buddy-tease). Only a sales QUESTION or a price line goes ("Preview kaisa laga?"); a
+  // statement stays ("Iron Den ka preview bana rahi hoon" may answer their name), never the whole reply.
+  if ((ctx.history || []).length && !BUSINESS_TALK.test(t) && !asksPrice(t) && !wantsNextStep(t)) {
+    keep(out.map((b) => sentences(b).filter((s) => !((isQ(s) && FUNNEL_RE.test(s)) || /₹|\{(LAUNCH|BUSINESS)_PRICE\}/.test(s))).join("")), "dropped a sales question under chit-chat");
+  }
+  // 3d. A price pushback stays short (human-cases: a feature list + 3 bubbles read as a sales script): list sentences
+  // (3+ commas) go, and at most two bubbles stay (the first and the last, which carries the one question).
+  const angry = isAngry(t), pushback = isPricePushback(t);
+  if (pushback) {
+    keep(out.map((b) => sentences(b).filter((s) => (s.match(/,/g) || []).length < 3).join("")), "dropped a feature list under a price pushback");
+    if (out.length > 2) keep([out[0], out[out.length - 1]], "two bubbles for a price pushback");
+  }
+  // 4. Emojis (round 2: emoji in 13/15 replies was too many): mirror them. None when their message has none (except good
+  // news or a sad moment), none for anger or a price pushback; banned ones go; none that laughs at sad news; at most 3 on
+  // good news, 2 when they used 2+, else 1.
+  const theirs = (t.match(EMOJI_RE) || []).filter((e) => !/^[\u{1F3FB}-\u{1F3FF}]$/u.test(e)).length;
+  // Money talk (a price question, even a playful "sasta wala batao 😅") gets none either (debate round 4, R3).
+  const allowed = !angry && !pushback && !(asksPrice(t) && !happy) && (happy || sad || theirs > 0);
   let n = 0;
-  const cap = happy ? 3 : 2;
+  const cap = happy ? 3 : theirs >= 2 ? 2 : 1;
   keep(out.map((b) => b.replace(EMOJI_RE, (e) => {
-    if (BANNED_EMOJI.test(e) || (sad && PARTY_EMOJI.test(e))) return "";
+    if (!allowed || BANNED_EMOJI.test(e) || (sad && PARTY_EMOJI.test(e))) return "";
     return ++n > cap ? "" : e;
-  })), "emojis fitted to the mood");
+  })), allowed ? "emojis fitted to the mood" : "no emoji (they used none / angry / price pushback)");
   // 5. Bold: one span at most, never in a short reply, small talk, thanks / bye or a sad moment.
   const total = out.reduce((k, b) => k + boldCount(b), 0);
   if (total) {
     const short = out.join(" ").split(/\s+/).length < 12;
-    if (short || small || closing || sad) keep(out.map(plainText), "bold removed (short / casual / sad reply)");
+    if (short || small || closing || sad || angry) keep(out.map(plainText), "bold removed (short / casual / sad / angry reply)");
     else if (total > 1) {
       let seen = 0;
       // **x** -> *x* first, then the first span in reading order stays.
