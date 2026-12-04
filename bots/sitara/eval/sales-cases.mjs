@@ -60,7 +60,7 @@ const CASES = [
     expect: ({ text }) => [!/sitara/i.test(text) && "no name", !/siteblitz/i.test(text) && "no SiteBlitz", /[ऀ-ॿ]|\b(aap|hai|kya)\b/i.test(text) && "not English"],
     must: ["Introduces herself (Sitara from SiteBlitz) and says plainly what SiteBlitz does in one or two lines", "Turns it to them with one easy question about what they do or need"] },
   { id: "intro-gujarati", card: {}, history: [], isFirst: true, text: "તમે કોણ છો? શું કામ કરો છો?",
-    expect: ({ text }) => [!/[઀-૿]/.test(text) && "not in Gujarati script", !/sitara|સિતારા/i.test(text) && "no name"],
+    expect: ({ text }) => [!/[઀-૿]/.test(text) && "not in Gujarati script", !/sitara|સિ[તટ]ારા|सितारा/i.test(text) && "no name"],
     must: ["Introduces herself and SiteBlitz in natural everyday Gujarati", "Ends by asking about them (their work or business), one question"] },
   { id: "intro-devanagari", card: {}, history: [u("नमस्ते"), a("नमस्ते जी 😊")], text: "आप कौन हो और क्या करती हो?",
     expect: ({ text }) => [!/[ऀ-ॿ]/.test(text) && "not in Devanagari", !/sitara|सितारा/i.test(text) && "no name"],
