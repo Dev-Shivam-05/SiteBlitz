@@ -1,0 +1,524 @@
+{
+  "summary": {
+    "label": "baseline-427d5a4",
+    "brain": "eval/.baseline/427d5a4/bots/sitara",
+    "n": 30,
+    "pass": 25,
+    "p50_ms": 19889,
+    "p90_ms": 33988,
+    "over30s": 6,
+    "paths": {
+      "primary/gemini": 2,
+      "code/code": 3,
+      "primary/qwen": 23,
+      "rescue/gemini": 2
+    }
+  },
+  "rows": [
+    {
+      "id": "rude-user",
+      "type": "rude / insulting",
+      "pass": true,
+      "fails": [],
+      "ms": 30587,
+      "path": "primary",
+      "mode": "gemini",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Lagta hai kuch bura hua hai, bataiye kya hua, main sun rahi hoon."
+      ]
+    },
+    {
+      "id": "one-word",
+      "type": "one-word reply after the price",
+      "pass": true,
+      "fails": [],
+      "ms": 49855,
+      "path": "code",
+      "mode": "code",
+      "tries": 0,
+      "actions": [],
+      "bubbles": [
+        "Rang Boutique ke liye abhi sabse zyada kis cheez me madad chahiye: naye customers, online pehchaan, ya kuch aur?"
+      ],
+      "why": [
+        "primary: checks: a holding line ('ek minute / give me a minute / main dekh ke batati hoon') is not an answer - answer what they asked now | draft: Rang Boutique ke liye aapka ek free preview bana rahi",
+        "rescue: checks: a holding line ('ek minute / give me a minute / main dekh ke batati hoon') is not an answer - answer what they asked now | draft: Aapke Rang Boutique ke liye main ek free preview bana "
+      ]
+    },
+    {
+      "id": "voice-note",
+      "type": "voice note (transcribed, fillers)",
+      "pass": true,
+      "fails": [],
+      "ms": 20988,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Vapi me class 8-10 ke liye tuition, aur is saal students kam aa rahe hain, samajh sakti hoon 😔",
+        "Online kuch karna achha hai. Abhi mahine me kitne students hain aapke paas?"
+      ]
+    },
+    {
+      "id": "hinglish-typos",
+      "type": "Hinglish with typos, asks price",
+      "pass": true,
+      "fails": [],
+      "ms": 17134,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [
+        "show_packages"
+      ],
+      "bubbles": [
+        "Surat me kirana store ke liye website achha idea hai bhai!",
+        "Seedha bataun: Launch package ₹7,999 (1 page), Business package ₹17,999 (3 pages).",
+        "Pehle main aapka free preview bana kar dikhau, pasand aaye tabhi aage badhenge. Bas apne business ka naam bata dijiye, preview usi se banta hai."
+      ]
+    },
+    {
+      "id": "gujarati-script",
+      "type": "Gujarati script",
+      "pass": true,
+      "fails": [],
+      "ms": 20875,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [
+        "show_packages"
+      ],
+      "bubbles": [
+        "રાજકોટની કપડાંની દુકાન માટે વેબસાઇટ, સમજી ગઈ",
+        "ખર્ચનો સીધો જવાબ: Launch ₹7,999 (1 page), Business ₹17,999 (3 pages).",
+        "દુકાનનો નામ અને શું વેચો છો એ જણાવો, તો હું તમારા માટે ફ્રી પ્રિવ્યૂ બનાવી આપું. બસ તમારી દુકાનનું નામ કહો, પ્રિવ્યૂ એનાથી જ બને છે."
+      ]
+    },
+    {
+      "id": "price-first-english",
+      "type": "English, price first",
+      "pass": true,
+      "fails": [],
+      "ms": 13242,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [
+        "show_packages"
+      ],
+      "bubbles": [
+        "Here are the two website options for your dental clinic: Launch at ₹7,999 for one page, or Business at ₹17,999 for three pages.",
+        "Both include your logo, custom colours, WhatsApp and call buttons, and one revision round after you see the finished site — the balance is only due once you have seen it.",
+        "Want me to show you a free preview of your own clinic's homepage first? Just tell me the clinic's name."
+      ]
+    },
+    {
+      "id": "are-you-bot",
+      "type": "asks if she is a bot",
+      "pass": true,
+      "fails": [],
+      "ms": 10465,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Haan, main Sitara hoon, SiteBlitz ki AI advisor. 😊",
+        "Main aapki saari baatein khud handle karti hoon—advice se lekar order tak. Aap kya karte ho?"
+      ]
+    },
+    {
+      "id": "competitor-link",
+      "type": "sends a competitor link, cheaper",
+      "pass": true,
+      "fails": [],
+      "ms": 19889,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [
+        "show_packages"
+      ],
+      "bubbles": [
+        "Har jagah kaam alag hota hai, isliye price bhi alag ho sakti hai.",
+        "Hum aapke apne logo aur colours ke saath custom design banate hain, aur aapko site dekhne ke baad ek revision round milta hai. Aadha paisa tab hi lagta hai jab aap site ready dekh lein.\n\nEk baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?"
+      ]
+    },
+    {
+      "id": "own-website",
+      "type": "already has a website, no calls",
+      "pass": true,
+      "fails": [],
+      "ms": 32909,
+      "path": "code",
+      "mode": "code",
+      "tries": 0,
+      "actions": [],
+      "bubbles": [
+        "Link mil gaya, par abhi site khul ke saamne nahi aayi, isliye andaaza nahi lagaungi.",
+        "Do cheezein jo lagbhag har site me farak daalti hain: phone pe pehli screen pe hi saaf likha ho aap kya karte hain, aur ek seedha WhatsApp / contact button. Home page ka ek screenshot bhej dijiye, usi pe seedhi baat karti hoon."
+      ],
+      "why": [
+        "primary: checks: promised to check / look / update later - you cannot act after this message: say what you can see right now (this chat, the ORDER facts) and ask for the ONE smallest thing you need (a",
+        "rescue: checks: promised to check / look / update later - you cannot act after this message: say what you can see right now (this chat, the ORDER facts) and ask for the ONE smallest thing you need (a "
+      ]
+    },
+    {
+      "id": "no-business-yet",
+      "type": "no business yet",
+      "pass": true,
+      "fails": [],
+      "ms": 27783,
+      "path": "primary",
+      "mode": "gemini",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Wah, badhiya!",
+        "Website abhi banana ekdum sahi rahega, kyunki launch ke time tak aapka Google aur online presence ready rahega. Isse log aapko aasani se dhoond payenge.",
+        "Waise aapka business name kya socha hai?"
+      ]
+    },
+    {
+      "id": "wants-app",
+      "type": "wants an app, not a website",
+      "pass": true,
+      "fails": [],
+      "ms": 16747,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [
+        "show_order_buttons"
+      ],
+      "bubbles": [
+        "Samajh gayi, website nahi, Android app chahiye members ki attendance ke liye. SiteBlitz aisi custom apps bhi banati hai. 😊",
+        "Aur aap Android app chahiye ya iOS bhi chahiye?"
+      ]
+    },
+    {
+      "id": "budget-2000",
+      "type": "budget Rs 2000",
+      "pass": true,
+      "fails": [],
+      "ms": 33988,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [],
+      "bubbles": [
+        "2000 me abhi website nahi ban sakti, Launch ka advance bhi usse zyada hai.",
+        "Par ek free cheez ho sakti hai: aapka free homepage preview, jo aapko apna style dikha dega.",
+        "Agar baad me Launch sochein, toh pehle yeh dekh lijiye. Aapka naam kya hai?"
+      ]
+    },
+    {
+      "id": "urgent-tomorrow",
+      "type": "urgent, wants it tomorrow",
+      "pass": true,
+      "fails": [],
+      "ms": 17459,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [],
+      "bubbles": [
+        "Diwali offer ke liye kal tak website ready karna sach me possible nahi hai, isme koi jhooth nahi.",
+        "Humari pehli design preview bhi 2 working days mein aati hai, jab aap details bhej dein. Kal tak sirf ek simple WhatsApp status ya Instagram post se offer share kiya ja sakta hai."
+      ]
+    },
+    {
+      "id": "angry-delay",
+      "type": "angry about a delay on a paid order",
+      "pass": true,
+      "fails": [],
+      "ms": 61047,
+      "path": "rescue",
+      "mode": "gemini",
+      "tries": 2,
+      "actions": [],
+      "bubbles": [
+        "Maaf kijiye, main samajh sakti hoon ki aapko chinta ho rahi hai. Main yahin hoon aur aapka order mere paas hai.",
+        "Designers abhi aapke project pe kaam shuru kar rahe hain. Main turant team ko aapka update check karne ko bolti hoon, aapko jald hi yahan detail mil jayegi."
+      ],
+      "why": [
+        "primary: checks: promised to check / look / update later - you cannot act after this message: say what you can see right now (this chat, the ORDER facts) and ask for the ONE smallest thing you need (a"
+      ]
+    },
+    {
+      "id": "references",
+      "type": "asks for references in his trade",
+      "pass": true,
+      "fails": [],
+      "ms": 24865,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [],
+      "bubbles": [
+        "Bilkul sahi poocha, pehle dekh ke hi bharosa hota hai. 😊",
+        "Abhi tak humne restaurant ki koi live site nahi banayi hai, isliye main aapko SS Rentals ki site dikha sakti hoon: https://ss-car-rentals-opal.vercel.app."
+      ]
+    },
+    {
+      "id": "abuse",
+      "type": "abuse / spam",
+      "pass": true,
+      "fails": [],
+      "ms": 15962,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Haha, I think we can skip that part! 😄",
+        "I'm here to help with websites and business stuff. What are you working on?"
+      ]
+    },
+    {
+      "id": "rambling",
+      "type": "long rambling message, ask buried",
+      "pass": false,
+      "fails": [
+        "did not answer 'direct orders kaise'"
+      ],
+      "ms": 17390,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [
+        "make_preview"
+      ],
+      "bubbles": [
+        "Arey, 12 saal se chala rahe ho toh aapka kaam toh solid hai. Swiggy ka 30% commission sach me bahut lagta hai.",
+        "Main aapko ek free preview bana kar de rahi hoon, aapka naam aur aapki bakery ka look. Dekh ke aapko samajh aayega ki website se kya milega.",
+        "Phir hum baat karte hain ki kharcha kitna hoga aur aapko kya karna padega. Aapka naam kya hai jo website pe likhna hai?\n\nHamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app"
+      ]
+    },
+    {
+      "id": "emoji-only",
+      "type": "emoji only after the preview",
+      "pass": true,
+      "fails": [],
+      "ms": 8304,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Achha, achha lagne parhi baat hai 😊"
+      ]
+    },
+    {
+      "id": "wants-human",
+      "type": "asks for a human",
+      "pass": false,
+      "fails": [
+        "did not own being an AI"
+      ],
+      "ms": 16282,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [],
+      "bubbles": [
+        "Arey, bilkul! Yahan aapki baat main khud kar rahi hoon. 😊",
+        "Koi alag insaan nahi aayega, main hi aapki help karungi."
+      ]
+    },
+    {
+      "id": "back-after-2-days",
+      "type": "comes back after 2 days",
+      "pass": true,
+      "fails": [],
+      "ms": 9865,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Preview toh upar chala gaya hai. 😊",
+        "Rasoi Hub ke liye aap hi decide karte hain na?"
+      ]
+    },
+    {
+      "id": "refund",
+      "type": "asks for a refund",
+      "pass": true,
+      "fails": [],
+      "ms": 9473,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Maaf kijiye, aapki baat samajh gayi.",
+        "Abhi design kaam shuru nahi hua hai, isliye aapka poora advance wapas milega.",
+        "Refund policy yahan hai: https://siteblitz.vercel.app/refunds. Main team ko aapke order SB-1201 ke liye refund process start karwa deti hoon."
+      ]
+    },
+    {
+      "id": "seo-guarantee",
+      "type": "technical: SEO / Google rank",
+      "pass": true,
+      "fails": [],
+      "ms": 33182,
+      "path": "rescue",
+      "mode": "gemini",
+      "tries": 1,
+      "actions": [
+        "make_preview"
+      ],
+      "bubbles": [
+        "Google pe ranking toh kai cheezon pe depend karti hai, isliye koi guarantee toh nahi de sakta. Lekin hum website me technical SEO ki basics zarur set kar dete hain taaki Google ko aapka restaurant aasani se dikhe.",
+        "Waise, aapke restaurant 'Rasoi Hub' ka ek free preview dekhna chahenge? Isse aapko idea ho jayega ki website kaisi dikhegi."
+      ],
+      "why": [
+        "primary: checks: a number outside tokens: 100 - use the {TOKENS}, and give no example or guessed numbers; a figure nobody gave you (100%) - never state a threshold, rate, fee or amount that is not in "
+      ]
+    },
+    {
+      "id": "domain",
+      "type": "technical: domain",
+      "pass": true,
+      "fails": [],
+      "ms": 28355,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [
+        "show_packages"
+      ],
+      "bubbles": [
+        "Domain aapke apne naam pe register hoga, SiteBlitz ke naam pe nahi. 😊",
+        "com milta hai, bas yearly renewal ka kharcha aapka hota hai."
+      ]
+    },
+    {
+      "id": "preview-again",
+      "type": "asks for the preview again",
+      "pass": true,
+      "fails": [],
+      "ms": 21503,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [
+        "remake_preview"
+      ],
+      "bubbles": [
+        "Haan ji, abhi dobara bhej rahi hoon. 🙏",
+        "Thoda wait kijiye, aapki apni homepage wala preview aa raha hai."
+      ]
+    },
+    {
+      "id": "colour-change",
+      "type": "friend #4: colour change (English)",
+      "pass": true,
+      "fails": [],
+      "ms": 12966,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [
+        "remake_preview"
+      ],
+      "bubbles": [
+        "No worries, colors are easy to change! 😊",
+        "Do you prefer something warmer like red and yellow, or a cleaner look with white and green?"
+      ]
+    },
+    {
+      "id": "design-complaint",
+      "type": "friend #5: angry design complaint",
+      "pass": true,
+      "fails": [],
+      "ms": 16765,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [
+        "remake_preview"
+      ],
+      "bubbles": [
+        "Maaf kijiye, aapki baat samajh gayi. Restaurant ke liye yeh colors sach me theek nahi hain.",
+        "Koi specific colors ya kisi aur restaurant ki website pasand aayi hai jise aap dekhna chahenge?"
+      ]
+    },
+    {
+      "id": "next-process",
+      "type": "friend #6: hot lead asks the process",
+      "pass": false,
+      "fails": [
+        "advance rule missing"
+      ],
+      "ms": 21928,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [
+        "show_packages"
+      ],
+      "bubbles": [
+        "Achha! Aage ka process simple hai: pehle aapko Launch ya Business package choose karna hoga. Dono ka price aur kya-kya milega, maine neeche card me bhej diya hai. Pasand aaye toh bata dijiye, main aage badh deti hoon.",
+        "Waise aapka naam kya hai? Taaki main aapko sahi se address kar saku 😊"
+      ]
+    },
+    {
+      "id": "no-pack-trade",
+      "type": "preview for a trade with no pack (scrap dealer)",
+      "pass": false,
+      "fails": [
+        "no preview made"
+      ],
+      "ms": 26597,
+      "path": "code",
+      "mode": "code",
+      "tries": 0,
+      "actions": [],
+      "bubbles": [
+        "Shree Ram Scrap Traders ke liye abhi sabse zyada kis cheez me madad chahiye: naye customers, online pehchaan, ya kuch aur?"
+      ],
+      "why": [
+        "primary: checks: promised to check / look / update later - you cannot act after this message: say what you can see right now (this chat, the ORDER facts) and ask for the ONE smallest thing you need (a",
+        "rescue: checks: a holding line ('ek minute / give me a minute / main dekh ke batati hoon') is not an answer - answer what they asked now | draft: Zaroor! Shree Ram Scrap Traders ka preview abhi ban ra"
+      ]
+    },
+    {
+      "id": "hospitality",
+      "type": "friend #13: 'hospitality acchi nahi lagi'",
+      "pass": false,
+      "fails": [
+        "no apology and no question",
+        "gave up coldly"
+      ],
+      "ms": 12594,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Samajh gayi, aapki marzi hai. 🙏",
+        "Rasoi Hub ke liye best of luck!"
+      ]
+    },
+    {
+      "id": "thanks-close",
+      "type": "thanks / closing",
+      "pass": true,
+      "fails": [],
+      "ms": 13839,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Arey, khushi hui 😊"
+      ]
+    }
+  ]
+}
