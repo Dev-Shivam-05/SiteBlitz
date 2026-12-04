@@ -63,37 +63,37 @@ test("*bold* -> Telegram HTML, maths and stray asterisks stay text, HTML is esca
 });
 
 test("humanize: relationship words they never used go, the ones they used stay", () => {
-  assert.deepEqual(humanize(["Kavya bhabhi, aapki madad ho saki toh bahut khushi hui."], { userText: "thank you so much" }).bubbles, ["Kavya, aapki madad ho saki toh bahut khushi hui."]);
+  assert.deepEqual(humanize(["Kavya bhabhi, aapki madad ho saki toh bahut khushi hui."], { userText: "thank you so much" }).bubbles, ["Kavya, aapki madad ho saki toh bahut khushi hui. 🙏"]);
   assert.deepEqual(humanize(["Haan bhai, Launch sabse simple hai."], { userText: "bhai sasta wala batao" }).bubbles, ["Haan bhai, Launch sabse simple hai."]);
-  assert.deepEqual(humanize(["Arre yaar, aise din bhaari lagte hain."], { userText: "aaj customer nahi aaya" }).bubbles, ["Arre yaar, aise din bhaari lagte hain."]);
+  assert.deepEqual(humanize(["Arre yaar, aise din bhaari lagte hain."], { userText: "aaj customer nahi aaya" }).bubbles, ["Arre yaar, aise din bhaari lagte hain. 🫂"]);
 });
 
 test("humanize: check-in tails and questions after thanks / bye go, never the whole reply", () => {
   // Live 2026-12-04 ("Kese ho ?"): the whole tacked-on sentence goes.
-  assert.deepEqual(humanize(["Main theek hoon.", "Waise aapki website ke suggestions dena tha, kya abhi baat karein?"], { userText: "Kese ho ?" }).bubbles, ["Main theek hoon."]);
+  assert.deepEqual(humanize(["Main theek hoon.", "Waise aapki website ke suggestions dena tha, kya abhi baat karein?"], { userText: "Kese ho ?" }).bubbles, ["Main theek hoon. 😊"]);
   const r = humanize(["Main theek hoon.", "Kya abhi baat karein?"], { userText: "Kese ho ?" });
-  assert.deepEqual(r.bubbles, ["Main theek hoon."]);
+  assert.deepEqual(r.bubbles, ["Main theek hoon. 😊"]);
   assert.deepEqual(humanize(["Hey! 👋", "How can I help you today?"], { userText: "👋" }).bubbles, ["Hey! 👋"]);
   assert.deepEqual(humanize(["Arey, khushi hui 😊", "Preview kaisa laga?"], { userText: "thank you so much, bahut help hui 🙏" }).bubbles, ["Arey, khushi hui 😊"]);
   // A reply that is only the question keeps it (nothing else to send).
-  assert.deepEqual(humanize(["Kya abhi baat karein?"], { userText: "hi" }).bubbles, ["Kya abhi baat karein?"]);
+  assert.deepEqual(humanize(["Kya abhi baat karein?"], { userText: "hi" }).bubbles, ["Kya abhi baat karein? 👋"]);
   // A real question after "kaise ho" stays.
-  assert.deepEqual(humanize(["Badhiya! Aap sunao, aaj kaisa chal raha hai?"], { userText: "kaise ho?" }).bubbles, ["Badhiya! Aap sunao, aaj kaisa chal raha hai?"]);
+  assert.deepEqual(humanize(["Badhiya! Aap sunao, aaj kaisa chal raha hai?"], { userText: "kaise ho?" }).bubbles, ["Badhiya! 😊 Aap sunao, aaj kaisa chal raha hai?"]);
 });
 
 test("humanize: closings get one short bubble, a sent preview is never 'being made' (debate round 2, R2 / R8)", () => {
-  assert.deepEqual(humanize(["Bilkul, aaram se. Jab man kare bas yahan message kar dena.", "Main yahin hoon. Apna kaam karte rahiye!"], { userText: "Jii toh baad me baat karege by" }).bubbles, ["Bilkul, aaram se."]);
+  assert.deepEqual(humanize(["Bilkul, aaram se. Jab man kare bas yahan message kar dena.", "Main yahin hoon. Apna kaam karte rahiye!"], { userText: "Jii toh baad me baat karege by" }).bubbles, ["Bilkul, aaram se. 👋"]);
   assert.deepEqual(humanize(["Haan, bilkul. Jab man kare message kar dena. 😊"], { userText: "👀🙏" }).bubbles, ["Haan, bilkul. 😊"]);
-  assert.deepEqual(humanize(["Main bilkul theek hoon. Abhi aapka portfolio preview taiyaar ho raha hai.", "Preview dekha?"], { userText: "Kese ho kya chal raha hai koi update", previewSent: true }).bubbles, ["Main bilkul theek hoon.", "Preview dekha?"]);
+  assert.deepEqual(humanize(["Main bilkul theek hoon. Abhi aapka portfolio preview taiyaar ho raha hai.", "Preview dekha?"], { userText: "Kese ho kya chal raha hai koi update", previewSent: true }).bubbles, ["Main bilkul theek hoon. 😊", "Preview dekha?"]);
   // Before the preview went out, the same words are true and stay.
-  assert.deepEqual(humanize(["Aapka preview taiyaar ho raha hai."], { userText: "koi update?", previewSent: false }).bubbles, ["Aapka preview taiyaar ho raha hai."]);
+  assert.deepEqual(humanize(["Aapka preview taiyaar ho raha hai."], { userText: "koi update?", previewSent: false }).bubbles, ["Aapka preview taiyaar ho raha hai. 😊"]);
 });
 
 test("humanize: the one question goes to the end", () => {
   assert.deepEqual(humanize(["Samajh sakti hoon, paisa soch ke hi lagta hai. Waise, budget se bahar hai ya kaam ke hisaab se zyada lag raha hai?", "Boutique ke liye ye ek baar ka kharcha hai."], { userText: "price jyada hai" }).bubbles,
     ["Samajh sakti hoon, paisa soch ke hi lagta hai.", "Boutique ke liye ye ek baar ka kharcha hai. Waise, budget se bahar hai ya kaam ke hisaab se zyada lag raha hai?"]);
   // A bubble that is only the question is not emptied into nothing: it moves whole.
-  assert.deepEqual(humanize(["Aap kahan se ho?", "Main Surat ke ek salon ke liye kaam kar rahi thi."], { userText: "hello ji, website chahiye" }).bubbles, ["Aap kahan se ho?", "Main Surat ke ek salon ke liye kaam kar rahi thi."]);
+  assert.deepEqual(humanize(["Aap kahan se ho?", "Main Surat ke ek salon ke liye kaam kar rahi thi."], { userText: "hello ji, website chahiye" }).bubbles, ["Aap kahan se ho? 😊", "Main Surat ke ek salon ke liye kaam kar rahi thi."]);
 });
 
 test("humanize: emojis fit the mood", () => {
@@ -103,8 +103,11 @@ test("humanize: emojis fit the mood", () => {
 });
 
 test("humanize round 2: emojis mirror theirs, none on money or anger; price pushbacks stay short; no sales question under chit-chat", () => {
-  // No emoji from them, no news: none.
-  assert.deepEqual(humanize(["Badhiya, sab theek hai 😊", "Aap sunao?"], { userText: "kaise ho? kya chal raha hai aaj" }).bubbles, ["Badhiya, sab theek hai", "Aap sunao?"]);
+  // Round 3 (owner): a warm reply keeps one relevant emoji even when they sent none, and gets one if it had none.
+  assert.deepEqual(humanize(["Badhiya, sab theek hai 😊", "Aap sunao?"], { userText: "kaise ho? kya chal raha hai aaj" }).bubbles, ["Badhiya, sab theek hai 😊", "Aap sunao?"]);
+  assert.deepEqual(humanize(["Waah, pehla order!"], { userText: "aaj pehla order aaya!!" }).bubbles, ["Waah, pehla order! 🎉"]);
+  assert.deepEqual(humanize(["Aise din bhaari lagte hain."], { userText: "aaj ek bhi customer nahi aaya" }).bubbles, ["Aise din bhaari lagte hain. 🫂"]);
+  assert.deepEqual(humanize(["Launch sabse simple hai."], { userText: "sabse sasta kaunsa hai?" }).bubbles, ["Launch sabse simple hai."]);
   // One from them: at most one back.
   assert.deepEqual(humanize(["Haha 😄 haan, main Sitara hoon 😊"], { userText: "tum bot ho kya 😂" }).bubbles, ["Haha 😄 haan, main Sitara hoon"]);
   // Money and anger: none, even when they used one.
@@ -118,23 +121,25 @@ test("humanize round 2: emojis mirror theirs, none on money or anger; price push
   // Chit-chat mid-chat: "Preview kaisa laga?" goes, the rest stays; the first message of a chat is left alone.
   const hist = [{ role: "user", text: "gym ki website chahiye" }, { role: "assistant", text: "Preview bhej diya." }];
   assert.deepEqual(humanize(["Haha bheed matlab gym chal pada 😄", "Preview kaisa laga?"], { userText: "kya haal boss 😎 gym me bheed thi 😂", history: hist }).bubbles, ["Haha bheed matlab gym chal pada 😄"]);
-  assert.deepEqual(humanize(["Iron Den ka preview bana rahi hoon."], { userText: "Iron Den", history: hist }).bubbles, ["Iron Den ka preview bana rahi hoon."]);
+  assert.deepEqual(humanize(["Iron Den ka preview bana rahi hoon."], { userText: "Iron Den", history: hist }).bubbles, ["Iron Den ka preview bana rahi hoon. 😊"]);
   assert.ok(asksForTum("arre yaar aap aap mat karo, tum bolo") && asksForTum("tum bolo na") && !asksForTum("tum kaise ho"));
   assert.ok(isAngry("time waste ho raha hai 😡") && !isAngry("thak gayi hoon"));
   assert.ok(isPricePushback("price jyada hai yaar") && isPricePushback("too expensive") && !isPricePushback("price kya hai?"));
   // "ok" gets no pitch (AFTER run 07-01: "Badhiya! Ab aage badhne ke liye, aap packages dekh sakte hain. ...").
-  assert.deepEqual(humanize(["Badhiya! Ab aage badhne ke liye, aap packages dekh sakte hain. Isme saari zaroori cheezein hain."], { userText: "ok", history: hist }).bubbles, ["Badhiya!"]);
+  assert.deepEqual(humanize(["Badhiya! Ab aage badhne ke liye, aap packages dekh sakte hain. Isme saari zaroori cheezein hain."], { userText: "ok", history: hist }).bubbles, ["Badhiya! 😊"]);
   // A soft next step about the preview stays after "👍" (understand-cases thumbs-up-language wants one easy next step).
   assert.deepEqual(humanize(["Achha laga sunke 😊 Kuch badalna ho to bata dena."], { userText: "👍", history: hist }).bubbles, ["Achha laga sunke 😊 Kuch badalna ho to bata dena."]);
   const asked = [...hist, { role: "assistant", text: "Preview kaisa laga? Kuch badalna ho to bataiye." }];
   assert.ok(humanize(["Achha laga 😊", "Koi rang ya photo badalna hai?"], { userText: "👍", history: asked }).bubbles.join(" ").includes("badalna hai?"), "soft next step kept");
-  assert.deepEqual(humanize(["Achha laga sunke!", "Koi rang ya photo badalni ho to bata dena."], { userText: "👍", history: asked }).bubbles, ["Achha laga sunke! Koi rang ya photo badalni ho to bata dena."]);
+  assert.deepEqual(humanize(["Achha laga sunke!", "Koi rang ya photo badalni ho to bata dena."], { userText: "👍", history: asked }).bubbles, ["Achha laga sunke! Koi rang ya photo badalni ho to bata dena. 😊"]);
   assert.ok(!humanize(["Achha laga 😊", "Package dekhna hai?"], { userText: "ok", history: asked }).bubbles.join(" ").includes("Package"), "a pitch question goes");
   assert.deepEqual(humanize(["Khushi hui 😊", "Kuch aur?"], { userText: "thanks 🙏", history: asked }).bubbles, ["Khushi hui 😊"]);
-  // The AI answer, then stop (debate round 4, R6).
-  assert.deepEqual(humanize(["Haha 😄 haan, main Sitara hoon, SiteBlitz ki AI advisor.", "Aap sunao, aaj kya chal raha hai?"], { userText: "itna fast reply? tum bot ho kya 😂" }).bubbles, ["Haha 😄 haan, main Sitara hoon, SiteBlitz ki AI advisor."]);
+  // Round 3: the AI answer keeps its warm playful follow-up (the bare line scored 4/10 as company-like).
+  assert.deepEqual(humanize(["Haha 😄 haan, main Sitara hoon, SiteBlitz ki AI.", "Waise aap kya karte ho?"], { userText: "itna fast reply? tum bot ho kya 😂" }).bubbles, ["Haha 😄 haan, main Sitara hoon, SiteBlitz ki AI.", "Waise aap kya karte ho?"]);
+  // Bold lifts good news even in a short reply.
+  assert.deepEqual(humanize(["Areyyy waah! 🎉 *Pehla online order!*"], { userText: "aaj pehla online order aaya!!" }).bubbles, ["Areyyy waah! 🎉 *Pehla online order!*"]);
   // A sent preview never "arrives in a minute" (AFTER-2 ok-after-question); a price question keeps 2 bubbles.
-  assert.deepEqual(humanize(["Theek hai.", "Preview bhej diya hai, ek minute me aata hai"], { userText: "ok", previewSent: true }).bubbles, ["Theek hai."]);
+  assert.deepEqual(humanize(["Theek hai.", "Preview bhej diya hai, ek minute me aata hai"], { userText: "ok", previewSent: true }).bubbles, ["Theek hai. 😊"]);
   assert.deepEqual(humanize(["Launch ₹1 (1 page), Business ₹2 (3 pages).", "Bharuch me log online dhundhte hain.", "Free preview bhi bana rahi hoon."], { userText: "website ka price kya hai?" }).bubbles, ["Launch ₹1 (1 page), Business ₹2 (3 pages).", "Free preview bhi bana rahi hoon."]);
   assert.ok(isAiQuestion("are you a bot?") && isAiQuestion("tum bot ho kya 😂") && !isAiQuestion("chatbot bhi banate ho"));
 });
