@@ -770,5 +770,138 @@
   "licence": "Public domain",
   "source": "https://commons.wikimedia.org/wiki/File:NCE_(6).jpg",
   "subject": "A bright lecture room with rows of seats"
+ },
+ {
+  "id": "services-car-1",
+  "file": "assets/photos/services-car-1.webp",
+  "family": "services",
+  "tags": [
+   "car",
+   "taxi",
+   "rental"
+  ],
+  "role": "hero",
+  "focus": "50% 60%",
+  "tone": "light",
+  "w": 1280,
+  "h": 0,
+  "bytes": 35238,
+  "author": "Raflypradana01",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Toyota_Kijang_Innova_2.4_Venturer_GUN142R_(20221231).jpg",
+  "subject": "A white seven-seat MPV on a city road"
+ },
+ {
+  "id": "services-car-2",
+  "file": "assets/photos/services-car-2.webp",
+  "family": "services",
+  "tags": [
+   "car",
+   "taxi",
+   "rental"
+  ],
+  "role": "detail",
+  "focus": "50% 55%",
+  "tone": "light",
+  "w": 1024,
+  "h": 0,
+  "bytes": 107508,
+  "author": "Ethan Llamas",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Toyota_Innova_2.5_V_2012.jpg",
+  "subject": "A white MPV parked at a kerb"
+ },
+ {
+  "id": "health-clinic-1",
+  "file": "assets/photos/health-clinic-1.webp",
+  "family": "health",
+  "tags": [
+   "clinic",
+   "doctor"
+  ],
+  "role": "hero",
+  "focus": "50% 50%",
+  "tone": "light",
+  "w": 1280,
+  "h": 0,
+  "bytes": 27414,
+  "author": "Jacek Halicki",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2023_Stetoskop.jpg",
+  "subject": "A stethoscope on a grey table"
+ },
+ {
+  "id": "health-clinic-2",
+  "file": "assets/photos/health-clinic-2.webp",
+  "family": "health",
+  "tags": [
+   "clinic",
+   "doctor"
+  ],
+  "role": "detail",
+  "focus": "50% 55%",
+  "tone": "light",
+  "w": 1280,
+  "h": 0,
+  "bytes": 56868,
+  "author": "AuliRaha",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Doctors_Table.jpg",
+  "subject": "A small consulting room with a desk and chair"
+ },
+ {
+  "id": "health-clinic-3",
+  "file": "assets/photos/health-clinic-3.webp",
+  "family": "health",
+  "tags": [
+   "clinic",
+   "doctor"
+  ],
+  "role": "detail",
+  "focus": "60% 50%",
+  "tone": "light",
+  "w": 1280,
+  "h": 0,
+  "bytes": 70048,
+  "author": "Stethoscopes",
+  "licence": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Stethoscope_in_use.jpg",
+  "subject": "A hand holding a stethoscope chest piece"
+ },
+ {
+  "id": "services-accounts-1",
+  "file": "assets/photos/services-accounts-1.webp",
+  "family": "services",
+  "tags": [
+   "accounts"
+  ],
+  "role": "detail",
+  "focus": "40% 50%",
+  "tone": "mid",
+  "w": 1280,
+  "h": 0,
+  "bytes": 44694,
+  "author": "Dennis Wong",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Latte_and_calculator.jpg",
+  "subject": "A desk calculator beside a coffee"
+ },
+ {
+  "id": "services-accounts-2",
+  "file": "assets/photos/services-accounts-2.webp",
+  "family": "services",
+  "tags": [
+   "accounts"
+  ],
+  "role": "detail",
+  "focus": "50% 50%",
+  "tone": "mid",
+  "w": 1280,
+  "h": 0,
+  "bytes": 73092,
+  "author": "Luke McKernan",
+  "licence": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Account_books_(40161579285).jpg",
+  "subject": "A shelf of bound account books"
  }
 ]

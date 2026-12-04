@@ -58,3 +58,10 @@ Rejected on 2026-12-02 after a look at each candidate: sweets counters with read
 
 Fonts in `assets/fonts/` (Fraunces, Instrument Serif, Bricolage Grotesque, Manrope): SIL Open Font License 1.1, Latin subsets built by `assets/fonts/build_fonts.py`.
 Round 2 (2026-12-02): the Nigeria set no longer borrows Western boutique interiors (aso-oke cloth and West African outfits instead); two classroom frames added for coaching.
+| `assets/photos/services-car-1.webp` | A white seven-seat MPV on a city road | Raflypradana01 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Toyota_Kijang_Innova_2.4_Venturer_GUN142R_(20221231).jpg |
+| `assets/photos/services-car-2.webp` | A white MPV parked at a kerb | Ethan Llamas | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Toyota_Innova_2.5_V_2012.jpg |
+| `assets/photos/health-clinic-1.webp` | A stethoscope on a grey table | Jacek Halicki | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2023_Stetoskop.jpg |
+| `assets/photos/health-clinic-2.webp` | A small consulting room with a desk and chair | AuliRaha | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Doctors_Table.jpg |
+| `assets/photos/health-clinic-3.webp` | A hand holding a stethoscope chest piece | Stethoscopes | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Stethoscope_in_use.jpg |
+| `assets/photos/services-accounts-1.webp` | A desk calculator beside a coffee | Dennis Wong | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Latte_and_calculator.jpg |
+| `assets/photos/services-accounts-2.webp` | A shelf of bound account books | Luke McKernan | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Account_books_(40161579285).jpg |
