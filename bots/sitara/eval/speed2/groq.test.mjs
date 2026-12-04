@@ -167,7 +167,7 @@ test("groqAsk: every bucket full but freeing within the wait -> waits, then answ
   process.env.GROQ_API_KEY ||= "test-key";
   process.env.SITARA_GROQ_WAIT_MS = "4000";
   bucket.reset();
-  bucket.tok = 2500; // the call needs ~2.7K: ~190 short = ~1.4 s at 133 tokens a second
+  bucket.tok = 2800; // the call needs ~3.05K (knowledge up to 1,100 chars): ~250 short = ~1.9 s at 133 tokens a second
   const t0 = Date.now();
   const r = await groqAsk(fullMessages(), { fetchImpl: fakeFetch(200, okBody(JSON.stringify({ bubbles: ["Hi"] }))) });
   assert.equal(r.mode, "groq");
