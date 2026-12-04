@@ -15,7 +15,7 @@ import { buttonPlan, packagesCardOk, toTelegramHtml, plainText, staleKeyboards, 
 import { AsyncLocalStorage } from "node:async_hooks";
 import { post, getBuffer, formBody, deadlineFor } from "./tg-http.mjs";
 import { FAMILIES, DENSITIES } from "./preview-page.mjs";
-import { previewPageHtml, previewStageHtml, previewBezelHtml, SCREEN, orderHtml, statusHtml, STAGES } from "./cards.mjs";
+import { previewPageHtml, previewStageHtml, previewBezelHtml, previewFilmHtml, previewPlan, filmOffer, SCREEN, LAPTOP, FILM_HOLE, orderHtml, statusHtml, STAGES } from "./cards.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const DATA = join(here, "data");
@@ -229,6 +229,21 @@ const COPY = {
     hi: (n) => `📱 <b>${esc(n)}</b> — आपकी वेबसाइट फ़ोन पर। फ़ोटो पर टैप करके ज़ूम कीजिए।`,
     gu: (n) => `📱 <b>${esc(n)}</b> — તમારી વેબસાઇટ ફોન પર. ફોટા પર ટૅપ કરીને ઝૂમ કરો.`,
     en: (n) => `📱 <b>${esc(n)}</b>: your website on a phone. Tap the photos to zoom in.`,
+  },
+  // The film's caption (v3): short, says what is sample, invites any change.
+  filmCaption: {
+    hiR: (b) => `✨ <b>${esc(b)}</b> — aapki website ka free preview.
+
+<i>Photos aur services abhi sample hain. Rang, naam, kuch bhi badalna ho to bas likh dijiye.</i>`,
+    hi: (b) => `✨ <b>${esc(b)}</b> — आपकी वेबसाइट का फ्री प्रीव्यू।
+
+<i>फ़ोटो और सर्विसेज़ अभी सैंपल हैं। रंग, नाम, कुछ भी बदलना हो तो बस लिख दीजिए।</i>`,
+    gu: (b) => `✨ <b>${esc(b)}</b> — તમારી વેબસાઇટનો ફ્રી પ્રિવ્યૂ.
+
+<i>ફોટા અને સર્વિસ હજી સેમ્પલ છે. રંગ, નામ, કંઈ પણ બદલવું હોય તો લખી દો.</i>`,
+    en: (b) => `✨ <b>${esc(b)}</b>: a free preview of your website.
+
+<i>Photos and services are samples for now. Want other colours, a different name, anything? Just tell me.</i>`,
   },
   previewCaption: {
     hiR: (b) => `✨ <b>${esc(b)}</b> — aise scroll hogi aapki website.\n\n<i>Services aur photos abhi sample hain; asli wale aapke honge. Kuch badalna ho to bas likh dijiye.</i>`,
@@ -498,26 +513,55 @@ async function sendPreview(chatId) {
   const files = [];
   try {
     const copy = await previewCopy(person.card);
+    const tCopy = Date.now() - t0;
     const stem = `pv-${chatId}-${Date.now()}`;
-    const r = await work("preview", {
-      page_html: previewPageHtml(person.card, copy), stage_html: previewStageHtml(person.card, copy, key), bezel_html: previewBezelHtml(),
-      screen: SCREEN, out_dir: join(DATA, "media"), stem,
-    }, 120_000);
-    if (!r.ok) throw new Error(r.error || "preview render failed");
-    files.push(r.page, r.video, ...r.slices);
+    // The palette they saw last (preview-page.mjs colourWish): a second "colour pasand nahi" must move somewhere else.
+    let lastPal = null;
+    try { lastPal = JSON.parse(store.get(`pvpal:${chatId}`) || "null"); } catch {}
+    const card = { ...person.card, _last_palette: lastPal };
+    const plan = previewPlan(card, copy);
     const buttons = kb([[{ text: b("order", key), callback_data: "ord" }], [{ text: b("change", key), callback_data: "chg" }, { text: b("packages", key), callback_data: "pk" }]]);
-    // Album first (crisp phone screens they can zoom), then the scrolling video carrying the buttons as the last message.
-    await tgAlbum(chatId, r.slices, pick(COPY.previewAlbum, key)(person.card.business_name));
-    const sent = await tgFile("sendVideo", "video", r.video, {
-      chat_id: chatId, parse_mode: "HTML", caption: pick(COPY.previewCaption, key)(person.card.business_name),
-      width: 1080, height: 1920, supports_streaming: true, reply_markup: buttons,
-    });
-    if (!sent) throw new Error("sendVideo failed");
+    // v3 (harsh review 2026-12-05): ONE message, the ~16 s film (their name as the thumbnail, phone + laptop, callouts,
+    // the Launch price and the next step) with the buttons. SITARA_PREVIEW_FILM=0 or a failed film falls back to the
+    // album + 12 s scroll video, so a preview is never lost to a film bug.
+    let r = null, how = "film";
+    if (process.env.SITARA_PREVIEW_FILM !== "0") {
+      r = await work("film", {
+        page_html: previewPageHtml(card, copy), film_html: previewFilmHtml(card, copy, key, filmOffer(card)), bezel_html: previewBezelHtml(),
+        hole: FILM_HOLE, laptop: LAPTOP, out_dir: join(DATA, "media"), stem, slices: false,
+      }, 90_000);
+      if (r.ok) {
+        files.push(r.page, r.video);
+        const ok = await tgFile("sendVideo", "video", r.video, {
+          chat_id: chatId, parse_mode: "HTML", caption: pick(COPY.filmCaption, key)(person.card.business_name),
+          width: r.width, height: r.height, duration: Math.round(r.seconds), supports_streaming: true, reply_markup: buttons,
+        });
+        if (!ok) { log("film send failed", chatId); r = null; }
+      } else { log("film failed", chatId, String(r.error || "")); r = null; }
+    }
+    if (!r) {
+      how = "album";
+      r = await work("preview", {
+        page_html: previewPageHtml(card, copy), stage_html: previewStageHtml(card, copy, key), bezel_html: previewBezelHtml(),
+        screen: SCREEN, out_dir: join(DATA, "media"), stem: stem + "-b",
+      }, 120_000);
+      if (!r.ok) throw new Error(r.error || "preview render failed");
+      files.push(r.page, r.video, ...r.slices);
+      // Album first (crisp phone screens they can zoom), then the scrolling video carrying the buttons as the last message.
+      await tgAlbum(chatId, r.slices, pick(COPY.previewAlbum, key)(person.card.business_name));
+      const sent = await tgFile("sendVideo", "video", r.video, {
+        chat_id: chatId, parse_mode: "HTML", caption: pick(COPY.previewCaption, key)(person.card.business_name),
+        width: 1080, height: 1920, supports_streaming: true, reply_markup: buttons,
+      });
+      if (!sent) throw new Error("sendVideo failed");
+    }
+    store.set(`pvpal:${chatId}`, JSON.stringify(plan.palette));
     store.setFlag(chatId, "preview_sent", 1);
     store.setCard(chatId, { ...person.card, stage: "preview" });
-    store.addMessage(chatId, "assistant", `[sent the homepage preview (3 phone screens + a scrolling video) for ${person.card.business_name}: headline "${copy.headline}", line "${copy.local_line}", services ${copy.services.map((s) => s.title).join(", ")}]`, "photo");
+    const what = how === "film" ? `a ${Math.round(r.seconds)} s video: their name, the site on a phone and a laptop, an end card with the Launch price` : "3 phone screens + a scrolling video";
+    store.addMessage(chatId, "assistant", `[sent the homepage preview (${what}) for ${person.card.business_name}: colours ${plan.palette.name}, headline "${copy.headline}", line "${copy.local_line}", services ${copy.services.map((s) => s.title).join(", ")}]`, "photo");
     stop();
-    log("preview", chatId, Date.now() - t0, "ms");
+    log("preview", chatId, Date.now() - t0, "ms", { how, copyMs: tCopy, renderMs: r.ms, palette: plan.palette.name, timings: r.timings });
     for (const admin of ADMINS) {
       if (admin !== chatId) await tgFile("sendVideo", "video", r.video, { chat_id: admin, caption: `Preview sent #c${chatId}` });
     }
