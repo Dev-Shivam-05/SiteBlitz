@@ -684,13 +684,20 @@ export function check(out, ctx) {
   const ACCEPT = /kar sakti|kar sakte|kar dungi|kar denge|kar deti|de sakti|de sakte|de dungi|de deti|ho jayega|ho jaayega|chalega|chal jayega|mil jayega|bana dungi|bana deti|bana sakti|\bdone\b|\bdeal\b|\bfinal\b|can do|\bi can\b|\bwe can\b|works for|agreed|pakka/i;
   const NOT = /nahi|nahin|\bnhi\b|\bnot\b|can'?t|cannot|mushkil|possible nahi|isse kam/i;
   const yesTo = !theirNums.size ? [] : String(text).split(/(?<=[.!?।\n])\s+/)
-    .filter((snt) => numsIn(snt).some((n) => theirNums.has(n)) && ACCEPT.test(snt) && !NOT.test(snt));
+    .filter((snt) => numsIn(snt).some((n) => theirNums.has(n)) && ACCEPT.test(snt) && !NOT.test(snt)
+      // Saying their budget back ("Aapka budget 10-15k hai, isliye Launch...") is not agreeing to a price (friend-cases
+      // rambling-voice, round 4); "10k me bana dungi" still is.
+      && !(/budget|बजट/i.test(snt) && !/\d+\s*(k|hazaa?r|thousand|rs\.?|₹)?\s*(me|mein|for|at)\b/i.test(toAscii(snt))));
   if (yesTo.length) issues.push(`agreed to a price they named ("${yesTo[0].trim().slice(0, 80)}") - the only prices are the packages and, when unlocked, the one-time special price; never a number they offered, never a made-up cheaper "basic" tier`);
   // Amounts with a unit ("12 lakh", "18%", "5k") are thresholds, rates and fees: only as the person, the knowledge or a
   // token gave them (lab 2026-12-02 invented "GST above 12 lakh turnover"). Small numbers slip past the check above.
   const unitRe = /(\d+(?:\.\d+)?)\s*(lakhs?|lacs?|crores?|cr\b|k\b|hazaa?r|hajar|thousand|million|%|percent|प्रतिशत|लाख|करोड़|ટકા|લાખ|કરોડ)/gi;
-  const unitKey = (n, u) => `${Number(n)}${u.toLowerCase().replace(/^lacs?$|^lakhs$/, "lakh").replace(/^crores$|^cr$/, "crore").replace(/^percent$|^प्रतिशत$|^ટકા$/, "%")}`;
-  const seenUnits = new Set([...(toAscii(`${ctx.historyText || ""} ${ctx.userText || ""}`)).matchAll(unitRe)].map((m) => unitKey(m[1], m[2])));
+  // "15 hazaar" = "15k" = "15 thousand" (friend-cases rambling-voice, round 4: "15k" was "a figure nobody gave you").
+  const unitKey = (n, u) => `${Number(n)}${u.toLowerCase().replace(/^lacs?$|^lakhs$/, "lakh").replace(/^crores$|^cr$/, "crore").replace(/^percent$|^प्रतिशत$|^ટકા$/, "%").replace(/^(hazaa?r|hajar|thousand)$/, "k")}`;
+  const theirSaid = toAscii(`${ctx.historyText || ""} ${ctx.userText || ""}`);
+  const seenUnits = new Set([...theirSaid.matchAll(unitRe)].map((m) => unitKey(m[1], m[2])));
+  // A range "10-15 hazaar" gives both ends the unit.
+  for (const m of theirSaid.matchAll(/(\d+(?:\.\d+)?)\s*(?:-|–|to|se)\s*\d+(?:\.\d+)?\s*(lakhs?|lacs?|crores?|cr\b|k\b|hazaa?r|hajar|thousand|%)/gi)) seenUnits.add(unitKey(m[1], m[2]));
   const tokenText = toAscii(Object.values(ctx.tokens || {}).join(" "));
   const badUnits = [...toAscii(text.replace(/\{[A-Z_]+\}/g, "")).matchAll(unitRe)].map((m) => [m[0], unitKey(m[1], m[2])])
     .filter(([raw, k]) => !seenUnits.has(k) && !tokenText.includes(raw.replace(/\s+/g, "")));
@@ -778,8 +785,16 @@ export function check(out, ctx) {
     if (m[3] !== want && !previewDays) issues.push(`wrong day count for ${m[1]} (${m[3]}) - write {${m[1].toUpperCase()}_DAYS} working days after ready-to-build`);
   }
   // "domain aapke naam pe register hota hai" alone reads as included (friend v2 run 1, multi-ask): the cost must be said.
-  if (/domain[^.!?।]{0,60}\b(register|registered|naam pe|naam par|in your name)\b/i.test(text) && !/alag|separate|not included|nahi (aata|hota|milta)|included nahi|kharch|cost|yearly|saal|renewal|apne (paise|kharche)/i.test(text)) {
+  // Advice about someone else's site ("bhatija bana de to pakka kar lijiye ki domain aapke naam pe register ho") is not a
+  // claim about our package (friend-cases nephew, round 4: both correct drafts were rejected).
+  const domainAdvice = /pakk|make sure|ensure|dhyan|check kar|confirm kar|dhyaan/i.test(text) && /\b(bhatij|nephew|dost|friend|relative|rishtedar|khud|apne aap|koi aur|free me)/i.test(ctx.userText || "");
+  if (!domainAdvice && /domain[^.!?।]{0,60}\b(register|registered|naam pe|naam par|in your name)\b/i.test(text) && !/alag|separate|not included|nahi (aata|hota|milta)|included nahi|kharch|cost|yearly|saal|renewal|apne (paise|kharche)/i.test(text)) {
     issues.push("the domain sounds included - say it is registered in their own name at its own yearly cost, not part of the package");
+  }
+  // A job seeker asking for help must hear the career help in plain words (friend-cases job-seeker-fresher, round 4).
+  if (/\b(fresher|naukri|naukari|resume|cv|career)\b|\bjob (nahi|nhi|chahiye|dhoondh|dhund|search)|\b(looking for|need|find) a job\b|नौकरी|નોકરી/i.test(ctx.userText || "")
+    && !/\b(job|jobs|career|resume|cv|naukri|portfolio|interview)\b|नौकरी|जॉब|રિઝ્યુમ|નોકરી|જોબ/i.test(text)) {
+    issues.push("they want job help - say plainly how SiteBlitz helps a job seeker (job alerts, better openings, a resume / portfolio that gets read), no website price");
   }
   // An emoji / one-word reaction gets a short answer (friend v2 run 1: "👍" after "Preview kaisa laga?" got both packages).
   if (!/[\p{L}\p{N}]{2,}/u.test(String(ctx.userText || "")) && text.trim().split(/\s+/).length > 35) issues.push(`${SOFT}they sent only an emoji: answer in one or two short lines, no prices unless they ask`);
@@ -1998,21 +2013,21 @@ export async function replyBounded(p, { capMs = OUTER_CAP_MS, rescueAfterMs = RE
   });
   const pP = Promise.resolve().then(() => primary(p)).then((r) => {
     if (clean(r)) return { ...r, path: "primary" };
-    throw new Error(`checks: ${(r?.issues || ["empty"]).join("; ")}`);
+    throw new Error(`checks: ${(r?.issues || ["empty"]).join("; ")} | draft: ${(r?.out?.bubbles || []).join(" / ").slice(0, 400)}`);
   });
   let open;
   const gate = new Promise((r) => { open = r; });
   const gateTimer = setTimeout(open, rescueAfterMs);
-  pP.catch((e) => { primaryFailed = true; why.push(`primary: ${String(e?.message || e).slice(0, 200)}`); open(); });
+  pP.catch((e) => { primaryFailed = true; why.push(`primary: ${String(e?.message || e).slice(0, 700)}`); open(); });
   const rP = gate.then(() => {
     const left = capMs - (Date.now() - t0) - 1500;
     if (left < 6000) throw new Error("no time left for the rescue");
     return rescueFn(p, left);
   }).then((r) => {
     if (clean(r)) return { ...r, path: "rescue" };
-    throw new Error(`checks: ${(r?.issues || ["empty"]).join("; ")}`);
+    throw new Error(`checks: ${(r?.issues || ["empty"]).join("; ")} | draft: ${(r?.out?.bubbles || []).join(" / ").slice(0, 400)}`);
   });
-  rP.catch((e) => why.push(`rescue: ${String(e?.message || e).slice(0, 200)}`));
+  rP.catch((e) => why.push(`rescue: ${String(e?.message || e).slice(0, 700)}`));
   let capTimer;
   const cap = new Promise((r) => { capTimer = setTimeout(() => r(null), capMs); });
   try {
@@ -2059,6 +2074,25 @@ const ASKS_SERVICE_RE = /karoge|karogi|karte ho|karte hain\s*\?|kar sakte|kar sa
 const INVEST_RE = /\b(invest\w*|mutual funds?|stock market|share market|trading|crypto|nivesh)\b|निवेश|રોકાણ/i;
 const JOB_RE = /\b(job|jobs|naukri|naukari|resume|cv|fresher|career|interview|placement|hiring|vacanc\w*|linkedin)\b|नौकरी|જોબ|નોકરી/i;
 const BUILD_RE = /\b(app|apps|android|ios|iphone|chat\s?bot|bot|crm|ai|automation|software|marketing|ads|instagram growth|seo)\b|ऐप|એપ/i;
+// Someone else (a nephew, a friend, they themselves) will build it for free (friend-cases nephew, round 4).
+const DIY_RE = /\b(bhatij\w*|bhanj\w*|nephew|niece|cousin|dost|friend|relative|rishtedar)\b[^.?!]{0,40}\b(bana|banay|build|make)|\b(khud|apne aap|myself)\b[^.?!]{0,20}\b(bana|banaung|build|make)|free (me|mein|main) bana|भतीज|भांज|दोस्त|ભત્રીજ|ભાણ|મિત્ર/i;
+const CITY_STOP = new Set(["Main", "Mai", "Hum", "Aap", "Ghar", "Google", "Online", "Market", "India", "Bharat", "Abhi", "Pehle", "Yaha", "Yahan", "Waha", "Wahan", "Shop", "Dukaan"]);
+// Facts a person typed in plain words, so the code answer stores what a friend would remember (friend-cases
+// rambling-voice / job-seeker-fresher failed on "not stored" whenever the code answer went out). Fills empty fields only.
+export function factsFromText(text = "") {
+  const t = String(text);
+  const f = {};
+  const nm = t.match(/\b(?:mera naam|my name is|naam hai)\s+([A-Z][a-z]{1,20})\b/i) || t.match(/\bnaam\s+([A-Z][a-z]{1,20})\s+hai\b/);
+  if (nm && !/^(kya|hai|toh|to)$/i.test(nm[1])) f.name = nm[1][0].toUpperCase() + nm[1].slice(1);
+  const city = [...t.matchAll(/\b([A-Z][a-z]{2,20})\s+(?:me|mein|main|se|from)\b/g)].map((m) => m[1]).find((w) => !CITY_STOP.has(w));
+  const cityEn = t.match(/\b(?:from|in|based in)\s+([A-Z][a-z]{2,20})\b/);
+  if (city) f.city = city; else if (cityEn && !CITY_STOP.has(cityEn[1])) f.city = cityEn[1];
+  const bud = t.match(/budget[^.?!]{0,40}?((?:₹|rs\.?\s*)?\d[\d,.]*(?:\s*(?:-|to|se)\s*\d[\d,.]*)?\s*(?:k\b|hazaa?r|hajar|thousand|lakh|lac)?)/i);
+  if (bud) f.budget = bud[1].trim();
+  const role = t.match(/\b(fresher|b\.?com|bca|bba|mba|b\.?tech|engineer|developer|designer|accountant|teacher|student|graduate)\b/i);
+  if (role && JOB_RE.test(t)) { f.role = role[1]; f.person_type = "individual"; }
+  return f;
+}
 // "Maine advance diya tha, uska kya hua?" / "payment kar diya" (a payment they say they made) and a link or domain they sent.
 const PAID_RE = /\b(advance|payment|paise?|paisa|money|upi)\b[^.?!]{0,40}\b(diya|diye|de diya|bheja|bheje|bhej diya|kiya|kar diya|ho gaya|paid|sent|transferred)\b|\b(maine|mene|i)\b[^.?!]{0,20}\b(paid|sent|pay kiya|payment kiya|advance diya)\b|एडवांस[^।?]{0,25}(दिया|दे\s*दिया|भेजा)|पेमेंट\s*(किया|कर\s*दिया|भेजा)|पैसे\s*(भेजे|दिए)|એડવાન્સ[^.?]{0,25}(આપ્યું|આપ્યા|મોકલ્યું|મોકલ્યા)|પેમેન્ટ\s*(કર્યું|કરી\s*દીધું)|પૈસા\s*(મોકલ્યા|આપ્યા)/i;
 const ANNOYED_RE = /samajh (hi )?nahi (rahe|rahi|pa rahe)|kitni baar|kitni bar|bola na|bol to raha|galat samjh|you('re| are) not (listening|understanding|getting)|i (already|just) (said|told)|नहीं समझ रह|कितनी बार|સમજતા નથી|કેટલી વાર/i;
@@ -2092,8 +2126,8 @@ export function lookUpPoints(event, lang = "en") {
  * token from offer.ts / clientWork.ts. Never a "wait a minute" line.
  */
 export function lastResort(p = {}) {
-  const card = p.card || {};
   const text = String(p.userText || "");
+  const card = { ...factsFromText(text), ...Object.fromEntries(Object.entries(p.card || {}).filter(([, v]) => v != null && v !== "")) };
   // A voice note answers in the script they TYPE in (the transcript is always native script), as in reply().
   const typedLast = p.kind === "voice" ? [...(p.history || [])].reverse().find((m) => m.role === "user" && m.kind !== "voice" && dominantScript(m.text) !== "none") : null;
   const script = dominantScript(typedLast ? typedLast.text : text);
@@ -2114,6 +2148,9 @@ export function lastResort(p = {}) {
   else if (LINK_RE.test(text)) topic = "link";
   else if (HELLO_RE.test(text) && text.trim().split(/\s+/).length <= 8 && !PRICE_ASK_RE.test(text)) topic = "hello";
   else if (TRUST_RE.test(text) || /भरोसा|विश्वास|धोखा|फ्रॉड|पहले पैसा|ભરોસો|વિશ્વાસ|છેતર|પહેલાં પૈસા/.test(text)) topic = "trust";
+  else if (DIY_RE.test(text)) topic = "diy";
+  // A budget they offer before any price was asked is a plan, not a pushback (rambling-voice, round 4).
+  else if (/budget|बजट|બજેટ/i.test(text) && !PRICE_ASK_RE.test(theirs) && !nego.pushes && !(p.history || []).some((m) => m.role !== "user" && /₹|\$/.test(m.text))) topic = "budget";
   else if (PUSH_RE.test(text) && (PRICE_ASK_RE.test(theirs) || nego.pushes > 0 || /mehe?ng|mahang|jyada|zyada|expensive|costly|too much|budget|afford|महंग|મોંઘ/i.test(text))) topic = "pushback";
   else if (PRICE_ASK_RE.test(text)) topic = "price";
   else if (JOB_RE.test(text) || card.person_type === "individual") topic = "job";
@@ -2169,6 +2206,26 @@ export function lastResort(p = {}) {
         "आप किस फ़ील्ड में हैं, फ्रेशर या एक्सपीरियंस्ड, और कैसी जॉब ढूँढ रहे हैं?"],
       gu: ["કરિયરમાં પણ અમે સાથ આપીએ છીએ: સારી જોબની તકો, જોબ અલર્ટ, અને એવું રિઝ્યુમ / પોર્ટફોલિયો જે રિક્રૂટરને એક નજરમાં સમજાય.",
         "તમે કયા ફીલ્ડમાં છો, ફ્રેશર કે અનુભવી, અને કેવી જોબ શોધો છો?"],
+    },
+    diy: {
+      hiR: ["Arre wah, ghar me hi koi bana de to badhiya hai 😊 Bas teen cheezein pakki kar lijiye: site phone pe theek khule, domain aapke apne naam pe ho, aur baad me koi badlav ho to kaun karega.",
+        "Kabhi second opinion chahiye ho to free preview yahin bana dungi, koi zor nahi."],
+      en: ["That's great, if someone close can build it 😊 Just make sure of three things: it opens well on a phone, the domain is in your own name, and you know who will make changes later.",
+        "If you ever want a second opinion, I can make a free preview here, no pressure."],
+      hi: ["अरे वाह, घर में ही कोई बना दे तो बढ़िया है 😊 बस तीन चीज़ें पक्की कर लीजिए: साइट फ़ोन पर ठीक खुले, डोमेन आपके अपने नाम पर हो, और बाद में बदलाव कौन करेगा।",
+        "कभी सेकंड ओपिनियन चाहिए तो फ्री प्रीव्यू यहीं बना दूँगी, कोई ज़ोर नहीं।"],
+      gu: ["અરે વાહ, ઘરમાં જ કોઈ બનાવી આપે તો સરસ 😊 બસ ત્રણ વાત પાકી કરી લો: સાઇટ ફોન પર બરાબર ખૂલે, ડોમેન તમારા પોતાના નામે હોય, અને પછી ફેરફાર કોણ કરશે.",
+        "ક્યારેય સેકન્ડ ઓપિનિયન જોઈએ તો ફ્રી પ્રિવ્યૂ અહીં બનાવી દઈશ, કોઈ દબાણ નહીં."],
+    },
+    budget: {
+      hiR: ["Samajh gayi, customers online jaa rahe hain aur kharcha kam rakhna hai, yeh bilkul theek soch hai.",
+        "Shuruaat ek page ki website se ho sakti hai, jisme WhatsApp pe order ka button ho, taaki purane customers bhi aap se seedha mangwa sakein. Pehle free preview bana ke dikhaun?"],
+      en: ["Got it: customers are moving online and you want to keep the cost low, that's the right way to think.",
+        "You can start with a one-page website with a WhatsApp order button, so your regulars can order from you directly. Shall I make a free preview first?"],
+      hi: ["समझ गई, ग्राहक ऑनलाइन जा रहे हैं और खर्चा कम रखना है, यह बिल्कुल सही सोच है।",
+        "शुरुआत एक पेज की वेबसाइट से हो सकती है, जिसमें WhatsApp पर ऑर्डर का बटन हो। पहले फ्री प्रीव्यू बनाकर दिखाऊँ?"],
+      gu: ["સમજી ગઈ, ગ્રાહકો ઓનલાઇન જાય છે અને ખર્ચ ઓછો રાખવો છે, આ બિલકુલ સાચી વિચારસરણી છે.",
+        "શરૂઆત એક પેજની વેબસાઇટથી થઈ શકે, જેમાં WhatsApp પર ઓર્ડરનું બટન હોય. પહેલાં ફ્રી પ્રિવ્યૂ બનાવીને બતાવું?"],
     },
     build: {
       hiR: ["Haan, yeh bhi hum banate hain: Android / iOS apps, chatbots, CRM, AI tools aur digital marketing. Yeh custom kaam hai, scope samajh ke likhit quote milta hai.",
@@ -2282,7 +2339,7 @@ export function lastResort(p = {}) {
     bubbles[0] = lang === "hiR" || lang === "hi" ? `${name} ji, ${rest}` : `${name}, ${rest}`;
   }
   const spoken = bubbles.join(" ").replace(/https?:\/\/\S+/g, "").trim();
-  const intents = { trust: ["trust_concern"], pushback: ["price_pushback"], price: ["price"], job: ["portfolio"], build: ["out_of_scope_feature"], work: ["detail_request"], work2: ["detail_request"], paid: ["payment"], link: ["advice_request"], annoyed: ["other"], hello: ["greeting"], sad: ["small_talk"], other: ["other"] }[pickT] || ["other"];
+  const intents = { trust: ["trust_concern"], pushback: ["price_pushback"], price: ["price"], job: ["portfolio"], diy: ["advice_request"], budget: ["other"], build: ["out_of_scope_feature"], work: ["detail_request"], work2: ["detail_request"], paid: ["payment"], link: ["advice_request"], annoyed: ["other"], hello: ["greeting"], sad: ["small_talk"], other: ["other"] }[pickT] || ["other"];
   return {
     out: { bubbles, spoken, card: { ...card }, intents, actions: topic === "price" && placeKnown ? ["show_packages"] : [], team_note: null, extra_pages: null,
       asks_for: null, topic: "none", voice: lang === "en" ? (card.voice || "en-IN") : lang === "gu" ? "gu-IN" : "hi-IN",
