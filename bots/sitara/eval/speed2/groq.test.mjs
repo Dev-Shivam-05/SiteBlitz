@@ -47,13 +47,14 @@ test("bucket: the daily caps (1,000 requests, 200K tokens)", () => {
   assert.ok(b.reserve(4000), "a new day");
 });
 
-test("bucket: Groq's headers block until their reset", () => {
+test("bucket: Groq's remaining-tokens header sets the level, which refills ~133 tokens a second", () => {
   let t = 1000;
   const b = new Bucket({ now: () => t });
   b.fromHeaders(new Map([["x-ratelimit-remaining-tokens", "1200"], ["x-ratelimit-reset-tokens", "7.66s"]]));
-  assert.equal(b.reserve(100), null);
-  t += 7700;
-  assert.ok(b.reserve(100));
+  assert.equal(b.state().tokLeft, 400, "1,200 left minus the 800 headroom");
+  assert.equal(b.reserve(1000), null);
+  t += 4600; // +613 tokens
+  assert.ok(b.reserve(1000));
   b.fromHeaders(new Map([["x-ratelimit-remaining-requests", "2"], ["x-ratelimit-reset-requests", "2m59.56s"]]));
   assert.equal(b.reserve(100), null);
   assert.ok(b.state().blockedMs > 170_000);
@@ -110,7 +111,7 @@ test("groqAsk: a good answer comes back parsed, with stats", async () => {
 
 test("groqAsk: 429 throws (caller falls back) and blocks the bucket", async () => {
   process.env.GROQ_API_KEY ||= "test-key";
-  bucket.win = [];
+  bucket.reset();
   await assert.rejects(groqAsk(fullMessages(), { fetchImpl: fakeFetch(429, { error: { message: "Rate limit reached" } }, { "retry-after": "12" }) }), /HTTP 429/);
   assert.ok(bucket.state().blockedMs > 10_000);
   await assert.rejects(groqAsk(fullMessages(), { fetchImpl: fakeFetch(200, okBody("{}")) }), /rate budget/);
@@ -119,21 +120,21 @@ test("groqAsk: 429 throws (caller falls back) and blocks the bucket", async () =
 
 test("groqAsk: a slow answer is cut at capMs, bad JSON and no bubbles throw", async () => {
   process.env.GROQ_API_KEY ||= "test-key";
-  bucket.blockedUntil = 0; bucket.win = [];
+  bucket.blockedUntil = 0; bucket.reset();
   const slow = (url, { signal }) => new Promise((_, rej) => signal.addEventListener("abort", () => rej(Object.assign(new Error("aborted"), { name: "TimeoutError" }))));
   const t0 = Date.now();
   await assert.rejects(groqAsk(fullMessages(), { capMs: 300, fetchImpl: slow }), /timeout/);
   assert.ok(Date.now() - t0 < 1500);
-  bucket.win = [];
+  bucket.reset();
   await assert.rejects(groqAsk(fullMessages(), { fetchImpl: fakeFetch(200, okBody("not json")) }), /bad JSON/);
-  bucket.win = [];
+  bucket.reset();
   await assert.rejects(groqAsk(fullMessages(), { fetchImpl: fakeFetch(200, okBody(JSON.stringify({ bubbles: [] }))) }), /no bubbles/);
 });
 
 test("groqAsk: the second model takes over when the first one's bucket is empty", async () => {
   process.env.GROQ_API_KEY ||= "test-key";
   process.env.SITARA_GROQ_MODELS = "openai/gpt-oss-120b,qwen/qwen3.8-27b";
-  bucket.win = [];
+  bucket.reset();
   bucket.blockedUntil = Date.now() + 60_000;
   bucket.blockReason = "test";
   let sent;
@@ -148,33 +149,33 @@ test("groqAsk: the second model takes over when the first one's bucket is empty"
   process.env.SITARA_GROQ_MODELS = "openai/gpt-oss-120b";
 });
 
-test("bucket.waitFor: how long until the oldest call leaves the minute window", () => {
+test("bucket.waitFor: how long until the level refills enough", () => {
   let t = 0;
   const b = new Bucket({ tpm: 8000, now: () => t });
-  b.reserve(3500); t = 10_000; b.reserve(3500); t = 20_000;
-  assert.equal(b.waitFor(3000), 40_000, "the first call (t=0) frees at 60 s");
-  t = 59_000;
-  assert.equal(b.waitFor(3000), 1000);
-  assert.equal(b.waitFor(1e6), Infinity);
+  b.reserve(3500); b.reserve(3500); // 200 left of 7,200
+  assert.equal(b.waitFor(3000), 21_000, "2,800 tokens at 8,000 a minute");
+  t = 15_000;
+  assert.equal(b.waitFor(3000), 6_000, "2,200 there after 15 s");
+  assert.equal(b.waitFor(1e6), Infinity, "more than the bucket holds");
 });
 
 test("groqAsk: every bucket full but freeing within the wait -> waits, then answers", async () => {
   process.env.GROQ_API_KEY ||= "test-key";
-  process.env.SITARA_GROQ_WAIT_MS = "2000";
-  bucket.win = [{ at: Date.now() - 59_200, tokens: 7000 }];
-  bucket.blockedUntil = 0;
+  process.env.SITARA_GROQ_WAIT_MS = "4000";
+  bucket.reset();
+  bucket.tok = 2500; // the call needs ~2.7K: ~190 short = ~1.4 s at 133 tokens a second
   const t0 = Date.now();
   const r = await groqAsk(fullMessages(), { fetchImpl: fakeFetch(200, okBody(JSON.stringify({ bubbles: ["Hi"] }))) });
   assert.equal(r.mode, "groq");
   assert.ok(Date.now() - t0 >= 700, "it waited for the window");
-  bucket.win = [];
+  bucket.reset();
   delete process.env.SITARA_GROQ_WAIT_MS;
 });
 
 test("groqAsk: Groq's JSON 400 on the first model -> the second model answers", async () => {
   process.env.GROQ_API_KEY ||= "test-key";
   process.env.SITARA_GROQ_MODELS = "openai/gpt-oss-120b,qwen/qwen3.8-27b";
-  bucket.win = []; bucketFor("qwen/qwen3.8-27b").win = [];
+  bucket.reset(); bucketFor("qwen/qwen3.8-27b").reset();
   const seen = [];
   const f = async (url, init) => {
     const model = JSON.parse(init.body).model;

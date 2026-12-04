@@ -37,48 +37,67 @@ const OUT_TOKENS = Number(process.env.SITARA_GROQ_MAX_OUT || 900);
 
 // ---------- rate limits ----------
 /**
- * Token bucket over a sliding minute plus a day counter, with 10 % headroom, corrected by Groq's own
- * x-ratelimit-* headers after every call. reserve(tokens) -> a ticket or null (null = do not call Groq now).
+ * Groq's per-minute limits refill continuously (8,000 tokens a minute = ~133 a second; a 2.5K call is back in ~19 s),
+ * so this is a refilling bucket, not a 60 s window (the window version kept calls off Groq 2-3x longer than Groq does;
+ * harsh run 2). Levels keep 10 % headroom, the day counters cap requests and tokens a day, and after every call Groq's
+ * own x-ratelimit-remaining-tokens header resets the token level. reserve(tokens) -> a ticket or null.
  */
 export class Bucket {
   constructor({ rpm = 30, tpm = 8000, rpd = 1000, tpd = 200_000, headroom = 0.9, now = Date.now } = {}) {
     Object.assign(this, { rpm, tpm, rpd, tpd, headroom, now });
-    this.win = []; // { at, tokens }
+    this.capT = tpm * headroom;
+    this.capR = Math.floor(rpm * headroom);
+    this.reset();
     this.day = { key: "", req: 0, tok: 0 };
-    this.blockedUntil = 0;
     this.why = "";
   }
+  reset() { this.tok = this.capT; this.req = this.capR; this.last = this.now(); this.blockedUntil = 0; }
   dayKey() { return new Date(this.now()).toISOString().slice(0, 10); }
   roll() {
     const t = this.now();
-    this.win = this.win.filter((x) => t - x.at < 60_000);
+    const dt = Math.max(0, t - this.last) / 60_000;
+    this.tok = Math.min(this.capT, this.tok + dt * this.tpm);
+    this.req = Math.min(this.capR, this.req + dt * this.rpm);
+    this.last = t;
     const k = this.dayKey();
     if (this.day.key !== k) this.day = { key: k, req: 0, tok: 0 };
   }
-  usedMinute() { return this.win.reduce((n, x) => n + x.tokens, 0); }
+  usedMinute() { this.roll(); return Math.round(this.capT - this.tok); }
   /** Can a call of `tokens` (prompt + expected output) go now? Reserves it if so. */
   reserve(tokens) {
     this.roll();
     const t = this.now();
     if (t < this.blockedUntil) { this.why = `blocked ${Math.ceil((this.blockedUntil - t) / 1000)} s (${this.blockReason})`; return null; }
-    if (this.win.length + 1 > Math.floor(this.rpm * this.headroom)) { this.why = "rpm"; return null; }
-    if (this.usedMinute() + tokens > this.tpm * this.headroom) { this.why = `tpm (${this.usedMinute()} used + ${tokens})`; return null; }
+    if (this.req < 1) { this.why = "rpm"; return null; }
+    if (this.tok < tokens) { this.why = `tpm (${Math.round(this.tok)} left, ${tokens} needed)`; return null; }
     if (this.day.req + 1 > Math.floor(this.rpd * this.headroom)) { this.why = "rpd"; return null; }
     if (this.day.tok + tokens > this.tpd * this.headroom) { this.why = "tpd"; return null; }
-    const ticket = { at: t, tokens };
-    this.win.push(ticket);
+    this.tok -= tokens;
+    this.req -= 1;
     this.day.req += 1;
     this.day.tok += tokens;
     this.why = "";
-    return ticket;
+    return { at: t, tokens };
   }
   /** After the call: the real token count replaces the estimate. */
   settle(ticket, actual) {
     if (!ticket || !Number.isFinite(actual)) return;
+    this.roll();
+    this.tok = Math.min(this.capT, this.tok - (actual - ticket.tokens));
     this.day.tok += actual - ticket.tokens;
     ticket.tokens = actual;
   }
-  /** Groq's headers: remaining tokens / requests this window and when they reset ("7.66s", "2m59.56s", "120ms"). */
+  /** Milliseconds until reserve(tokens) can succeed (Infinity when only a new day frees it). */
+  waitFor(tokens) {
+    this.roll();
+    const t = this.now();
+    if (tokens > this.capT || this.day.req + 1 > Math.floor(this.rpd * this.headroom) || this.day.tok + tokens > this.tpd * this.headroom) return Infinity;
+    let wait = Math.max(0, this.blockedUntil - t);
+    if (this.tok < tokens) wait = Math.max(wait, Math.ceil(((tokens - this.tok) / this.tpm) * 60_000));
+    if (this.req < 1) wait = Math.max(wait, Math.ceil(((1 - this.req) / this.rpm) * 60_000));
+    return wait;
+  }
+  /** Groq's headers: tokens left this minute (authoritative), requests left today and when they reset. */
   fromHeaders(h) {
     const get = (k) => (typeof h?.get === "function" ? h.get(k) : h?.[k]);
     const secs = (s) => {
@@ -89,29 +108,13 @@ export class Bucket {
     };
     const remTok = Number(get("x-ratelimit-remaining-tokens"));
     const remReq = Number(get("x-ratelimit-remaining-requests"));
-    const t = this.now();
-    // Fewer than one typical call left: wait for the reset Groq names.
-    if (Number.isFinite(remTok) && remTok < 2500) this.block(t + secs(get("x-ratelimit-reset-tokens")), `tpm left ${remTok}`);
-    if (Number.isFinite(remReq) && remReq < 3) this.block(t + secs(get("x-ratelimit-reset-requests")), `rpd left ${remReq}`);
-  }
-  /** Milliseconds until reserve(tokens) can succeed (Infinity when only a new day frees it). */
-  waitFor(tokens) {
     this.roll();
-    const t = this.now();
-    if (this.day.req + 1 > Math.floor(this.rpd * this.headroom) || this.day.tok + tokens > this.tpd * this.headroom) return Infinity;
-    let wait = Math.max(0, this.blockedUntil - t);
-    // The minute window frees its oldest entries first.
-    const old = [...this.win].sort((a, b) => a.at - b.at);
-    let used = this.usedMinute(), n = old.length, i = 0;
-    while ((used + tokens > this.tpm * this.headroom || n + 1 > Math.floor(this.rpm * this.headroom)) && i < old.length) {
-      used -= old[i].tokens; n -= 1;
-      wait = Math.max(wait, old[i].at + 60_000 - t);
-      i += 1;
-    }
-    return used + tokens > this.tpm * this.headroom ? Infinity : wait;
+    // Groq's count wins, minus our headroom (it is out of the full limit, our level out of 90 % of it).
+    if (get("x-ratelimit-remaining-tokens") != null && Number.isFinite(remTok)) this.tok = Math.min(this.capT, remTok - this.tpm * (1 - this.headroom));
+    if (get("x-ratelimit-remaining-requests") != null && Number.isFinite(remReq) && remReq < 3) this.block(this.now() + secs(get("x-ratelimit-reset-requests")), `rpd left ${remReq}`);
   }
   block(until, reason) { if (until > this.blockedUntil) { this.blockedUntil = until; this.blockReason = reason; } }
-  state() { this.roll(); return { minuteReq: this.win.length, minuteTok: this.usedMinute(), dayReq: this.day.req, dayTok: this.day.tok, blockedMs: Math.max(0, this.blockedUntil - this.now()), why: this.why }; }
+  state() { this.roll(); return { tokLeft: Math.round(this.tok), reqLeft: Math.floor(this.req), minuteTok: Math.round(this.capT - this.tok), dayReq: this.day.req, dayTok: this.day.tok, blockedMs: Math.max(0, this.blockedUntil - this.now()), why: this.why }; }
 }
 const buckets = new Map();
 /** One bucket per model (the free limits are per model). */
@@ -143,6 +146,7 @@ SELLING, one move per reply (connect, answer, bridge, discover, advise, preview,
 - Price asked: one line Launch {LAUNCH_PRICE} (1 page) / Business {BUSINESS_PRICE} (3 pages), split {LAUNCH_SPLIT}, then the free preview; action show_packages. STATE says place unknown: no amount, ask city/country.
 - Their number below the price ("2000 me", "budget 3000"): never accept, no cheaper version; Launch is {LAUNCH_PRICE} ({LAUNCH_ADVANCE} to start, {LAUNCH_BALANCE} after they see the site), one-time; offer the free preview. Pushbacks follow PRICE TALK in the STATE.
 - Cheaper seller: no new price, never run them down. Never claim you opened a link or searched without an EVENT.
+- They already have a site that brings no calls: name 2 likely reasons (the first phone screen does not say what they do; no one-tap WhatsApp / call button; no Google Business Profile) and ask for a screenshot of the home page.
 - "Kal tak"/urgent: never faster than {LAUNCH_DAYS} working days after their details (Business {BUSINESS_DAYS}); free preview today.
 - "Aage ka process": Order -> {LAUNCH_ADVANCE} advance by UPI -> logo/photos here -> site in {LAUNCH_DAYS} working days -> they check (one revision round) -> balance {LAUNCH_BALANCE}; cancel before work = full advance back in {REFUND_DAYS} working days ({REFUNDS_LINK}); show_order_buttons.
 - Preview disliked / colour or design wish: it was a quick automatic sample; DO it: remake_preview, their wish in card.preview_notes, and say you are making a new one now.
@@ -223,7 +227,7 @@ export function normalizeOut(o = {}) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // What a call reserves before Groq counts it: our estimate runs ~10 % high on the prompt, the output p50 is ~240.
 const reserveOf = (est) => Math.round(est * 0.9) + 400;
-const WAIT_MS = () => Number(env("SITARA_GROQ_WAIT_MS", 5000));
+const WAIT_MS = () => Number(env("SITARA_GROQ_WAIT_MS", 6000));
 
 /** One call to one model. Resolves { out, raw, ms } or throws an Error with .retryNext (try the next model). */
 async function callOnce(model, bucket, ticket, compact, est, { capMs, signal, fetchImpl }) {
