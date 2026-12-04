@@ -126,7 +126,11 @@ test("groqAsk: a slow answer is cut at capMs, bad JSON and no bubbles throw", as
   await assert.rejects(groqAsk(fullMessages(), { capMs: 300, fetchImpl: slow }), /timeout/);
   assert.ok(Date.now() - t0 < 1500);
   bucket.reset();
-  await assert.rejects(groqAsk(fullMessages(), { fetchImpl: fakeFetch(200, okBody("not json")) }), /bad JSON/);
+  await assert.rejects(groqAsk(fullMessages(), { fetchImpl: fakeFetch(200, okBody('{"bubbles": ["cut off')) }), /bad JSON/);
+  bucket.reset();
+  // A plain-text answer (no object at all) is the reply itself (harsh run 4).
+  const plain = await groqAsk(fullMessages(), { fetchImpl: fakeFetch(200, okBody("Sorry, design pasand nahi aaya. Kya badlein?")) });
+  assert.deepEqual(plain.out.bubbles, ["Sorry, design pasand nahi aaya. Kya badlein?"]);
   bucket.reset();
   await assert.rejects(groqAsk(fullMessages(), { fetchImpl: fakeFetch(200, okBody(JSON.stringify({ bubbles: [] }))) }), /no bubbles/);
 });
@@ -194,5 +198,6 @@ test("parseJson: plain, fenced, or with a line before it", async () => {
   assert.deepEqual(parseJson('{"a":1}'), { a: 1 });
   assert.deepEqual(parseJson('```json\n{"a":1}\n```'), { a: 1 });
   assert.deepEqual(parseJson('Here you go:\n{"a":{"b":2}}'), { a: { b: 2 } });
-  assert.throws(() => parseJson("no json here"));
+  assert.deepEqual(parseJson("Sorry, design pasand nahi aaya.\n\nKya badlein?").bubbles, ["Sorry, design pasand nahi aaya.", "Kya badlein?"]);
+  assert.throws(() => parseJson("{ broken"));
 });

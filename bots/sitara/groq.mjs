@@ -192,11 +192,11 @@ export function compactMessages(messages, { budget = PROMPT_BUDGET, spoken = fal
     hist.unshift({ role: m.role === "system" ? "user" : m.role, content: cut });
     used += t;
   }
-  // Knowledge last: whatever room is left, at most 1,000 chars.
+  // Knowledge last: whatever room is left, at most 600 chars (FACTS are in the compact system already).
   let kn = "";
   if (knowledge) {
     const room = Math.max(0, budget - used - 30);
-    const chars = Math.min(1000, Math.floor(room * 3.4));
+    const chars = Math.min(600, Math.floor(room * 3.4));
     if (chars > 300) kn = knowledge.content.slice(0, chars);
   }
   if (kn) out.push({ role: "system", content: kn });
@@ -218,6 +218,9 @@ export function parseJson(text) {
   const s = String(text || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
   try { return JSON.parse(s); } catch {}
   const a = s.indexOf("{"), b = s.lastIndexOf("}");
+  // Plain text with no object at all (harsh run 4: "Sorry, design pasand nahi aaya. Kya colour ya layout..."): the
+  // reply itself, kept as the bubbles (brain.mjs's checks still judge it; the card just does not change this turn).
+  if (a < 0 && s && s.length <= 700) return { bubbles: s.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).slice(0, 3), heard: "(plain text reply)" };
   if (a < 0 || b <= a) throw new Error("no JSON object");
   return JSON.parse(s.slice(a, b + 1));
 }
@@ -240,7 +243,7 @@ export function normalizeOut(o = {}) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // What a call reserves before Groq counts it: our estimate runs ~10 % high on the prompt, the output p50 is ~240.
 const reserveOf = (est) => Math.round(est * 0.9) + 400;
-const WAIT_MS = () => Number(env("SITARA_GROQ_WAIT_MS", 6000));
+const WAIT_MS = () => Number(env("SITARA_GROQ_WAIT_MS", 8000));
 
 /** One call to one model. Resolves { out, raw, ms } or throws an Error with .retryNext (try the next model). */
 async function callOnce(model, bucket, ticket, compact, est, { capMs, signal, fetchImpl }) {
