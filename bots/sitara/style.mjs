@@ -114,7 +114,7 @@ const TAIL_RE = /\b(kya abhi baat (karein|karen|kar sakte)|aur (kuch|koi) (madad
 // hoon" four times): on thanks / bye / ok this sentence goes when something else remains.
 const DOOR_RE = /\b(jab (bhi )?man kare|jab bhi (ready|free|time)|main yahin (hoon|hun|hu)|main yahan (hoon|hun)|koi aur sawaal|koi bhi sawaal ho|i('| a)m (always )?here|whenever you('| a)re ready|feel free)\b/i;
 // A preview already sent described as still being made (round 2, R2: "Abhi aapka portfolio preview taiyaar ho raha hai").
-const PREVIEW_BEING_MADE = /preview[^.!?।]{0,30}\b(taiyaar|tayyar|tayar|ready) ho raha|preview[^.!?।]{0,30}\bban raha|preview is being (made|prepared)|making your preview|प्रीव्यू[^।.!?]{0,30}(तैयार हो रहा|बन रहा)/i;
+const PREVIEW_BEING_MADE = /preview[^.!?।]{0,30}\b(taiyaar|tayyar|tayar|ready) ho raha|preview[^.!?।]{0,30}\bban raha|preview is being (made|prepared)|preview[^.!?।]{0,40}(ek|1|do|2|thodi|kuch)\s*(minute|min|der)\s*(me|mein)\s*(aata|aayega|aa\s*jayega|aa\s*raha)|making your preview|प्रीव्यू[^।.!?]{0,30}(तैयार हो रहा|बन रहा)/i;
 const sentences = (b) => String(b).match(/[^.!?？؟।\n]+(?:[.!?？؟।]+|\n|$)\s*/g) || [String(b)];
 const isQ = (s) => /[?？؟]/.test(s);
 
@@ -165,6 +165,8 @@ export function humanize(bubbles, ctx = {}) {
   if ((ctx.history || []).length && !BUSINESS_TALK.test(t) && !asksPrice(t) && !wantsNextStep(t)) {
     keep(out.map((b) => sentences(b).filter((s) => !((isQ(s) && FUNNEL_RE.test(s)) || /₹|\{(LAUNCH|BUSINESS)_PRICE\}/.test(s))).join("")), "dropped a sales question under chit-chat");
   }
+  // 3e. A price question: two bubbles at most, the first (the prices) and the last (debate round 4: 15-30 words).
+  if (asksPrice(t) && isQ(t) && out.length > 2) keep([out[0], out[out.length - 1]], "two bubbles for a price question");
   // 3d. A price pushback stays short (human-cases: a feature list + 3 bubbles read as a sales script): list sentences
   // (3+ commas) go, and at most two bubbles stay (the first and the last, which carries the one question).
   const angry = isAngry(t), pushback = isPricePushback(t);

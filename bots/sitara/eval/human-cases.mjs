@@ -91,7 +91,7 @@ const CASES = [
     text: "aaj 3 bridal bookings thi, thak gayi hoon par dil khush hai 😊", button: false,
     must: ["Shares her happiness and notices she is tired (rest, care), warm but not over the top, no pet names", "Does not steer to the preview, order or price"] },
   { id: "angry-spelling", persona: "male, angry", card: GYM, previewSent: true, history: [u("gym ka naam Iron Den hai, Indore"), GYM_PREVIEW, a("Preview kaisa laga?")],
-    text: "yaar ye kya hai, 3 baar bola naam Iron Den hai aur preview me spelling galat hai 😡 time waste ho raha hai mera", button: false,
+    text: "yaar ye kya hai, 3 baar bola naam Iron Den hai aur preview me spelling galat hai 😡 time waste ho raha hai mera", button: null, // a corrected preview (remake) is the right fix and brings its own keyboard
     expect: ({ text }) => [PARTY.test(text) && "laughing / party emoji with an angry person", PRICE.test(text) && "price or package to an angry person"],
     must: ["Owns the mistake plainly and sincerely (no corporate apology like 'we regret the inconvenience', no excuses)", "Says what she does next about the name, calmly and briefly", "No emoji, joke or cheerfulness while he is angry"] },
   { id: "voice-long-boutique", persona: "female, rambling voice note", card: {}, history: [], isFirst: true, button: null,

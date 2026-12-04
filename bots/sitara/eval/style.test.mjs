@@ -126,6 +126,9 @@ test("humanize round 2: emojis mirror theirs, none on money or anger; price push
   assert.deepEqual(humanize(["Badhiya! Ab aage badhne ke liye, aap packages dekh sakte hain. Isme saari zaroori cheezein hain."], { userText: "ok", history: hist }).bubbles, ["Badhiya!"]);
   // The AI answer, then stop (debate round 4, R6).
   assert.deepEqual(humanize(["Haha 😄 haan, main Sitara hoon, SiteBlitz ki AI advisor.", "Aap sunao, aaj kya chal raha hai?"], { userText: "itna fast reply? tum bot ho kya 😂" }).bubbles, ["Haha 😄 haan, main Sitara hoon, SiteBlitz ki AI advisor."]);
+  // A sent preview never "arrives in a minute" (AFTER-2 ok-after-question); a price question keeps 2 bubbles.
+  assert.deepEqual(humanize(["Theek hai.", "Preview bhej diya hai, ek minute me aata hai"], { userText: "ok", previewSent: true }).bubbles, ["Theek hai."]);
+  assert.deepEqual(humanize(["Launch ₹1 (1 page), Business ₹2 (3 pages).", "Bharuch me log online dhundhte hain.", "Free preview bhi bana rahi hoon."], { userText: "website ka price kya hai?" }).bubbles, ["Launch ₹1 (1 page), Business ₹2 (3 pages).", "Free preview bhi bana rahi hoon."]);
   assert.ok(isAiQuestion("are you a bot?") && isAiQuestion("tum bot ho kya 😂") && !isAiQuestion("chatbot bhi banate ho"));
 });
 
