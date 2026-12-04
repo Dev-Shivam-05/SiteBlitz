@@ -26,6 +26,18 @@ test("a second 'colour pasand nahi' moves away from the palette shown last", () 
   assert.notEqual(second.name, first.name);
 });
 
+test("'Another colour' taps walk through new palettes (no repeat in 4 taps), even after a named wish", () => {
+  let last = null;
+  const names = [];
+  for (let i = 0; i < 4; i++) {
+    const w = colourWish({ preview_notes: i === 0 ? "green karo" : "", _rotate: true, _last_palette: last }, last?.accent || "#c2410c");
+    assert.ok(w, `tap ${i + 1} gave no palette`);
+    names.push(w.name);
+    last = { name: w.name, accent: w.palette.accent, dark: !!w.palette.dark, seen: [...(last?.seen || []), last?.name].filter(Boolean) };
+  }
+  assert.equal(new Set(names).size, 4, names.join(", "));
+});
+
 test("a named colour wins; a negated colour is avoided; dark / black-and-gold give a dark page", () => {
   assert.equal(colourWish({ preview_notes: "ye pasand nahi, green karo" }).name, "green");
   assert.equal(colourWish({ preview_notes: "laal rang chahiye" }).name, "red");

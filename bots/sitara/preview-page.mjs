@@ -178,7 +178,8 @@ const hueGap = (a, b) => { const d = Math.abs(hueOf(a) - hueOf(b)); return Math.
 /** Which colour the owner asked for, from card.preview_notes: { name, palette } or null. `current` = the accent the page would use. */
 export function colourWish(card = {}, current = "#c2410c") {
   const notes = String(card.preview_notes || "").toLowerCase();
-  if (!notes.trim()) return null;
+  // card._rotate: they tapped "Another colour" under the preview (sitara.mjs): rotate, whatever the notes say.
+  if (!notes.trim() && !card._rotate) return null;
   const said = [];
   for (const [name, re] of COLOUR_WORDS) {
     const m = notes.match(re);
@@ -194,19 +195,23 @@ export function colourWish(card = {}, current = "#c2410c") {
   const wanted = said.filter((s) => !s.negated).map((s) => s.name);
   const avoided = new Set(said.filter((s) => s.negated).map((s) => s.name));
   const last = card._last_palette || null;
-  if (wanted.length) {
+  if (wanted.length && !card._rotate) {
     // "black and gold": a dark page with the other colour as the accent.
     const darkWish = wanted.includes("black") || (DARK_WISH.test(notes) && !LIGHT_WISH.test(notes));
     const main = wanted.find((w) => w !== "black") || "black";
     const p = WISH_PAL[main];
     return { name: darkWish && main !== "black" ? `black-${main}` : main, palette: darkWish ? { accent: main === "black" ? "#e0a43a" : p.accent, dark: true } : { ...p } };
   }
-  if (DARK_WISH.test(notes) && COLOUR_TOPIC.test(notes)) return { name: "black", palette: { ...WISH_PAL.black } };
+  if (!card._rotate && DARK_WISH.test(notes) && COLOUR_TOPIC.test(notes)) return { name: "black", palette: { ...WISH_PAL.black } };
   // "orange nahi chahiye" names only a colour to drop: that is a dislike too.
-  if (!avoided.size && !(COLOUR_TOPIC.test(notes) && DISLIKE.test(notes))) return null;
+  if (!card._rotate && !avoided.size && !(COLOUR_TOPIC.test(notes) && DISLIKE.test(notes))) return null;
   // A dislike without a colour: the first rotation palette far from what they saw (and not the one before).
   const seen = last?.accent || current;
-  const pick = ROTATION.find((n) => n !== last?.name && !avoided.has(n) && (WISH_PAL[n].dark ? !last?.dark : hueGap(WISH_PAL[n].accent, seen) > 70)) || "green";
+  // Every palette already shown in this chat (last.seen, kept by sitara.mjs) is skipped first, so a third "another
+  // colour" never brings back the first one; when all were shown, only the last one is skipped.
+  const shown = new Set([last?.name, ...(last?.seen || [])].filter(Boolean));
+  const fits = (n, skip) => !skip.has(n) && !avoided.has(n) && (WISH_PAL[n].dark ? !last?.dark : hueGap(WISH_PAL[n].accent, seen) > 70);
+  const pick = ROTATION.find((n) => fits(n, shown)) || ROTATION.find((n) => fits(n, new Set([last?.name]))) || "green";
   return { name: pick, palette: { ...WISH_PAL[pick] } };
 }
 

@@ -265,7 +265,13 @@ const BTN = {
   status: { hiR: "📍 Status dekho", hi: "📍 स्टेटस देखें", gu: "📍 સ્ટેટસ જુઓ", en: "📍 See status" },
   phone: { hiR: "📱 Number share karo (1 tap)", hi: "📱 नंबर शेयर करें", gu: "📱 નંબર શેર કરો", en: "📱 Share my number (1 tap)" },
   skip: { hiR: "Abhi nahi", hi: "अभी नहीं", gu: "હમણાં નહીં", en: "Not now" },
+  // The Change menu under a preview (harsh review 2026-12-05: the old button only produced the same question twice).
+  recolour: { hiR: "🎨 Doosra colour", hi: "🎨 दूसरा रंग", gu: "🎨 બીજો રંગ", en: "🎨 Another colour" },
+  other_change: { hiR: "✏️ Naam / text / services", hi: "✏️ नाम / टेक्स्ट / सर्विस", gu: "✏️ નામ / ટેક્સ્ટ / સર્વિસ", en: "✏️ Name / text / services" },
 };
+// Said the moment "Another colour" is tapped, so the wait has a reason (the film follows in about 15 s).
+const RECOLOUR_ACK = { hiR: "Theek hai, naye colour me bana rahi hoon 🎨", hi: "ठीक है, नए रंग में बना रही हूँ 🎨", gu: "સારું, નવા રંગમાં બનાવું છું 🎨", en: "Sure, making it in a new colour 🎨" };
+const CHANGE_ASK = { hiR: "Kya badlein?", hi: "क्या बदलें?", gu: "શું બદલીએ?", en: "What should I change?" };
 const b = (name, key) => pick(BTN[name], key);
 const kb = (rows) => ({ inline_keyboard: rows });
 
@@ -505,20 +511,28 @@ async function tgAlbum(chatId, paths, caption) {
   } catch (e) { log("tg album fail", String(e.message || e)); return false; }
 }
 
-async function sendPreview(chatId) {
+// opts.recolour: they tapped "Another colour" under the preview: same words, the next palette. The page copy is the slow
+// part (one model call, 40-60 s in the friend's chat), so a colour-only remake reuses the copy made for the same card.
+async function sendPreview(chatId, opts = {}) {
   const person = store.getPerson(chatId);
   const key = keyOf(person);
   const stop = busy(chatId, "upload_video");
   const t0 = Date.now();
   const files = [];
   try {
-    const copy = await previewCopy(person.card);
+    const { stage: _s, ...facts } = person.card || {};
+    const sig = JSON.stringify(facts);
+    let cached = null;
+    try { cached = JSON.parse(store.get(`pvcopy:${chatId}`) || "null"); } catch {}
+    const reuse = !!(opts.recolour && cached?.sig === sig && cached.copy);
+    const copy = reuse ? cached.copy : await previewCopy(person.card);
+    if (!reuse) store.set(`pvcopy:${chatId}`, JSON.stringify({ sig, copy }));
     const tCopy = Date.now() - t0;
     const stem = `pv-${chatId}-${Date.now()}`;
     // The palette they saw last (preview-page.mjs colourWish): a second "colour pasand nahi" must move somewhere else.
     let lastPal = null;
     try { lastPal = JSON.parse(store.get(`pvpal:${chatId}`) || "null"); } catch {}
-    const card = { ...person.card, _last_palette: lastPal };
+    const card = { ...person.card, _last_palette: lastPal, _rotate: !!opts.recolour };
     const plan = previewPlan(card, copy);
     const buttons = kb([[{ text: b("order", key), callback_data: "ord" }], [{ text: b("change", key), callback_data: "chg" }, { text: b("packages", key), callback_data: "pk" }]]);
     // v3 (harsh review 2026-12-05): ONE message, the ~16 s film (their name as the thumbnail, phone + laptop, callouts,
@@ -555,13 +569,15 @@ async function sendPreview(chatId) {
       });
       if (!sent) throw new Error("sendVideo failed");
     }
-    store.set(`pvpal:${chatId}`, JSON.stringify(plan.palette));
+    // Every palette shown in this chat is remembered (seen), so "another colour" walks through new ones.
+    const seenPal = [...new Set([...(lastPal?.seen || []), lastPal?.name, plan.palette.name].filter(Boolean))].slice(-6);
+    store.set(`pvpal:${chatId}`, JSON.stringify({ ...plan.palette, seen: seenPal }));
     store.setFlag(chatId, "preview_sent", 1);
     store.setCard(chatId, { ...person.card, stage: "preview" });
     const what = how === "film" ? `a ${Math.round(r.seconds)} s video: their name, the site on a phone and a laptop, an end card with the Launch price` : "3 phone screens + a scrolling video";
     store.addMessage(chatId, "assistant", `[sent the homepage preview (${what}) for ${person.card.business_name}: colours ${plan.palette.name}, headline "${copy.headline}", line "${copy.local_line}", services ${copy.services.map((s) => s.title).join(", ")}]`, "photo");
     stop();
-    log("preview", chatId, Date.now() - t0, "ms", { how, copyMs: tCopy, renderMs: r.ms, palette: plan.palette.name, timings: r.timings });
+    log("preview", chatId, Date.now() - t0, "ms", { how, copyReused: reuse, copyMs: tCopy, renderMs: r.ms, palette: plan.palette.name, timings: r.timings });
     for (const admin of ADMINS) {
       if (admin !== chatId) await tgFile("sendVideo", "video", r.video, { chat_id: admin, caption: `Preview sent #c${chatId}` });
     }
@@ -897,9 +913,22 @@ async function onCallback(q) {
   if (cmd === "ord") {
     return tg("sendMessage", { chat_id: chatId, text: keyOf(person) === "en" ? "Which one feels right?" : "Kaunsa sahi lag raha hai?", reply_markup: packageButtons(keyOf(person), store.nego(chatId), codeOf(person.card || {})) });
   }
+  if (cmd === "chg" && !arg) {
+    // A menu, not a question: colour is one tap (no model call), everything else goes to the conversation.
+    const key = keyOf(person);
+    store.addMessage(chatId, "user", "(tapped: change something in the preview)");
+    store.addMessage(chatId, "assistant", "[showed the change menu: another colour / name, text, services]");
+    return tg("sendMessage", { chat_id: chatId, text: pick(CHANGE_ASK, key), reply_markup: kb([[{ text: b("recolour", key), callback_data: "chg:c" }], [{ text: b("other_change", key), callback_data: "chg:t" }]]) });
+  }
+  if (cmd === "chg" && arg === "c" && person.card?.business_name && person.card?.business_type) {
+    store.addMessage(chatId, "user", "(tapped: another colour)");
+    await tg("sendMessage", { chat_id: chatId, text: pick(RECOLOUR_ACK, keyOf(person)) });
+    store.addMessage(chatId, "assistant", pick(RECOLOUR_ACK, keyOf(person)));
+    return sendPreview(chatId, { recolour: true });
+  }
   if (cmd === "chg") {
     store.addMessage(chatId, "user", "(tapped: change something in the preview)");
-    return converse(person, chatId, { text: "(tapped: change something in the preview)", event: "They tapped 'Change something' under their preview. Ask in one warm line what they would like different (name, colours, services, feel)." });
+    return converse(person, chatId, { text: "(tapped: change something in the preview)", event: "They tapped 'Change something' (name / text / services) under their preview. Ask in one warm line what they would like different there (name, headline, services, feel)." });
   }
   if (cmd === "pkg") return startOrder(chatId, arg);
   if (cmd === "pkc") return tg("sendMessage", { chat_id: chatId, text: "👇", reply_markup: kb(packageButtons(keyOf(person), store.nego(chatId), codeOf(person.card || {})).inline_keyboard.map((r) => r.map((x) => ({ ...x, callback_data: `pks:${x.callback_data.split(":")[1]}:${arg}` })))) });
