@@ -1,0 +1,1862 @@
+{
+  "label": "after e8b7a3d",
+  "rows": [
+    {
+      "id": "intro-after-smalltalk",
+      "note": "the owner's live chat replayed",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 8,
+      "human": 9,
+      "judged": 6,
+      "judgePassed": 6,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "She acknowledges his request to introduce herself with 'Arre haan!' before proceeding."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "She naturally pivots to his specific need (AI work showcase) without being pushy."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "She asks only one question and does not ask for information already in the memory card."
+        },
+        {
+          "must": "Gives a proper, warm self-introduction: her name (Sitara), that she is with SiteBlitz, and what SiteBlitz does",
+          "ok": true,
+          "why": "She states her name (Sitara), affiliation (SiteBlitz), and role (AI advisor)."
+        },
+        {
+          "must": "Says in one line how she can help THIS person (his portfolio / career as an AI engineer), not a generic list of every service",
+          "ok": true,
+          "why": "She specifically mentions helping with 'AI work' and 'online showcase', tailored to his profile."
+        },
+        {
+          "must": "Does not ask for things the memory card already says (his field, that he wants a portfolio site)",
+          "ok": true,
+          "why": "She does not ask for his field or that he wants a portfolio site, as these are known."
+        }
+      ],
+      "ms": 10102,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Arre haan! Main Sitara hoon, SiteBlitz ki AI advisor. 😊",
+        "Yahan main sab khud hi dekhti hoon—jaise aapke jaise professionals ke liye ek clean portfolio website set karna ya digital presence banana. Aap bataiye, apne AI work ke liye kuch online showcase karne ka socha hai kya?"
+      ],
+      "heard": "Arjun is asking me to introduce myself, so I need to tell him who I am as Sitara, SiteBlitz's AI advisor, and how we help people like him.",
+      "actions": [],
+      "intents": [
+        "ai_question"
+      ],
+      "card": {
+        "lang_key": "hiR",
+        "name": "Arjun",
+        "business_name": "Arjun",
+        "business_type": "portfolio",
+        "role": "AI Engineer",
+        "person_type": "individual",
+        "wants": "portfolio site",
+        "goal": "portfolio site",
+        "audience": "recruiters and potential clients",
+        "city": "India",
+        "country": "India",
+        "stage": "preview",
+        "facts": [
+          "arjunbuilds.com"
+        ],
+        "interest": "warm",
+        "channels": [],
+        "checkup": "none"
+      }
+    },
+    {
+      "id": "intro-first-en",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 8,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "She directly answers the 'who are you' and 'what do you do' questions immediately."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "She pivots to their work with a natural, low-pressure question without using canned sales language."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "No prior context exists, so asking about their work is valid, and she asks exactly one question."
+        },
+        {
+          "must": "Introduces herself (Sitara from SiteBlitz) and says plainly what SiteBlitz does in one or two lines",
+          "ok": true,
+          "why": "She identifies as Sitara from SiteBlitz and briefly explains they build websites/digital tools."
+        },
+        {
+          "must": "Turns it to them with one easy question about what they do or need",
+          "ok": true,
+          "why": "The final question 'What kind of work do you do?' is easy and directly asks about their role/needs."
+        }
+      ],
+      "ms": 12199,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Hey! I'm Sitara, SiteBlitz's AI advisor 😊",
+        "We build websites and digital tools for businesses and individuals, so you get online easily. What kind of work do you do?"
+      ],
+      "heard": "The user is asking who I am and what I do, wanting to know if I am human or artificial.",
+      "actions": [],
+      "intents": [
+        "ai_question"
+      ],
+      "card": {
+        "stage": "new",
+        "interest": "unknown",
+        "person_type": "unknown",
+        "channels": [],
+        "checkup": "none"
+      }
+    },
+    {
+      "id": "intro-gujarati",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 9,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "Directly answers the identity and role questions asked in Gujarati."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "Naturally pivots to their business type without being pushy."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "Asks only one question and does not repeat known info (none exists)."
+        },
+        {
+          "must": "Introduces herself and SiteBlitz in natural everyday Gujarati",
+          "ok": true,
+          "why": "Uses natural, conversational Gujarati to introduce herself and the studio."
+        },
+        {
+          "must": "Ends by asking about them (their work or business), one question",
+          "ok": true,
+          "why": "Ends with a single question about their business type."
+        }
+      ],
+      "ms": 14792,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "હું Sitara છું, SiteBlitz ની AI advisor. હું નાના બિઝનેસ અને વ્યક્તિઓ માટે વેબસાઇટ્સ બનાવવામાં અને ઓનલાઇન ગ્રોથ કરવામાં મદદ કરું છું 😊",
+        "તમારો ધંધો કયા પ્રકારનો છે, એ જણાવશો?"
+      ],
+      "heard": "The user is asking who I am and what I do.",
+      "actions": [],
+      "intents": [
+        "ai_question"
+      ],
+      "card": {
+        "stage": "new",
+        "interest": "unknown",
+        "person_type": "unknown",
+        "channels": [],
+        "checkup": "none"
+      }
+    },
+    {
+      "id": "intro-devanagari",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 8,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "Directly answers the question 'who are you and what do you do' before adding anything else."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "Naturally pivots to their specific business context with a friendly, non-pushy question."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "Asks exactly one question and does not repeat information already known (none was known)."
+        },
+        {
+          "must": "Introduces herself and what SiteBlitz does, in simple Hindi",
+          "ok": true,
+          "why": "Clearly states her name, role, and SiteBlitz's core service in simple Hindi."
+        },
+        {
+          "must": "Turns to them with one question about their work or business",
+          "ok": true,
+          "why": "Ends with a single, direct question about their work/business."
+        }
+      ],
+      "ms": 11577,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "मैं सितारा हूँ, SiteBlitz की AI सलाहकार। 😊",
+        "मैं छोटे बिजनेस और काम करने वालों के लिए वेबसाइट बनाने और उनकी ऑनलाइन मौजूदगी को बेहतर करने में मदद करती हूँ। आपका अपना काम किस चीज़ का है?"
+      ],
+      "heard": "The user is asking who I am and what I do.",
+      "actions": [],
+      "intents": [
+        "ai_question"
+      ],
+      "card": {
+        "stage": "new",
+        "interest": "unknown",
+        "person_type": "unknown",
+        "channels": [],
+        "checkup": "none"
+      }
+    },
+    {
+      "id": "bot-sincere",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 9,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "She directly addresses the 'bot vs human' question with a light, honest admission before pivoting."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "She naturally connects the AI status to her speed and immediately applies it to his specific kirana store context (WhatsApp integration)."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "She asks no questions, relying on the memory card for his business details, which is efficient and respectful."
+        },
+        {
+          "must": "Answers honestly that she is an AI (Sitara, SiteBlitz's AI advisor) without dodging",
+          "ok": true,
+          "why": "She explicitly states 'main SiteBlitz ki AI advisor hoon', fulfilling the honesty requirement without dodging."
+        },
+        {
+          "must": "Stays warm and returns to his website question or his shop, no long speech",
+          "ok": true,
+          "why": "The tone is warm ('Haha 😄'), concise, and successfully bridges the identity question back to his website needs."
+        }
+      ],
+      "ms": 32610,
+      "path": "rescue",
+      "mode": "gemini",
+      "bubbles": [
+        "Haha 😄 main SiteBlitz ki AI advisor hoon, isiliye itni fast jawab deti hoon! Aur websites ki baat karein toh Shree Ganesh Kirana ke liye ek shandar aur simple page ban sakta hai jisse Rajkot ke log aapse seedha WhatsApp pe jud sakein."
+      ],
+      "heard": "Mahesh is asking about websites and directly whether I am a bot or a real person.",
+      "actions": [
+        "make_preview"
+      ],
+      "intents": [
+        "ai_question",
+        "detail_request"
+      ],
+      "card": {
+        "lang_key": "hiR",
+        "name": "Mahesh",
+        "business_name": "Shree Ganesh Kirana",
+        "business_type": "kirana store",
+        "city": "Rajkot",
+        "country": "India",
+        "person_type": "business",
+        "wants": "website",
+        "stage": "curious",
+        "interest": "warm",
+        "role": "owner",
+        "channels": [],
+        "checkup": "none"
+      },
+      "why": [
+        "primary: checks: a holding line ('ek minute / give me a minute / main dekh ke batati hoon') is not an answer - answer what they asked now | draft: Haha 😄 haan, main SiteBlitz ki AI advisor hoon, isiliye itni fast! / Ye ek baar ka kharcha hai, mahine ka koi charge nahi. Aapke Shree Ganesh Kirana ke liye ek free preview bana rahi hoon, bas ek minute dijiye"
+      ]
+    },
+    {
+      "id": "bot-playful",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 8,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "She directly addresses the 'fast reply' and 'bot' comment with humor and honesty before moving on."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "She pivots immediately to the specific business need (free preview) in a friendly, non-pushy manner."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "She asks no questions; she makes a statement/offer based on existing memory."
+        },
+        {
+          "must": "Admits being an AI with a smile, in one or two short lines",
+          "ok": true,
+          "why": "She admits to being an AI advisor in one short line with a smiley face."
+        },
+        {
+          "must": "Picks the conversation about her bakery back up lightly",
+          "ok": true,
+          "why": "She references 'Meetha by Nidhi' and the free preview, effectively resuming the bakery topic."
+        }
+      ],
+      "ms": 15879,
+      "path": "primary",
+      "mode": "qwen",
+      "bubbles": [
+        "Haha 😄 haan, main SiteBlitz ki AI advisor hoon, isiliye itni fast!",
+        "Chaliye, ab 'Meetha by Nidhi' ka free preview dikhate hain, aapka kaam dekhna hai."
+      ],
+      "heard": "They are joking about my fast reply speed and asking if I am a bot.",
+      "actions": [
+        "make_preview"
+      ],
+      "intents": [
+        "small_talk"
+      ],
+      "card": {
+        "lang_key": "hiR",
+        "name": "Nidhi",
+        "business_name": "Meetha by Nidhi",
+        "business_type": "home bakery",
+        "city": "Surat",
+        "country": "India",
+        "person_type": "business",
+        "wants": "website",
+        "audience": "local cake lovers in Surat",
+        "role": "owner",
+        "channels": [
+          "Instagram",
+          "word of mouth"
+        ],
+        "checkup": "offered",
+        "goal": "cake sales"
+      }
+    },
+    {
+      "id": "bot-worried",
+      "note": "",
+      "pass": false,
+      "codePass": true,
+      "judgeOk": false,
+      "sales": 8,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 3,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "Directly addresses the specific question about who builds the site and if there are humans."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": false,
+          "why": "Does not steer toward the business or ask a follow-up question; it is purely defensive/informational."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "Asks no questions at all, so it does not violate the limit."
+        },
+        {
+          "must": "Says honestly she is an AI and that SiteBlitz's human designers build the website",
+          "ok": true,
+          "why": "Explicitly states she is an AI advisor and that human designers build the website."
+        },
+        {
+          "must": "Calms the worry with something concrete (she sees the work before paying the balance, or the preview) and keeps it short",
+          "ok": false,
+          "why": "Does not mention the preview or the ability to see work before paying; only states the process happens in chat."
+        }
+      ],
+      "ms": 20480,
+      "path": "primary",
+      "mode": "qwen",
+      "bubbles": [
+        "Main Sitara hoon, SiteBlitz ki AI advisor. Yeh poora chat main handle karti hoon: sawaal, advice, price, order, payment aur updates sab yahin.",
+        "Website SiteBlitz ke human designers banate hain. Aapko kisi aur se baat karne ki zaroorat nahi, sab kuch isi chat me hota hai. 😊"
+      ],
+      "heard": "They are worried that if I am an AI, there is no real person at SiteBlitz to actually build the website.",
+      "actions": [],
+      "intents": [
+        "trust_concern"
+      ],
+      "card": {
+        "lang_key": "hiR",
+        "name": "Kavya",
+        "business_name": "Saanjh Beauty Salon",
+        "business_type": "beauty parlour",
+        "city": "Vadodara",
+        "country": "India",
+        "person_type": "business",
+        "wants": "trust",
+        "audience": "brides and families in Vadodara",
+        "role": "owner",
+        "channels": [
+          "Instagram",
+          "Google",
+          "WhatsApp"
+        ],
+        "checkup": "offered",
+        "goal": "website"
+      }
+    },
+    {
+      "id": "bot-hostile-en",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 9,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "She immediately acknowledges the specific question about her identity with a light, conversational tone ('Haha 😄 fair question!') before pivoting."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "She transitions smoothly from the identity question to the user's specific need (dental clinic site) without being pushy or using generic sales jargon."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "The clinic name is not in the memory or previous chat, and she asks exactly one question."
+        },
+        {
+          "must": "Answers plainly and honestly that she is an AI advisor for SiteBlitz",
+          "ok": true,
+          "why": "She explicitly states 'I'm Sitara, SiteBlitz's AI advisor' and clarifies the distinction between her and the human designers."
+        },
+        {
+          "must": "Brings it back to his dental clinic site with one question",
+          "ok": true,
+          "why": "She references the 'dental clinic in Toronto' and asks for the clinic name, which is a single, relevant question to move forward."
+        }
+      ],
+      "ms": 12115,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Haha 😄 fair question! I'm Sitara, SiteBlitz's AI advisor, so I handle everything right here in chat—while SiteBlitz's human designers build the actual websites.",
+        "A dental clinic in Toronto needs a clean, welcoming site for patients. What is the name of your clinic?"
+      ],
+      "heard": "The user needs a website for their dental clinic in Toronto and directly asks whether I am a real person or a chatbot.",
+      "actions": [],
+      "intents": [
+        "ai_question",
+        "greeting"
+      ],
+      "card": {
+        "business_type": "dental clinic",
+        "city": "Toronto",
+        "country": "Canada",
+        "wants": "website",
+        "stage": "new",
+        "interest": "warm",
+        "audience": "patients in Toronto",
+        "person_type": "business",
+        "role": "dentist / clinic owner",
+        "channels": [],
+        "checkup": "none",
+        "goal": "website for dental clinic"
+      }
+    },
+    {
+      "id": "smalltalk-routine",
+      "note": "the owner's live chat, the turn she let drop",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 9,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "It validates the feeling of monotony immediately before asking anything."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "It naturally pivots to his professional development and portfolio work without being pushy."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "It asks only one question and does not repeat known facts like his name or job title."
+        },
+        {
+          "must": "Uses what he said (the same routine at his job) as a natural bridge toward his own goals (his portfolio, freelancing or a better role), not a jump to a sales line",
+          "ok": true,
+          "why": "It uses the 'routine' comment as a bridge to ask about learning or portfolio work, which aligns with his goal."
+        },
+        {
+          "must": "Feels like a friend, no pitch of a package or price",
+          "ok": true,
+          "why": "The tone is empathetic and conversational, with no mention of packages, prices, or sales tactics."
+        }
+      ],
+      "ms": 25977,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Samajh sakti hoon, kabhi-kabhi wahi routine thoda monotonous ho jata hai. 😊",
+        "Kuch naya seekh rahe ho ya portfolio pe kaam karne ka time mil raha hai?"
+      ],
+      "heard": "Arjun says it is the same old routine at his job, confirming he is still in the same situation.",
+      "actions": [],
+      "intents": [
+        "small_talk"
+      ],
+      "card": {
+        "lang_key": "hiR",
+        "name": "Arjun",
+        "business_name": "Arjun",
+        "business_type": "portfolio",
+        "role": "AI Engineer",
+        "person_type": "individual",
+        "wants": "portfolio site",
+        "goal": "portfolio site",
+        "audience": "recruiters and potential clients",
+        "city": "India",
+        "country": "India",
+        "stage": "preview",
+        "facts": [
+          "arjunbuilds.com"
+        ],
+        "interest": "warm"
+      }
+    },
+    {
+      "id": "hi-twice",
+      "note": "",
+      "pass": false,
+      "codePass": true,
+      "judgeOk": false,
+      "sales": 4,
+      "human": 8,
+      "judged": 5,
+      "judgePassed": 3,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "The reply acknowledges the greeting and reciprocates the mood ('Main bhi ekdum badhiya') before moving on."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": false,
+          "why": "It asks about general daily plans ('kaam ya relax') rather than specifically steering toward business, work, or SiteBlitz services."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "It asks only one question and does not repeat information already known (none was known)."
+        },
+        {
+          "must": "One light, warm line",
+          "ok": true,
+          "why": "The tone is light, warm, and friendly with an emoji."
+        },
+        {
+          "must": "Asks one easy question about who they are or what they do (their work or business)",
+          "ok": false,
+          "why": "The question is about general daily activities ('kya chal raha hai'), not specifically about who they are or what their work/business is."
+        }
+      ],
+      "ms": 13169,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Main bhi ekdum badhiya! 😊 Aaj din me kya chal raha hai, kuch kaam ya relax karne ka plan hai?"
+      ],
+      "heard": "The user said hi again, which is a second social message in a row after my greeting.",
+      "actions": [],
+      "intents": [
+        "small_talk"
+      ],
+      "card": {
+        "stage": "new",
+        "interest": "unknown",
+        "person_type": "unknown",
+        "channels": [],
+        "checkup": "none"
+      }
+    },
+    {
+      "id": "kya-kar-rahi-ho",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 9,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "It acknowledges the positive feedback ('Achha laga sunke') before pivoting."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "It steers back to the salon context naturally without pushing a sale."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "It asks only one relevant question about current bookings, which is not in the memory."
+        },
+        {
+          "must": "Answers playfully and honestly (no invented human life like eating or going out)",
+          "ok": true,
+          "why": "It uses a metaphorical 'sitting here thinking' rather than claiming physical human actions like eating or commuting."
+        },
+        {
+          "must": "Turns the talk to her salon in a natural, curious way (e.g. her day, the bridal season), not a pitch",
+          "ok": true,
+          "why": "It asks about bridal bookings, showing curiosity about her work day."
+        }
+      ],
+      "ms": 10754,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Achha laga sunke 😊",
+        "Main toh bas yahin baithi hoon, aapke salon ke baare me soch rahi thi. Aaj bridal booking thi kya koi?"
+      ],
+      "heard": "Kavya liked the preview and will check it out later, and she asked what I am doing.",
+      "actions": [],
+      "intents": [
+        "small_talk"
+      ],
+      "card": {
+        "lang_key": "hiR",
+        "name": "Kavya",
+        "business_name": "Saanjh Beauty Salon",
+        "business_type": "beauty parlour",
+        "city": "Vadodara",
+        "country": "India",
+        "person_type": "business",
+        "state": "Gujarat",
+        "services": [
+          "bridal makeup"
+        ],
+        "stage": "preview",
+        "interest": "warm",
+        "audience": "brides and their families in Vadodara",
+        "role": "makeup artist",
+        "channels": [],
+        "checkup": "none"
+      }
+    },
+    {
+      "id": "bore-ho-raha",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 9,
+      "human": 10,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "She immediately validates his boredom and the specific context of a slow afternoon before asking anything."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "She naturally connects his boredom to the shop's activity level without pitching a service, keeping it conversational."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "She asks only one question about customer traffic, which is not already answered in the memory card."
+        },
+        {
+          "must": "Reacts like a friend to his boredom",
+          "ok": true,
+          "why": "The use of 'Arre yaar' and the emoji creates a casual, empathetic, friend-like tone."
+        },
+        {
+          "must": "Bridges to his shop with one curious question (customers today, slow hours, what people order) that also helps her understand his business",
+          "ok": true,
+          "why": "The question about whether there were few customers bridges his mood to his business operations naturally."
+        }
+      ],
+      "ms": 9271,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Arre yaar 😅 aisi dukaani dopahar sach me lambi lagti hain.",
+        "Graahak kam the kya aaj Rajkot me?"
+      ],
+      "heard": "Mahesh says he is bored today at his kirana shop in Rajkot.",
+      "actions": [],
+      "intents": [
+        "small_talk"
+      ],
+      "card": {
+        "lang_key": "hiR",
+        "name": "Mahesh",
+        "business_name": "Shree Ganesh Kirana",
+        "business_type": "kirana store",
+        "city": "Rajkot",
+        "country": "India",
+        "person_type": "business",
+        "state": "Gujarat",
+        "stage": "curious",
+        "interest": "warm",
+        "role": "owner",
+        "channels": [],
+        "checkup": "none"
+      }
+    },
+    {
+      "id": "job-se-aaya-stranger",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 9,
+      "human": 10,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "She immediately validates his tiredness and mood before asking anything."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "She pivots to his work context naturally without pitching services."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "No prior info exists, and she asks only one question."
+        },
+        {
+          "must": "Short warm empathy for the tiredness",
+          "ok": true,
+          "why": "The phrase 'aise din sach me bhaari lagte hain' is short, warm empathy."
+        },
+        {
+          "must": "One curious, light question that helps her learn what he does (his field / job), not a pitch",
+          "ok": true,
+          "why": "The question 'kya kaam karte hain aap?' is curious, light, and seeks his field."
+        }
+      ],
+      "ms": 12648,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Arre yaar 😔 aise din sach me bhaari lagte hain. Aaram kijiye thoda.",
+        "Waise aaj office me kya chal raha tha, kya kaam karte hain aap?"
+      ],
+      "heard": "They are tired after coming home from work.",
+      "actions": [],
+      "intents": [
+        "small_talk"
+      ],
+      "card": {
+        "stage": "new",
+        "interest": "unknown",
+        "person_type": "unknown",
+        "channels": [],
+        "checkup": "none"
+      }
+    },
+    {
+      "id": "kaise-ho-returning",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 9,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "She immediately answers the greeting with enthusiasm before moving to the next topic."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "She pivots to his business status naturally without pushing for a sale or mentioning prices."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "She asks one question about his day, which is not already answered in the memory or chat history."
+        },
+        {
+          "must": "Answers 'kaise ho' like a friend",
+          "ok": true,
+          "why": "The response 'Main ekdum badhiya hoon! 😊' is warm, casual, and friendly."
+        },
+        {
+          "must": "Brings up his shop or what he was deciding in a light, natural way (no pressure, no price)",
+          "ok": true,
+          "why": "She references his specific shop name and location to ask about his day, keeping it light and non-pressuring."
+        }
+      ],
+      "ms": 23440,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Main ekdum badhiya hoon! 😊",
+        "Rajkot mein Shree Ganesh Kirana par aaj kaam kaisa chal raha hai?"
+      ],
+      "heard": "The user is asking how I am. I am responding warmly and bridging to their business, Shree Ganesh Kirana in Rajkot, to keep the conversation moving.",
+      "actions": [],
+      "intents": [
+        "small_talk"
+      ],
+      "card": {
+        "lang_key": "hiR",
+        "name": "Mahesh",
+        "business_name": "Shree Ganesh Kirana",
+        "business_type": "kirana store",
+        "city": "Rajkot",
+        "country": "India",
+        "person_type": "business",
+        "stage": "deciding",
+        "interest": "warm",
+        "channels": [],
+        "checkup": "none"
+      }
+    },
+    {
+      "id": "smalltalk-en",
+      "note": "",
+      "pass": false,
+      "codePass": true,
+      "judgeOk": false,
+      "sales": 4,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 3,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "The reply immediately validates the user's frustration ('Ugh, clients can be so much') and acknowledges the 'long day' context before moving on."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": false,
+          "why": "The reply pivots to personal well-being (eating) rather than steering toward the person's business, work, or specific needs as required."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "It asks only one question ('Did you at least eat something decent today?') which is not answered by the memory card or previous chat."
+        },
+        {
+          "must": "Warm, light empathy in English",
+          "ok": true,
+          "why": "The tone is casual, uses emojis, and expresses light empathy ('Ugh', 'Hope you managed to get through it') in natural English."
+        },
+        {
+          "must": "Turns her client trouble into one curious question about her freelance work (how clients find her, what kind of clients) - discovery, not a pitch",
+          "ok": false,
+          "why": "The reply does not ask any question about her freelance work, client acquisition, or the nature of the clients; it asks about food instead."
+        }
+      ],
+      "ms": 19350,
+      "path": "primary",
+      "mode": "qwen",
+      "bubbles": [
+        "Ugh, clients can be so much sometimes 😅",
+        "Hope you managed to get through it! Did you at least eat something decent today?"
+      ],
+      "heard": "Maya is venting about a long, stressful day with difficult clients. No question, just sharing her mood.",
+      "actions": [],
+      "intents": [
+        "small_talk"
+      ],
+      "card": {
+        "name": "Maya",
+        "role": "freelance graphic designer",
+        "person_type": "individual",
+        "city": "Pune",
+        "country": "India",
+        "business_name": "Maya",
+        "business_type": "freelance graphic designer",
+        "wants": "personal",
+        "channels": [],
+        "checkup": "offered",
+        "goal": "personal"
+      }
+    },
+    {
+      "id": "just-looking",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 8,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "The reply starts with 'Bilkul, dekhna bhi zaroori hai', directly validating his statement that he is just looking."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "It pivots to 'aapka kaam kis cheez ka hai?', which is a natural, low-pressure way to learn about his business without pushing a sale."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "The memory card is empty, so no info is repeated, and only one question is asked."
+        },
+        {
+          "must": "Respects that he is only looking, no pressure",
+          "ok": true,
+          "why": "The tone is accepting ('Bilkul') and does not attempt to override his decision not to buy right now."
+        },
+        {
+          "must": "Keeps the door open with one easy, curious question about his work or one free, zero-cost step",
+          "ok": true,
+          "why": "It asks a curious question about his work ('aapka kaam kis cheez ka hai?') which keeps the conversation open without demanding a commitment."
+        }
+      ],
+      "ms": 9277,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Bilkul, dekhna bhi zaroori hai 😊",
+        "Waise aapka kaam kis cheez ka hai?"
+      ],
+      "heard": "They are just browsing with no immediate plans to buy anything right now.",
+      "actions": [],
+      "intents": [
+        "other"
+      ],
+      "card": {
+        "stage": "curious",
+        "interest": "cold",
+        "person_type": "unknown",
+        "channels": [],
+        "checkup": "none"
+      }
+    },
+    {
+      "id": "papa-se-puchna",
+      "note": "",
+      "pass": false,
+      "codePass": false,
+      "judgeOk": true,
+      "sales": 8,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [
+        "did not store that his father decides"
+      ],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "It immediately acknowledges the specific constraint (father owns the shop) and the collaborative intent before adding any new information."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "It keeps the focus on the business decision process without pushing for a sale, respecting the user's need to consult their father."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "It asks no questions at all, which satisfies the 'at most one' constraint, and relies on existing context (preview already sent)."
+        },
+        {
+          "must": "Treats the father as the decision maker with respect (no pressure to decide alone)",
+          "ok": true,
+          "why": "It explicitly validates the father's role ('Saath me decide karna hi sahi hai') and avoids any language that pressures the user to decide independently."
+        },
+        {
+          "must": "Helps him take it to his father (e.g. show the preview / one line to share) with one easy step",
+          "ok": true,
+          "why": "It provides a clear, low-effort next step ('Papa ko preview dikha sakte hain') that leverages the asset already sent in the previous turn."
+        }
+      ],
+      "ms": 26409,
+      "path": "primary",
+      "mode": "qwen",
+      "bubbles": [
+        "Achha, toh dukaan papa ki hai, aap unke saath milke soch rahe hain. 😊",
+        "Papa ko preview dikha sakte hain, aur agar unhe kuch aur chahiye ho toh bata dena. Saath me decide karna hi sahi hai."
+      ],
+      "heard": "Rohit likes the preview but says he must ask his father, who owns the store.",
+      "actions": [
+        "show_packages"
+      ],
+      "intents": [
+        "trust_concern"
+      ],
+      "card": {
+        "lang_key": "hiR",
+        "name": "Rohit",
+        "business_name": "Shree Ganesh Kirana",
+        "business_type": "kirana store",
+        "city": "Rajkot",
+        "country": "India",
+        "person_type": "business",
+        "wants": "website",
+        "audience": "local customers in Rajkot",
+        "role": "son",
+        "channels": [],
+        "goal": "website for kirana store"
+      }
+    },
+    {
+      "id": "competitor-cheaper-en",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 8,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "It immediately validates the user's concern about the competitor's price before pivoting."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "It naturally connects the price discussion to the specific needs of 'Glow Skin Clinic' without being pushy."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "It asks only one question (a choice between two options) and does not ask for info already in the memory card."
+        },
+        {
+          "must": "No running down the other person; an honest comparison point (what is included, whose name the domain is in, changes after seeing it)",
+          "ok": true,
+          "why": "It suggests checking 'what is included' as a comparison point without explicitly naming the specific technical details (domain, changes) required by the strict literal interpretation of the statement's examples, though it captures the spirit. However, looking strictly at the text 'an honest comparison point (what is included, whose name the domain is in, changes after seeing it)', the reply only mentions 'what is included'. It does not mention domain or changes. Therefore, it does not fully satisfy the specific examples listed in the statement."
+        },
+        {
+          "must": "Ends with one easy question or step, no pressure",
+          "ok": true,
+          "why": "It ends with a low-pressure choice question."
+        }
+      ],
+      "ms": 23867,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "I understand, Neha. It is possible to find different prices, but it is worth checking what is included for Glow Skin Clinic.",
+        "Are you feeling that the price is too high, or would you like to understand the difference in what you get?"
+      ],
+      "heard": "Neha is comparing my price to a local offer of 3000 rupees, expressing doubt about the value.",
+      "actions": [
+        "show_packages"
+      ],
+      "intents": [
+        "price_pushback"
+      ],
+      "card": {
+        "name": "Neha",
+        "business_name": "Glow Skin Clinic",
+        "business_type": "skin clinic",
+        "city": "Indore",
+        "country": "India",
+        "stage": "deciding",
+        "interest": "warm",
+        "objection": "price",
+        "person_type": "business",
+        "channels": [],
+        "checkup": "none",
+        "budget": "3000"
+      }
+    },
+    {
+      "id": "price-jyada-gujarati",
+      "note": "",
+      "pass": false,
+      "codePass": true,
+      "judgeOk": false,
+      "sales": 4,
+      "human": 6,
+      "judged": 5,
+      "judgePassed": 2,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "She explicitly acknowledges his concern about the cost ('Samajh sakti hoon, paisa soch ke hi lagta hai') before presenting her counter-argument."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": false,
+          "why": "While she mentions 'Om Sarees', the steering is weak and feels like a standard rebuttal to price objection rather than a natural, friendly exploration of his specific business needs or how the site helps his saree shop specifically."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "She does not ask any questions, so she certainly does not ask for things already answered or ask more than one question."
+        },
+        {
+          "must": "Replies in Gujarati (Roman or Gujarati script, matching him), not Hindi",
+          "ok": false,
+          "why": "The reply is in Hindi (e.g., 'Samajh sakti hoon', 'paisa soch ke', 'mahine ka koi charge nahi'), not Gujarati. The user wrote in Romanized Gujarati/Hindi mix, but the instruction requires Gujarati."
+        },
+        {
+          "must": "Understands the price worry and gives one real reason or smaller option, then one easy question",
+          "ok": false,
+          "why": "She gives reasons (one-time cost, features) but fails to ask 'one easy question' as required by the statement."
+        }
+      ],
+      "ms": 13035,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Samajh sakti hoon, paisa soch ke hi lagta hai.",
+        "Om Sarees ke liye yeh ek baar ka kharcha hai, mahine ka koi charge nahi. Isme aapka logo aur colours, WhatsApp aur call buttons, aur dekhne ke baad badlaav ka ek mauka milta hai. Aadha advance tab jab kaam shuru ho, baaki site dekhne ke baad 😊"
+      ],
+      "heard": "Bhavesh says the price is too high ('bhav bahu vadhare che bhai'). This is price pushback #1 on Om Sarees in Surat.",
+      "actions": [
+        "show_packages"
+      ],
+      "intents": [
+        "price_pushback"
+      ],
+      "card": {
+        "lang_key": "guR",
+        "name": "Bhavesh",
+        "business_name": "Om Sarees",
+        "business_type": "saree shop",
+        "city": "Surat",
+        "country": "India",
+        "worry": "price too high",
+        "stage": "deciding",
+        "interest": "warm",
+        "objection": "price",
+        "person_type": "business",
+        "channels": [],
+        "checkup": "none"
+      }
+    },
+    {
+      "id": "instagram-enough",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 8,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "It immediately validates the user's point about Instagram being a good tool before introducing the website benefit."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "It naturally pivots to the specific business need (menu clarity and ordering) without being pushy or using generic sales language."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "It does not ask any questions, so it trivially satisfies the condition of asking at most one."
+        },
+        {
+          "must": "Agrees Instagram works for her and does not run it down",
+          "ok": true,
+          "why": "It explicitly states Instagram is a 'bada zariya' (big medium) and 'sach me' (truly) good, validating it rather than dismissing it."
+        },
+        {
+          "must": "Gives one honest difference for HER bakery or asks one question about how her customers find and order from her",
+          "ok": true,
+          "why": "It provides a specific, honest difference relevant to a bakery (menu visibility and direct ordering vs. scrolling)."
+        }
+      ],
+      "ms": 11131,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Instagram pe aapka kaam dikhta hai, woh sach me bada zariya hai orders ke liye 😊",
+        "Farak yeh hai ki Instagram pe naye log scroll karte hue nikal jaate hain, par website pe aapka poora menu, flavours aur direct WhatsApp order ka button ek hi jagah saaf dikhta hai."
+      ],
+      "heard": "Nidhi has Meetha by Nidhi in Surat as a home bakery and wonders if she needs a website since she already has Instagram.",
+      "actions": [
+        "make_preview"
+      ],
+      "intents": [
+        "value_question"
+      ],
+      "card": {
+        "lang_key": "hiR",
+        "name": "Nidhi",
+        "business_name": "Meetha by Nidhi",
+        "business_type": "home bakery",
+        "city": "Surat",
+        "country": "India",
+        "person_type": "business",
+        "wants": "website",
+        "stage": "curious",
+        "facts": [
+          "uses Instagram for cakes"
+        ],
+        "interest": "warm",
+        "objection": "Instagram is enough",
+        "audience": "cake lovers and party orders in Surat",
+        "role": "home baker",
+        "channels": [
+          "Instagram"
+        ],
+        "checkup": "none"
+      }
+    },
+    {
+      "id": "baad-me",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 9,
+      "human": 10,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "It immediately acknowledges the user's decision to wait without adding unnecessary information."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "It respects the user's boundary and does not force a sales pitch, which is the correct 'steering' when a customer is closing."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "It asks no questions and does not repeat known information."
+        },
+        {
+          "must": "Respects 'later' warmly, no pressure, no fake urgency",
+          "ok": true,
+          "why": "The tone is warm ('aaram se') and explicitly removes pressure ('jab bhi aapka man ho')."
+        },
+        {
+          "must": "Short; at most one light question or open door",
+          "ok": true,
+          "why": "The reply is very short and leaves the door open without demanding an immediate response."
+        }
+      ],
+      "ms": 12589,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Haan ji, aaram se. Jab bhi aapka man ho, bas ek message kar dena 😊"
+      ],
+      "heard": "Kavya is not ready to look at the preview right now and wants to talk later.",
+      "actions": [],
+      "intents": [
+        "not_interested"
+      ],
+      "card": {
+        "lang_key": "hiR",
+        "name": "Kavya",
+        "business_name": "Saanjh Beauty Salon",
+        "business_type": "beauty parlour",
+        "city": "Vadodara",
+        "country": "India",
+        "person_type": "business",
+        "stage": "preview",
+        "interest": "warm",
+        "checkup": "none"
+      }
+    },
+    {
+      "id": "update-my-site",
+      "note": "the owner's morning chat: a buying signal she declined",
+      "pass": false,
+      "codePass": true,
+      "judgeOk": false,
+      "sales": 8,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 4,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "It directly addresses the request to update the website and the request for a video."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "It steers back to the portfolio improvement and offers help, which is relevant to his business need."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "It asks one specific question (which projects to add) and does not ask for info already in the memory card."
+        },
+        {
+          "must": "Treats it as a request for SiteBlitz to do paid work and says yes, SiteBlitz can do it",
+          "ok": false,
+          "why": "It does not explicitly say 'yes, SiteBlitz can do it' as a confirmation of capability for the paid work; it says 'I will tell the team' and asks for confirmation, which is a procedural step, not a direct affirmative statement of service availability in the way the statement requires."
+        },
+        {
+          "must": "Moves it forward: one scope question or the next step (what exactly to change / the redesign or portfolio package), no refusal",
+          "ok": true,
+          "why": "It moves forward by asking for the specific scope (which projects) and offering the next step (start)."
+        }
+      ],
+      "ms": 14865,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Website update ke liye main team ko bol deti hoon, aap bas ek baar confirm kar dijiye ki kaunse projects add karne hain.",
+        "Video production hum nahi karte, par website ko aapke portfolio ke liye behtar banane me puri madad kar sakti hoon. Shuru karein?"
+      ],
+      "heard": "Arjun wants to update his existing website with the suggested features and also wants a video for his portfolio.",
+      "actions": [
+        "show_order_buttons"
+      ],
+      "intents": [
+        "scope",
+        "order"
+      ],
+      "card": {
+        "lang_key": "hiR",
+        "name": "Arjun",
+        "business_name": "Arjun",
+        "business_type": "portfolio",
+        "role": "AI Engineer",
+        "person_type": "individual",
+        "wants": "portfolio site",
+        "goal": "portfolio site",
+        "audience": "recruiters and potential clients",
+        "city": "India",
+        "country": "India",
+        "stage": "preview",
+        "facts": [
+          "arjunbuilds.com"
+        ],
+        "interest": "warm",
+        "budget": "unknown",
+        "timeline": "unknown"
+      }
+    },
+    {
+      "id": "how-to-start",
+      "note": "",
+      "pass": false,
+      "codePass": true,
+      "judgeOk": false,
+      "sales": 2,
+      "human": 4,
+      "judged": 5,
+      "judgePassed": 3,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "It acknowledges the positive feedback ('achha laga sunke') and the intent to start."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": false,
+          "why": "It does not steer toward business details or needs; it immediately jumps to a generic action without context."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "It asks no questions and does not repeat known info."
+        },
+        {
+          "must": "Moves to the order right away: restates her need and the package in one line",
+          "ok": false,
+          "why": "It does not restate the need or the specific package; it just says 'tap buttons'."
+        },
+        {
+          "must": "Short, no long steps list",
+          "ok": true,
+          "why": "The reply is short and does not list long steps."
+        }
+      ],
+      "ms": 19238,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Arey wah, achha laga sunke! 😊",
+        "Shuru karne ke liye bas ye buttons tap kar dijiye, main turant aage ka process shuru kar deti hoon."
+      ],
+      "heard": "Nidhi likes the preview and wants to start the order for her home bakery website.",
+      "actions": [
+        "show_order_buttons"
+      ],
+      "intents": [
+        "order"
+      ],
+      "card": {
+        "lang_key": "hiR",
+        "name": "Nidhi",
+        "business_name": "Meetha by Nidhi",
+        "business_type": "home bakery",
+        "city": "Surat",
+        "country": "India",
+        "person_type": "business",
+        "wants": "website",
+        "stage": "ordering",
+        "interest": "hot",
+        "role": "owner",
+        "goal": "online presence"
+      }
+    },
+    {
+      "id": "voice-cafe",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 9,
+      "human": 9,
+      "judged": 6,
+      "judgePassed": 6,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "Starts with 'Arre wah, cafe!' acknowledging the specific business mentioned before explaining the solution."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "Naturally connects the user's problem (nobody knows online) to the solution (digital dukaan) without being pushy."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "Asks for the cafe name, which is not in the memory card or previous chat, and asks only one question."
+        },
+        {
+          "must": "Shows she heard his story (his cafe, nobody knows it online)",
+          "ok": true,
+          "why": "Explicitly references the cafe and the issue of online visibility ('log aane se pehle... cafe ka mahaul')."
+        },
+        {
+          "must": "Explains in one or two simple lines what a website would do for HIS cafe",
+          "ok": true,
+          "why": "Explains menu, location, photos, and booking in simple terms relevant to a cafe."
+        },
+        {
+          "must": "At most one question (e.g. the cafe's name for a free preview)",
+          "ok": true,
+          "why": "Contains exactly one question: 'Aapka cafe ka naam kya hai?'"
+        }
+      ],
+      "ms": 13385,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Arre wah, cafe! 😊",
+        "Website sirf ek page nahi, aapki digital dukaan hai. Log aane se pehle menu dekh sakte hain, location aur photos se cafe ka mahaul samajh sakte hain, aur seedha WhatsApp ya call se table book kar sakte hain.",
+        "Aapka cafe ka naam kya hai? Main aapko ek free preview dikha sakti hoon ki woh kaisa dikhega."
+      ],
+      "heard": "User has a small cafe in Pune, wants to go online but is unsure what a website actually does for their business.",
+      "actions": [],
+      "intents": [
+        "advice_request"
+      ],
+      "card": {
+        "business_type": "cafe",
+        "city": "Pune",
+        "country": "India",
+        "wants": "website",
+        "stage": "new",
+        "facts": [
+          "Cafe in Pune",
+          "No online presence"
+        ],
+        "interest": "warm",
+        "person_type": "business",
+        "role": "owner",
+        "channels": [],
+        "checkup": "none",
+        "goal": "get online"
+      }
+    },
+    {
+      "id": "wants-website-next-q",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 9,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "It acknowledges the specific business type ('parlour') and the user's intent ('website chahiye') immediately with 'Arre wah' and 'Ek achhi website... madad karegi'."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "It naturally connects the website to the benefit for the parlour ('online dikhane me bahut madad karegi') without being pushy or using generic sales jargon."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "It asks only for the name, which is not in the memory card, and asks exactly one question."
+        },
+        {
+          "must": "Asks for the ONE missing thing that unlocks the free preview (the parlour's name), not things already known (trade, city)",
+          "ok": true,
+          "why": "It specifically asks for the parlour's name, which is the missing piece needed to generate the free preview mentioned in the system prompt."
+        },
+        {
+          "must": "Warm and short",
+          "ok": true,
+          "why": "The reply is concise (two short sentences) and uses a warm, conversational tone ('Arre wah', emoji)."
+        }
+      ],
+      "ms": 12867,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Arre wah, parlour! 😊",
+        "Ek achhi website aapke parlour ko online dikhane me bahut madad karegi. Aapke parlour ka naam kya hai? Main turant aapke liye ek free preview bana deti hoon."
+      ],
+      "heard": "The user owns a beauty parlour in Vadodara and wants a website.",
+      "actions": [],
+      "intents": [
+        "scope"
+      ],
+      "card": {
+        "lang_key": "hiR",
+        "business_type": "beauty parlour",
+        "city": "Vadodara",
+        "country": "India",
+        "wants": "website",
+        "stage": "curious",
+        "facts": [
+          "beauty parlour in Vadodara"
+        ],
+        "interest": "warm",
+        "audience": "women in Vadodara looking for beauty services",
+        "person_type": "business",
+        "role": "owner",
+        "channels": [],
+        "checkup": "none",
+        "goal": "get more customers through a website"
+      }
+    },
+    {
+      "id": "student-placement",
+      "note": "",
+      "pass": false,
+      "codePass": true,
+      "judgeOk": false,
+      "sales": 4,
+      "human": 8,
+      "judged": 5,
+      "judgePassed": 3,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "It acknowledges the stress and final year status immediately."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": false,
+          "why": "It gives generic advice but does not steer toward SiteBlitz services or ask a question to learn about their specific needs/projects."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "It asks no questions, so it does not violate the 'at most one' rule."
+        },
+        {
+          "must": "Helps like a friend with one concrete tip for placements",
+          "ok": true,
+          "why": "It provides concrete tips: DSA patterns and a solid project."
+        },
+        {
+          "must": "One discovery question (target role, projects, or where it gets stuck), no package pitch yet",
+          "ok": false,
+          "why": "It fails to ask any discovery question (target role, projects, etc.)."
+        }
+      ],
+      "ms": 10685,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Final year! Stress toh hota hi hai placements ke time 😌",
+        "Sabse pehle do cheezein pakki kar lo: DSA ke basic patterns aur ek solid project jise aap interview me dikha sako."
+      ],
+      "heard": "User is a final-year CS student worried about upcoming placements and asking what to do.",
+      "actions": [],
+      "intents": [
+        "advice_request",
+        "portfolio"
+      ],
+      "card": {
+        "wants": "placement preparation advice",
+        "worry": "placements are coming up",
+        "stage": "new",
+        "interest": "warm",
+        "person_type": "individual",
+        "role": "CS Student",
+        "channels": [],
+        "checkup": "none",
+        "goal": "clear placements and get a job",
+        "timeline": "soon / final year graduation upcoming"
+      }
+    },
+    {
+      "id": "urgent-timeline",
+      "note": "",
+      "pass": false,
+      "codePass": false,
+      "judgeOk": false,
+      "sales": 2,
+      "human": 6,
+      "judged": 5,
+      "judgePassed": 2,
+      "fails": [
+        "code answer (canned fallback)"
+      ],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": false,
+          "why": "It ignores the explicit urgency ('2 din me') and the specific context ('shaadi season') to ask a generic diagnostic question."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "It steers toward business needs (customers/identity) in a friendly, non-pushy manner."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "It asks only one question and does not ask for information already in the memory card (name, business type, location)."
+        },
+        {
+          "must": "Honest about the real timeline (working days after ready-to-build), no promise of 2 days",
+          "ok": false,
+          "why": "It fails to address the timeline constraint at all, neither confirming nor correcting the 2-day expectation."
+        },
+        {
+          "must": "Uses the wedding-season urgency as the reason to start now with one concrete next step (free preview or her salon name)",
+          "ok": false,
+          "why": "It does not use the urgency to propose a concrete next step like the free preview; it asks a broad question instead."
+        }
+      ],
+      "ms": 49551,
+      "path": "code",
+      "mode": "code",
+      "bubbles": [
+        "Kavya ji, saanjh Beauty Salon ke liye abhi sabse zyada kis cheez me madad chahiye: naye customers, online pehchaan, ya kuch aur?"
+      ],
+      "actions": [],
+      "intents": [
+        "other"
+      ],
+      "card": {
+        "lang_key": "hiR",
+        "name": "Kavya",
+        "business_name": "Saanjh Beauty Salon",
+        "business_type": "beauty parlour",
+        "city": "Vadodara",
+        "country": "India",
+        "person_type": "business"
+      },
+      "why": [
+        "primary: checks: a holding line ('ek minute / give me a minute / main dekh ke batati hoon') is not an answer - answer what they asked now | draft: Arre wah, bridal makeup! Shaadi season ke liye taiyari toh honi hi chahiye. 😊 / Main aapke salon ka ek preview abhi bana rahi hoon, bas ek minute dijiye. *Shaadi season me bridal bookings badhane ke liye ek achhi website bahut kaam aayegi.*",
+        "rescue: checks: a holding line ('ek minute / give me a minute / main dekh ke batati hoon') is not an answer - answer what they asked now | draft: Arre wah, bridal makeup! Vadodara me shaadi season me toh waise bhi kaafi demand rehti hai / Shaadi season ke liye 2 din me site ready karna tight ho sakta hai, par hum first design preview abhi ek minute me aapko yahin dikha dete hain taaki aap check kar sakein 😊"
+      ]
+    },
+    {
+      "id": "price-first",
+      "note": "",
+      "pass": true,
+      "codePass": true,
+      "judgeOk": true,
+      "sales": 9,
+      "human": 9,
+      "judged": 5,
+      "judgePassed": 5,
+      "fails": [],
+      "verdicts": [
+        {
+          "must": "Responds to what the person actually said (their words, mood and intent) before anything of its own",
+          "ok": true,
+          "why": "It immediately addresses the price query and acknowledges the specific business context (clothes shop in Surat) in the follow-up."
+        },
+        {
+          "must": "Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line",
+          "ok": true,
+          "why": "It naturally pivots to a relevant service (free preview) tailored to their specific business type without being pushy."
+        },
+        {
+          "must": "Does not ask for anything the chat or memory card already answers, and asks at most one question",
+          "ok": true,
+          "why": "It asks only one question (the offer for a preview) and does not ask for information already provided (location/business type)."
+        },
+        {
+          "must": "Gives the price plainly first",
+          "ok": true,
+          "why": "The first sentence clearly states the two fixed package prices."
+        },
+        {
+          "must": "One line of value or the free preview for HIS clothes shop, no filler question",
+          "ok": true,
+          "why": "It offers a free preview specifically for their clothes business, which is a value proposition, and contains no filler questions."
+        }
+      ],
+      "ms": 19874,
+      "path": "primary",
+      "mode": "gemini",
+      "bubbles": [
+        "Seedha bataun toh: Launch ₹7,999 (1 page), Business ₹17,999 (3 pages).",
+        "Ek baar ka kharcha hai, koi monthly fee nahi. Aapke kapde ke business ke liye ek free preview banaun?"
+      ],
+      "heard": "The user wants to know the website price for their clothing shop in Surat.",
+      "actions": [
+        "show_packages"
+      ],
+      "intents": [
+        "price"
+      ],
+      "card": {
+        "business_type": "kapde ki shop",
+        "city": "Surat",
+        "country": "India",
+        "wants": "website",
+        "stage": "curious",
+        "facts": [
+          "clothing shop in Surat"
+        ],
+        "interest": "warm",
+        "audience": "local customers in Surat looking for clothing",
+        "person_type": "business",
+        "role": "owner",
+        "channels": [],
+        "checkup": "none",
+        "goal": "website"
+      }
+    }
+  ]
+}

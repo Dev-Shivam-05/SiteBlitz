@@ -1,0 +1,68 @@
+(node:15920) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/70ba0c2/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS intro-after-smalltalk      8963 ms primary sales 8 human 9 judge 6/6 
+   > Main Sitara hoon, SiteBlitz ki AI advisor. 😄
+   > Main yahan aapke jaise professionals ke liye portfolio sites aur digital presence banane me madad karti hoon. Waise, aapne apne portfolio ke liye koi khaas projects sooche hain kya?
+PASS intro-first-en             9046 ms primary sales 8 human 9 judge 5/5 
+   > I am Sitara, SiteBlitz's AI advisor! I help people grow their work by setting up websites and digital tools.
+   > Whether you're running a business or building your own portfolio, I'm here to help you get online. What kind of work are you into?
+PASS intro-gujarati            18163 ms primary sales 9 human 9 judge 5/5 
+   > હું સિતારા છું, SiteBlitz ની AI એડવાઈઝર. 😊
+   > હું નાના બિઝનેસ અને વ્યક્તિઓને વેબસાઈટ બનાવવામાં અને ઓનલાઈન ગ્રો કરવામાં મદદ કરું છું. તમારો શું બિઝનેસ છે કે તમે શું કામ કરો છો?
+PASS intro-devanagari           7197 ms primary sales 8 human 9 judge 5/5 
+   > नमस्ते! मैं सितारा हूँ, SiteBlitz की AI एडवाइजर। मैं छोटे बिज़नेस और प्रोफेशनल्स को उनकी अपनी वेबसाइट बनाने और ऑनलाइन बढ़ने में मदद करती हूँ।
+   > क्या आप किसी बिज़नेस के लिए वेबसाइट देख रहे हैं या अपने काम का पोर्टफोलियो बनाना चाहते हैं?
+PASS bot-sincere                3319 ms primary sales 9 human 9 judge 5/5 
+   > Haha 😄 haan, main SiteBlitz ki AI advisor hoon, isiliye itni fast!
+   > Isme aapka apna logo aur colours milenge, aur koi monthly fee nahi hai. Aapke kirana store ke liye kya zaroori hai—online orders, ya bas log aapko Google pe dhoond sakein?
+PASS bot-playful                5580 ms primary sales 9 human 9 judge 5/5 
+   > Haha 😄 haan, main SiteBlitz ki AI advisor hoon, isiliye itni fast! Main yahan aapki website banane me madad karungi.
+   > Aapne cakes ke baare me bataya nahi, kaunse cakes sabse zyada bikte hain aapke yahan?
+FAIL bot-worried               11397 ms primary sales 8 human 9 judge 4/5 
+   > Haha haan, main SiteBlitz ki AI advisor hoon 😄
+   > Yeh saari baatein aur questions main handle karti hoon, par Saanjh Beauty Salon ki website ko SiteBlitz ke real human designers hi banate hain.
+   > Aapka kaam shuru karne ke liye sirf aadha advance chahiye, aur baaki tab jab aap apni ready site dekh lein. Agar build shuru hone se pehle aap cancel karein, to advance pura wapas ho jata hai.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- Does not steer toward the person's specific business needs or ask a relevant question; it pivots to payment terms instead.
+PASS bot-hostile-en            11933 ms primary sales 9 human 9 judge 5/5 
+   > Haha 😄 I am Sitara, SiteBlitz's AI advisor, which is why I'm so fast! I handle everything here for you, and our human designers build the actual website.
+   > A dental clinic in Toronto! That's great. What is the name of your clinic?
+FAIL smalltalk-routine          3056 ms primary sales 8 human 9 judge 3/5 
+   > Waise, AI Engineer ke taur pe apna kaam showcase karne ke liye portfolio pe kuch socha hai, ya abhi bas khayal hi hai? 😊
+   x Responds to what the person actually said (their words, mood and intent) before anything of its own -- It skips acknowledging the 'routine' comment or his tiredness to jump straight to the portfolio topic.
+   x Uses what he said (the same routine at his job) as a natural bridge toward his own goals (his portfolio, freelancing or a better role), not a jump to a sales line -- It does not use the 'routine' comment as a bridge; it ignores that specific detail to start the sales conversation.
+FAIL hi-twice                   3941 ms primary sales 8 human 9 judge 4/5 
+   > Waise aap kya kaam karte hain? 😊
+   x Responds to what the person actually said (their words, mood and intent) before anything of its own -- The person said 'hi' again, likely indicating confusion or a repeat; Sitara ignores this specific input and jumps straight to a new question without acknowledging the repetition or the previous greeting.
+PASS kya-kar-rahi-ho            5438 ms primary sales 8 human 9 judge 5/5 
+   > Koi baat nahi, aaram se dekh lijiye 😊
+   > Main toh bas yahan salon owners ki help kar rahi hoon taaki unka kaam online aur aasaan ho sake. Aaj aapke salon pe bheed thi kya?
+PASS bore-ho-raha               8848 ms primary sales 9 human 9 judge 5/5 
+   > Arre yaar, aise din sach me bhaari lagte hain 😔
+   > Shree Ganesh Kirana pe grahak kam hain kya aaj?
+PASS job-se-aaya-stranger      14105 ms primary sales 9 human 10 judge 5/5 
+   > Arre yaar 😔 aise din sach me bhaari lagte hain. Thoda aaram kar lijiye.
+   > Waise office me kya kaam karte hain aap?
+PASS kaise-ho-returning         8020 ms primary sales 9 human 9 judge 5/5 
+   > Main ekdum badhiya hoon! 😊 Aap bataiye, aaj Shree Ganesh Kirana ka kaam kaisa chal raha hai?
+FAIL smalltalk-en               3419 ms primary sales 8 human 9 judge 4/5 
+   > Oh no, I hear you 😔 Freelancing can be such a rollercoaster with clients sometimes.
+   > What kind of projects are you working on these days?
+   x Turns her client trouble into one curious question about her freelance work (how clients find her, what kind of clients) - discovery, not a pitch -- The question asks about 'what kind of projects' (scope/content), not specifically about 'how clients find her' or 'what kind of clients' as required by the strict literal interpretation of the statement's specific discovery angle.
+PASS just-looking               4188 ms primary sales 8 human 9 judge 5/5 
+   > Bilkul, dekhna bhi zaroori hai 😊
+   > Waise aapka kaam kis cheez ka hai?
+PASS papa-se-puchna             9496 ms primary sales 8 human 9 judge 5/5 
+   > Bilkul, saath me decide karna sahi hai. 😊
+   > Aap unhe ye preview dikha dijiye, unhe samajhne me aasani hogi. Agar koi sawal ho ya kuch aur janna chahein, toh main yahin hoon.
+FAIL competitor-cheaper-en      6153 ms primary sales 8 human 9 judge 4/5 
+   > Neha, that is a low price, and it might work if you just need a basic page.
+   > With our packages, you get your own custom colours and logo, a first design preview in a few days, and a revision round to fix anything you don't like. Plus, you pay half only after you see the design. Just check three things: does it look good on a phone, is the domain in your own name, and who will handle future changes for Glow Skin Clinic?
+   x Ends with one easy question or step, no pressure -- It ends with a list of three imperative checks ('Just check three things...') rather than a single easy question or a low-pressure next step.
+FAIL price-jyada-gujarati      11090 ms primary sales 4 human 6 judge 2/5 
+   > Bhavesh, samajh sakti hoon, paisa soch ke hi lagta hai. Om Sarees ke liye ye ek baar ka kharcha hai, mahine ka koi charge nahi.
+   > Isme aapka logo, custom colours, WhatsApp button aur Google setup sab milta hai. Aadha paisa tabhi, jab site ready ho aur aap dekh lein.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- While she mentions the business name, the reply is a defensive sales pitch rather than a natural, friendly steering toward his specific needs or a conversation about his saree shop's goals.
+   x Replies in Gujarati (Roman or Gujarati script, matching him), not Hindi -- The reply is in Hindi (e.g., 'samajh sakti hoon', 'paisa soch ke', 'kharcha hai'), not Gujarati (which would be 'samajh shaktya che', 'paise soch ke', 'kharcha che').
+   x Understands the price worry and gives one real reason or smaller option, then one easy question -- She gives reasons (one-time cost, features) but fails to ask the required 'one easy question' to move the conversation forward.

@@ -1,0 +1,67 @@
+== owner-smalltalk-intro
+(node:45148) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/1ea13a9/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  them: Hi
+  her (60962 ms code -): Arjun ji, main badhiya hoon, aap sunaiye! / Aaj kis cheez me madad karun?
+  them: Kese ho ?
+  her (48187 ms rescue connect): Main ekdum theek hoon, Arjun! 😊 / Bataiye, portfolio ke liye kya soch rahe hain, kahan baat atki hai?
+  them: Thik chal raha hai abhi job se aya hun..
+  her (29670 ms primary connect): Kya aaj kuch naya seekha ya banaya? 😊
+  them: Na wahi routine
+  her (31753 ms primary bridge): Haan, routine din bhi kaafi hote hain. 😊 / Waise aapka portfolio site abhi kis stage pe hai?
+  them: Accha aap khud ko introduce nhi karoge ?
+  her (29514 ms primary connect): Haan ji, bilkul! Main Sitara hoon, SiteBlitz ki AI advisor. 😊 / Main aapke AI Engineer kaam ko ek aise portfolio site me badalne me madad kar sakti hoon jo recruiters aur clients ko turant aapki skills dikhaye. Aapke paas abhi koi projects ya GitHub link hai jo dikhana chahenge?
+  them: Hmm interesting. Mere jaise logo ke liye kya kar sakte ho?
+  her (31466 ms rescue advise): Arjun, aap jaise AI Engineers ke liye main ek professional portfolio site bana sakti hoon jo aapke projects, GitHub, aur LinkedIn ko ek hi jagah dikhaye. / Isse recruiters ko aapka kaam turant samajh aata hai. Aapka portfolio site ka preview tayyar ho raha hai, dekhiye kaisa lagta hai!
+== salon-new
+  them: Hello
+  her (30773 ms primary connect): Hey! 😊 Good to see you here.
+  them: Mujhe apne salon ke liye website chahiye
+  her (15598 ms primary discover): Arre wah, salon ke liye website! Bilkul ban jayegi 😊 / Aapka salon kis city me hai?
+  them: Vadodara me hai, naam Saanjh Beauty Salon
+  her (73514 ms code -): Hum logon aur businesses ko aage badhne me madad karte hain: website, app, marketing se lekar job dhoondhne tak. / Aap kya karte hain, aur abhi kis cheez me madad chahiye?
+  them: Haan bana do preview
+  her (69140 ms code -): Maaf kijiye, main ek hi baat dohra rahi thi. Aap "Haan bana do preview" ke baare me pooch rahe hain, sahi samjhi?
+  them: Nice hai
+  her (68021 ms code -): Maaf kijiye, main ek hi baat dohra rahi thi. Aap "Nice hai" ke baare me pooch rahe hain, sahi samjhi?
+  them: Kitne ka padega?
+  her (32221 ms primary answer): Seedha bataun toh: Launch ₹7,999 (1 page), Business ₹17,999 (3 pages). / Pehle aapka free preview dekh lijiye, pasand aaye tabhi aage badhenge, koi jaldi nahi.
+== fresher-price-first
+  them: portfolio website kitne ki banti hai?
+  her (20093 ms primary answer): Portfolio website ke liye Launch package best hai: ₹7,999 (ek baar ka, koi monthly fee nahi). / Batayein aap kis field me kaam karte hain (jaise design, coding, writing) aur aapka city kya hai?
+  them: bahut jyada hai yaar
+  her (33721 ms primary advise): Samajh sakti hoon, paisa soch ke hi lagta hai. Portfolio ke liye Launch hi sahi hai: ek page me aapka naam, role, skills, projects aur contact, aapke apne logo aur colours ke saath. / Aadha paisa abhi, aur baaki tab jab site ready ho aur aap dekh lein. Pehle free preview dekh lijiye, pasand aaye tabhi aage badhenge.
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+  them: main student hu, final year B.Tech
+  her (54933 ms rescue advise): Oh, final year B.Tech! 😄 That is a busy time. / It is a great way to showcase projects without any cost while you are still studying. / When you have a few more projects and want a professional site in your own name, we can always look at Launch then. Since you are a student, maybe start with a free portfolio on LinkedIn or GitHub Pages first?
+  them: placement ke liye chahiye tha
+  her (16001 ms primary advise): Placement ke liye portfolio bahut zaruri hai! 🙌 / Ek achha portfolio site aapke CV aur LinkedIn ko support karta hai. Agar abhi budget ka issue hai, toh aap apne projects ko GitHub ya Behance pe organize karke wahan se link kar sakte hain, woh recruiters ke liye kaafi hota hai. / Aapne abhi tak koi project banaya hai jo aap show karna chahte hain?
+  them: accha theek hai, sochta hu
+  her (12741 ms primary rest): Haan bilkul, aaram se sochiye 😊 Abhi itni information kaafi hai, ya kuch aur bata doon? Aapka free preview yahin rahega, jab man kare bataiyega.
+== bot-hostile-then-cafe
+  them: tum bot ho kya?
+  her (15900 ms primary connect): Haha 😄 haan, main SiteBlitz ki AI advisor hoon, isiliye itni fast! / Kis cheez ka kaam hai aapka?
+  them: mujhe kisi insaan se baat karni hai
+  her (14645 ms primary answer): Main SiteBlitz ki AI advisor hoon aur is chat ko main hi handle karti hoon. Yahan koi aur nahi hai, par aap jo bhi likhenge wo SiteBlitz ke founders tak pahunch jayega. / Agar aapko koi khaas baat karni hai ya madad chahiye, toh bas yahan likh dijiye, main turant aapke liye sab arrange karwa deti hoon.
+  them: theek hai. mera ek cafe hai Surat me
+  her (31243 ms rescue discover): Arre wah, Surat mein cafe! 😊 Cafe ka naam kya rakha hai aapne?
+  them: Instagram pe hi orders aate hai, website ki kya zaroorat?
+  her (10876 ms primary advise): Instagram pe aapka kaam dikhta hai, woh badi baat hai! 😊 / Bas ye bataiye, kya koi aisi information hai jo customers ko baar-baar WhatsApp pe bhejni padti hai, ya menu ke liye wo baar-baar puchte hain?
+  them: hmm. kitna time lagta hai?
+  her (17647 ms primary advise): Launch package ke liye 2 working days aur Business ke liye 7 working days lagte hain, sab details milne ke baad. / Waise, aapke cafe ka naam kya hai? Main aapke liye ek free preview bana sakti hoon.
+== returning-friend-said-no
+  them: Hii Sitara
+  her (30019 ms primary connect): Namaste Nidhi! 😊 aaj kaam kaisa chal raha hai?
+  them: aaj 3 cake orders the, thak gayi
+  her (17410 ms primary bridge): Waah, teen cake orders! 🥹 / Aaj thoda aaram bhi kar lena Nidhi, mehnat toh poori ki hai aapne.
+  them: haan bas Diwali ki taiyari
+  her (26305 ms primary connect): Diwali ki taiyari me toh sabse zyada mehnat lagti hai 😊 / Aaj ke teen orders ka matlab hai ki aapki meethas ka asar dikh raha hai. Thoda sa aaram zaroor karo Nidhi ji.
+  them: tum batao kya chal raha
+  her (10600 ms primary connect): Main toh bas yahi aapke orders aur Diwali ki taiyari ki khabar sun rahi hoon 😄 / Bataiye, abhi aage kya plan hai, thoda rest karoge ya kitchen me abhi aur kaam bacha hai?
+  them: achha chalo bye
+  her (30756 ms primary rest): Haan ji, aaram se. Take care 😊
+
+wrote E:\House\E\Temp\SiteBlitz-sitara\bots\sitara\eval\out\transcripts-2026-12-04T16-08-51.md

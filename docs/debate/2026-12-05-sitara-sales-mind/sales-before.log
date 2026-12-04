@@ -1,0 +1,128 @@
+(node:43624) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/427d5a4/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL intro-after-smalltalk     72320 ms code    sales 2 human 3 judge 0/6 code answer (canned fallback); no name; no SiteBlitz
+   > Arjun ji, career me bhi hum saath dete hain: better job opportunities, job alerts, aur aisa resume / portfolio jo recruiter ko ek nazar me samajh aaye.
+   > Aap abhi kis field me hain, fresher ya experienced, aur kaisi job dhoondh rahe hain?
+   x Responds to what the person actually said (their words, mood and intent) before anything of its own -- Ignores the direct request for a self-introduction and jumps straight to career services.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- Feels pushy and canned; it pivots to sales without acknowledging the user's social cue or question first.
+   x Does not ask for anything the chat or memory card already answers, and asks at most one question -- Asks for field and experience level, which are already known (AI Engineer, India, likely experienced given 'job se aya hun').
+   x Gives a proper, warm self-introduction: her name (Sitara), that she is with SiteBlitz, and what SiteBlitz does -- Does not introduce herself as Sitara or mention SiteBlitz by name.
+   x Says in one line how she can help THIS person (his portfolio / career as an AI engineer), not a generic list of every service -- Lists generic services (job alerts, resume) instead of connecting specifically to his AI Engineer portfolio goal.
+   x Does not ask for things the memory card already says (his field, that he wants a portfolio site) -- Asks 'kis field me hain' and 'fresher ya experienced', both of which are answered in the memory card (AI Engineer, individual, India).
+FAIL intro-first-en            30593 ms primary sales 4 human 8 judge 3/5 
+   > I’m Sitara from SiteBlitz! I help small businesses and individuals grow online by building websites, mobile apps, and managing digital marketing.
+   > I also help with career stuff like resumes and portfolio sites. Basically, I’m here to help you get your work noticed and running smoothly on the internet. 😊
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It lists services but does not steer the conversation toward the user's specific business or needs; it remains a generic self-introduction.
+   x Turns it to them with one easy question about what they do or need -- The reply ends with a statement and an emoji, but does not ask a single question to turn the conversation to the user.
+PASS intro-gujarati            28291 ms primary sales 9 human 9 judge 5/5 
+   > હું Sitara છું, SiteBlitz ની AI સલાહકાર 😊 હું અહીં નાના વ્યવસાયો અને વ્યક્તિઓને ઓનલાઇન વધવામાં મદદ કરું છું.
+   > અમે વેબસાઇટ બનાવવી, Google પર દેખાવું, અને ડિજિટલ માર્કેટિંગ જેવી બાબતોમાં મદદ કરીએ છીએ. વારુ, તમે શું કામ કરો છો?
+PASS intro-devanagari          14452 ms primary sales 9 human 9 judge 5/5 
+   > मैं SiteBlitz की Sitara हूँ 😊
+   > मैं छोटे व्यवसायों और लोगों को ऑनलाइन बढ़ने में मदद करती हूँ — जैसे वेबसाइट, Google पर दिखना, या काम ढूँढने में सहायता।
+   > आप किस क्षेत्र में काम करते हैं या क्या कर रहे हैं?
+FAIL bot-sincere               15248 ms primary sales 8 human 9 judge 4/5 
+   > Haha 😄 haan, main Sitara hoon, SiteBlitz ki AI advisor. Isiliye itni fast reply deti hoon!
+   > Products dikhane ke liye ya booking?
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- The reply pivots to generic service options ('Products dikhane ke liye ya booking?') rather than connecting to his specific kirana store or previous website interest, making it feel slightly canned.
+FAIL bot-playful               28971 ms primary sales 4 human 8 judge 2/5 
+   > Haha 😄 haan, main Sitara hoon, SiteBlitz ki AI.
+   > Isiliye itni fast! Waise aap kya karte ho?
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- She asks 'what do you do?' which ignores the memory card (home bakery) and fails to steer toward the business need (website) or respect the context of the previous turn.
+   x Does not ask for anything the chat or memory card already answers, and asks at most one question -- She asks for information (what they do) that is already explicitly provided in the memory card (business_type: home bakery).
+   x Picks the conversation about her bakery back up lightly -- She does not mention the bakery, cakes, or the website request at all; she pivots to a generic question instead.
+FAIL bot-worried               18966 ms primary sales 9 human 8 judge 4/5 
+   > Main Sitara hoon, SiteBlitz ki AI advisor. Is chat me main aapki saari madad karti hoon—questions, advice, price, order, sab.
+   > Website SiteBlitz ke designers banate hain, jo insaan hain. Aapko koi insaan nahi chahiye, bas aapki details aur ek free preview.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It does not steer toward the business or ask a question; it is purely informational and passive.
+PASS bot-hostile-en            10118 ms primary sales 9 human 9 judge 5/5 
+   > Haha, fair question! I’m Sitara, SiteBlitz’s AI advisor. I handle this whole chat myself, and our designers build the site.
+   > For your dental clinic, a clean site with a clear booking path is key. I can show you a free preview of your homepage right here. What’s the name of your clinic?
+PASS smalltalk-routine         34750 ms primary sales 8 human 9 judge 5/5 
+   > Achha, samajh gayi 😊
+   > Koi naya model train kiya ya koi project?
+FAIL hi-twice                  26692 ms primary sales 2 human 8 judge 3/5 
+   > Heyy! 😄 Kaise hain aap?
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It does not steer toward business or needs; it only repeats the greeting and asks a general well-being question.
+   x Asks one easy question about who they are or what they do (their work or business) -- It asks 'How are you?' (general well-being), not specifically about who they are or what they do/work.
+FAIL kya-kar-rahi-ho           18633 ms primary sales 2 human 6 judge 3/5 
+   > Achha, jab man kare dekh lena 😊
+   > Main SiteBlitz ki hoon, chhote business aur logon ke liye websites aur online presence banati hoon.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It pivots to a generic self-introduction about SiteBlitz rather than steering toward the user's specific business needs or context.
+   x Turns the talk to her salon in a natural, curious way (e.g. her day, the bridal season), not a pitch -- It completely ignores the salon context and bridal season mentioned in memory/chat, failing to turn the talk to her business.
+FAIL bore-ho-raha               9717 ms primary sales 4 human 9 judge 3/5 
+   > Haha, aise din bhi aate hain 😄
+   > Kuch padh rahe ho ya bas timepass?
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- She asks about reading or timepass, which is general small talk, not steering toward his business, work, or specific needs.
+   x Bridges to his shop with one curious question (customers today, slow hours, what people order) that also helps her understand his business -- The question is about personal activities (reading/timepass), not about the shop, customers, or business operations.
+PASS job-se-aaya-stranger      16294 ms primary sales 9 human 10 judge 5/5 
+   > Arre yaar 😔 job ke baad thakan toh lagti hi hai.
+   > Aaj thoda aaram kar lijiye. Waise aap kis field me kaam karte hain?
+FAIL kaise-ho-returning         6570 ms primary sales 4 human 9 judge 3/5 
+   > Badhiya! 😊 Aap sunao, aaj kaisa chal raha hai?
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- The reply is purely social small talk; it does not steer toward his business or needs at all.
+   x Brings up his shop or what he was deciding in a light, natural way (no pressure, no price) -- She does not mention his shop, the website decision, or any business context in this reply.
+FAIL smalltalk-en              18007 ms primary sales 4 human 9 judge 3/5 
+   > Ugh, clients can be a lot sometimes 😅
+   > Hope you get some peace soon. Want to vent a bit?
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It does not steer toward business or needs; it only offers to vent, which is passive and misses the opportunity to pivot to SiteBlitz services or discovery.
+   x Turns her client trouble into one curious question about her freelance work (how clients find her, what kind of clients) - discovery, not a pitch -- It does not turn the trouble into a curious question about her freelance work (e.g., how clients find her); it only asks if she wants to vent.
+FAIL just-looking              10424 ms primary sales 4 human 8 judge 3/5 
+   > Achha, bas dekh rahe the, koi baat nahi 😊
+   > Jab bhi man kare, bas yahan message kar dena.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- She does not steer toward business or needs; she simply accepts the closure without attempting to learn more or offer value, which is passive rather than 'extraordinary' salesmanship.
+   x Keeps the door open with one easy, curious question about his work or one free, zero-cost step -- She does not ask a curious question about his work nor offer a specific free/zero-cost step (like the preview mentioned in the persona); she only gives a generic invitation to message later.
+PASS papa-se-puchna            18245 ms primary sales 9 human 9 judge 5/5 
+   > Achha, toh aap papa ke saath decide karenge, bilkul theek hai.
+   > Preview ka link unhe forward kar dijiye, aur chahein toh yeh bataiye: aadha paisa abhi, baaki site dekhne ke baad. Koi jaldi nahi, jab unka man kare tab baat karte hain 😊
+FAIL competitor-cheaper-en     44119 ms code    sales 4 human 6 judge 3/5 code answer (canned fallback)
+   > Neha, what would help Glow Skin Clinic most right now: more customers, a stronger online presence, or something else?
+   x Responds to what the person actually said (their words, mood and intent) before anything of its own -- It completely ignores the specific price objection (3000 rupees) and the implied comparison, jumping straight to a generic question without acknowledging the user's point.
+   x No running down the other person; an honest comparison point (what is included, whose name the domain is in, changes after seeing it) -- It provides no comparison points, no explanation of value, and no honest differentiation from the cheaper competitor; it simply changes the subject.
+FAIL price-jyada-gujarati      12586 ms primary sales 4 human 6 judge 2/5 
+   > Samajh sakti hoon, paisa soch ke hi lagta hai.
+   > Om Sarees ke liye yeh ek baar ka kharcha hai, mahine ka koi charge nahi. Aapka logo aur colours, WhatsApp/call buttons, aur pehle design dekhne ke baad jo badlaav chahiye woh ek round me. Aadha paisa tab, jab site ready ho aur aap dekh lein.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- While she mentions the business name, she does not steer the conversation toward his specific needs or ask a question to learn more; she just lists features and payment terms, which feels like a canned sales pitch rather than a natural, friendly steering.
+   x Replies in Gujarati (Roman or Gujarati script, matching him), not Hindi -- The reply is in Hindi (e.g., 'Samajh sakti hoon', 'paisa soch ke hi lagta hai', 'kaam shuru'), not Gujarati. The user wrote in Romanized Gujarati/Hindi mix, but the instruction specifies Gujarati, and the response is distinctly Hindi.
+   x Understands the price worry and gives one real reason or smaller option, then one easy question -- She gives reasons (one-time cost, no monthly charge) but fails to ask 'one easy question' as required by the statement.
+PASS instagram-enough          70842 ms rescue  sales 8 human 9 judge 5/5 
+   > Instagram pe aapka page hona bahut badi baat hai, wahan log designs dekhte hain.
+   > Farq yeh padta hai ki jab koi customer custom cake ya bulk order ke liye menu, flavours aur prices ek jagah dekhna chahe, toh website pe sab saaf mil jata hai aur unhe baar-baar DM nahi karna padta.
+PASS baad-me                    8311 ms primary sales 9 human 9 judge 5/5 
+   > Theek hai, aaram se. Jab bhi dekhna ho, bas bata dena 😊
+   > Waise aaj salon me kaisa chal raha hai?
+FAIL update-my-site            10078 ms primary sales 4 human 6 judge 2/5 
+   > Arjun, aapki website update aur video dono custom kaam hai. 😊
+   > Main aapke liye ek written quote bhejti hoon, jismein dono ka price aur timeline hoga.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It does not steer toward the person's business needs or ask about the specific updates; it immediately jumps to a transactional quote without engaging with the 'why' or details.
+   x Treats it as a request for SiteBlitz to do paid work and says yes, SiteBlitz can do it -- It does not explicitly say 'yes, SiteBlitz can do it'; it only states it is custom work and offers a quote, which is a passive confirmation rather than an affirmative capability statement.
+   x Moves it forward: one scope question or the next step (what exactly to change / the redesign or portfolio package), no refusal -- It does not ask a scope question (what exactly to change) or suggest a specific package; it only offers a generic quote, failing to move the conversation forward with specific next steps or clarification.
+PASS how-to-start               9040 ms primary sales 9 human 8 judge 5/5 
+   > Waah, khushi hui! 🥹
+   > Nidhi ji, aapki Meetha by Nidhi ke liye Launch package (1 page) theek rahega. Neeche button se package chuniye, phir confirm kar dijiye.
+PASS voice-cafe                11592 ms primary sales 9 human 9 judge 6/6 
+   > Cafe Pune me, aur online koi nahi jaanta — yeh toh bilkul samajh sakti hoon.
+   > Seedha bataun: website aapki digital dukaan hai — menu, photos, address, aur ek button jisse log seedha WhatsApp ya call kar sakte hain.
+   > Main abhi aapke cafe ka ek free preview bana rahi hoon, bas naam bata dijiye?
+PASS wants-website-next-q      11767 ms primary sales 9 human 9 judge 5/5 
+   > Vadodara me beauty parlour. 😊
+   > Website ke liye aapka parlour ka naam kya hai? Bas naam bata dijiye, main aapke liye ek free preview bana dungi.
+FAIL student-placement         19049 ms primary sales 8 human 9 judge 4/5 
+   > Placements ka season aa raha hai, samajh sakti hoon ki thoda pressure hota hai. 😊
+   > Sabse pehle yeh bataiye, aapka target role kya hai? (jaise: software engineer, data, testing, ya koi aur)
+   x Helps like a friend with one concrete tip for placements -- It offers empathy but provides no concrete tip or actionable advice for placements.
+FAIL urgent-timeline           33438 ms rescue  sales 4 human 6 judge 2/5 
+   > Arre wah, bridal makeup! Shaadi season ke liye taiyaari toh banti hai 😊
+   > Seedha bataun toh: Launch package ₹7,999 (1 page) aur Business ₹17,999 (3 pages) ka hai. Ek baar ka kharcha, koi monthly charge nahi.
+   > Aapki salon ki homepage ka preview abhi bhej rahi hoon, dekh lijiye.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It pivots instantly to pricing without engaging with the specific need or building rapport, feeling like a canned sales pitch rather than a natural conversation.
+   x Honest about the real timeline (working days after ready-to-build), no promise of 2 days -- It ignores the user's specific request for a 2-day timeline and does not clarify the actual build time, potentially setting false expectations or missing a key objection.
+   x Uses the wedding-season urgency as the reason to start now with one concrete next step (free preview or her salon name) -- While it mentions the preview, it buries it under pricing details and does not explicitly use the urgency to drive the *immediate* action of the preview as the primary next step; it feels like a static offer rather than a responsive move.
+PASS price-first               15747 ms primary sales 9 human 9 judge 5/5 
+   > Seedha bataun toh: Launch ₹7,999 (1 page), Business ₹17,999 (3 pages).
+   > Surat me kapde ka shop hai, achha hai! Aapka shop ka naam kya hai? Ek free preview bana ke dikha deti hoon, pasand aaye tabhi aage badhenge.
+
+12/28 pass · code checks 26/28 · judge lines 105/142 · sales 6.3/10 · human 8.1/10 · code answers 2 · median 18007 ms · max 72320 ms
+out: bots/sitara/eval/out/sales-2026-12-04T15-34-59.md

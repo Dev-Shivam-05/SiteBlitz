@@ -1,0 +1,1 @@
+Your answer stopped after: The existing code sends: *Namaste ... Please continue from that point and answer points 1 to 6 completely. Write plain text only, no code blocks and no tables, so the answer does not break again.

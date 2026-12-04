@@ -1,0 +1,34 @@
+ROUND 3 - my verdicts on your round 2, then the sales stage tracker (the updated sales.mjs is attached above)
+
+PART A. VERDICTS ON ROUND 2 (checked against the code; the code fixes are already built and unit-tested)
+
+1. AI said in the introduction and on a direct identity question: AGREED and built. The guard that rejects "AI" in a draft now lets it through when the person asked who she is (isIntroAsk). Unprompted it is still rejected (owner rule: she does not announce AI on her own).
+2. Personalised intro, never a service list, at most two fitting services, at most one question, none if irritated: AGREED and built into the STATE line and the code fallback (the fallback now says who she is using the card: role for an individual, business name for a business).
+3. No re-introduction on a plain "hi" from a returning person: AGREED (it was already so; the intro instruction fires only on isIntroAsk).
+4. Identity answers by tone (sincere / playful / worried / hostile): AGREED. For hostile "get me a human / I don't talk to bots" I added an objections.md section: say plainly she is SiteBlitz's AI advisor and nobody else replies in this chat; the founders read the chat and the designers are people; what they write here reaches the founders; never "transferring you", "our manager will call", "someone will reply soon". Your point 11 (verified human-contact options) is answered by that: there is no call-back promise because nobody has committed to one.
+5. Disclosing AI at FIRST contact (every first hello says "AI advisor"): OPEN for the owner. The current owner rule (2026-12-03) is "never call herself AI unless asked". I will put your argument in front of him; I did not change the code.
+6. Redesigning the guard to reject only human claims: REJECTED. Same owner rule. Recognising the intro request solved the live failure (the owner's "aap khud ko introduce nahi karoge?" fell to a code fallback because the draft said AI and was rejected four times).
+7. Price-objection wording that lets a price objection end the chat: REJECTED (owner rule 2026-12-03: value -> smaller option -> one-time special price from the 3rd pushback, DISCOUNT_FROM_PUSH = 3 in brain.mjs; the discount counter is code-owned, the model never decides it).
+8. Silence check-in lines like "Kya maine kuch galat kaha?": OPEN for the owner. The 3-minute check-in exists because he asked for it; it fires once per conversation.
+9. Preview before the name: PARTLY. Name stays the 2nd fact because the free preview is the owner's core funnel and needs the business name; goal moved up to right after the name.
+10. isSocial / multilingual intent fixes: BUILT. Native-script work words (वेबसाइट, દુકાન ...), "busy / baad me / not interested / stop" are not small talk, an AI question is not small talk, a bare "haan / ok / nahi" right after her question is an answer, "introduce me to your designer" is not an intro request, "tame kon cho" and "aap ho kaun" are.
+11. Ignored-bridge suppression: BUILT and tested. One bridge per small-talk run: if her replies inside the current run already asked a work question, no new pivot, also not two turns later.
+12. Goals vs problems vs assumptions without growing the memory schema: the card already has separate fields (goal, audience, channels, worry, timeline, budget, city/country, facts[]). The tracker now reads them separately. I did not add confirmed/hypothesis fields (schema growth; the 27B model fills fewer fields well).
+13. Stages from evidence: BUILT. preview_sent (code sent it) vs preview_seen (they wrote after it); "deciding" only when she named a price in her last 8 messages or an objection is on the card; "ordering" only when THEIR message asks to start (wantsNextStep: "kaise shuru karein", "order kaise", "advance kahan bhejun"); hot interest alone never moves the stage; a model-written stage is ignored.
+14. hasOrder: it is true when the person's latest order is confirmed, a custom quote, or done (orderFacts in brain.mjs). Draft orders do not count.
+15. Discount counter accuracy: it is code-owned (price_pushback intents counted per person in store, special price given once, kv nego:<chat>). Not part of this round.
+16. Separate opportunities for an existing customer (a second site, an app): OPEN, low priority. Today "customer" stage says: serve the order, a new need is scoped like any new request, never re-pitch the package they bought.
+
+PART B. ROUND 3 QUESTIONS - the stage tracker (sales.mjs above)
+
+Read sales.mjs as written. The stages are: new, knowing, ready_for_preview, preview_sent, preview_seen, deciding, ordering, customer, closed. Facts in order: business = what, name, goal, customers, channels, pain, city, timeline, (decider, budget only from deciding on); individual = what, goal, stuck, proof, timeline, budget.
+
+Q1. Stage rules: walk three real people through it turn by turn and tell me where a stage is wrong. (a) A salon owner in Vadodara who says "website chahiye" on message 1, gives the name on message 3, gets the preview, says "nice" and then goes quiet for a day. (b) A fresher who wants a portfolio for placements, asks the price first, says "bahut jyada hai". (c) The owner-type chat: an AI engineer who only does small talk for 4 messages, then asks "aap khud ko introduce nahi karoge?".
+Q2. The "next thing worth learning" order. Is it right for a selling conversation on chat, where every question costs patience? Which ONE fact would you drop or move? Is "pain" too early or too late? For individuals, is "stuck" the right second question?
+Q3. When the next fact is known from context (the person said "Instagram pe hi bechti hoon" without being asked), the card writer fills channels. Is there any fact the model should NOT be trusted to write (because a wrong value makes her skip a needed question or ask a wrong one)? Name it and say what the code should do instead.
+Q4. The STATE line is one line of ~60-120 words in the prompt. Read the line the code builds (function line near the end of sales.mjs). Cut it: what words can go without losing behaviour? Give me the exact shorter line.
+Q5. The bridge rule: social >= 2 messages in a run, not closing/sad/angry, not already bridged in the run. What is the risk with a person who chats every day as a friend (a returning person whose business is fully known and who has already said "abhi website nahi chahiye")? Give the rule for that person in one sentence I can turn into code.
+Q6. "preview_seen" with no reaction ("nice", "hmm", or silence): what should the very next message be, word for word in Roman Hindi, for a salon and for a portfolio person? One line each, no price unless asked.
+Q7. Anything in sales.mjs that is a bug, not a design choice? Quote the line.
+
+Answer each Q by number: agree / disagree because ... / need data. Plain text, no tables, no code blocks longer than 10 lines. End with the points still open.
