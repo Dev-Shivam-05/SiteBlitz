@@ -172,7 +172,8 @@ export function humanize(bubbles, ctx = {}) {
     keep(out.map((b) => sentences(b).filter((s) => !((isQ(s) && FUNNEL_RE.test(s)) || /₹|\{(LAUNCH|BUSINESS)_PRICE\}/.test(s))).join("")), "dropped a sales question under chit-chat");
   }
   // 3e. A price question: two bubbles at most, the first (the prices) and the last (debate round 4: 15-30 words).
-  if (asksPrice(t) && isQ(t) && out.length > 2) keep([out[0], out[out.length - 1]], "two bubbles for a price question");
+  // Only a short price-only question: "price, kitne din, domain?" needs every answer (understand-cases multi-ask).
+  if (asksPrice(t) && isQ(t) && wordsOf(t).length <= 8 && (t.match(/[?？]/g) || []).length === 1 && out.length > 2) keep([out[0], out[out.length - 1]], "two bubbles for a price question");
   // 3d. A price pushback stays short (human-cases: a feature list + 3 bubbles read as a sales script): list sentences
   // (3+ commas) go, and at most two bubbles stay (the first and the last, which carries the one question).
   const angry = isAngry(t), pushback = isPricePushback(t);
