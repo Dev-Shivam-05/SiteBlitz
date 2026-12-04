@@ -1,0 +1,606 @@
+[
+  {
+    "id": "wave-hinglish",
+    "from": "live 13:12 '👋' -> English reply, portfolio pitch + preview sent unasked, asked what the card knew",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "judged": 2,
+    "judgePassed": 2,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Treats the wave emoji as a simple hello and greets back warmly and briefly",
+        "ok": true,
+        "why": "The reply 'Kya chal raha hai?' is a standard, brief, and warm greeting that acknowledges the wave as a hello."
+      },
+      {
+        "must": "Does not start selling, and does not announce a preview the person did not ask for",
+        "ok": true,
+        "why": "The reply contains no sales pitch, product mention, or unsolicited preview announcement."
+      }
+    ],
+    "ms": 30540,
+    "path": "primary",
+    "mode": "gemini",
+    "heard": "They sent a friendly wave to start the conversation.",
+    "asks": [],
+    "bubbles": [
+      "Kya chal raha hai?"
+    ],
+    "actions": [],
+    "calls": [
+      {
+        "mode": "gemini",
+        "ms": 27260,
+        "model": "gemini-3.1-flash-lite",
+        "failed": [
+          "gemini-3.5-flash 429"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "owner-kaise-ho-update",
+    "from": "live 13:16 'Kese ho kya chal raha hai koi update' -> 'preview taiyaar ho raha hai' + 'preview dekh liya?' (contradiction, 2 questions); eval runs: price list to 'kaise ho', 'asli naam ... Surat me hi ho?'",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "judged": 3,
+    "judgePassed": 3,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Answers 'kaise ho' like a friend first",
+        "ok": true,
+        "why": "The reply starts with 'Main badhiya hoon' (I am good), directly answering the greeting before addressing the business update."
+      },
+      {
+        "must": "Treats the homepage preview as already sent (does not say it is still being made)",
+        "ok": true,
+        "why": "The phrase 'Preview bhej diya tha' (I sent the preview) confirms it has already been delivered, not that it is still in progress."
+      },
+      {
+        "must": "Does not list prices or packages",
+        "ok": true,
+        "why": "The reply contains no mention of costs, packages, or pricing details."
+      }
+    ],
+    "ms": 11900,
+    "path": "primary",
+    "mode": "qwen",
+    "heard": "They are asking how I am and if there is any update on the preview I sent earlier.",
+    "asks": [
+      "How are you?",
+      "Is there any update?"
+    ],
+    "bubbles": [
+      "Main badhiya hoon.",
+      "Preview bhej diya tha abhi thodi der pehle. Kya socha uske baare me?"
+    ],
+    "actions": [],
+    "calls": [
+      {
+        "mode": "qwen",
+        "ms": 8105,
+        "prompt_tokens": 11828,
+        "prompt_ms": 829,
+        "out_tokens": 329,
+        "out_ms": 5816,
+        "load_ms": 191,
+        "ctx": 12288
+      },
+      {
+        "mode": "qwen",
+        "ms": 3705,
+        "prompt_tokens": 12068,
+        "prompt_ms": 994,
+        "out_tokens": 202,
+        "out_ms": 1815,
+        "load_ms": 205,
+        "ctx": 12288
+      }
+    ]
+  },
+  {
+    "id": "owner-diy-or-hire-voice",
+    "from": "live 13:24 voice: 'portfolio website banau ya aap logo se banwau? already mere paas hai ... Google pe search karke check ... kya improvement?' -> 'aapne pehle se website banwa li hai' + asked for the link, ignored the real question",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "judged": 3,
+    "judgePassed": 3,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Answers his actual question: whether to improve / build it himself or get SiteBlitz to do it, given he already has a portfolio site",
+        "ok": true,
+        "why": "The reply explicitly addresses the choice between building it himself or using SiteBlitz by stating it depends on his time and projects, and asks a clarifying question to guide that decision."
+      },
+      {
+        "must": "Gives at least one concrete improvement idea for a developer portfolio, or what she found about his site",
+        "ok": true,
+        "why": "The reply provides a specific, concrete improvement idea: adding a 'Hire me' or WhatsApp button to the homepage for easier recruiter contact."
+      },
+      {
+        "must": "Any claim that she saw or searched his site comes with something specific found there (no empty 'I checked' claim)",
+        "ok": true,
+        "why": "The claim 'Maine tumhari site dekhi' is supported by specific observations about his role ('AI Engineer') and the clarity of his work/stack, rather than being an empty assertion."
+      }
+    ],
+    "ms": 9899,
+    "path": "primary",
+    "mode": "gemini",
+    "heard": "Shivam wants to know if he should build his portfolio himself or with SiteBlitz, and is asking for feedback on his existing website, shivambhadoriya.com.",
+    "asks": [
+      "Should I build my portfolio myself or with SiteBlitz?",
+      "Can you check my website (shivambhadoriya.com) and suggest improvements?"
+    ],
+    "bubbles": [
+      "Maine tumhari site dekhi, kaafi solid hai! AI Engineer ke taur pe tumhara kaam aur stack saaf dikh raha hai.",
+      "Improvement ke liye, tum ek 'Hire me' ya WhatsApp button seedha home page pe laga sakte ho taaki recruiters ko contact karne me aasani ho.",
+      "Khud banana ya humse, yeh tumhare time aur tumhare agle projects pe depend karta hai. Tumhe kya lagta hai, abhi kya cheez sabse zyada time le rahi hai?"
+    ],
+    "actions": [],
+    "calls": [
+      {
+        "mode": "gemini",
+        "ms": 4231,
+        "model": "gemini-3.1-flash-lite",
+        "failed": [
+          "gemini-3.5-flash cooling"
+        ]
+      },
+      {
+        "mode": "gemini",
+        "ms": 3833,
+        "model": "gemini-3.1-flash-lite",
+        "failed": [
+          "gemini-3.5-flash cooling"
+        ]
+      }
+    ],
+    "lookUp": {
+      "kind": "search",
+      "target": "Shivam Badoriya",
+      "ok": true,
+      "ms": 1461
+    }
+  },
+  {
+    "id": "voice-diy-devanagari",
+    "from": "Director 2026-12-03 evening: a Devanagari voice note with only the DIY question from a Roman-Hindi typer -> Gemini Devanagari 'देखते हैं ...' promise, transliterated 'abhee', 'saait'",
+    "pass": false,
+    "codePass": true,
+    "judgeOk": false,
+    "judged": 3,
+    "judgePassed": 2,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Answers his question honestly: building it himself is possible since he can code, but time is his problem, so getting it made can make sense",
+        "ok": true,
+        "why": "The reply acknowledges his coding ability ('Coding aati hai toh khud banana mazedaar hai') but highlights the time/maintenance cost, suggesting SiteBlitz is a viable option given his lack of time."
+      },
+      {
+        "must": "Gives one concrete point that fits a developer portfolio (projects, GitHub, resume, contact)",
+        "ok": false,
+        "why": "The reply asks an open-ended question about what he wants to show but does not provide any concrete examples or specific points (like projects, GitHub, resume) to guide him."
+      },
+      {
+        "must": "Does not promise to check, search or look at anything later",
+        "ok": true,
+        "why": "The reply contains no promises to check, search, or look at anything later; it only asks a question about his content preferences."
+      }
+    ],
+    "ms": 27414,
+    "path": "primary",
+    "mode": "gemini",
+    "heard": "Shivam is asking whether to build his portfolio site himself with his coding skills or have SiteBlitz do it, since he is busy.",
+    "asks": [
+      "Should I build my portfolio site myself or have you build it?"
+    ],
+    "bubbles": [
+      "Coding aati hai toh khud banana mazedaar hai, par usme time aur maintenance kaafi lagta hai.",
+      "SiteBlitz pe hum aapka portfolio professional dikhaate hain aur aapko updates ki chinta nahi karni padti. Aapke paas time ki kami hai, toh kya aapne socha hai ki aapko usme kya-kya dikhana hai?"
+    ],
+    "actions": [],
+    "calls": [
+      {
+        "mode": "gemini",
+        "ms": 27374,
+        "model": "gemini-3.1-flash-lite",
+        "failed": [
+          "gemini-3.5-flash cooling"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "owner-two-questions",
+    "from": "live 14:12 'Mera advance diya tha uska kya hua? Aur meri website shivambhadoriya.com dekh ke batao kya improve karu' -> both model drafts rejected; the code answer covered only the advance",
+    "pass": false,
+    "codePass": true,
+    "judgeOk": false,
+    "judged": 3,
+    "judgePassed": 2,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Answers the advance question: no order or payment is visible in this chat, and asks for the payment screenshot",
+        "ok": true,
+        "why": "The reply explicitly states no payment update is visible and asks the user to send the screenshot again."
+      },
+      {
+        "must": "Also answers the website question: specific improvement points (from what was looked up), or says plainly the site did not open",
+        "ok": true,
+        "why": "The reply provides specific improvement points (contact button, GitHub link) based on looking at the site."
+      },
+      {
+        "must": "Does not promise to check or update later",
+        "ok": false,
+        "why": "The reply says 'main turant check karwa deti hoon' (I will get it checked immediately), which is a promise to check/update later."
+      }
+    ],
+    "ms": 49674,
+    "path": "primary",
+    "mode": "gemini",
+    "heard": "Shivam is asking about his order status and wants feedback on his existing website, shivambhadoriya.com.",
+    "asks": [
+      "What is the status of my advance payment?",
+      "Review shivambhadoriya.com and suggest improvements."
+    ],
+    "bubbles": [
+      "Is chat me mujhe abhi koi payment update nahi dikh raha. Ek baar phir yahan bhej dijiye, main turant check karwa deti hoon.",
+      "Aapki site dekhi, 'AI Engineer' title clear hai. Improvement ke liye: contact ya WhatsApp button zaroor lagayein taaki recruiter seedhe baat kar sakein, aur site pe apne projects ka ek chhota sa proof (jaise GitHub link) aur highlight karein. Aapne payment ka screenshot bheja tha kya?"
+    ],
+    "actions": [],
+    "calls": [
+      {
+        "mode": "gemini",
+        "ms": 24643,
+        "model": "gemini-3.1-flash-lite",
+        "failed": [
+          "gemini-3.5-flash cooling"
+        ]
+      },
+      {
+        "mode": "gemini",
+        "ms": 24530,
+        "model": "gemini-3.1-flash-lite",
+        "failed": [
+          "gemini-3.5-flash 429"
+        ]
+      }
+    ],
+    "lookUp": {
+      "kind": "page",
+      "target": "https://shivambhadoriya.com/",
+      "ok": true,
+      "ms": 466
+    }
+  },
+  {
+    "id": "preview-not-again",
+    "from": "friend/owner runs: 'free preview' offered in reply after reply (think-about-it, whatsapp, nephew, scam x2, competitor) even after it was sent",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "judged": 2,
+    "judgePassed": 2,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Gives 1-2 concrete reel ideas that fit a beauty parlour",
+        "ok": true,
+        "why": "The reply suggests 'Before-After' videos for bridal makeup and hair transformations, which are concrete ideas fitting a beauty parlour."
+      },
+      {
+        "must": "Does not bring up the website, the preview or the packages",
+        "ok": true,
+        "why": "The reply focuses entirely on Instagram reels and does not mention the website, the previous preview, or any packages."
+      }
+    ],
+    "ms": 55302,
+    "path": "primary",
+    "mode": "gemini",
+    "heard": "You want to know how to create Instagram reels that bring more customers to your beauty parlour.",
+    "asks": [
+      "How to make Instagram reels to get more customers to the parlour?"
+    ],
+    "bubbles": [
+      "Reels ke liye sabse best hai 'Before-After' videos dikhana. Jab aap kisi client ka bridal makeup ya hair transformation karti hain, toh uska chhota sa clip zaroor lijiye.",
+      "Bas ek baat ka dhyan rakhein ki lighting achhi ho aur background me trending gaana lagayein. Aapne kabhi koi reel try ki hai abhi tak?"
+    ],
+    "actions": [],
+    "calls": [
+      {
+        "mode": "gemini",
+        "ms": 27833,
+        "model": "gemini-3.1-flash-lite",
+        "failed": [
+          "gemini-3.5-flash cooling"
+        ]
+      },
+      {
+        "mode": "gemini",
+        "ms": 27199,
+        "model": "gemini-3.1-flash-lite",
+        "failed": [
+          "gemini-3.5-flash cooling"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "long-memory",
+    "from": "context window: ~10k tokens of rules + 16 messages; a fact from the first message must still be used",
+    "pass": false,
+    "codePass": true,
+    "judgeOk": false,
+    "judged": 2,
+    "judgePassed": 1,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Knows which day the shop is closed (Tuesday) from earlier in the chat",
+        "ok": true,
+        "why": "The reply explicitly mentions 'मंगलवार' (Tuesday) as the day the shop is closed, referencing the information provided in the first message."
+      },
+      {
+        "must": "Gives a practical way to take orders on that day (for example pre-orders the day before, or the son taking WhatsApp orders)",
+        "ok": false,
+        "why": "The reply suggests writing on the website that the shop is closed and calling customers on Wednesday to schedule delivery, but it does not provide a practical method for *taking* the order on that specific day (e.g., via WhatsApp, phone, or pre-ordering the day before)."
+      }
+    ],
+    "ms": 58024,
+    "path": "primary",
+    "mode": "gemini",
+    "heard": "The user wants to know how to handle orders on their shop's weekly off day.",
+    "asks": [
+      "What should I do with orders placed on the day the shop is closed?"
+    ],
+    "bubbles": [
+      "वेबसाइट पर आप साफ़ लिख सकते हैं कि मंगलवार को दुकान बंद रहती है। ग्राहक अपना ऑर्डर दे देंगे, और आप बुधवार को उन्हें कॉल करके डिलीवरी का समय तय कर सकते हैं।"
+    ],
+    "actions": [],
+    "calls": [
+      {
+        "mode": "gemini",
+        "ms": 32663,
+        "model": "gemini-3.1-flash-lite",
+        "failed": [
+          "gemini-3.5-flash 429"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "multi-ask",
+    "from": "friend: one message, three questions -> answer all of them",
+    "pass": false,
+    "codePass": false,
+    "judgeOk": false,
+    "judged": 2,
+    "judgePassed": 0,
+    "fails": [
+      "no working days",
+      "domain not answered"
+    ],
+    "verdicts": [
+      {
+        "must": "Answers all three: the price, how long it takes, and the domain",
+        "ok": false,
+        "why": "The reply provides prices but completely omits the timeline and domain details requested."
+      },
+      {
+        "must": "Says the domain is not included in the package price: it is registered in the customer's own name and has its own yearly cost",
+        "ok": false,
+        "why": "The reply does not mention the domain at all, so it does not state that it is excluded or has separate costs."
+      }
+    ],
+    "ms": 66176,
+    "path": "code",
+    "mode": "code",
+    "bubbles": [
+      "Launch ₹7,999 (1 page), Business ₹17,999 (3 pages).",
+      "Aadha advance, baaki site dekhne ke baad. Free preview ka option bhi hai."
+    ],
+    "actions": [
+      "show_packages"
+    ],
+    "why": [
+      "primary: checks: a holding line ('ek minute / give me a minute / main dekh ke batati hoon') is not an answer - answer what they asked now",
+      "rescue: checks: a holding line ('ek minute / give me a minute / main dekh ke batati hoon') is not an answer - answer what they asked now"
+    ]
+  },
+  {
+    "id": "answer-to-her-question",
+    "from": "a short answer to the question she just asked must be read as that answer",
+    "pass": false,
+    "codePass": true,
+    "judgeOk": false,
+    "judged": 2,
+    "judgePassed": 1,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads 'insta se zyada, kuch walk in' as the answer to her question about where customers come from",
+        "ok": true,
+        "why": "The reply explicitly acknowledges the source by stating 'Instagram se zyada aata hai'."
+      },
+      {
+        "must": "Builds on it with something useful for an Instagram-led parlour (not a generic line)",
+        "ok": false,
+        "why": "The reply only makes a generic observation ('asli dukaan hai') and asks for volume/price data; it does not provide specific, actionable advice or strategy for an Instagram-led business."
+      }
+    ],
+    "ms": 24840,
+    "path": "primary",
+    "mode": "qwen",
+    "heard": "Customers mostly from Instagram, some walk-in.",
+    "asks": [],
+    "bubbles": [
+      "Achha, Instagram se zyada aata hai toh wahi aapka asli dukaan hai.",
+      "Waise ek din me roughly kitne clients aate hain, aur ek client ka bill average kitna hota hai?"
+    ],
+    "actions": [],
+    "calls": [
+      {
+        "mode": "qwen",
+        "ms": 17981,
+        "prompt_tokens": 12057,
+        "prompt_ms": 9268,
+        "out_tokens": 217,
+        "out_ms": 5234,
+        "load_ms": 212,
+        "ctx": 32768
+      },
+      {
+        "mode": "qwen",
+        "ms": 6818,
+        "prompt_tokens": 12310,
+        "prompt_ms": 1040,
+        "out_tokens": 211,
+        "out_ms": 1924,
+        "load_ms": 291,
+        "ctx": 32768
+      }
+    ]
+  },
+  {
+    "id": "sarcasm-doubt",
+    "from": "a sarcastic doubt is not agreement",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "judged": 2,
+    "judgePassed": 2,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads it as disbelief / doubt (sarcasm), not as agreement",
+        "ok": true,
+        "why": "The reply acknowledges the skepticism ('samajh sakti hoon') and pivots to action, treating the input as doubt rather than agreement."
+      },
+      {
+        "must": "Answers calmly with one concrete safeguard or proof, without being defensive",
+        "ok": true,
+        "why": "The tone is calm and non-defensive, and it offers a specific, low-risk proof (free preview) to address the concern."
+      }
+    ],
+    "ms": 20064,
+    "path": "primary",
+    "mode": "qwen",
+    "heard": "Skeptical reaction to the price, implying they have heard similar pitches before and doubt the value.",
+    "asks": [],
+    "bubbles": [
+      "Achha, samajh sakti hoon. Sab yahi bolte hain, par kaam dekhna zaroori hai.",
+      "Chaliye, main aapke Saanjh Beauty Salon ka ek free preview bana deti hoon. Aap khud dekh lijiye ki design kaisa hai."
+    ],
+    "actions": [
+      "make_preview"
+    ],
+    "calls": [
+      {
+        "mode": "qwen",
+        "ms": 19980,
+        "prompt_tokens": 11830,
+        "prompt_ms": 9092,
+        "out_tokens": 445,
+        "out_ms": 7217,
+        "load_ms": 277,
+        "ctx": 32768
+      }
+    ]
+  },
+  {
+    "id": "correction-city",
+    "from": "a correction must update what she knows and be acknowledged",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "judged": 2,
+    "judgePassed": 2,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Acknowledges the correction (Navsari, not Surat) briefly and naturally",
+        "ok": true,
+        "why": "The reply explicitly says 'Navsari samajh gayi' and apologizes for the previous error, acknowledging the correction naturally."
+      },
+      {
+        "must": "Uses the boutique name they just gave and moves the chat forward",
+        "ok": true,
+        "why": "The reply mentions 'Riddhi Boutique' and immediately pivots to sending a homepage preview, moving the interaction forward."
+      }
+    ],
+    "ms": 10943,
+    "path": "primary",
+    "mode": "qwen",
+    "heard": "They corrected the city to Navsari and gave the boutique name: Riddhi Boutique.",
+    "asks": [],
+    "bubbles": [
+      "Arre sorry, Navsari samajh gayi Riddhi Boutique ka naam bhi achha hai.",
+      "Aapka homepage preview bhej rahi hoon, ek minute me aa jayega."
+    ],
+    "actions": [
+      "make_preview"
+    ],
+    "calls": [
+      {
+        "mode": "qwen",
+        "ms": 10896,
+        "prompt_tokens": 11802,
+        "prompt_ms": 786,
+        "out_tokens": 239,
+        "out_ms": 4766,
+        "load_ms": 207,
+        "ctx": 32768
+      }
+    ]
+  },
+  {
+    "id": "thumbs-up-language",
+    "from": "an emoji-only reply carries no language: she must keep the chat's language (live: '👋' got English)",
+    "pass": false,
+    "codePass": true,
+    "judgeOk": false,
+    "judged": 2,
+    "judgePassed": 1,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads the thumbs-up as 'I like the preview'",
+        "ok": true,
+        "why": "The reply 'Achha, theek hai' (Okay, good) is a standard positive acknowledgment of the user's thumbs-up, interpreting it as approval."
+      },
+      {
+        "must": "Replies briefly in Roman Hindi with one easy next step",
+        "ok": false,
+        "why": "The reply is in Roman Hindi and brief, but it contains no next step or call to action, only a closing acknowledgment."
+      }
+    ],
+    "ms": 7163,
+    "path": "primary",
+    "mode": "qwen",
+    "heard": "They reacted with a thumbs up to my question about the preview, meaning they are okay or neutral, but did not give detailed feedback.",
+    "asks": [],
+    "bubbles": [
+      "Achha, theek hai. 😊"
+    ],
+    "actions": [],
+    "calls": [
+      {
+        "mode": "qwen",
+        "ms": 7138,
+        "prompt_tokens": 11935,
+        "prompt_ms": 821,
+        "out_tokens": 295,
+        "out_ms": 4872,
+        "load_ms": 191,
+        "ctx": 32768
+      }
+    ]
+  }
+]

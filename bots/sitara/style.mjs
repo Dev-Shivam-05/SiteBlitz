@@ -61,6 +61,8 @@ export const asksForTum = (t) => /\b(tum\s*(bolo|bol|kaho|keh|se\s*baat|hi\s*bol
 // Words that make a message about the work (website, preview, price, ...), not chit-chat.
 const BUSINESS_TALK = /\b(website|site|web|preview|price|rate|package|packages|design|page|pages|logo|payment|pay|advance|domain|hosting|kharcha|cost|order\s*kar|banwa|bana\s*do|seo|google|app|launch|plan)\b|₹/i;
 // Sentences that steer back to the sale.
+// A pitch (not a soft "kuch badalna ho to bata dena" about the preview): cut after "ok" / thanks.
+const PITCH_RE = /\b(package|packages|launch|order|payment|advance|price)\b|₹/i;
 const FUNNEL_RE = /\b(preview|order|package|packages|launch|website|site|payment|advance)\b|₹/i;
 
 /** They ask the price or what is included. */
@@ -144,7 +146,7 @@ export function humanize(bubbles, ctx = {}) {
     if (out.length > 1) keep(out.slice(0, 1), "one bubble for thanks / bye / ok");
     // Round 2 (human-cases ok-after-question: "Badhiya! Ab aage badhne ke liye, aap packages dekh sakte hain..."): the
     // reply stops before its first sales sentence.
-    keep(out.map((b) => { const ss = sentences(b); const i = ss.findIndex((s) => FUNNEL_RE.test(s)); return i > 0 ? ss.slice(0, i).join("") : b; }), "stopped before a pitch after thanks / bye / ok");
+    keep(out.map((b) => { const ss = sentences(b); const i = ss.findIndex((s) => PITCH_RE.test(s)); return i > 0 ? ss.slice(0, i).join("") : b; }), "stopped before a pitch after thanks / bye / ok");
   }
   // 3a. Asked if she is a bot: the honest answer, then stop (debate round 4, R6: the follow-up question restarted the funnel).
   if (isAiQuestion(t)) keep(out.map((b) => sentences(b).filter((s) => !isQ(s)).join("")), "no question after the AI answer");

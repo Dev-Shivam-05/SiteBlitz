@@ -124,6 +124,8 @@ test("humanize round 2: emojis mirror theirs, none on money or anger; price push
   assert.ok(isPricePushback("price jyada hai yaar") && isPricePushback("too expensive") && !isPricePushback("price kya hai?"));
   // "ok" gets no pitch (AFTER run 07-01: "Badhiya! Ab aage badhne ke liye, aap packages dekh sakte hain. ...").
   assert.deepEqual(humanize(["Badhiya! Ab aage badhne ke liye, aap packages dekh sakte hain. Isme saari zaroori cheezein hain."], { userText: "ok", history: hist }).bubbles, ["Badhiya!"]);
+  // A soft next step about the preview stays after "👍" (understand-cases thumbs-up-language wants one easy next step).
+  assert.deepEqual(humanize(["Achha laga sunke 😊 Kuch badalna ho to bata dena."], { userText: "👍", history: hist }).bubbles, ["Achha laga sunke 😊 Kuch badalna ho to bata dena."]);
   // The AI answer, then stop (debate round 4, R6).
   assert.deepEqual(humanize(["Haha 😄 haan, main Sitara hoon, SiteBlitz ki AI advisor.", "Aap sunao, aaj kya chal raha hai?"], { userText: "itna fast reply? tum bot ho kya 😂" }).bubbles, ["Haha 😄 haan, main Sitara hoon, SiteBlitz ki AI advisor."]);
   // A sent preview never "arrives in a minute" (AFTER-2 ok-after-question); a price question keeps 2 bubbles.
