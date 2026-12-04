@@ -20,8 +20,8 @@ const URL_ = "https://api.groq.com/openai/v1/chat/completions";
 // Read at call time: sitara.mjs loads .env after its imports have run (CLAUDE.md D24).
 const env = (k, d) => (process.env[k] ?? d);
 // Models in order of preference; Groq's free limits are PER MODEL, so a second model doubles the budget. SITARA_GROQ_MODELS
-// overrides ("openai/gpt-oss-120b,qwen/qwen3.8-27b,openai/gpt-oss-20b").
-export const groqModels = () => String(env("SITARA_GROQ_MODELS", "openai/gpt-oss-120b,qwen/qwen3.8-27b,openai/gpt-oss-20b")).split(",").map((x) => x.trim()).filter(Boolean);
+// overrides. gpt-oss-20b is not in the default: it wrote the weak answers in harsh runs 1-3 (wants-app, own-website, back-after-2-days).
+export const groqModels = () => String(env("SITARA_GROQ_MODELS", "openai/gpt-oss-120b,qwen/qwen3.8-27b")).split(",").map((x) => x.trim()).filter(Boolean);
 export const groqModel = () => groqModels()[0];
 /** Per-model request options: gpt-oss thinks briefly with the reasoning hidden; qwen3 answers without thinking. */
 export function modelParams(model) {
@@ -33,7 +33,7 @@ export const groqReady = () => !!env("GROQ_API_KEY", "") && env("SITARA_GROQ", "
 const CAP_MS = () => Number(env("SITARA_GROQ_CAP_MS", 6000));
 // Prompt budget (input tokens, our estimate; Groq's own count is logged per call).
 export const PROMPT_BUDGET = Number(process.env.SITARA_GROQ_PROMPT_TOKENS || 3800);
-const OUT_TOKENS = Number(process.env.SITARA_GROQ_MAX_OUT || 900);
+const OUT_TOKENS = Number(process.env.SITARA_GROQ_MAX_OUT || 600);
 
 // ---------- rate limits ----------
 /**
@@ -209,6 +209,19 @@ export const promptTokens = (msgs) => msgs.reduce((n, m) => n + estTokens(m.cont
 /** Groq can take this call: a key, no image, and the compact prompt fits. */
 export const groqUsable = (messages) => groqReady() && !messages.some((m) => m.images?.length);
 
+/**
+ * The reply JSON from the model's text. No response_format: Groq's json_object mode answered 400 "Failed to generate
+ * JSON" on ~1 in 6 calls (harsh runs 1-3), each one a wasted call and a fall-back. A code fence or a line before the
+ * object is tolerated; anything that still is not one JSON object throws.
+ */
+export function parseJson(text) {
+  const s = String(text || "").trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  try { return JSON.parse(s); } catch {}
+  const a = s.indexOf("{"), b = s.lastIndexOf("}");
+  if (a < 0 || b <= a) throw new Error("no JSON object");
+  return JSON.parse(s.slice(a, b + 1));
+}
+
 /** Fills what the reply JSON must have so brain.mjs's checks and code see the same shape as from qwen / Gemini. */
 export function normalizeOut(o = {}) {
   const arr = (v) => (Array.isArray(v) ? v : v == null || v === "" ? [] : [v]);
@@ -239,7 +252,7 @@ async function callOnce(model, bucket, ticket, compact, est, { capMs, signal, fe
       headers: { "content-type": "application/json", authorization: `Bearer ${env("GROQ_API_KEY", "")}` },
       body: JSON.stringify({
         model, messages: compact.map(({ role, content }) => ({ role, content })),
-        response_format: { type: "json_object" }, temperature: 0.5, max_completion_tokens: OUT_TOKENS,
+        temperature: 0.5, max_completion_tokens: OUT_TOKENS,
         ...modelParams(model),
       }),
       signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
@@ -259,7 +272,7 @@ async function callOnce(model, bucket, ticket, compact, est, { capMs, signal, fe
   const u = raw.usage || {};
   bucket.settle(ticket, u.total_tokens || reserveOf(est));
   let out;
-  try { out = normalizeOut(JSON.parse(raw.choices?.[0]?.message?.content || "")); }
+  try { out = normalizeOut(parseJson(raw.choices?.[0]?.message?.content)); }
   catch { throw Object.assign(new Error(`groq ${model}: bad JSON (${String(raw.choices?.[0]?.message?.content).slice(0, 120)})`), { retryNext: true }); }
   if (!out.bubbles.length) throw Object.assign(new Error(`groq ${model}: no bubbles`), { retryNext: true });
   return { out, u };

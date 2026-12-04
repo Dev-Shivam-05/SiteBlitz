@@ -188,3 +188,11 @@ test("groqAsk: Groq's JSON 400 on the first model -> the second model answers", 
   assert.equal(r.out._stats.model, "qwen/qwen3.8-27b");
   process.env.SITARA_GROQ_MODELS = "openai/gpt-oss-120b";
 });
+
+test("parseJson: plain, fenced, or with a line before it", async () => {
+  const { parseJson } = await import("../../groq.mjs");
+  assert.deepEqual(parseJson('{"a":1}'), { a: 1 });
+  assert.deepEqual(parseJson('```json\n{"a":1}\n```'), { a: 1 });
+  assert.deepEqual(parseJson('Here you go:\n{"a":{"b":2}}'), { a: { b: 2 } });
+  assert.throws(() => parseJson("no json here"));
+});
