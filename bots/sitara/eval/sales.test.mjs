@@ -163,3 +163,15 @@ test("Roman Gujarati is named in the CHAT STATE (it was answered in Hindi); Hing
   for (const t of ["bhav bahu vadhare che bhai", "website no bhav su che?", "kem cho, maro dhandho saru chale che"]) assert.match(txt(t), /Roman Gujarati/, t);
   for (const t of ["bahut jyada hai bhai", "main abhi ghar pe hu, ane wala hu", "kya chal raha hai"]) assert.doesNotMatch(txt(t), /Roman Gujarati/, t);
 });
+
+test("code answer (debate round 4): a plain hi is not answered with 'main badhiya hoon'; a statement is never quoted back as a question", async () => {
+  const { lastResort } = await import("../brain.mjs");
+  const hi = lastResort({ userText: "Hi", card: { lang_key: "hiR", name: "Arjun" }, history: [] }).out.bubbles.join(" ");
+  assert.doesNotMatch(hi, /badhiya hoon/);
+  assert.match(lastResort({ userText: "kaise ho?", card: { lang_key: "hiR" }, history: [] }).out.bubbles.join(" "), /badhiya hoon/);
+  // Everything already said: no 'Aap "Nice hai" ke baare me pooch rahe hain'.
+  const said = lastResort({ userText: "Nice hai", card: { lang_key: "hiR" }, history: [] }).out.bubbles;
+  const h = [{ role: "user", text: "x" }, { role: "assistant", text: said.join(" ") }];
+  const again = lastResort({ userText: "Nice hai", card: { lang_key: "hiR" }, history: h }).out.bubbles.join(" ");
+  assert.doesNotMatch(again, /pooch rahe hain/);
+});
