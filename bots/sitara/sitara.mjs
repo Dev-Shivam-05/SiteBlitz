@@ -678,7 +678,8 @@ async function onMessage(msg) {
     await sleep(1400);
     await tg("sendMessage", {
       chat_id: chatId, text: pick(COPY.hello2, key),
-      reply_markup: kb([[{ text: b("preview", key), callback_data: "pv" }], [{ text: b("packages", key), callback_data: "pk" }, { text: b("voice", key), callback_data: "vo" }]]),
+      // Two shortcuts, not three (debate 2026-12-04 round 3: voice on/off is a setting, it stays in /voice and the voice-note reply).
+      reply_markup: kb([[{ text: b("preview", key), callback_data: "pv" }], [{ text: b("packages", key), callback_data: "pk" }]]),
     });
     store.addMessage(chatId, "assistant", pick(COPY.hello, key)("") + " " + pick(COPY.hello2, key));
     if (!person.card?.lang_key) store.setCard(chatId, { ...person.card, lang_key: key });

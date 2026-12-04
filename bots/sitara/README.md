@@ -119,7 +119,7 @@ from the live chat and the evals, code checks + a qwen judge per case, `eval/out
 ## Try it
 - Customer: open https://t.me/sitara_siteblitz_bot, press START, write about your business (any language, or a voice
   note, or a photo of a shop board / visiting card).
-- Buttons: ✨ free preview · 💰 packages · 🎙 voice notes on/off. Commands: `/status`, `/packages`, `/voice`, `/start`.
+- Buttons on /start: ✨ free preview · 💰 packages (voice notes on/off: `/voice`). Commands: `/status`, `/packages`, `/voice`, `/start`.
 
 ## Founder (admin) side — the chat id in `TELEGRAM_ADMIN_IDS`
 Sitara talks to the customer; you only feed her facts. Alerts are FYI: new conversation, preview, special price given,

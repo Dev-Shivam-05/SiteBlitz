@@ -20,6 +20,9 @@ test("the order button comes back when they want the next step", () => {
   assert.equal(buttonPlan({ ...AFTER_PREVIEW, userText: "how do I pay?", intents: ["payment"] }), "order");
   // The package card or the preview carry their own buttons: no second keyboard.
   assert.equal(buttonPlan({ ...AFTER_PREVIEW, showPackages: true, userText: "ab aage kya karna hai?" }), null);
+  // Round 3: liking it is not ordering, whatever intent the model reads into it.
+  assert.equal(buttonPlan({ ...AFTER_PREVIEW, userText: "website mast bani hai 😍", intents: ["order"] }), null);
+  assert.equal(buttonPlan({ ...AFTER_PREVIEW, userText: "Kesi lagi rate karo usse..", intents: ["advice_request"] }), null);
 });
 
 test("package buttons for a clear go-ahead, never for a bare 'ok'", () => {

@@ -69,7 +69,8 @@ export function buttonPlan(s = {}) {
   if (quiet) return null;
   if (s.wantsOrder) return "packages";
   if (s.showPackages || s.willPreview) return null;
-  if (s.ready && s.previewSent && (wantsNextStep(t) || intents.has("order") || intents.has("payment"))) return "order";
+  // Round 3: the model's intent alone is not enough ("mast hai 🔥" is liking it, not ordering): their words must ask.
+  if (s.ready && s.previewSent && wantsNextStep(t)) return "order";
   return null;
 }
 
