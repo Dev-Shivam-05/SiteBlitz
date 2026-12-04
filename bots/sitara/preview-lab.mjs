@@ -235,7 +235,7 @@ async function main() {
       if (!r.ok) { console.log(s.id, "FAILED", r.error); report.push({ id: s.id, ok: false, error: r.error }); continue; }
       // Frames for the sheet: title card, the phone with the hero landed, two scroll stops, the end card.
       // Film frames: the thumbnail (frame 0), the WhatsApp callout, the map stop, the laptop, the end card.
-      const at = film ? [0, 2.0, 5.6, 8.6, 10.9, r.seconds - 0.8] : [1.0, 3.6, 6.4, 9.0, r.seconds - 0.5];
+      const at = film ? [0, 1.8, 3.6, 7.4, 9.6, r.seconds - 0.8] : [1.0, 3.6, 6.4, 9.0, r.seconds - 0.5];
       at.forEach((t, i) => ffmpeg(["-ss", String(t), "-i", r.video, "-frames:v", "1", "-vf", "scale=300:-2", "-q:v", "4", join(out, `${s.id}-f${i + 1}.jpg`)]));
       r.slices.forEach((f, i) => ffmpeg(["-i", f, "-vf", "scale=300:-2", "-q:v", "4", join(out, `${s.id}-t${i + 1}.jpg`)]));
       console.log(`${s.id.padEnd(12)} ${plan.density.padEnd(9)} ${plan.iso} ${plan.currency} cta=${plan.cta} photos=${plan.photos.join(",") || "-"} ${(ms / 1000).toFixed(1)} s (worker ${JSON.stringify(r.timings)}) video ${r.seconds} s`);

@@ -145,15 +145,34 @@ export function previewBezelHtml() {
 // One HTML page holds every layer (html[data-mode]); worker.py `film` shoots each once and ffmpeg does all motion, 720x1280.
 // Every claim is an offer.ts fact; prices come from the caller (filmOffer).
 const FILM_TEXT = {
-  hiR: { kick: "Aapki website ka free preview", wa: "Customer seedha WhatsApp pe", ex: "Example", chatNote: "aisa message aap tak aayega", desk: ["Computer pe bhi,", "wahi website."],
-    end: "Yeh aapki website ho sakti hai.", price: (p) => `Launch · ${p} · 1 page`, split: "Aadha abhi, aadha site dekhne ke baad", days: (d) => `Details milne ke ${d} working days me taiyaar`, cta: "Neeche “Order” dabaiye", alt: "ya likhiye kya badlein", sample: "photos, services = sample" },
-  hi: { kick: "आपकी वेबसाइट का फ्री प्रीव्यू", wa: "ग्राहक सीधा WhatsApp पर", ex: "उदाहरण", chatNote: "ऐसा मैसेज आप तक आएगा", desk: ["कंप्यूटर पर भी,", "वही वेबसाइट।"],
-    end: "यह आपकी वेबसाइट हो सकती है।", price: (p) => `Launch · ${p} · 1 पेज`, split: "आधा अभी, आधा साइट देखने के बाद", days: (d) => `डिटेल्स मिलने के ${d} वर्किंग डे में तैयार`, cta: "नीचे “Order” दबाइए", alt: "या लिखिए क्या बदलें", sample: "फ़ोटो, सर्विस = सैंपल" },
-  gu: { kick: "તમારી વેબસાઇટનો ફ્રી પ્રિવ્યૂ", wa: "ગ્રાહક સીધા WhatsApp પર", ex: "ઉદાહરણ", chatNote: "આવો મેસેજ તમારા સુધી આવશે", desk: ["કમ્પ્યુટર પર પણ,", "એ જ વેબસાઇટ."],
-    end: "આ તમારી વેબસાઇટ બની શકે.", price: (p) => `Launch · ${p} · 1 પેજ`, split: "અડધા હમણાં, અડધા સાઇટ જોયા પછી", days: (d) => `વિગતો મળ્યાના ${d} વર્કિંગ દિવસમાં તૈયાર`, cta: "નીચે “Order” દબાવો", alt: "અથવા લખો શું બદલવું", sample: "ફોટો, સર્વિસ = સેમ્પલ" },
-  en: { kick: "Your free website preview", wa: "Customers message you on WhatsApp", ex: "Example", chatNote: "a message like this reaches you", desk: ["On a computer too,", "the same site."],
-    end: "This could be your website.", price: (p) => `Launch · ${p} · 1 page`, split: "Half now, half after you see the site", days: (d) => `Ready ${d} working days after your details`, cta: "Tap “Order” below", alt: "or tell me what to change", sample: "photos, services = sample" },
+  hiR: { kick: "Aapki website ka free preview", wa: "Customer seedha WhatsApp pe", ex: "Example", chatNote: "aisa message aapko aa sakta hai", desk: ["Computer pe bhi,", "wahi website."],
+    end: "Yeh aapki website ho sakti hai.", price: (p) => `Launch · ${p} · 1 page`, split: (a, b) => `${a} abhi, ${b} site dekhne ke baad`, days: (d) => `Saari details milne ke ${d} working days me taiyaar`, cta: "Neeche “Order” dabaiye", alt: "ya likhiye kya badlein", sample: "photos, services, prices = sample", again: "Naya colour kaisa laga?", againAlt: "Neeche bataiye: pasand aaya, ya aur badlein" },
+  hi: { kick: "आपकी वेबसाइट का फ्री प्रीव्यू", wa: "ग्राहक सीधा WhatsApp पर", ex: "उदाहरण", chatNote: "ऐसा मैसेज आपको आ सकता है", desk: ["कंप्यूटर पर भी,", "वही वेबसाइट।"],
+    end: "यह आपकी वेबसाइट हो सकती है।", price: (p) => `Launch · ${p} · 1 पेज`, split: (a, b) => `${a} अभी, ${b} साइट देखने के बाद`, days: (d) => `सारी डिटेल्स मिलने के ${d} वर्किंग डे में तैयार`, cta: "नीचे “Order” दबाइए", alt: "या लिखिए क्या बदलें", sample: "फ़ोटो, सर्विस, दाम = सैंपल", again: "नया रंग कैसा लगा?", againAlt: "नीचे बताइए: पसंद आया, या और बदलें" },
+  gu: { kick: "તમારી વેબસાઇટનો ફ્રી પ્રિવ્યૂ", wa: "ગ્રાહક સીધા WhatsApp પર", ex: "ઉદાહરણ", chatNote: "આવો મેસેજ તમને આવી શકે", desk: ["કમ્પ્યુટર પર પણ,", "એ જ વેબસાઇટ."],
+    end: "આ તમારી વેબસાઇટ બની શકે.", price: (p) => `Launch · ${p} · 1 પેજ`, split: (a, b) => `${a} હમણાં, ${b} સાઇટ જોયા પછી`, days: (d) => `બધી વિગતો મળ્યાના ${d} વર્કિંગ દિવસમાં તૈયાર`, cta: "નીચે “Order” દબાવો", alt: "અથવા લખો શું બદલવું", sample: "ફોટો, સર્વિસ, ભાવ = સેમ્પલ", again: "નવો રંગ કેવો લાગ્યો?", againAlt: "નીચે કહો: ગમ્યો, કે હજી બદલવું" },
+  en: { kick: "Your free website preview", wa: "Customers message you on WhatsApp", ex: "Example", chatNote: "a message like this could reach you", desk: ["On a computer too,", "the same site."],
+    end: "This could be your website.", price: (p) => `Launch · ${p} · 1 page`, split: (a, b) => `${a} now, ${b} after you see the site`, days: (d) => `Ready ${d} working days after we have all your details`, cta: "Tap “Order” below", alt: "or tell me what to change", sample: "photos, services, prices = sample", again: "How is the new colour?", againAlt: "Tell me below: like it, or change more" },
 };
+// The callout and the example panel follow the site's REAL main button (harsh review round 2: a LINE site in Japan and a
+// Book site in the US both said "WhatsApp"). plan.cta comes from the market (preview-page.mjs MARKET / design.cta_style).
+const CHANNEL_NAME = { whatsapp: "WhatsApp", line: "LINE", kakao: "KakaoTalk", zalo: "Zalo", messenger: "Messenger" };
+const FILM_CTA = {
+  msg: { hiR: (n) => `Customer seedha ${n} pe`, hi: (n) => `ग्राहक सीधा ${n} पर`, gu: (n) => `ગ્રાહક સીધા ${n} પર`, en: (n) => `Customers message you on ${n}` },
+  book: { hiR: () => "Customer yahin se booking karein", hi: () => "ग्राहक यहीं से बुकिंग करें", gu: () => "ગ્રાહક અહીંથી જ બુકિંગ કરે", en: () => "Customers book right here" },
+  call: { hiR: () => "Ek tap me seedha call", hi: () => "एक टैप में सीधा कॉल", gu: () => "એક ટૅપમાં સીધો કૉલ", en: () => "Customers call you in one tap" },
+};
+const PANEL_STATUS = { book: { hiR: "Booking request", hi: "बुकिंग रिक्वेस्ट", gu: "બુકિંગ રિક્વેસ્ટ", en: "Booking request" },
+  other: { hiR: "Website se enquiry", hi: "वेबसाइट से पूछताछ", gu: "વેબસાઇટ પરથી પૂછપરછ", en: "Enquiry from your website" } };
+const PANEL_HEAD = { whatsapp: "#075e54", line: "#06a54a", kakao: "#3c1e1e", zalo: "#0068ff", messenger: "#0866ff" };
+/** Mix a colour with white until it reads on near-black (accent text on the film's dark overlays). */
+function onDark(hex) {
+  const n = parseInt(String(hex).slice(1), 16);
+  let [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  const lum = () => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  for (let i = 0; i < 12 && lum() < 0.5; i++) [r, g, b] = [r, g, b].map((c) => Math.round(c + (255 - c) * 0.18));
+  return `#${[r, g, b].map((c) => c.toString(16).padStart(2, "0")).join("")}`;
+}
 // The example customer message per trade family (what a real customer of THIS kind of business writes on WhatsApp).
 const CHAT_EXAMPLE = {
   food: { hiR: "Namaste, aaj raat 4 logon ke liye thali milegi? 8 baje aate hain", hi: "नमस्ते, आज रात 4 लोगों के लिए थाली मिलेगी? 8 बजे आते हैं", gu: "નમસ્તે, આજે રાત્રે 4 જણ માટે થાળી મળશે? 8 વાગ્યે આવીએ", en: "Hi, can we get a table for 4 tonight at 8?" },
@@ -193,6 +212,15 @@ export function previewFilmHtml(card, copy, key = "en", offer = null) {
   const H = FILM_HOLE;
   const waIcon = `<svg viewBox="0 0 24 24" width="44" height="44" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/><path fill="#fff" d="M16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>`;
   const initial = esc((card.business_name || "S").replace(/^(the|shree|shri|sri)\s+/i, "").charAt(0).toUpperCase());
+  const lit = onDark(accent);
+  const ch = plan.cta || "whatsapp";
+  const chName = CHANNEL_NAME[ch];
+  const ctaKind = chName ? "msg" : ch === "book" ? "book" : "call";
+  const callout = (FILM_CTA[ctaKind][lang] || FILM_CTA[ctaKind].en)(chName);
+  const panelStatus = chName || pick2(PANEL_STATUS[ch === "book" ? "book" : "other"], lang);
+  const panelHead = PANEL_HEAD[ch] || "#26262c";
+  const coIcon = ch === "whatsapp" ? waIcon : `<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="${panelHead === "#26262c" ? accent : panelHead}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ctaKind === "book" ? '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>' : ctaKind === "call" ? '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>' : '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/>'}</svg>`;
+  const again = offer?.mode === "recolour";
   return `<!doctype html><html data-mode="frame"><head><meta charset="utf-8"><style>${fonts}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0a0c;color:#f5f5f0;font-family:"DM Sans",${scripts}}
@@ -203,7 +231,7 @@ export function previewFilmHtml(card, copy, key = "en", offer = null) {
   .frame .hole{position:absolute;left:${H.x}px;top:${H.y}px;width:${H.w}px;height:${H.h}px;border-radius:44px;box-shadow:0 0 0 3000px #0a0a0c,0 0 0 3006px ${accent}55}
   .frame .top{position:absolute;left:${H.x + 6}px;right:${1080 - H.x - H.w + 6}px;top:44px;display:flex;align-items:center;gap:26px}
   .frame .lg{flex:none;width:118px;height:118px;border-radius:30px;background:${accent};color:${onAccent};display:grid;place-items:center;font:600 70px/1 "Fraunces",${scripts}}
-  .frame .k{font:700 31px/1.2 "DM Sans",${scripts};letter-spacing:.14em;text-transform:uppercase;color:${accent}}
+  .frame .k{font:700 31px/1.2 "DM Sans",${scripts};letter-spacing:.14em;text-transform:uppercase;color:${lit}}
   .frame h1{font:600 ${nameSize}px/1 "Fraunces",${scripts};letter-spacing:-.02em;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:780px}
   .frame .bot{position:absolute;left:${H.x + 6}px;right:${1080 - H.x - H.w + 6}px;top:${H.y + H.h + 22}px;display:flex;justify-content:space-between;font:500 36px/1.2 "DM Sans",${scripts};color:#cfcfc6}
   .frame .bot b{color:#f5f5f0}
@@ -211,7 +239,7 @@ export function previewFilmHtml(card, copy, key = "en", offer = null) {
   .co:after{content:"";position:absolute;right:96px;bottom:-40px;border:22px solid transparent;border-top-color:#ffffff;border-bottom:0}
   .cw .co{right:${1080 - H.x - H.w + 30}px;top:${H.y + H.h - 300}px;font-size:40px;padding:20px 28px}
   .chat .panel{position:absolute;left:${H.x + 40}px;right:${1080 - H.x - H.w + 40}px;top:${H.y + H.h - 860}px;height:620px;border-radius:44px;overflow:hidden;background:#efe7dd;box-shadow:0 40px 120px #000d,0 0 0 4px #ffffff22}
-  .chat .hd{height:150px;background:#075e54;display:flex;align-items:center;gap:24px;padding:0 36px;color:#fff}
+  .chat .hd{height:150px;background:${panelHead};display:flex;align-items:center;gap:24px;padding:0 36px;color:#fff}
   .chat .av{width:86px;height:86px;border-radius:50%;background:${accent};color:${onAccent};display:grid;place-items:center;font:600 46px/1 "Fraunces",${scripts}}
   .chat .nm{font:700 42px/1.1 "DM Sans",${scripts}}
   .chat .st{font:500 28px/1.2 "DM Sans",${scripts};opacity:.85;margin-top:6px}
@@ -221,9 +249,9 @@ export function previewFilmHtml(card, copy, key = "en", offer = null) {
   .chat .msg small{display:block;text-align:right;font:500 26px/1 "DM Sans",${scripts};color:#888;margin-top:14px}
   .chat .note{margin-top:40px;display:inline-block;background:#00000014;color:#3b3b3b;border-radius:18px;padding:16px 24px;font:600 34px/1.25 "DM Sans",${scripts}}
   .cap{position:absolute;left:84px;right:84px;top:84px}
-  .cap .kk{font:700 27px/1.2 "DM Sans",${scripts};letter-spacing:.2em;text-transform:uppercase;color:${accent};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cap .kk{font:700 27px/1.2 "DM Sans",${scripts};letter-spacing:.2em;text-transform:uppercase;color:${lit};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .cap .tt{font:800 74px/1.04 "Mona Sans",${scripts};font-stretch:112%;margin-top:14px;letter-spacing:-.02em}
-  .cap .tt i{display:block;font:italic 500 78px/1.1 "Fraunces",${scripts};color:${accent};letter-spacing:-.01em}
+  .cap .tt i{display:block;font:italic 500 78px/1.1 "Fraunces",${scripts};color:${lit};letter-spacing:-.01em}
   .lap{position:absolute;left:40px;top:560px;width:1000px}
   .lap .scr{width:1000px;height:640px;background:#000;border:18px solid #17171a;border-bottom-width:26px;border-radius:30px 30px 0 0;box-shadow:0 0 0 2px #3a3a42,0 60px 140px #000d,0 0 120px ${accent}30}
   .lap .base{width:1080px;margin-left:-40px;height:38px;background:linear-gradient(#2a2a30,#121214);border-radius:0 0 40px 40px;box-shadow:0 20px 60px #000c}
@@ -234,8 +262,8 @@ export function previewFilmHtml(card, copy, key = "en", offer = null) {
   .end .vk{position:absolute;left:96px;right:96px;top:220px;display:flex;align-items:center;gap:22px;font:600 52px/1.1 "Fraunces",${scripts}}
   .end .vk span{flex:none;width:86px;height:86px;border-radius:24px;background:${accent};color:${onAccent};display:grid;place-items:center;font:600 50px/1 "Fraunces",${scripts}}
   .end h2{position:absolute;left:96px;right:96px;top:400px;font:600 116px/1 "Fraunces",${scripts};letter-spacing:-.03em}
-  .end .offer{position:absolute;left:96px;right:96px;top:870px;padding:46px 50px;border-radius:40px;background:#16161aeb;border:3px solid ${accent}}
-  .end .offer .pr{font:800 60px/1.05 "Mona Sans",${scripts};font-stretch:110%;color:${accent}}
+  .end .offer{position:absolute;left:96px;right:96px;top:870px;padding:46px 50px;border-radius:40px;background:#16161aeb;border:3px solid ${lit}}
+  .end .offer .pr{font:800 60px/1.05 "Mona Sans",${scripts};font-stretch:110%;color:${lit}}
   .end .offer .ln{font:500 42px/1.35 "DM Sans",${scripts};color:#ecece4;margin-top:20px}
   .end .cta{position:absolute;left:96px;right:96px;bottom:270px;display:flex;align-items:center;gap:26px;color:${onAccent};background:${accent};padding:34px 44px;border-radius:30px}
   .end .cta b{display:block;font:800 54px/1.15 "DM Sans",${scripts}}
@@ -246,17 +274,18 @@ export function previewFilmHtml(card, copy, key = "en", offer = null) {
   </style></head><body>
   <div class="view frame"><div class="hole"></div><div class="top"><div class="lg">${initial}</div><div><div class="k">✦ ${esc(t.kick)}</div><h1>${name}</h1></div></div>
     <div class="bot"><span>${esc(t.sample)}</span><span>by <b>SiteBlitz</b></span></div></div>
-  <div class="view cw"><div class="co">${waIcon}<span>${esc(t.wa)}</span></div></div>
-  <div class="view chat"><div class="panel"><div class="hd"><div class="av">${initial}</div><div><div class="nm">${name}</div><div class="st">WhatsApp</div></div><div class="tag">${esc(t.ex)}</div></div>
+  <div class="view cw"><div class="co">${coIcon}<span>${esc(callout)}</span></div></div>
+  <div class="view chat"><div class="panel"><div class="hd"><div class="av">${initial}</div><div><div class="nm">${name}</div><div class="st">${esc(panelStatus)}</div></div><div class="tag">${esc(t.ex)}</div></div>
     <div class="body"><div class="msg">${esc(example)}<small>8:04 pm</small></div><div class="note">↑ ${esc(t.chatNote)}</div></div></div></div>
   <div class="view desk"><div class="glow"></div><div class="cap"><div class="kk">${name}</div><div class="tt">${esc(t.desk[0])}<i>${esc(t.desk[1])}</i></div></div>
     <div class="lap"><div class="scr"></div><div class="base"></div></div><div class="foot"><span>${esc(t.sample)}</span><span>by <b>SiteBlitz</b></span></div></div>
   <div class="view end"><div class="bg"></div><div class="vk"><span>${initial}</span>${name}</div><h2>${esc(t.end)}</h2>
-    ${offer?.price ? `<div class="offer"><div class="pr">${esc(t.price(offer.price))}</div><div class="ln">${esc(t.split)}</div>${offer.days ? `<div class="ln">${esc(t.days(offer.days))}</div>` : ""}</div>` : ""}
-    <div class="cta"><svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg><div><b>${esc(t.cta)}</b><i>${esc(t.alt)}</i></div></div>
+    ${offer?.price ? `<div class="offer"><div class="pr">${esc(t.price(offer.price))}</div>${offer.adv ? `<div class="ln">${esc(t.split(offer.adv, offer.bal))}</div>` : ""}${offer.days ? `<div class="ln">${esc(t.days(offer.days))}</div>` : ""}</div>` : ""}
+    <div class="cta"><svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 13l7 7 7-7"/></svg><div><b>${esc(again ? t.again : t.cta)}</b><i>${esc(again ? t.againAlt : t.alt)}</i></div></div>
     <div class="rb">${(STAGE_TEXT[copy?.lang]?.ribbon || ((n) => `Preview for ${n} · designed by <b>SiteBlitz</b>`))(name)}</div></div>
   </body></html>`;
 }
+const pick2 = (table, lang) => table[lang] || table.en;
 const FAMILIES_FILM = ["beauty", "food", "education", "retail", "health", "fitness", "services"];
 
 /** The film's end-card offer for this card: the regular Launch price in their currency and the Launch delivery term. */
@@ -264,7 +293,9 @@ export function filmOffer(card = {}) {
   const iso = marketFor(card).iso;
   const p = priceFor(iso === "XX" ? "IN" : iso);
   const days = (PACKAGES[0].delivery.match(/\d+/) || [null])[0];
-  return { price: p.currency === "USD" ? usd(p.launch) : inr(p.launch), days };
+  const fmt = p.currency === "USD" ? usd : inr;
+  const [adv, bal] = p.splits?.launch || [];
+  return { price: fmt(p.launch), adv: adv != null ? fmt(adv) : null, bal: bal != null ? fmt(bal) : null, days };
 }
 
 /** Where their site shows on the film (1080 x 1920 CSS px): ~92 % of the width, the name band above, the sample line below. */

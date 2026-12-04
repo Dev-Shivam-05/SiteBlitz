@@ -445,11 +445,13 @@ async def film(msg):
     y1 = min(span, round(after_hero[0] * k) - 30) if after_hero else round(span * 0.35)
     # Stops are relative to y0v (where the hero frame left off).
     stops = [max(0, y1 - y0v)] if span > y0v else []
-    Z, xf = 3.0, 0.3                               # hero zoom; cross-fades
-    t0, move, hold, chat = 0.2, 1.0, 1.8, 3.4
-    Sg = t0 + move + hold + chat                   # scroll + chat segment
+    # V4.1 (harsh review round 2): ownership 0-2 s (their hero + name), customer utility 2-5 s (the action-button callout,
+    # then the EXAMPLE customer message over the hero), their services 5-8.6 s, laptop, then the offer.
+    Z, xf = 5.2, 0.3                               # hero segment (zoom, callout, example message); cross-fades
+    t0, move, hold = 0.2, 1.0, 2.2
+    Sg = t0 + move + hold                          # scroll to their services
     Pt = Z + Sg
-    L, E = 2.4, 4.6
+    L, E = 2.4, 4.8
     total = Pt + L + E - 2 * xf
     lx, ly, lw, lh = round(lap["x"] * S), round(lap["y"] * S), round(lap["w"] * S), round(lap["h"] * S)
     lw -= lw % 2
@@ -458,7 +460,7 @@ async def film(msg):
         dh = round(dimg.height * lw / dimg.width / 2) * 2
     pan = max(0, min(dh - lh, 220))
     bar_vh = round(bar_h * k) if has_bar else 0
-    chat_at = Z + t0 + move + hold - 0.1
+    chat_at, chat_out = 2.4, Z - 0.45
     video = os.path.join(out_dir, stem + ".mp4")
     norm = f"fps={fps},format=yuv420p,setsar=1"
     zf = int(Z * fps)
@@ -491,9 +493,9 @@ async def film(msg):
     fc += [
         still(i_frame, Pt, "", "format=rgba,") + "[fr]",
         "[p2][fr]overlay=0:0[p3]",
-        still(i_cw, Pt, "", "format=rgba,") + f",fade=t=in:st=0.9:d=0.3:alpha=1,fade=t=out:st={Z + 1.4:.2f}:d=0.3:alpha=1[cw]",
+        still(i_cw, Pt, "", "format=rgba,") + f",fade=t=in:st=0.9:d=0.3:alpha=1,fade=t=out:st={chat_at - 0.15:.2f}:d=0.3:alpha=1[cw]",
         f"[p3][cw]overlay=0:'16*(1-clip((t-0.9)/0.3,0,1))'[p4]",
-        still(i_chat, Pt, "", "format=rgba,") + f",fade=t=in:st={chat_at:.2f}:d=0.35:alpha=1[ch]",
+        still(i_chat, Pt, "", "format=rgba,") + f",fade=t=in:st={chat_at:.2f}:d=0.35:alpha=1,fade=t=out:st={chat_out:.2f}:d=0.35:alpha=1[ch]",
         f"[p4][ch]overlay=0:'260*(1-{ease_chat})',{norm}[P]",
         # L: their desktop site in the laptop, panning; a small phone slides in at the front.
         still(i_desk, L) + "[l0]",
