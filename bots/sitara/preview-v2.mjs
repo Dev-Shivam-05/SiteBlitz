@@ -138,6 +138,9 @@ export function renderV2(c, k) {
     bg: c.pal.bg, ink: c.pal.ink, muted: c.pal.muted, line: c.pal.line, card: c.pal.card, accent: c.pal.accent, soft: c.pal.soft, hi: c.pal.accent,
   };
   const dark = !!c.pal.dark && !pack.pal;
+  // Their own style asked for "maximal" (owner 2026-12-03): a warm, colourful ground and the state's motif band.
+  if (c.maximal && pack.pal) Object.assign(P, { bg: k.mix("#fff6e8", P.accent, 0.07), card: "#ffffff", soft: k.mix("#fff6e8", P.accent, 0.18), line: k.mix("#ead9bd", P.accent, 0.18) });
+  const motif = c.motif ? `<div class="motif" aria-hidden="true" style="height:14px;${c.motif}"></div>` : "";
   P.onAccent = k.lum(P.accent) > 0.36 ? "#111111" : "#ffffff";
   P.accentText = dark ? P.accent : k.lum(P.accent) > 0.2 ? k.mix(P.accent, "#000000", 0.5) : P.accent;
   const display = c.density === "premium" && kind !== "service" ? "fraunces" : pack.display;
@@ -266,9 +269,13 @@ export function renderV2(c, k) {
     // Generic place / service: the price list beside a photograph, the extras on a dense page, then a spotlight.
     const list = svc;
     const top = [...list].sort((a, b) => (b.raw || 0) - (a.raw || 0))[0];
-    const spotPic = top ? photoOf(`${top.title} ${top.line}`) || rest[1] : null;
+    // Only a photograph of that very thing (lab 2026-12-05: "Tsukemen" beside a sushi photo, "bridal makeup" beside a
+    // wash basin); no match -> no spotlight, the photographs go to the gallery instead.
+    const spotPic = top ? photoOf(`${top.title} ${top.line}`) : null;
     const listPic = rest.find((p) => p !== spotPic) || null;
-    const extra = c.density === "dense" && c.extras?.length ? `<h3 class="h3">${esc(lab("pick"))}</h3>${priceRows(c.extras.map((x) => ({ title: x.title, line: "", price: x.price })))}` : "";
+    // The extras table is written in English (Japanese for a Japanese food page): never on a Hindi / Gujarati page.
+    const extrasOk = TL === "en" || (TL === "ja" && c.family === "food" && c.m.iso === "JP");
+    const extra = c.density === "dense" && extrasOk && c.extras?.length ? `<h3 class="h3">${esc(lab("pick"))}</h3>${priceRows(c.extras.map((x) => ({ title: x.title, line: "", price: x.price })))}` : "";
     const title = c.family === "food" ? T.whatWeServe : c.family === "retail" ? T.whatYoullFind : T.whatWeDo;
     S.push(`<section class="sec" id="offer"><div class="wrap ${listPic ? "split" : ""}">${sideFig(listPic)}<div>${head(lab("services"), trade === "salon" && own ? w("priceH") : title)}${priceRows(list)}${extra}${list.some((s) => s.price) ? noteP(T.samplePrices) : ""}</div></div></section>`);
     if (top && spotPic && spotPic !== listPic) {
@@ -323,7 +330,7 @@ export function renderV2(c, k) {
 
   const css = cssFor({ P, dark, fd, ft, display, waGreen, k, trade });
   const ribbon = `<div class="ribbon">${esc((T.ribbon || k.T.ribbon)(c.name))}</div>`;
-  return `<!doctype html><html lang="${TL}" data-trade="${trade}" data-kind="${kind}" data-density="${c.density}" data-family="${c.family}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.name)}</title><style>${k.fontFaces(fonts)}${css}</style></head><body>${ribbon}${header}${heroHtml}${S.join("")}${footer}${actbar}</body></html>`;
+  return `<!doctype html><html lang="${TL}" data-trade="${trade}" data-kind="${kind}" data-density="${c.density}" data-family="${c.family}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(c.name)}</title><style>${k.fontFaces(fonts)}${css}</style></head><body>${ribbon}${motif}${header}${heroHtml}${S.join("")}${motif}${footer}${actbar}</body></html>`;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
