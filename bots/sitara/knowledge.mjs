@@ -11,6 +11,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isSocial } from "./sales.mjs";
 
 export const DIR = join(dirname(fileURLToPath(import.meta.url)), "knowledge");
 // Read per call so tests (and a second knowledge set) can point elsewhere without a restart.
@@ -262,6 +263,9 @@ export function bestTradeSection(secs, card = {}, min = 0.5) {
 // Situations are read from the card, this message and the last replies; each maps to SOP section titles. Value stories
 // are cut to the line for their trade.
 const SOP_MOMENTS = [
+  // Sales mind (2026-12-05): small talk gets the bridge examples; a work request / package choice gets the buying signals.
+  { title: /small talk to business/i, when: ({ text, history }) => history.length >= 2 && isSocial(text) },
+  { title: /buying signals/i, when: ({ text }) => /\b(kar\s*do|bana\s*do|banwa|update|redesign|add\s+(ho|kar)|change\s+kar|kaunsa\s+(package|sahi)|which\s+package|payment\s+kaise|order\s+kar|make\s+(it|me|one)|build\s+(it|me))\b/i.test(text) },
   { title: /opening/i, when: ({ history, text }) => history.length < 2 || /^\s*(hi+|hello|hey|namaste|namaskar|kem cho|salaam|hola)\b/i.test(text) },
   { title: /check-?up/i, when: ({ card, text }) => ["offered", "accepted"].includes(card.checkup) || /fayda|faida|worth|benefit|kya milega|customers? (kaise|badh)|grahak|kamai|profit|munafa|kharcha|business check|check-?up|marketing/i.test(text) },
   { title: /objection/i, when: ({ text, card }) => !!card.objection || /meh?e?ng|mahang|jyada|zyada|costly|expensive|dhoka|cheat|fraud|bharosa|trust|instagram|baad me|later|nephew|bhatija|bhanja|friend bana|details bhej|send details|google (listing|profile)|time nahi|no time|nahi chahiye|not interested/i.test(text) },
@@ -317,7 +321,10 @@ export function knowledgeFor(card = {}, { userText = "", history = [], budget = 
     const secs = sections(sop);
     const core = secs.filter((x) => /core|always|principle|golden|in short/i.test(x.title)).map((x) => x.body).join("\n") || clip(sop, budget * 0.2);
     const extra = sopSections(secs, card, userText, history);
-    add("SELLING STYLE (SiteBlitz SOP, the source of truth: follow it)", [core, ...extra].join("\n\n"), budget * 0.35, "sales-sop.md");
+    // The moment's sections come first with their own share (2026-12-05: joined after the 3.3k-char core inside one 35 %
+    // share, they were always clipped off, so the opening / objection / close sections never reached the model).
+    if (extra.length) add("SELLING STYLE FOR THIS MOMENT (SiteBlitz SOP)", extra.join("\n\n"), budget * 0.2, "sales-sop.md");
+    add("SELLING STYLE (SiteBlitz SOP, the source of truth: follow it)", core, budget * 0.3, "sales-sop.md");
   }
 
   // 1b. Objection and trust answers (objections.md, 2026-12-03: ChatGPT research round, judged): the at most two
