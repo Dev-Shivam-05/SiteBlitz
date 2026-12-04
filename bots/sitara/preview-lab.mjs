@@ -15,7 +15,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { previewPageHtml, previewStageHtml, previewBezelHtml, previewPlan, SCREEN } from "./cards.mjs";
+import { previewPageHtml, previewStageHtml, previewBezelHtml, previewPlan, previewFilmHtml, filmOffer, SCREEN, LAPTOP, FILM_HOLE } from "./cards.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const arg = (k) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : null; };
@@ -128,6 +128,20 @@ export const SAMPLES = [
       steps: ["WhatsApp પર પસંદગી મોકલો", "અમે ફોટો અને ભાવ મોકલીએ", "દુકાને આવો અથવા ડિલિવરી પૂછો"],
       faq: [{ q: "શું WhatsApp પર ઓર્ડર થાય?", a: "હા, પસંદગી મોકલો, અમે ફોટો અને ભાવ મોકલીશું." }, { q: "ડિલિવરી થાય છે?", a: "તમારા વિસ્તાર માટે અમને પૂછો." }, { q: "જથ્થાબંધ ભાવ મળે?", a: "જથ્થો કહો, અમે ભાવ જણાવીશું." }] },
   },
+  // Harsh review 2026-12-05: the friend's real case, anonymised (fictional name): a South Indian + Gujarati family
+  // restaurant in Navsari, chatting in Roman Hindi / English, who asked for "minimalist and modern" and other colours.
+  {
+    id: "h-navsari-food", key: "hiR", want: "balanced", auto: true,
+    card: { business_name: "Rasoi Hub", business_type: "South Indian and Gujarati family restaurant", city: "Navsari", state: "Gujarat", country: "India", lang_key: "hiR",
+      services: ["South Indian thali", "Gujarati thali", "family dinner", "party orders"], preview_notes: "minimalist and modern; does not like the colours" },
+    copy: { lang: "en", family: "food", accent: "orange", icon: "🍛", cta: "WhatsApp pe order",
+      headline: "Navsari ka swad, Rasoi Hub par", sub: "South Indian aur Gujarati thali, family ke saath, ghar jaisa swad.",
+      local_line: "Aapka swad, hamari zimmedari.", about: "Rasoi Hub Navsari me family ke liye South Indian aur Gujarati khana banata hai. Aaiye, ya WhatsApp pe order kijiye.",
+      services: [{ title: "Gujarati Thali", line: "Dal, kadhi, shaak, rotli aur mithai" }, { title: "South Indian", line: "Dosa, idli, uttapam, sambhar aur chutney" }, { title: "Family Dinner", line: "Badi table, aaram se baith kar khaiye" }, { title: "Party Orders", line: "Birthday aur function ke liye khana" }],
+      why: ["WhatsApp pe ek minute me order", "Ghar jaisa saaf khana", "Family ke liye aaram ki jagah"],
+      steps: ["WhatsApp pe message kijiye", "Thali ya order chuniye", "Aaiye ya ghar mangwaiye"],
+      faq: [{ q: "Table book hota hai?", a: "Haan, WhatsApp pe time bata dijiye." }, { q: "Party order kitne logon ka?", a: "Chat pe log aur din bataiye, hum bata denge." }, { q: "Jain khana milta hai?", a: "Chat pe poochiye, hum bata denge." }] },
+  },
   {
     id: "p-portfolio-en", key: "en", want: "minimal", auto: true,
     card: { business_name: "Kabir Sethi", business_type: "frontend developer (React)", city: "Pune", country: "India", lang_key: "en", person_type: "individual",
@@ -176,6 +190,7 @@ async function main() {
   const only = (arg("only") || "").split(",").filter(Boolean);
   const force = arg("density");
   const live = process.argv.includes("--live");
+  const film = process.argv.includes("--film");
   let previewCopy = null;
   if (live) {
     // Same .env as the bot; it must be loaded before brain.mjs reads process.env (CLAUDE.md, D24).
@@ -206,14 +221,21 @@ async function main() {
         writeFileSync(join(out, `${s.id}-copy.json`), JSON.stringify(s.copy, null, 2));
       }
       const plan = previewPlan(s.card, s.copy, opts);
-      const r = await work("preview", {
-        page_html: previewPageHtml(s.card, s.copy, opts), stage_html: previewStageHtml(s.card, s.copy, s.key), bezel_html: previewBezelHtml(),
-        screen: SCREEN, out_dir: out, stem: s.id,
-      });
+      // --film: the v3 preview film (worker op "film", 720x1280, ~19 s) instead of the album + 12 s scroll video.
+      const r = film
+        ? await work("film", {
+          page_html: previewPageHtml(s.card, s.copy, opts), film_html: previewFilmHtml(s.card, s.copy, s.key, filmOffer(s.card)), bezel_html: previewBezelHtml(),
+          hole: FILM_HOLE, laptop: LAPTOP, out_dir: out, stem: s.id,
+        })
+        : await work("preview", {
+          page_html: previewPageHtml(s.card, s.copy, opts), stage_html: previewStageHtml(s.card, s.copy, s.key), bezel_html: previewBezelHtml(),
+          screen: SCREEN, out_dir: out, stem: s.id,
+        });
       const ms = Date.now() - t0;
       if (!r.ok) { console.log(s.id, "FAILED", r.error); report.push({ id: s.id, ok: false, error: r.error }); continue; }
       // Frames for the sheet: title card, the phone with the hero landed, two scroll stops, the end card.
-      const at = [1.0, 3.6, 6.4, 9.0, r.seconds - 0.5];
+      // Film frames: the thumbnail (frame 0), the WhatsApp callout, the map stop, the laptop, the end card.
+      const at = film ? [0, 2.0, 5.6, 8.6, 10.9, r.seconds - 0.8] : [1.0, 3.6, 6.4, 9.0, r.seconds - 0.5];
       at.forEach((t, i) => ffmpeg(["-ss", String(t), "-i", r.video, "-frames:v", "1", "-vf", "scale=300:-2", "-q:v", "4", join(out, `${s.id}-f${i + 1}.jpg`)]));
       r.slices.forEach((f, i) => ffmpeg(["-i", f, "-vf", "scale=300:-2", "-q:v", "4", join(out, `${s.id}-t${i + 1}.jpg`)]));
       console.log(`${s.id.padEnd(12)} ${plan.density.padEnd(9)} ${plan.iso} ${plan.currency} cta=${plan.cta} photos=${plan.photos.join(",") || "-"} ${(ms / 1000).toFixed(1)} s (worker ${JSON.stringify(r.timings)}) video ${r.seconds} s`);
@@ -224,7 +246,7 @@ async function main() {
     const rows = report.filter((x) => x.ok).map((x) => {
       const s = [...SAMPLES, ...PERSONAS].find((y) => y.id === x.id);
       const imgs = [1, 2, 3].map((i) => b64(join(out, `${x.id}-t${i}.jpg`))).filter(Boolean);
-      const frames = [1, 2, 3, 4, 5].map((i) => b64(join(out, `${x.id}-f${i}.jpg`))).filter(Boolean);
+      const frames = [1, 2, 3, 4, 5, 6].map((i) => b64(join(out, `${x.id}-f${i}.jpg`))).filter(Boolean);
       return `<div class="row"><div class="lab"><b>${x.id}</b><span>${s.card.business_name}</span><span>${s.card.city}, ${s.card.country}</span><em>${x.plan.density}</em><span>rules would pick: ${x.plan.auto} (${x.plan.why})</span><span>${x.plan.family} · ${x.plan.currency} · ${x.plan.cta}</span><span>${x.copy_ms ? `e2e ${(x.ms / 1000).toFixed(1)} s (copy ${(x.copy_ms / 1000).toFixed(1)} + render ${((x.ms - x.copy_ms) / 1000).toFixed(1)})` : `render ${(x.ms / 1000).toFixed(1)} s`} · video ${x.video_s} s</span>${x.lang ? `<span>page language: ${x.lang}</span>` : ""}<span>market: ${x.plan.source}</span></div>
         <div class="g">${imgs.map((u) => `<img src="${u}">`).join("")}<i></i>${frames.map((u) => `<img class="v" src="${u}">`).join("")}</div></div>`;
     });
