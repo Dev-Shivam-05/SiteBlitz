@@ -134,10 +134,11 @@ export function renderV2(c, k) {
 
   // Palette: the pack's own (it is chosen for the trade) on a normal page; the market / density palette for the generic
   // pages and for every premium (dark) page, so a Dubai boutique keeps its gold-on-dark look.
-  const P = pack.pal && !c.pal.dark ? { ...pack.pal } : {
+  // The owner's own colour wish (c.wish, preview-page.mjs colourWish) beats the pack's palette (harsh review 2026-12-05).
+  const P = pack.pal && !c.pal.dark && !c.wish ? { ...pack.pal } : {
     bg: c.pal.bg, ink: c.pal.ink, muted: c.pal.muted, line: c.pal.line, card: c.pal.card, accent: c.pal.accent, soft: c.pal.soft, hi: c.pal.accent,
   };
-  const dark = !!c.pal.dark && !pack.pal;
+  const dark = !!c.pal.dark && (!pack.pal || !!c.wish);
   // Their own style asked for "maximal" (owner 2026-12-03): a warm, colourful ground and the state's motif band.
   if (c.maximal && pack.pal) Object.assign(P, { bg: k.mix("#fff6e8", P.accent, 0.07), card: "#ffffff", soft: k.mix("#fff6e8", P.accent, 0.18), line: k.mix("#ead9bd", P.accent, 0.18) });
   const motif = c.motif ? `<div class="motif" aria-hidden="true" style="height:14px;${c.motif}"></div>` : "";

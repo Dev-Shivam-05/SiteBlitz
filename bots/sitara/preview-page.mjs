@@ -130,8 +130,96 @@ const CTA_WORDS = [["line", /\bline\b/i], ["whatsapp", /whats ?app/i], ["kakao",
 
 // design-by-market.md, "Choosing the family (first match wins)": 1 the owner asked for a look, 2 positioning words,
 // 3 the trade, 4 the state card, else the country card, else balanced.
-const ASK_LOOK = [["minimal", /\b(simple|minimal|clean|saaf|sada|halka)\b/i], ["premium", /\b(luxury|luxurious|premium|classy|royal|rich look|elegant)\b/i],
+// "Mimalist and modern" (the friend's typo, harsh review 2026-12-05) matched nothing: minimal* / mimal* / modern count.
+const ASK_LOOK = [["minimal", /\b(simple|minimal\w*|mimal\w*|minimel\w*|modern|clean|saaf|sada|halka)\b/i], ["premium", /\b(luxury|luxurious|premium|classy|royal|rich look|elegant)\b/i],
   ["dense", /\b(details|detail|information|info|sab kuch|everything|full menu|all prices)\b/i]];
+// ---------------------------------------------------------------------------------------------------------------------
+// Colour wishes (harsh review 2026-12-05): the friend asked five times for other colours and every remake came back
+// cream + orange, because the palette was fixed by trade x density and card.preview_notes never reached it.
+// colourWish(card, current) reads the notes: a named colour gives that colour (light ground unless they say dark / black);
+// a dislike without a colour ("colour pasand nahi", "I don't like the colour") gives a CLEARLY different palette from the
+// one they saw last (card._last_palette, set by sitara.mjs from the previous preview), never the same twice in a row.
+// Returns null when the notes say nothing about colour. Both page engines (v1 buildCtx, v2 renderV2) apply it last.
+// ---------------------------------------------------------------------------------------------------------------------
+const NEG_BEFORE = String.raw`(?:no|not|without|bina|avoid|except)`;
+const NEG_AFTER = String.raw`(?:nahi|nahin|nai|mat|not|no|hatao|hata do|nathi)`;
+const COLOUR_WORDS = [
+  ["red", /\b(red|laal|lal|crimson)\b|लाल|લાલ/i], ["green", /\b(green|hara|hari|haraa|leelo|lilo)\b|हरा|हरी|લીલો|લીલા|લીલું/i],
+  ["blue", /\b(blue|neela|nila|neeli|nili)\b|नीला|नीली|વાદળી/i], ["navy", /\bnavy\b/i], ["teal", /\b(teal|turquoise|firozi)\b/i],
+  ["black", /\b(black|kala|kaala|kali)\b|काला|કાળો|કાળા/i], ["gold", /\b(gold|golden|sunehra|sunehri)\b|सुनहरा/i],
+  ["maroon", /\b(maroon|mehroon|marun|wine|burgundy)\b/i], ["pink", /\b(pink|gulabi)\b|गुलाबी|ગુલાબી/i],
+  ["purple", /\b(purple|jamuni|baingani|plum)\b|बैंगनी/i], ["yellow", /\b(yellow|peela|pila|peeli|pili)\b|पीला|પીળો/i],
+  ["orange", /\b(orange|narangi|kesari|saffron)\b|नारंगी|કેસરી/i], ["brown", /\b(brown|chocolate|coffee)\b/i],
+];
+const DARK_WISH = /\b(dark|black|kala|kaala|night|andhera)\b|काला|ડાર્ક|કાળો/i;
+const LIGHT_WISH = /\b(light|white|safed|halka|bright|ujla)\b|सफेद|સફેદ/i;
+const COLOUR_TOPIC = /colou?r|kalar|rang\b|रंग|રંગ|palette|theme/i;
+const DISLIKE = /pasand nahi|nahi pasand|accha nahi|achha nahi|ghatiya|bekar|bakwas|kharab|ugly|boring|change|badal|alag|different|other|don'?t (?:like|liked)|didn'?t like|not like|hate|pasand nai|nathi gamyo|nathi gamtu|ગમ્યો નથી|ગમતો નથી|पसंद नहीं/i;
+// Ready palettes: a light ground with one strong accent, or a dark ground with a warm accent. Never violet (#7c3aed-ish).
+const WISH_PAL = {
+  red: { accent: "#b91c1c", bg: "#fdf7f4" }, green: { accent: "#166534", bg: "#f5f8f2" }, blue: { accent: "#1d4ed8", bg: "#f6f8fd" },
+  navy: { accent: "#1e3a8a", bg: "#f5f7fb" }, teal: { accent: "#0f766e", bg: "#f2f8f7" }, black: { accent: "#e0a43a", dark: true },
+  gold: { accent: "#b8862f", bg: "#fbf7ee" }, maroon: { accent: "#7f1d2d", bg: "#fbf5f0" }, pink: { accent: "#be185d", bg: "#fdf6f8" },
+  purple: { accent: "#6b2152", bg: "#faf5f8" }, yellow: { accent: "#ca8a04", bg: "#fffbeb" }, orange: { accent: "#c2410c", bg: "#fff8f1" },
+  brown: { accent: "#7c4a21", bg: "#f9f5ef" },
+};
+// Rotation for "not this colour" with no colour named: far apart on the wheel, one dark option in the middle.
+const ROTATION = ["green", "maroon", "black", "navy", "teal", "gold"];
+const hueOf = (hex) => {
+  const n = parseInt(String(hex).slice(1), 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => v / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  if (!d) return 0;
+  const h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return (h * 60 + 360) % 360;
+};
+const hueGap = (a, b) => { const d = Math.abs(hueOf(a) - hueOf(b)); return Math.min(d, 360 - d); };
+
+/** Which colour the owner asked for, from card.preview_notes: { name, palette } or null. `current` = the accent the page would use. */
+export function colourWish(card = {}, current = "#c2410c") {
+  const notes = String(card.preview_notes || "").toLowerCase();
+  if (!notes.trim()) return null;
+  const said = [];
+  for (const [name, re] of COLOUR_WORDS) {
+    const m = notes.match(re);
+    if (!m) continue;
+    // "orange nahi", "no orange", "orange mat": a colour they are pushing AWAY from, not a request for it.
+    const i = notes.indexOf(m[0]);
+    const around = notes.slice(Math.max(0, i - 14), i + m[0].length + 14);
+    // "nahi" BEFORE a colour usually ends the last clause ("ye pasand nahi, green karo"), so only no / not / without /
+    // bina directly before it negates; after it, "nahi / mat / not" within one word ("orange bilkul nahi").
+    const negated = new RegExp(`\\b${NEG_BEFORE}\\s+${m[0]}|${m[0]}\\s+(?:\\w+\\s+)?${NEG_AFTER}\\b`, "i").test(around);
+    said.push({ name, negated });
+  }
+  const wanted = said.filter((s) => !s.negated).map((s) => s.name);
+  const avoided = new Set(said.filter((s) => s.negated).map((s) => s.name));
+  const last = card._last_palette || null;
+  if (wanted.length) {
+    // "black and gold": a dark page with the other colour as the accent.
+    const darkWish = wanted.includes("black") || (DARK_WISH.test(notes) && !LIGHT_WISH.test(notes));
+    const main = wanted.find((w) => w !== "black") || "black";
+    const p = WISH_PAL[main];
+    return { name: darkWish && main !== "black" ? `black-${main}` : main, palette: darkWish ? { accent: main === "black" ? "#e0a43a" : p.accent, dark: true } : { ...p } };
+  }
+  if (DARK_WISH.test(notes) && COLOUR_TOPIC.test(notes)) return { name: "black", palette: { ...WISH_PAL.black } };
+  // "orange nahi chahiye" names only a colour to drop: that is a dislike too.
+  if (!avoided.size && !(COLOUR_TOPIC.test(notes) && DISLIKE.test(notes))) return null;
+  // A dislike without a colour: the first rotation palette far from what they saw (and not the one before).
+  const seen = last?.accent || current;
+  const pick = ROTATION.find((n) => n !== last?.name && !avoided.has(n) && (WISH_PAL[n].dark ? !last?.dark : hueGap(WISH_PAL[n].accent, seen) > 70)) || "green";
+  return { name: pick, palette: { ...WISH_PAL[pick] } };
+}
+
+/** A full page palette from a wish: light (bg + accent) or dark (warm dark ground). */
+export function wishPalette(w) {
+  const a = w.palette.accent;
+  if (w.palette.dark) {
+    return { bg: "#121110", ink: "#f4efe6", muted: "#b5ab9c", line: "#2e2a25", card: "#1b1916", accent: a, soft: mix("#121110", a, 0.16), hi: a, dark: true };
+  }
+  const bg = w.palette.bg || "#ffffff";
+  return { bg, ink: "#171512", muted: "#5f5850", line: mix("#e7e1d8", a, 0.12), card: "#ffffff", accent: a, soft: mix(bg, a, 0.1), hi: a, dark: false };
+}
+
 const POSITIONING = /\b(luxury|bridal studio|premium|signature|fine dining|boutique|couture|atelier|maison)\b/i;
 const DENSE_TRADES = /\b(clinic|dentist|dental|doctor|hospital|diagnostic|coaching|tuition|classes|school|academy|chartered accountant|\bca\b|legal|lawyer|advocate|wholesale|wholesaler|manufacturer|distributor)\b/i;
 
@@ -746,13 +834,20 @@ function buildCtx(card, copy, m, density, family) {
   const maximal = isMaximal(card) && !pal.dark;
   const state = (String(m.source || "").match(/in-states\/([A-Z]{2})\.json/) || [])[1] || null;
   if (maximal) pal = { ...pal, bg: mix("#fff6e8", pal.accent, 0.07), card: "#ffffff", line: mix("#ead9bd", pal.accent, 0.18), soft: mix("#fff6e8", pal.accent, 0.18) };
+  // The owner's own colour wish wins over trade, density and style (harsh review 2026-12-05).
+  const wish = colourWish(card, pal.accent);
+  if (wish) {
+    pal = { ...wishPalette(wish) };
+    pal.onAccent = lum(pal.accent) > 0.36 ? "#111111" : "#ffffff";
+    pal.accentText = pal.dark ? pal.accent : lum(pal.accent) > 0.25 ? mix(pal.accent, "#000000", 0.45) : pal.accent;
+  }
   const motif = maximal ? motifCss(MOTIF[state] || "bandhani", pal.accent, mix(pal.accent, "#ffffff", 0.78)) : "";
   const portfolio = isPortfolio(card);
   if (portfolio) for (const x of svc) x.price = "";
   return {
     // The model writes steps and FAQ in the page language (previewCopy); the English set is the fallback for English pages.
     faq: Array.isArray(copy.faq) && copy.faq.length ? copy.faq.slice(0, 3).map((f) => [f.q, f.a]) : TL === "en" ? FAQ[family] || FAQ.services : [],
-    card, copy, m, density, family, sweets, pal, name, area, city, maximal, motif, portfolio, state,
+    card, copy, m, density, family, sweets, pal, name, area, city, maximal, motif, portfolio, state, wish,
     place: [area, city].filter(Boolean).join(", ") || String(card.country || ""),
     initial: name.replace(/^(the|shree|shri|sri|maison|elektro)\s+/i, "").charAt(0).toUpperCase() || "S",
     pics, svc, extras, why: (copy.why || []).slice(0, 3), hours: hoursFor(family, m, sweets).map(([d, t]) => [day(d), day(t)]), pay: (PAY[m.iso] || ["Cards", "Cash", "Transfer"]).map(payWord),
@@ -1290,5 +1385,9 @@ export function previewPlan(card = {}, copy = {}, opts = {}) {
   const auto = densityOf(card, copy, m);
   const density = DENSITIES.includes(opts.density) ? opts.density : auto.density;
   const family = FAMILIES.includes(copy.family) ? copy.family : "services";
-  return { iso: m.iso, density, auto: auto.density, why: auto.why, family, cta: m.cta, currency: m.cur, lang: m.lang || "en", source: m.source, photos: photosFor(card, family, m.iso, copy).map((p) => p.id), accent: paletteFor(density, family, copy, m).accent };
+  const base = paletteFor(density, family, copy, m);
+  // palette: what sitara.mjs remembers as `_last_palette` so the next "colour pasand nahi" moves somewhere else.
+  const wish = colourWish(card, base.accent);
+  const palette = wish ? { name: wish.name, accent: wish.palette.accent, dark: !!wish.palette.dark } : { name: "default", accent: base.accent, dark: !!base.dark };
+  return { iso: m.iso, density, auto: auto.density, why: auto.why, family, cta: m.cta, currency: m.cur, lang: m.lang || "en", source: m.source, photos: photosFor(card, family, m.iso, copy).map((p) => p.id), accent: palette.accent, palette };
 }
