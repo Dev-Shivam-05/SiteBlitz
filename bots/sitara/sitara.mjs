@@ -402,7 +402,8 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
       nego: store.nego(chatId),
     }, replyBounded, { log: (k, d) => log(k, chatId, d) });
   } finally { stop(); }
-  if (res.path !== "primary") log("rescue", chatId, { path: res.path, totalMs: res.totalMs, why: res.why });
+  // A code fast path (fastpath.mjs, speed round 2) is not a rescue: the "reply" line below logs it with path "fast".
+  if (res.path !== "primary" && res.path !== "fast") log("rescue", chatId, { path: res.path, totalMs: res.totalMs, why: res.why });
   // A check-in never takes the generic code answer (live 2026-12-03 it sent a career pitch): when the models failed or
   // their line was rejected, send a code-written check-in in their language, or nothing.
   if (checkIn && res.path === "code") {
