@@ -1741,6 +1741,16 @@ export async function reply(p, o = {}) {
     if (!res.out.bubbles.length) res.out.bubbles.push(line);
     else res.out.bubbles[res.out.bubbles.length - 1] += `\n\n${line}`;
   };
+  // Round 4 (friend-trust-advance, 5 lines): a short completing line joins the bubble it belongs to as one more sentence,
+  // instead of a new paragraph.
+  const addInline = (line, re = null) => {
+    if (sentences(fillTokens(line, tokens)).every((x) => sentences(sitaraSaid).includes(x))) return;
+    if (!res.out.bubbles.length) { res.out.bubbles.push(line); return; }
+    let i = re ? res.out.bubbles.map((b) => re.test(b)).lastIndexOf(true) : -1;
+    if (i < 0) i = res.out.bubbles.length - 1;
+    const b = res.out.bubbles[i].trimEnd();
+    res.out.bubbles[i] = `${b}${/[.!?।]$/.test(b) ? "" : "."} ${line}`;
+  };
   // 1. Trust ("bharosa kaise karu", "pehle paisa kyu", "fraud to nahi"): the refund safety and the demo link always.
   // A job seeker's "job guarantee?" is not a website-payment trust question (no advance / refund lines for them).
   const jobOnly = JOB_RE.test(p.userText || "") && !/advance|paisa|paise|payment|\bpay\b/i.test(p.userText || "");
@@ -1777,7 +1787,8 @@ export async function reply(p, o = {}) {
     else if (!moneyWorry && !clientSaid) line = hinglish
       ? "Hamara ek live client kaam khud khol ke dekh lijiye: {CLIENT_WORK_LINK}"
       : "You can open a live client site we built and try it yourself: {CLIENT_WORK_LINK}";
-    if (line) addLine(line);
+    if (line && moneyWorry && balanceSaid && !linkSaid && refundSaid) addInline(line, /refund|wapas|vapas|back|cancel/i);
+    else if (line) addLine(line);
   }
   // 1a. A price objection never ends flat (owner 2026-12-03, the friend's chat; friend-cases run 2 ended on a statement):
   // the ChatGPT round's question that tells a budget limit from a value doubt.
@@ -1821,7 +1832,7 @@ export async function reply(p, o = {}) {
   const cardHas = { ...card, ...Object.fromEntries(Object.entries(res.out.card || {}).filter(([, v]) => filled(v))) };
   if (!p.previewSent && promisesPreview(said()) && !(cardHas.business_name && cardHas.business_type) && !/[?？]/.test(said())) {
     const missing = cardHas.business_type ? "name" : "trade";
-    addLine(userScript === "devanagari" ? (missing === "name" ? "बस अपनी दुकान का नाम बता दीजिए, प्रीव्यू उसी से बनता है।" : "बस बताइए आप क्या काम करते हैं, प्रीव्यू उसी से बनता है।")
+    addInline(userScript === "devanagari" ? (missing === "name" ? "बस अपनी दुकान का नाम बता दीजिए, प्रीव्यू उसी से बनता है।" : "बस बताइए आप क्या काम करते हैं, प्रीव्यू उसी से बनता है।")
       : userScript === "gujarati" ? (missing === "name" ? "બસ તમારી દુકાનનું નામ કહો, પ્રિવ્યૂ એનાથી જ બને છે." : "બસ કહો તમે શું કામ કરો છો, પ્રિવ્યૂ એનાથી જ બને છે.")
       : hinglish ? (missing === "name" ? "Bas apne business ka naam bata dijiye, preview usi se banta hai." : "Bas bataiye aap kya kaam karte hain, preview usi se banta hai.")
       : (missing === "name" ? "Just tell me your business name; the preview is made from it." : "Just tell me what you do; the preview is made from it."));
