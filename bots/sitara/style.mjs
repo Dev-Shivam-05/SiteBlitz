@@ -162,3 +162,23 @@ export function humanize(bubbles, ctx = {}) {
   }
   return { bubbles: out, notes };
 }
+
+// ---------- stale keyboards (owner decision 2026-12-04: old buttons are cleared when a newer reply arrives) ----------
+// state = { turn, mids } per chat: the message ids that carry inline buttons, sent during one turn (one queued job:
+// a message they sent, a button press, a check-in). Buttons sent in the same turn stay together (preview video +
+// package card); the first send of a later turn clears them all.
+/** Message ids to clear before a send in `turn`, and the state to keep. */
+export function staleKeyboards(state, turn) {
+  if (!state || !Array.isArray(state.mids) || !state.mids.length || state.turn === turn) return { clear: [], state: state && state.turn === turn ? state : { turn, mids: [] } };
+  return { clear: state.mids, state: { turn, mids: [] } };
+}
+/** The state after a message with inline buttons went out in `turn`. */
+export function keepKeyboard(state, turn, mid) {
+  const mids = state && state.turn === turn && Array.isArray(state.mids) ? state.mids : [];
+  return { turn, mids: [...mids.filter((m) => m !== mid), mid] };
+}
+/** True when a reply_markup carries at least one inline button. */
+export const hasInlineButtons = (markup) => {
+  const m = typeof markup === "string" ? (() => { try { return JSON.parse(markup); } catch { return null; } })() : markup;
+  return !!m?.inline_keyboard?.some((r) => Array.isArray(r) && r.length);
+};

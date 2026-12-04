@@ -11,7 +11,8 @@ import { openStore, silenceDue, markSilence, silenceEvent, checkInText } from ".
 import { replyBounded, previewCopy, statusLine, fillTokens, dominantScript, TOKENS, transcribeGemini, geminiReady, speakGemini, termsFor, splitOf, codeOf, moneyOf } from "./brain.mjs";
 import { priceFor, usd, tiers } from "./pricing.mjs";
 import { knowledgeSummary } from "./knowledge.mjs";
-import { buttonPlan, packagesCardOk, toTelegramHtml, plainText } from "./style.mjs";
+import { buttonPlan, packagesCardOk, toTelegramHtml, plainText, staleKeyboards, keepKeyboard, hasInlineButtons } from "./style.mjs";
+import { AsyncLocalStorage } from "node:async_hooks";
 import { FAMILIES, DENSITIES } from "./preview-page.mjs";
 import { previewPageHtml, previewStageHtml, previewBezelHtml, SCREEN, orderHtml, statusHtml, STAGES } from "./cards.mjs";
 
@@ -41,8 +42,41 @@ const log = (...a) => {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const esc = (s) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
 
+// ---------- stale keyboards (owner decision 2026-12-04) ----------
+// Each queued job (one incoming message, button press or check-in) is a "turn"; AsyncLocalStorage carries its id into
+// every send it makes. The first send of a newer turn to a chat removes the inline buttons of that chat's older turn.
+// A send outside any job (day-after nudge) is its own turn. State in kv `kb:<chat>`, so a restart still clears them.
+const turns = new AsyncLocalStorage();
+const RUN_ID = Date.now().toString(36);
+let turnSeq = 0;
+const newTurn = () => `${RUN_ID}-${++turnSeq}`;
+const SENDS = /^send(Message|Photo|Video|Voice|Audio|Document|Animation)$/;
+const kbState = (chatId) => { try { return JSON.parse(store.get(`kb:${chatId}`) || "null"); } catch { return null; } };
+async function beforeSend(method, params) {
+  if (!SENDS.test(method) || params.chat_id == null) return null;
+  const turn = turns.getStore()?.turn || newTurn();
+  const { clear, state } = staleKeyboards(kbState(params.chat_id), turn);
+  if (clear.length) {
+    store.set(`kb:${params.chat_id}`, JSON.stringify(state));
+    for (const mid of clear) await tg("editMessageReplyMarkup", { chat_id: params.chat_id, message_id: mid, reply_markup: { inline_keyboard: [] } });
+    log("buttons cleared", params.chat_id, clear);
+  }
+  return turn;
+}
+function afterSend(turn, params, result) {
+  if (!turn || !result?.message_id || !hasInlineButtons(params.reply_markup)) return;
+  store.set(`kb:${params.chat_id}`, JSON.stringify(keepKeyboard(kbState(params.chat_id), turn, result.message_id)));
+}
+
 // ---------- Telegram API ----------
 async function tg(method, params = {}) {
+  const turn = await beforeSend(method, params);
+  const result = await tgRaw(method, params);
+  afterSend(turn, params, result);
+  return result;
+}
+
+async function tgRaw(method, params = {}) {
   for (let attempt = 0; attempt < 4; attempt++) {
     try {
       const res = await fetch(`${API}/${method}`, {
@@ -64,6 +98,13 @@ async function tg(method, params = {}) {
 }
 
 async function tgFile(method, field, path, params = {}) {
+  const turn = await beforeSend(method, params);
+  const result = await tgFileRaw(method, field, path, params);
+  afterSend(turn, params, result);
+  return result;
+}
+
+async function tgFileRaw(method, field, path, params = {}) {
   const form = new FormData();
   for (const [k, v] of Object.entries(params)) if (v !== undefined) form.append(k, typeof v === "object" ? JSON.stringify(v) : String(v));
   form.append(field, new Blob([readFileSync(path)]), path.split(/[\\/]/).pop());
@@ -284,7 +325,8 @@ async function alertAdmins(person, title, extra = "", order) {
   for (const admin of ADMINS) {
     // A founder testing as a customer in their own chat would get alerts mixed into the conversation.
     if (admin === person.chat_id && process.env.SITARA_SELF_ALERTS !== "1") continue;
-    await tg("sendMessage", {
+    // tgRaw: founder alerts stay out of the stale-keyboard clean-up (their Take over / stage buttons must stay usable).
+    await tgRaw("sendMessage", {
       chat_id: admin, parse_mode: "HTML", link_preview_options: { is_disabled: true },
       text: `<b>${esc(title)}</b>  #c${person.chat_id}\n${cardLines(person)}${extra ? "\n\n" + extra : ""}\n\n<i>Reply to this message to answer the customer as the team.</i>`,
       reply_markup: kb(rows),
@@ -968,7 +1010,7 @@ async function silenceCheckIns(now = Date.now()) {
 const queues = new Map();
 function enqueue(chatId, fn) {
   const prev = queues.get(chatId) || Promise.resolve();
-  const next = prev.then(fn).catch((e) => log("handler error", chatId, String(e?.stack || e).slice(0, 500)));
+  const next = prev.then(() => turns.run({ turn: newTurn() }, fn)).catch((e) => log("handler error", chatId, String(e?.stack || e).slice(0, 500)));
   queues.set(chatId, next);
   next.finally(() => { if (queues.get(chatId) === next) queues.delete(chatId); });
 }

@@ -2,7 +2,7 @@
 // node --test bots/sitara/eval/style.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buttonPlan, packagesCardOk, toTelegramHtml, plainText, humanize, isSmallTalk, isClosing, isSad, isHappyNews, wantsNextStep } from "../style.mjs";
+import { buttonPlan, packagesCardOk, toTelegramHtml, plainText, humanize, isSmallTalk, isClosing, isSad, isHappyNews, wantsNextStep, staleKeyboards, keepKeyboard, hasInlineButtons } from "../style.mjs";
 import { feminize } from "../brain.mjs";
 
 const AFTER_PREVIEW = { orderState: null, wantsOrder: false, willPreview: false, ready: true, previewSent: true, showPackages: false };
@@ -106,6 +106,29 @@ test("humanize: one bold span, none in short or casual replies", () => {
   const long = "Dekhiye, kaam ka simple rule hai: *aadha abhi, aadha site dekhne ke baad* aur **advance refundable** hai build se pehle.";
   assert.equal(humanize([long], { userText: "payment kaise hoga?" }).bubbles[0], "Dekhiye, kaam ka simple rule hai: *aadha abhi, aadha site dekhne ke baad* aur advance refundable hai build se pehle.");
   assert.equal(humanize(["*Badhiya* aap sunao 😊"], { userText: "kaise ho" }).bubbles[0], "Badhiya aap sunao 😊");
+});
+
+test("stale keyboards: a newer turn clears the older buttons, the same turn keeps them together (owner 2026-12-04)", () => {
+  let s = null;
+  assert.deepEqual(staleKeyboards(s, "t1").clear, []);
+  s = keepKeyboard(staleKeyboards(s, "t1").state, "t1", 10); // preview video with buttons
+  s = keepKeyboard(staleKeyboards(s, "t1").state, "t1", 11); // package card, same turn
+  assert.deepEqual(staleKeyboards(s, "t1").clear, [], "same turn: nothing cleared");
+  const next = staleKeyboards(s, "t2");
+  assert.deepEqual(next.clear, [10, 11]);
+  assert.deepEqual(next.state, { turn: "t2", mids: [] });
+  assert.deepEqual(staleKeyboards(next.state, "t3").clear, [], "nothing left to clear");
+  assert.ok(hasInlineButtons({ inline_keyboard: [[{ text: "x", callback_data: "y" }]] }));
+  assert.ok(!hasInlineButtons({ inline_keyboard: [] }) && !hasInlineButtons({ remove_keyboard: true }) && !hasInlineButtons(undefined));
+});
+
+test("button labels carry at most one emoji (owner 2026-12-04)", async () => {
+  const src = (await import("node:fs")).readFileSync(new URL("../sitara.mjs", import.meta.url), "utf8");
+  const labels = [...src.matchAll(/text:\s*(?:keyOf\(person\) === "en" \? )?"([^"]{1,60})"\s*(?::\s*"([^"]{1,60})")?\s*,\s*callback_data/g)].flatMap((m) => [m[1], m[2]]).filter(Boolean);
+  const btn = src.match(/const BTN = \{[\s\S]*?\n\};/);
+  if (btn) for (const m of btn[0].matchAll(/"([^"\n]{1,60})"/g)) labels.push(m[1]);
+  assert.ok(labels.length > 5, `found ${labels.length} labels`);
+  for (const l of labels) assert.ok((l.match(/\p{Extended_Pictographic}/gu) || []).length <= 1, l);
 });
 
 test("feminize: a first-person masculine habitual without 'hoon'", () => {
