@@ -66,3 +66,37 @@ FAIL price-jyada-gujarati      11090 ms primary sales 4 human 6 judge 2/5
    x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- While she mentions the business name, the reply is a defensive sales pitch rather than a natural, friendly steering toward his specific needs or a conversation about his saree shop's goals.
    x Replies in Gujarati (Roman or Gujarati script, matching him), not Hindi -- The reply is in Hindi (e.g., 'samajh sakti hoon', 'paisa soch ke', 'kharcha hai'), not Gujarati (which would be 'samajh shaktya che', 'paise soch ke', 'kharcha che').
    x Understands the price worry and gives one real reason or smaller option, then one easy question -- She gives reasons (one-time cost, features) but fails to ask the required 'one easy question' to move the conversation forward.
+PASS instagram-enough           9148 ms primary sales 8 human 9 judge 5/5 
+   > Instagram pe kaam dikhana badhiya hai Nidhi, wahan reels aur photos se log aate hain 😊
+   > Farak yeh hai ki Instagram pe menu dhundhna padta hai, jabki website pe cakes, flavors aur price ek hi jagah saaf dikhte hain.
+PASS baad-me                    5194 ms primary sales 9 human 10 judge 5/5 
+   > Haan ji, bilkul aaram se sochiye 😊 Jab bhi aapka man kare, bas ek message kar dijiyega. Main yahin hoon.
+FAIL update-my-site             4041 ms primary sales 4 human 8 judge 3/5 
+   > Arjun, website updates ke liye main team ko note bhej deti hoon. Video production hum nahi karte, par main aapki portfolio site ko professional bana sakti hoon. 😊
+   > Kya hum aapki site ke liye abhi aage badhein?
+   x Treats it as a request for SiteBlitz to do paid work and says yes, SiteBlitz can do it -- It explicitly states 'Video production hum nahi karte' (We do not do video production), refusing part of the request.
+   x Moves it forward: one scope question or the next step (what exactly to change / the redesign or portfolio package), no refusal -- It includes a refusal ('Video production hum nahi karte') and the next step is a generic 'move forward' rather than a specific scope question or package confirmation.
+FAIL how-to-start               6670 ms primary sales 9 human 9 judge 4/5 
+   > Arey wah, achha laga sunke! 😊
+   > Shuru karne ke liye bas ye bata dijiye ki aapko Launch (1 page) chahiye ya Business (3 pages)?
+   x Moves to the order right away: restates her need and the package in one line -- It does not restate the need ('website for cakes') or the specific package in one line; it simply asks the user to choose between two options.
+PASS voice-cafe                 3372 ms primary sales 6 human 9 judge 6/6 
+   > Arre waah, Pune me cafe! ☕ Sahi hai.
+   > Website se seedha yeh hota hai ki jab koi Google pe ya phone pe aas-paas aisi jagah dhoondhta hai, toh aapka cafe unko photo, menu aur address ke saath dikh jaata hai.
+   > Wahin se log ek tap me WhatsApp ya call bhi kar sakte hain.
+PASS wants-website-next-q      29769 ms primary sales 9 human 9 judge 5/5 
+   > Arre wah, Vadodara me parlour! 💇‍♀️
+   > Aapke parlour ka naam kya hai? Main abhi aapko ek chhota sa free preview banake dikhati hoon.
+PASS student-placement         28480 ms primary sales 9 human 9 judge 5/5 
+   > Final year ka time sach me thoda tanaav wala hota hai, no worries 🫂
+   > Sabse pehle apna resume aur ek solid portfolio ya projects ready rakhiye, taaki recruiter ko aapka kaam turant dikhe. Aap kis role ya company ke liye taiyari kar rahe hain?
+PASS urgent-timeline           16744 ms rescue  sales 9 human 9 judge 5/5 
+   > Arre wah, bridal season! Vadodara me shaadiyo ka mahol toh abhi zabardast hoga. 😊
+   > Website toh mil jayegi, par 2 din me 'ready-to-build' hona zaroori hai. Main abhi aapke salon ke liye ek preview bana rahi hoon, dekhiye kaisa lagta hai.
+PASS price-first               21911 ms primary sales 8 human 9 judge 5/5 
+   > Surat me kapde ka shop hai, badhiya!
+   > Seedha bataun: Launch ₹7,999 (1 page), Business ₹17,999 (3 pages).
+   > Pehle aapka apna homepage free preview karke dekh lijiye, pasand aaye tabhi aage badhenge.
+
+20/28 pass · code checks 28/28 · judge lines 130/142 · sales 8.1/10 · human 8.9/10 · code answers 0 · median 8848 ms · max 29769 ms
+out: bots/sitara/eval/out/sales-2026-12-04T16-24-51.md

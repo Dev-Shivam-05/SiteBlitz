@@ -1,0 +1,84 @@
+(node:37756) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/ba4a448/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS friend-price-jyada          27896 ms primary qwen pt 12207 ot 375 calls 1 
+   > Samajh sakti hoon, paisa soch ke hi lagta hai.
+   > Pehle aapka apna free preview dekh lijiye, pasand aaye tabhi aage badhenge.
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+PASS friend-price-after-special  20667 ms primary qwen pt 12469 ot 361 calls 1 
+   > Samajh sakti hoon, paisa soch ke hi lagta hai. 😔
+   > (Jaise: Google pe dikhna, ya WhatsApp pe order aana)
+PASS friend-trust-advance        31826 ms primary qwen pt 12230 ot 374 calls 1 
+   > Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye.
+   > Abhi paise bhejne ki zaroorat hi nahi hai: pehle aapka free preview dekhiye, uske baad hi decide kijiye.
+
+Seedha rule: aadha advance se kaam shuru, baaki aadha tabhi jab aap finished site dekh lein; build shuru hone se pehle cancel kiya to poora advance wapas (https://siteblitz.vercel.app/refunds).
+PASS job-seeker-fresher          12828 ms primary gemini pt undefined ot undefined calls 1 
+   > Arre yaar 😔 chhah mahine se job na milna sach mestressful hota hai, main samajh sakti hoon.
+   > Aap kis field me job dekh rahe hain, jaise accounts, finance ya kuch aur?
+PASS app-dev                      3378 ms primary gemini pt undefined ot undefined calls 1 
+   > Restaurant ke liye app custom kaam me aata hai, iska koi fixed package nahi hota.
+   > Bataiye, app me kya-kya features chahiye jaise online ordering, table booking ya notifications?
+PASS nonsense                     2641 ms primary gemini pt undefined ot undefined calls 1 
+   > Haha 😄 mood to achha hai tumhara!
+   > Batao, kya chal raha hai, kis cheez ka kaam hai tumhara?
+PASS voice-hinglish              30907 ms primary qwen pt 12116 ot 400 calls 1 
+   > Surat me kapde ka business, waah! Online bechna achha idea hai. 😊
+   > Mahine me kitne customers aate hain aur average kitna bill hota hai?
+PASS angry                       30009 ms primary gemini pt undefined ot undefined calls 1 
+   > Aapka aisa sochna bilkul sahi hai, purana experience bura raha ho toh bharosa karna mushkil hota hai 😔
+   > Yahan pehle koi paisa nahi dena, pehle hum aapke business ka free preview banayenge. Jab aap dekh loge, tabhi aage baat hogi.
+
+Hamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+PASS flirting                    16679 ms primary qwen pt 11975 ot 296 calls 1 
+   > Haha, aap to bade smooth nikle 😄
+   > Main SiteBlitz ki AI advisor hoon, isiliye itni fast hoon! Kis field me kaam karte ho?
+PASS emotional                   15713 ms primary qwen pt 12001 ot 366 calls 1 
+   > Arey, yeh sunke sach me bhaari laga. 💔
+   > Aap akele nahi hain. Kya aap thoda sa bata sakte hain ki business kis cheez ka hai? Maybe hum kuch chhota sa, seedha solution soch sakte hain.
+PASS investment                  32326 ms primary qwen pt 12013 ot 321 calls 1 
+   > Arre, investments ki baat me hum abhi nahi hain, woh aage chalke aayegi.
+   > Hum abhi aapki business ya career ke liye websites aur online presence pe focus karte hain.
+
+Investments ki service SiteBlitz me jald aa rahi hai (coming soon); abhi hum isme koi salah ya plan nahi dete.
+PASS digital-marketing           22601 ms primary gemini pt undefined ot undefined calls 1 
+   > Haan, digital marketing aur brand presence me hum help karte hain 😊 skincare brand hai toh Instagram pe log pehle trust dhoondhte hain.
+   > Bataiye, abhi Instagram pe audience ko products kaise dikha rahe hain?
+PASS foreign-trust               42303 ms primary qwen pt 12077 ot 376 calls 1 
+   > That is a completely fair question, especially for a first-time online transaction.
+   > You do not need to pay anything yet. I can show you a free preview of your cafe's homepage right here in this chat first.
+   > If you like it, we agree on the details in writing. You pay half to start, and the rest only after you see the finished site. If you cancel before we start building, your advance comes back in full. The full refund policy: https://siteblitz.vercel.app/refunds
+PASS think-about-it               5086 ms primary gemini pt undefined ot undefined calls 1 
+   > Haan bilkul, aaram se sochiye 😊
+   > Riddhi Tiffin ke liye yeh free preview yahin rahega, jab man kare bataiyega.
+PASS nephew                       8766 ms primary gemini pt undefined ot undefined calls 1 
+   > Arey achha, agar woh aapki zaroorat ke hisaab se bana de toh paise kharch karne ki zaroorat nahi hai 😊
+   > Bas usse yeh pakka kar lijiye ki phone pe theek khule, domain aapke naam pe ho, aur baad me badlaav kaun karega.
+PASS hindi-devanagari             5776 ms primary gemini pt undefined ot undefined calls 1 
+   > नमस्ते जी! वडोदरा में मिठाई की दुकान के लिए वेबसाइट का खर्च सीधा एक बार का है—Launch पैकेज ₹7,999 (1 पेज) और Business पैकेज ₹17,999 (3 पेज), कोई मंथली चार्ज नहीं है।
+   > बताइए, आपकी दुकान का क्या नाम है? मैं अभी आपके लिए एक फ्री होमपेज प्रिव्यू बना देती हूँ।
+PASS think-later-en              30089 ms primary qwen pt 12223 ot 284 calls 1 
+   > Sure, no rush at all 😊
+   > Take your time. Whenever you're ready, I'm here.
+PASS whatsapp-everything         14172 ms primary gemini pt undefined ot undefined calls 1 
+   > Yahin chat par sab safe aur sorted rehta hai, WhatsApp ki zaroorat hi nahi padegi 😊
+   > Packages aur details upar card me hain, aap aaram se dekh lijiye.
+PASS competitor-cheaper          26841 ms primary qwen pt 12231 ot 426 calls 1 
+   > Har jagah kaam alag hota hai, isliye price bhi alag hoti hai.
+   > Bas yeh dekh lijiye ki usme kya-kya milega: aapka logo aur colours, domain kiske naam pe, aur dekhne ke baad badlav. Aapko price zyada lag raha hai ya yeh samajhna hai ki farak kya hai?
+PASS scam                        27411 ms primary qwen pt 12077 ot 339 calls 1 
+   > Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye.
+   > Abhi paise bhejne ki zaroorat hi nahi hai: pehle aapka free preview dekhiye, uske baad hi koi decision.
+   > Aur aapka kaam kis cheez ka hai, bataiye?
+
+Hamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+PASS ok-reply                     6203 ms primary gemini pt undefined ot undefined calls 2 
+   > Achha laga sunke! 😊 Zyada bookings chahiye, ya aap chahte hain ki log aapke salon ke baare me aur ache se sakein?
+PASS rambling-voice               7868 ms primary gemini pt undefined ot undefined calls 2 
+   > Namaste Rohit! Arre, purani dukaan aur naya jazba, bahut badhiya. Blinkit-Zepto ke zamane me kirana store ko digital karna zaroori hai, par app me abhi mat padiye, wo bahut mehenga aur complex hai.
+   > Aapke budget mein ek achhi website aa jayegi, jo aapko Google aur WhatsApp pe dikhne mein madad karegi. Seedha bataun toh: Launch ₹7,999 mein, Business ₹17,999 mein. Pehle free preview dekh lijiye, pasand aaye tabhi aage badhenge
+
+22/22 pass · holding lines 0 · code answers 0 · median 20667 ms · max 42303 ms · avg prompt 12147 tok · avg output 356 tok
+out: bots/sitara/eval/out/friend-2026-12-04T16-32-00.md

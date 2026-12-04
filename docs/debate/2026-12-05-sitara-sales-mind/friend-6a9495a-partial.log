@@ -1,0 +1,39 @@
+(node:14420) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/6a9495a/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS friend-price-jyada          12384 ms primary gemini pt undefined ot undefined calls 1 
+   > Samajh sakti hoon, paisa soch ke hi kharch karna chahiye. Yeh ek baar ka kharcha hai, mahine ka koi charge nahi.
+   > Waise, aapki boutique ka naam kya hai? Main aapko ek free preview dikha sakti hoon, usse samajhna aasaan hoga.
+PASS friend-price-after-special   6159 ms primary gemini pt undefined ot undefined calls 1 
+   > Samajh sakti hoon yaar, paisa soch ke hi lagta hai.
+   > Bina kisi pressure ke, jab lage ki sahi samay hai tab bata dena, yeh special price aapke liye saved rahega 😊
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+PASS friend-trust-advance         8930 ms primary gemini pt undefined ot undefined calls 2 
+   > Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye.
+   > Abhi paise bhejne ki zaroorat nahi hai: pehle aap apni boutique ka naam bataiye, main aapko aapki hi website ka ek free preview dikhati hoon. Use dekh kar hi aap decide kijiye.
+
+Seedha rule: aadha advance se kaam shuru, baaki aadha tabhi jab aap finished site dekh lein; build shuru hone se pehle cancel kiya to poora advance wapas (https://siteblitz.vercel.app/refunds).
+PASS job-seeker-fresher           9863 ms primary gemini pt undefined ot undefined calls 1 
+   > Arre yaar 😔 chhe mahine se job na milna sach me stressful hota hai.
+   > Main bilkul help karungi. Aap kis field ya role me try kar rahe ho — accounts, finance, ya kuch aur?
+PASS app-dev                      4743 ms primary gemini pt undefined ot undefined calls 1 
+   > Restaurant ke liye app ka idea bahut badhiya hai!
+   > Iske liye koi fixed price nahi hota kyunki har restaurant ki zaroorat alag hoti hai.
+   > Aap bas thoda detail bataiye, main aapke liye iska written quote bhej dungi. Aapke app me kya-kya hona chahiye—jaise menu, online ordering, ya table booking?
+PASS nonsense                     4793 ms primary gemini pt undefined ot undefined calls 1 
+   > Haha 😄 lagta hai keyboard pe haath phisal gaya!
+   > Kuch kaam ya business shuru karne ka plan hai?
+PASS voice-hinglish               6387 ms primary gemini pt undefined ot undefined calls 1 
+   > Arre wah, Surat toh kapde ka hub hai! 😊 Online shuru karne ka sochna hi pehla bada kadam hai.
+   > Abhi aapke kapde log kaise khareedte hain, dukaan pe aakar ya koi aur tarika bhi hai?
+PASS angry                        9390 ms primary gemini pt undefined ot undefined calls 2 
+   > Yeh sach me bura hua, paisa bhi gaya aur bharosa bhi. Main samajh sakti hoon aapka gussa.
+   > Mujhe bas itna kehna hai ki yahan koi advance bina preview ke nahi hota. Aap pehle apni website ka free preview dekhiye, uske baad hi aage badhenge.
+   > Aapka kaam kis cheez ka hai, bataiye?
+
+Hamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+PASS flirting                     3326 ms primary gemini pt undefined ot undefined calls 1 
+   > Haha, aap toh bade smooth nikle 😄 Main toh bas yahan aapki help ke liye hoon!
+   > Bataiye, aapka kaam kis cheez ka hai?

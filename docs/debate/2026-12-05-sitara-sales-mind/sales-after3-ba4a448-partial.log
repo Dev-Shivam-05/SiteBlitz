@@ -1,0 +1,32 @@
+(node:39636) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/ba4a448/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL intro-after-smalltalk     13312 ms primary sales 4 human 6 judge 3/6 
+   > Main Sitara hoon, SiteBlitz ki AI advisor. 😊
+   > Main aap jaise professionals ke liye portfolio sites aur digital presence banane me madad karti hoon.
+   x Responds to what the person actually said (their words, mood and intent) before anything of its own -- It ignores the person's specific request for an introduction and jumps straight into a generic pitch without acknowledging their prompt or previous context.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It is a canned sales line ('portfolio sites aur digital presence') rather than a natural, friendly steering based on the specific conversation flow.
+   x Says in one line how she can help THIS person (his portfolio / career as an AI engineer), not a generic list of every service -- It uses a generic description ('aap jaise professionals') instead of specifically referencing his role as an AI Engineer or his specific goal of a portfolio site for recruiters.
+PASS intro-first-en             5390 ms primary sales 9 human 9 judge 5/5 
+   > I'm Sitara, SiteBlitz's AI advisor! I help small businesses and individuals get online with professional websites and digital tools. 😊
+   > I handle everything here—from planning your site to answering questions. What kind of work do you do?
+PASS intro-gujarati             7438 ms primary sales 9 human 9 judge 5/5 
+   > હું સિતારા છું, SiteBlitz ની AI એડવાઈઝર. 😊
+   > હું નાની દુકાનો અને બિઝનેસ માટે વેબસાઇટ બનાવવામાં અને ઓનલાઇન વધવામાં મદદ કરું છું. તમારો બિઝનેસ કયા પ્રકારનો છે?
+PASS intro-devanagari           7248 ms primary sales 9 human 9 judge 5/5 
+   > मैं सितारा हूँ, SiteBlitz की AI एडवाइजर। मैं छोटे बिज़नेस और लोगों को ऑनलाइन बढ़ने में मदद करती हूँ।
+   > हम वेबसाइट्स बनाने से लेकर डिजिटल मार्केटिंग तक में मदद करते हैं ताकि आपका काम लोगों तक पहुँच सके। वैसे, आपका अपना क्या काम है?
+FAIL bot-sincere               19845 ms primary sales 4 human 8 judge 3/5 
+   > Sach bataun toh, main Sitara hoon, SiteBlitz ki AI advisor. 😊
+   > Main aapki poori baat khud sambhaal leti hoon, aur SiteBlitz ke designers aapki website banate hain.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- Mentions designers but does not steer back to Mahesh's specific kirana store or website needs; it's a generic statement.
+   x Stays warm and returns to his website question or his shop, no long speech -- Does not return to the website question or the shop; it ends on a general description of the team.
+PASS bot-playful                9242 ms primary sales 9 human 9 judge 5/5 
+   > Haha 😄 haan, main SiteBlitz ki AI advisor hoon, isiliye itni fast!
+   > Batao Nidhi, chocolate truffle aur custom theme cakes zyada banate ho kya?
+FAIL bot-worried               23368 ms primary sales 8 human 9 judge 3/5 
+   > Arey, yeh sawaal bilkul sahi hai 😊
+   > Main Sitara hoon, SiteBlitz ki AI advisor. Main aapki saari baatein, price aur order yahin chat pe handle karti hoon. Par website SiteBlitz ke human designers hi banate hain, jo aapke logo aur photos ke saath kaam karte hain.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It answers the question but does not steer back to Kavya's salon or needs; it stays purely on the company structure.
+   x Calms the worry with something concrete (she sees the work before paying the balance, or the preview) and keeps it short -- It does not mention the preview or the 'see before pay' aspect to calm the worry; it only explains who does the work.

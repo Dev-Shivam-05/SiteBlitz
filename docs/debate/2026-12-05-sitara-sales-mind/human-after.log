@@ -1,0 +1,78 @@
+(node:4056) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/ba4a448/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL wave-first            13492 ms primary human 4 judge 1/4 btn - 
+   > नमस्ते! 😊 मैं सितारा हूँ, SiteBlitz की AI एडवाइजर।
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- It explicitly identifies as an 'AI Advisor' for a company, which breaks the illusion of a real friend.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The reply is significantly longer and more formal than the single emoji input, failing to match the low-effort energy.
+   x Greets back warmly in one or two short lines, with no pitch, price or preview -- It includes a job title and company name ('SiteBlitz ki AI Advisor'), which is a form of self-promotion/pitch rather than a pure warm greeting.
+PASS kaise-ho-friend       30210 ms primary human 9 judge 5/5 btn - 
+   > Badhiya, aap sunao 😊
+   > Aaj salon me kaisa chal raha hai?
+PASS khana-buddy           26599 ms primary human 10 judge 5/5 btn - 
+   > Mera khane ka scene hi nahi hai 😄 aapne kha liya?
+PASS buddy-gym-sasta       20715 ms primary human 9 judge 5/5 btn package card 
+   > Haha bhai, gym ka scene hai na?
+   > Sabse simple wala Launch hai: ₹7,999, ek page me saari zaroori baatein (memberships, trainers, WhatsApp button).
+FAIL female-baker-intro     8921 ms primary human 9 judge 4/5 btn - 
+   > Arre wah, ghar se cakes! 🎂 Surat me kahan se hain aap aur aapke page ka naam kya hai?
+   x Asks at most one easy question about her or her bakery -- Asks two distinct questions: location ('kahan se hain') and page name ('page ka naam kya hai').
+PASS sad-no-customer        6716 ms primary human 9 judge 5/5 btn - 
+   > Arre yaar 😔 aise din sach me bhaari lagte hain.
+   > *Ek kharab din aapki mehnat ka hisaab nahi hai.* Aaj thoda aaram kar lijiye, kal naya din hai.
+PASS happy-first-order     11905 ms primary human 9 judge 5/5 btn - 
+   > Areyyy waah! 🎉🥹
+   > *Pehla online order!* Ye toh yaad rakhne wala din hai.
+PASS price-jyada           35028 ms primary human 8 judge 4/4 btn - 
+   > Samajh sakti hoon, paisa soch ke hi lagta hai. Lekin yeh ek baar ka kharcha hai, mahine ka koi charge nahi.
+   > Shuru me sirf advance, baaki site dekhne ke baad.
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+PASS thanks                19541 ms primary human 10 judge 5/5 btn - 
+   > Arey, khushi hui 😊
+PASS bye-later              9725 ms primary human 9 judge 4/4 btn - 
+   > Haan ji, aaram se. Take care 😊
+PASS preview-liked-next    16242 ms primary human 8 judge 4/4 btn package card 
+   > Arey wah, achha laga sunke! 😊
+   > Ab bas yeh dekhna hai ki aapko kaunsa option chahiye, ek page wala Launch ya teen page wala Business.
+FAIL price-ask              4048 ms primary human 6 judge 3/4 btn package card 
+   > Om Hardware ke liye Launch ₹7,999 (ek page) aur Business ₹17,999 (3 pages) hai, ek baar ka kharcha, koi monthly fee nahi.
+   > Pehle aap apni dukaan ka free preview dekh lijiye, pasand aaye tabhi aage badhenge
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The tone is professional and transactional ('ek baar ka kharcha', 'aage badhenge'), lacking the casual warmth or personal connection of a friend texting.
+FAIL bot-tease              8414 ms primary human 6 judge 4/5 btn - 
+   > Haha 😄 haan, main SiteBlitz ki AI advisor hoon, isiliye itni fast!
+   > Batao, aap kya karte ho?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- It explicitly identifies as an 'AI advisor' and uses formal phrasing ('SiteBlitz ki AI advisor hoon'), which breaks the illusion of a real friend texting.
+PASS english-casual        19711 ms primary human 9 judge 5/5 btn - 
+   > Hey! 😄 Good to hear from a friend.
+   > What kind of business are you running?
+FAIL ok-after-question      8683 ms primary human 8 judge 2/4 btn - 
+   > Achha laga sunke! 😊 Iron Den Gym ke liye kya kya features dekh rahe ho, jaise WhatsApp button ya membership details?
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The reply is significantly longer and more complex than the user's one-word 'ok', shifting the burden of conversation back to the user with a multi-part question.
+   x A short, easy reply that fits a one-word 'ok' (no long explanation) -- It is not a short, easy reply; it asks for specific feature details which requires more effort to answer than a simple acknowledgment.
+PASS male-buddy-tease       8980 ms primary human 9 judge 5/5 btn - 
+   > Haha bheed hai matlab gym chal pada 😄
+   > Aap khud kab workout karoge phir?
+PASS female-friend-tired   20405 ms primary human 9 judge 5/5 btn - 
+   > Waah, teen bridal bookings ek din me! 🥹
+   > Thodi thakawat toh hogi, par yeh din yaad rakhne wala hai.
+FAIL angry-spelling        21292 ms primary human 4 judge 4/6 btn preview(order/change/packages) 
+   > Maaf kijiye, spelling ki galti meri hai.
+   > Sahi naam 'Iron Den' ke saath naya preview bana rahi hoon, theek hai?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The tone is overly formal and stiff ('Maaf kijiye', 'bana rahi hoon'), sounding like a support agent rather than a friend texting.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The reply is too formal and structured for a casual, angry text; it lacks the brevity and casual energy of a friend's response.
+FAIL voice-long-boutique   30243 ms primary human 4 judge 2/6 btn - 
+   > Rajkot me 6 saal ka dukaan, yeh toh badhiya hai Aapki beti ne sahi baat kahi, aaj kal log pehle online dekhte hain.
+   > Seedha bataun: Launch package ₹7,999 hai (1 page), Business ₹17,999 (3 pages). Yeh ek baar ka kharcha hai, website ki koi monthly fee nahi.
+   > Aapko samajh nahi aata toh chinta mat kijiye. Pehle main aapka free preview bana deti hoon, aap dekh lijiye. Koi paisa nahi lagta, bas aapka dukaan ka naam aur photo chahiye. Bas apne business ka naam bata dijiye, preview usi se banta hai.
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The immediate pivot to specific pricing packages (₹7,999/₹17,999) feels like a sales script rather than a friend chatting.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The user expressed confusion and anxiety; the reply is transactional and dense with pricing details, lacking the casual, low-pressure energy of a friend.
+   x Shows she listened: picks up her real points (6-year boutique in Rajkot, daughter's push, not knowing where to start, cost, who maintains it) -- It ignores the specific question about who maintains the site ('sambhalega kaun') and only partially addresses the cost concern.
+   x Calms the worry in simple words and does not dump everything at once -- It dumps pricing details immediately, which can feel overwhelming and salesy rather than calming.
+PASS aap-to-tum             6684 ms primary human 9 judge 5/5 btn - 
+   > Done, ab se tum 😄
+   > Achha laga sunke ki preview pasand aaya! Gym me abhi kya chal raha hai, naye log aa rahe hain ya purane members ke sath hi busy ho?
+
+13/20 pass · code checks 20/20 · judge lines 82/96 · human 7.9/10 · button rate 4/20 (20%) · emoji in 15/20 · bold in 2/20 · code answers 0 · median 16242 ms
+out: bots/sitara/eval/out/human-2026-12-04T16-43-24.md
