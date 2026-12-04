@@ -1461,7 +1461,7 @@ export function chatState({ history = [], card = {}, previewSent = false, userTe
   // Gujarati in Latin letters reads like Hinglish to the model ("bhav bahu vadhare che bhai" got a Hindi answer, sales
   // eval 2026-12-05): two or more Gujarati-only words in their message name it.
   const guHits = new Set((String(langText || userText || "").toLowerCase().match(/\b(che|chhe|cho|chho|nathi|tame|tamaro|tamaru|tamne|mane|maro|mari|maru|shu|vadhare|saru|kem|thai|jashe|joie|joiye|joiae|aapo|karvu|karvanu|chalse|hatu|pachhi|aavjo|avjo|bhav|ketla|ketlu|kharu)\b/g)) || []);
-  if (guHits.size >= 2) lines.push("They write Gujarati in Latin letters (Roman Gujarati): reply in Roman Gujarati the way they write (\"bhav\", \"che\", \"tamaro dhandho\"), not in Hindi.");
+  if (guHits.size >= 2) lines.push("They write Gujarati in Latin letters (Roman Gujarati): reply in Roman Gujarati the way they write, not in Hindi: \"samju chhu\" not \"samajh sakti hoon\", \"che\" not \"hai\", \"tamaro dhandho\", \"bhav\", \"ek j vaar no kharcho\".");
   // Investments are not offered (FACTS): a yes to an investment question contradicted the code's "coming soon" line.
   if (INVEST_RE.test(userText || "")) lines.push("They ask about investments: SiteBlitz does NOT offer that yet (coming soon). Never say yes or 'we help with it', and give no investment advice.");
   // The sales mind (debate 2026-12-05): stage, what is known, the next fact worth learning, the small-talk pivot, the intro.
