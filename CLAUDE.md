@@ -87,6 +87,10 @@ ode_modules` and stop those PIDs.
 ## Sitara Telegram bot (bots/sitara, learned 2026-12-01, D23)
 - Start/restart only with `Start-Process powershell -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','E:\Temp\SiteBlitzots\sitara\start.ps1' -WindowStyle Hidden`
   (no `-Wait`; calling start.ps1 directly from a tool hangs the tool, though the bot survives stopping it). One polling copy per token.
+- (2026-12-04, speed) Node 26 `fetch` speaks HTTP/2 over IPv6 to api.telegram.org: the long poll and every send share one
+  connection and sends hung the full 30 s after each reply. Telegram calls go through `tg-http.mjs` (HTTP/1.1, IPv4, 6-12 s
+  deadlines); never back to `fetch`. Latency: `node bots/sitara/bench/latency.mjs --db <COPY of sitara.db> --ab <old>,.`
+  (interleaved A/B; the shared qwen server's load swings 3x within an hour, so never compare runs from different times).
 - Windows Application Control blocks PyAV's DLL (and the cached mongod): faster-whisper runs with a stub `av` + ffmpeg decode;
   set `HF_HUB_OFFLINE=1` or the hub check hangs minutes. Whisper on this CPU: small ~14 s, turbo ~40 s per 7 s note.
 - edge-tts 7.3.1 got HTTP 403; 7.2.8 works. Gemini 2.5 models return 404 for these keys; use gemini-3.x (3.5-flash, 3.1-flash-lite).
