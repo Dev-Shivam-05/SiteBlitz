@@ -2181,6 +2181,10 @@ export function factsFromText(text = "") {
   const f = {};
   const nm = t.match(/\b(?:mera naam|my name is|naam hai)\s+([A-Z][a-z]{1,20})\b/i) || t.match(/\bnaam\s+([A-Z][a-z]{1,20})\s+hai\b/);
   if (nm && !/^(kya|hai|toh|to)$/i.test(nm[1])) f.name = nm[1][0].toUpperCase() + nm[1].slice(1);
+  // "Vadodara me hai, naam Saanjh Beauty Salon": a name of 2+ capitalised words that is not "mera naam" is the business
+  // (sales transcripts 2026-12-05: the code answer dropped it and asked "aap kya karte hain?" twice).
+  const bn = t.match(/\b(?:naam|name)\s+(?:hai\s+|is\s+)?([A-Z][\w'&.-]*(?:\s+[A-Z][\w'&.-]*){1,4})/);
+  if (bn && !/\b(mera|meri|my)\s*$/i.test(t.slice(0, bn.index))) f.business_name = bn[1].trim();
   const city = [...t.matchAll(/\b([A-Z][a-z]{2,20})\s+(?:me|mein|main|se|from)\b/g)].map((m) => m[1]).find((w) => !CITY_STOP.has(w));
   const cityEn = t.match(/\b(?:from|in|based in)\s+([A-Z][a-z]{2,20})\b/);
   if (city) f.city = city; else if (cityEn && !CITY_STOP.has(cityEn[1])) f.city = cityEn[1];
@@ -2246,6 +2250,10 @@ export function lastResort(p = {}) {
   else if (!of && PAID_RE.test(text)) topic = "paid";
   else if (LINK_RE.test(text)) topic = "link";
   else if (HELLO_RE.test(text) && text.trim().split(/\s+/).length <= 8 && !PRICE_ASK_RE.test(text)) topic = "hello";
+  // "Haan bana do preview" got "Maaf kijiye, main ek hi baat dohra rahi thi" (sales transcripts 2026-12-05).
+  // Their business name given just now (trade known, no preview yet) is the prompt's make_preview moment too.
+  else if ((/\b(preview|demo)\b|प्रीव्यू|પ્રિવ્યૂ/i.test(text) || (factsFromText(text).business_name && (card.business_type || card.what)))
+    && !p.previewSent && !PRICE_ASK_RE.test(text)) topic = "preview";
   else if (TRUST_RE.test(text) || /भरोसा|विश्वास|धोखा|फ्रॉड|पहले पैसा|ભરોસો|વિશ્વાસ|છેતર|પહેલાં પૈસા/.test(text)) topic = "trust";
   else if (DIY_RE.test(text)) topic = "diy";
   // A budget they offer before any price was asked is a plan, not a pushback (rambling-voice, round 4).
@@ -2255,7 +2263,19 @@ export function lastResort(p = {}) {
   else if (JOB_RE.test(text) || card.person_type === "individual") topic = "job";
   else if (/\b(examples?|portfolio|past work|samples?|previous work|pehle ka kaam|kaam dikhao|show me (your|some))\b/i.test(text)) topic = "work";
   else if (BUILD_RE.test(text)) topic = "build";
+  const previewReady = !!(biz && (card.business_type || card.what));
   const L = {
+    preview: previewReady ? {
+      hiR: [`Bilkul! ${biz} ka free preview bana rahi hoon, yahin aa raha hai 😊`],
+      en: [`Sure! I'm making the free preview for ${biz}, it will come right here 😊`],
+      hi: [`ज़रूर! ${biz} का फ्री प्रीव्यू बना रही हूँ, यहीं आ रहा है 😊`],
+      gu: [`ચોક્કસ! ${biz} નું ફ્રી પ્રિવ્યૂ બનાવી રહી છું, અહીં જ આવે છે 😊`],
+    } : {
+      hiR: ["Zaroor! Bas aapke business ka naam aur kaam bata dijiye, usi se aapka free preview banaungi 😊"],
+      en: ["Sure! Just tell me your business name and what you do, and I'll make your free preview from that 😊"],
+      hi: ["ज़रूर! बस अपने बिज़नेस का नाम और काम बता दीजिए, उसी से आपका फ्री प्रीव्यू बनाऊँगी 😊"],
+      gu: ["ચોક્કસ! બસ તમારા બિઝનેસનું નામ અને કામ કહો, એનાથી તમારું ફ્રી પ્રિવ્યૂ બનાવીશ 😊"],
+    },
     trust: {
       hiR: ["Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle yeh poochna hi chahiye.",
         "Isliye tareeka aisa rakha hai: pehle aapka free preview yahin, bina ek rupaya diye. Phir pages, price aur time likhit me order card pe. Aadha advance se kaam shuru, baaki aadha tabhi jab aap finished site dekh lein. Build shuru hone se pehle cancel kiya to poora advance {REFUND_DAYS} working days me wapas: {REFUNDS_LINK}",
@@ -2456,7 +2476,7 @@ export function lastResort(p = {}) {
   const spoken = bubbles.join(" ").replace(/https?:\/\/\S+/g, "").trim();
   const intents = { intro: ["ai_question"], trust: ["trust_concern"], pushback: ["price_pushback"], price: ["price"], job: ["portfolio"], diy: ["advice_request"], budget: ["other"], build: ["out_of_scope_feature"], work: ["detail_request"], work2: ["detail_request"], paid: ["payment"], link: ["advice_request"], annoyed: ["other"], hello: ["greeting"], sad: ["small_talk"], other: ["other"] }[pickT] || ["other"];
   return {
-    out: { bubbles, spoken, card: { ...card }, intents, actions: topic === "price" && placeKnown ? ["show_packages"] : [], team_note: null, extra_pages: null,
+    out: { bubbles, spoken, card: { ...card }, intents, actions: topic === "price" && placeKnown ? ["show_packages"] : pickT === "preview" && previewReady ? ["make_preview"] : [], team_note: null, extra_pages: null,
       asks_for: null, topic: "none", voice: lang === "en" ? (card.voice || "en-IN") : lang === "gu" ? "gu-IN" : "hi-IN",
       wants_order: false, ready_for_preview: false, needs_human: false },
     issues: [], warnings: [], tries: 0, nego, mode: "code", ms: 0, lastResortTopic: topic,

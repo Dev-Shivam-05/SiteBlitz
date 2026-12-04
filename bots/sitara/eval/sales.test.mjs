@@ -137,3 +137,22 @@ test("their own work said in passing gets one curious question about it", () => 
   const s = salesState({ card: { name: "Maya", role: "freelance graphic designer", person_type: "individual" }, history: [u("hey"), a("Hey Maya! 😊 How's it going?")], userText: "long day lol, clients are driving me crazy" });
   assert.match(s.line, /mentioned their own work/);
 });
+
+// Sales transcripts 2026-12-05: the code answer ignored "naam Saanjh Beauty Salon" and "Haan bana do preview".
+test("code answer: a business name given or a preview asked for gets the preview, not 'aap kya karte hain?'", async () => {
+  const { lastResort, factsFromText } = await import("../brain.mjs");
+  assert.equal(factsFromText("Vadodara me hai, naam Saanjh Beauty Salon").business_name, "Saanjh Beauty Salon");
+  assert.equal(factsFromText("mera naam Ravi Kumar hai").business_name, undefined);
+  const c = { lang_key: "hiR", business_type: "salon", city: "Vadodara" };
+  const r1 = lastResort({ userText: "Vadodara me hai, naam Saanjh Beauty Salon", card: c, history: [u("Mujhe apne salon ke liye website chahiye")] });
+  assert.equal(r1.out.card.business_name, "Saanjh Beauty Salon");
+  assert.deepEqual(r1.out.actions, ["make_preview"]);
+  const r2 = lastResort({ userText: "Haan bana do preview", card: { ...c, business_name: "Saanjh Beauty Salon" }, history: [] });
+  assert.match(r2.out.bubbles.join(" "), /Saanjh Beauty Salon ka free preview/);
+  assert.deepEqual(r2.out.actions, ["make_preview"]);
+  const r3 = lastResort({ userText: "haan preview bana do", card: { lang_key: "hiR" }, history: [] });
+  assert.match(r3.out.bubbles.join(" "), /naam/);
+  assert.deepEqual(r3.out.actions, []);
+  // Already sent: no second preview from the code answer.
+  assert.notEqual(lastResort({ userText: "preview accha hai", card: { ...c, business_name: "Saanjh" }, previewSent: true, history: [] }).lastResortTopic, "preview");
+});
