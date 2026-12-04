@@ -157,9 +157,9 @@ const COLOUR_TOPIC = /colou?r|kalar|rang\b|रंग|રંગ|palette|theme/i;
 const DISLIKE = /pasand nahi|nahi pasand|accha nahi|achha nahi|ghatiya|bekar|bakwas|kharab|ugly|boring|change|badal|alag|different|other|don'?t (?:like|liked)|didn'?t like|not like|hate|pasand nai|nathi gamyo|nathi gamtu|ગમ્યો નથી|ગમતો નથી|पसंद नहीं/i;
 // Ready palettes: a light ground with one strong accent, or a dark ground with a warm accent. Never violet (#7c3aed-ish).
 const WISH_PAL = {
-  red: { accent: "#b91c1c", bg: "#fdf7f4" }, green: { accent: "#166534", bg: "#f5f8f2" }, blue: { accent: "#1d4ed8", bg: "#f6f8fd" },
-  navy: { accent: "#1e3a8a", bg: "#f5f7fb" }, teal: { accent: "#0f766e", bg: "#f2f8f7" }, black: { accent: "#e0a43a", dark: true },
-  gold: { accent: "#b8862f", bg: "#fbf7ee" }, maroon: { accent: "#7f1d2d", bg: "#fbf5f0" }, pink: { accent: "#be185d", bg: "#fdf6f8" },
+  red: { accent: "#b91c1c", bg: "#fdf7f4" }, green: { accent: "#166534", bg: "#edf3ea", ink: "#14321f" }, blue: { accent: "#1d4ed8", bg: "#f6f8fd" },
+  navy: { accent: "#203a63", bg: "#eaf0f8", ink: "#142b49" }, teal: { accent: "#0f766e", bg: "#e6f2f0", ink: "#0f3b37" }, black: { accent: "#e0a43a", dark: true },
+  gold: { accent: "#b8862f", bg: "#fbf7ee" }, maroon: { accent: "#7c2438", bg: "#f7ebdd", ink: "#57202b" }, pink: { accent: "#be185d", bg: "#fdf6f8" },
   purple: { accent: "#6b2152", bg: "#faf5f8" }, yellow: { accent: "#ca8a04", bg: "#fffbeb" }, orange: { accent: "#c2410c", bg: "#fff8f1" },
   brown: { accent: "#7c4a21", bg: "#f9f5ef" },
 };
@@ -275,7 +275,8 @@ export function wishPalette(w) {
     return { bg: "#121110", ink: "#f4efe6", muted: "#b5ab9c", line: "#2e2a25", card: "#1b1916", accent: a, soft: mix("#121110", a, 0.16), hi: a, dark: true };
   }
   const bg = w.palette.bg || "#ffffff";
-  return { bg, ink: "#171512", muted: "#5f5850", line: mix("#e7e1d8", a, 0.12), card: "#ffffff", accent: a, soft: mix(bg, a, 0.1), hi: a, dark: false };
+  // A theme can carry its own text colour (debate round 3: maroon and navy looked like the same page with another accent).
+  return { bg, ink: w.palette.ink || "#171512", muted: "#5f5850", line: mix("#e7e1d8", a, 0.12), card: "#ffffff", accent: a, soft: mix(bg, a, 0.1), hi: a, dark: false };
 }
 
 const POSITIONING = /\b(luxury|bridal studio|premium|signature|fine dining|boutique|couture|atelier|maison)\b/i;

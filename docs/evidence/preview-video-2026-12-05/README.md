@@ -57,3 +57,10 @@ If the film fails, the preview falls back to the old album and video (sitara.mjs
 | p-min-hi | 5.6 s |
 | p-max-gu | 4.9 s |
 | h-navsari-food | 4.8 s |
+
+## v4.2 (after debate round 3)
+- The hero crop leaves 130 css px under the headline (was 56). The callout now sits over the body line, not the headline.
+  The `h-navsari-food-*` and `us-dentist-*` frames and the sample video are v4.2 (render 7.6 s and 12.4 s while another job ran); the sheet is still v4.1.
+- Maroon, navy, teal and green themes carry their own background tint and text colour (round 3 values: maroon bg #f7ebdd and text #57202b,
+  navy bg #eaf0f8 and text #142b49). The theme chooser image is re-rendered with them.
+- sendPreview renders the fallback still alongside the film. The film has a hard 22 s deadline (was 90 s), then the still goes out with the same caption and buttons.

@@ -547,11 +547,16 @@ async function sendPreview(chatId, opts = {}) {
     // the Launch price and the next step) with the buttons. SITARA_PREVIEW_FILM=0 or a failed film falls back to the
     // album + 12 s scroll video, so a preview is never lost to a film bug.
     let r = null, how = "film";
-    if (process.env.SITARA_PREVIEW_FILM !== "0") {
+    // The fallback still renders alongside the film (about 2 s, the worker runs jobs concurrently), so a slow film costs
+    // at most its 22 s deadline before the customer sees their page (debate round 3: 90 s was far too long).
+    const filmOn = process.env.SITARA_PREVIEW_FILM !== "0";
+    const stillOut = mediaPath("png");
+    const stillJob = filmOn ? work("render", { html: stillPageHtml(card, copy), out: stillOut, width: 390, height: 844, dpr: 2 }, 30_000) : null;
+    if (filmOn) {
       r = await work("film", {
         page_html: previewPageHtml(card, copy), film_html: previewFilmHtml(card, copy, key, { ...filmOffer(card), mode: opts.recolour ? "recolour" : "" }), bezel_html: previewBezelHtml(),
         hole: FILM_HOLE, laptop: LAPTOP, out_dir: join(DATA, "media"), stem, slices: false,
-      }, 90_000);
+      }, 22_000);
       if (r.ok) {
         files.push(r.page, r.video);
         const ok = await tgFile("sendVideo", "video", r.video, {
@@ -564,13 +569,12 @@ async function sendPreview(chatId, opts = {}) {
     // A failed film gets ONE cheap still of their homepage with the same caption and buttons (harsh review round 2: the
     // fallback must not start the old 28 s album render while the machine is already struggling). The album path stays
     // only for SITARA_PREVIEW_FILM=0.
-    if (!r && process.env.SITARA_PREVIEW_FILM !== "0") {
+    if (stillJob) files.push(stillOut);
+    if (!r && filmOn) {
       how = "still";
-      const out = mediaPath("png");
-      const st = await work("render", { html: stillPageHtml(card, copy), out, width: 390, height: 844, dpr: 2 }, 30_000);
+      const st = await stillJob;
       if (!st.ok) throw new Error(st.error || "preview still failed");
-      files.push(out);
-      const ok = await tgFile("sendPhoto", "photo", out, { chat_id: chatId, parse_mode: "HTML", caption: pick(COPY.filmCaption, key)(person.card.business_name), reply_markup: buttons });
+      const ok = await tgFile("sendPhoto", "photo", stillOut, { chat_id: chatId, parse_mode: "HTML", caption: pick(COPY.filmCaption, key)(person.card.business_name), reply_markup: buttons });
       if (!ok) throw new Error("sendPhoto failed");
       r = { ms: st.ms, timings: null };
     }

@@ -379,7 +379,8 @@ async def film(msg):
     # 3. From the phone page: the hero crop (zoom source), the small phone, the dimmed end-card background.
     k = hw / 390                                   # video px per CSS px of their page
     view_css = hh / k - (bar_h if has_bar else 0)  # page height visible above the action bar
-    y0_css = max(0, h1_bottom + 56 - view_css) if h1_bottom else 0
+    # 130 css px under the headline (was 56): the action-button callout sits there and must not cover the headline (round 3).
+    y0_css = max(0, h1_bottom + 130 - view_css) if h1_bottom else 0
     with Image.open(page_png) as full:
         pw, ph = full.size
         src_h = round(hh * pw / hw)
