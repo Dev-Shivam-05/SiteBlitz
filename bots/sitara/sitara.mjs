@@ -13,6 +13,7 @@ import { priceFor, usd, tiers } from "./pricing.mjs";
 import { knowledgeSummary } from "./knowledge.mjs";
 import { buttonPlan, packagesCardOk, toTelegramHtml, plainText, staleKeyboards, keepKeyboard, hasInlineButtons } from "./style.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
+import { post, getBuffer, formBody, deadlineFor } from "./tg-http.mjs";
 import { FAMILIES, DENSITIES } from "./preview-page.mjs";
 import { previewPageHtml, previewStageHtml, previewBezelHtml, SCREEN, orderHtml, statusHtml, STAGES } from "./cards.mjs";
 
@@ -76,22 +77,26 @@ async function tg(method, params = {}) {
   return result;
 }
 
+// HTTP/1.1 over IPv4 with short per-call deadlines (tg-http.mjs: fetch's shared HTTP/2 connection hung 30 s a time).
+// The typing action gets 2 short tries (it is repeated every 4.5 s anyway); everything else 4 tries.
 async function tgRaw(method, params = {}) {
-  for (let attempt = 0; attempt < 4; attempt++) {
+  const tries = method === "sendChatAction" ? 2 : 4;
+  const body = JSON.stringify(params);
+  for (let attempt = 0; attempt < tries; attempt++) {
+    const t0 = Date.now();
     try {
-      const res = await fetch(`${API}/${method}`, {
-        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(params),
-        signal: AbortSignal.timeout(method === "getUpdates" ? 70_000 : 30_000),
-      });
-      const j = await res.json();
-      if (j.ok) return j.result;
+      const { json: j } = await post(`${API}/${method}`, { body, headers: { "content-type": "application/json" }, timeoutMs: deadlineFor(method) });
+      if (j.ok) {
+        if (attempt) log("tg ok after retry", method, attempt, Date.now() - t0, "ms");
+        return j.result;
+      }
       if (j.error_code === 429) { await sleep(((j.parameters?.retry_after ?? 5) + 1) * 1000); continue; }
       log("tg error", method, j.description);
       return null;
     } catch (e) {
       if (method === "getUpdates") throw e;
-      log("tg fail", method, String(e.message || e));
-      await sleep(1500 * (attempt + 1));
+      log("tg fail", method, String(e.message || e), Date.now() - t0, "ms");
+      await sleep(400 * (attempt + 1));
     }
   }
   return null;
@@ -108,10 +113,10 @@ async function tgFileRaw(method, field, path, params = {}) {
   const form = new FormData();
   for (const [k, v] of Object.entries(params)) if (v !== undefined) form.append(k, typeof v === "object" ? JSON.stringify(v) : String(v));
   form.append(field, new Blob([readFileSync(path)]), path.split(/[\\/]/).pop());
+  const { body, headers } = await formBody(form);
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const res = await fetch(`${API}/${method}`, { method: "POST", body: form, signal: AbortSignal.timeout(60_000) });
-      const j = await res.json();
+      const { json: j } = await post(`${API}/${method}`, { body, headers, timeoutMs: 60_000 });
       if (j.ok) return j.result;
       if (j.error_code === 429) { await sleep(((j.parameters?.retry_after ?? 5) + 1) * 1000); continue; }
       log("tg file error", method, j.description);
@@ -127,8 +132,7 @@ async function tgFileRaw(method, field, path, params = {}) {
 async function download(fileId, ext) {
   const f = await tg("getFile", { file_id: fileId });
   if (!f?.file_path) throw new Error("getFile failed");
-  const res = await fetch(`https://api.telegram.org/file/bot${TOKEN}/${f.file_path}`);
-  const buf = Buffer.from(await res.arrayBuffer());
+  const buf = await getBuffer(`https://api.telegram.org/file/bot${TOKEN}/${f.file_path}`);
   const path = join(DATA, "media", `${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`);
   writeFileSync(path, buf);
   return path;
@@ -469,8 +473,8 @@ async function tgAlbum(chatId, paths, caption) {
   form.append("media", JSON.stringify(paths.map((p, i) => ({ type: "photo", media: `attach://f${i}`, ...(i === 0 && caption ? { caption, parse_mode: "HTML" } : {}) }))));
   paths.forEach((p, i) => form.append(`f${i}`, new Blob([readFileSync(p)]), `f${i}.jpg`));
   try {
-    const res = await fetch(`${API}/sendMediaGroup`, { method: "POST", body: form, signal: AbortSignal.timeout(90_000) });
-    const j = await res.json();
+    const { body, headers } = await formBody(form);
+    const { json: j } = await post(`${API}/sendMediaGroup`, { body, headers, timeoutMs: 90_000 });
     if (!j.ok) log("tg album error", j.description);
     return j.ok;
   } catch (e) { log("tg album fail", String(e.message || e)); return false; }
