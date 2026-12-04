@@ -15,13 +15,48 @@ harsh p90 <= 10 s, Groq inside its free limits. brain.mjs is NOT edited: its hoo
 | Budget below the price (F15) | code: never accepted, Launch price + split, free preview; counted as a pushback | < 10 ms | budget-2000 |
 | "Kal tak chahiye" | code: honest {LAUNCH_DAYS} working days, free preview today | < 10 ms | urgent-tomorrow |
 | Sexual / abusive spam | code: one line, no pitch | < 10 ms | abuse |
-| Thanks / bye, 👍 after a preview, a plain hello | code: one short line | < 10 ms | thanks-close, emoji-only |
-| Everything else (complaints, design changes, comparisons, trust, apps, SEO, domain, voice notes, photos, orders...) | AI: Groq first (gpt-oss-120b -> qwen3.8-27b -> gpt-oss-20b, compact prompt), then the current qwen / Gemini path | see the table below | the other 17 |
+| Thanks / bye, 👍 after a preview, a plain hello, "hmm/ok" after a line with no question | code: one short line | < 10 ms | thanks-close, emoji-only, one-word |
+| "Haan bolo, kya scene hai" after a preview (back after a gap) | code: picks up at the preview | < 10 ms | back-after-2-days |
+| Everything else (complaints, design changes, comparisons, trust, apps, SEO, domain, voice notes, photos, orders...) | AI: Groq first (gpt-oss-120b, then qwen3.8-27b; compact prompt ~2.2K tokens), then the current qwen / Gemini path | see the table below | the other 15 |
 
 Fast paths never fire on: a link, a photo, a voice note, voice notes switched on, an order in progress, an event, two
 questions in one message, more than 22 words, an angry message, a price ask with a second subject (days, domain, design),
 the 3rd price pushback (the special price stays the model's), a foreign card for budget / urgency / process.
 
-## Latency before / after
+## Latency before / after (harsh suite, 30 cases; reply time measured inside replyBounded)
 
-(filled from the eval runs below)
+| Run | Pass | p50 | p90 | Within 10 s | Answered by |
+|---|---|---|---|---|---|
+| Before: live brain (faff93d), qwen / Gemini | 23/30 | 5.9 s | 25.0 s | - | qwen / Gemini |
+| s2 run 5, turns back to back | 24/30 | 0.7 s | 16.5 s | 27/30 | fast 14, Groq 13, qwen 3 |
+| s2 run 6, back to back | 26/30 | 0.3 s | 16.9 s | 24/30 | fast 15, Groq 9, qwen 6 (5 Groq rate misses) |
+| **s2 run 7, paced 8 s (a live chat's typing gap)** | **28/30** | **0.2 s** | **1.7 s** | **30/30** | fast 15, Groq 15, 0 misses |
+| s2 gate harsh 1 / 2, paced, Groq's DAILY tokens used up | 26/30, 24/30 | 14.2 s / 15.7 s | 30.2 s / 29.3 s | 15/30 | fast 15, qwen 15 |
+
+- Groq call itself: p50 0.6-1.2 s, p90 1.0-4.3 s; prompt ~2.2-2.5K tokens (cap 3.8K), output ~250 tokens.
+- With Groq up, every slow turn is a turn Groq could not take. With Groq out, the model turns are as slow as before
+  (qwen); the 15 code answers stay under 10 ms either way.
+
+## Groq free limits (the real ceiling)
+
+- Per model: 30 requests/min, 8K tokens/min, **~200K tokens/day**. One Groq turn costs ~2.5K tokens, so that is
+  **~80 model turns a day per model, ~160 a day for gpt-oss-120b + qwen3.8-27b**. After that, Sitara falls back to
+  the current qwen / Gemini path (same quality, old speed), and nothing breaks.
+- Tonight's evals used it up: logged Groq use 199K tokens on gpt-oss-120b (78 calls) and 169K on qwen3.8-27b (65 calls),
+  plus earlier unlogged runs. The gate's model turns from friend run 2 on ran on qwen (Groq answered 429 with
+  retry-after up to 1,095 s).
+- Back-to-back suites (one turn a second) also empty the 8K tokens/minute in 3-4 turns. A live chat refills ~133 tokens
+  a second while the person types, so one live chat stays inside it (paced run 7: 0 misses). Several chats at the same
+  time will spill over to qwen for some turns.
+- The code never goes over a limit: a token bucket per model, synced to Groq's `x-ratelimit-remaining-tokens`; a 429
+  blocks that model for its retry-after, and the turn falls back.
+
+## Gate (2026-12-05, paced 8 s, eval brain eval/speed2/brain-s2 = brain.mjs + brain-hooks.diff)
+
+| Check | Required | Run 1 | Run 2 | Note |
+|---|---|---|---|---|
+| friend | >= 21/22 | 21/22 | 22/22 | both on 351799b; run 2 mostly on qwen (Groq daily limit) |
+| harsh | >= 25/30 | 26/30 | 24/30 | both on qwen for model turns; fails: seo-guarantee (checker flags "guarantee nahi"), colour-change / design-complaint (brain.mjs adds a style question), hospitality |
+| human | >= 16/20 | 15/20 | 15/20; after b785bb5: 15/20 | the 3 fast-path fails (price-ask, preview-liked-next, bot-tease) are fixed in b785bb5; the 5 left are qwen turns (judge 4/5, 4/6) |
+| harsh p90 | <= 10 s | 1.7 s with Groq (run 7) | 29-30 s with Groq out | depends on Groq's daily tokens |
+| Groq | free limits | yes, never over | | daily tokens are the binding limit |
