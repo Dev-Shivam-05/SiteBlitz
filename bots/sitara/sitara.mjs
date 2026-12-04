@@ -13,6 +13,7 @@ import { priceFor, usd, tiers } from "./pricing.mjs";
 import { knowledgeSummary } from "./knowledge.mjs";
 import { buttonPlan, packagesCardOk, toTelegramHtml, plainText, staleKeyboards, keepKeyboard, hasInlineButtons } from "./style.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
+import { createBurst, bufferable, mergeMessages } from "./queue.mjs";
 import { post, getBuffer, formBody, deadlineFor } from "./tg-http.mjs";
 import { FAMILIES, DENSITIES, themeChoices } from "./preview-page.mjs";
 import { previewPageHtml, previewStageHtml, previewBezelHtml, previewFilmHtml, previewPlan, filmOffer, themesHtml, stillPageHtml, THEME_LABEL, SCREEN, LAPTOP, FILM_HOLE, orderHtml, statusHtml, STAGES } from "./cards.mjs";
@@ -1156,6 +1157,16 @@ function enqueue(chatId, fn) {
   queues.set(chatId, next);
   next.finally(() => { if (queues.get(chatId) === next) queues.delete(chatId); });
 }
+// Burst merge (F1, queue.mjs): plain texts from one chat within ~1.3 s (3 s cap) are one turn; texts that arrive while
+// a reply is being made join the next turn (take() runs when that turn starts). Price / order asks skip the wait.
+const burst = createBurst({
+  flush: (chatId) => enqueue(chatId, () => {
+    const msgs = burst.take(chatId);
+    if (!msgs.length) return;
+    if (msgs.length > 1) log("burst", chatId, { merged: msgs.length });
+    return onMessage(mergeMessages(msgs));
+  }),
+});
 
 async function main() {
   startWorker();
@@ -1188,8 +1199,16 @@ async function main() {
     for (const u of updates || []) {
       offset = u.update_id + 1;
       store.set("offset", offset);
-      if (u.message) enqueue(u.message.chat.id, () => onMessage(u.message));
-      else if (u.callback_query) enqueue(u.callback_query.message?.chat?.id ?? u.callback_query.from.id, () => onCallback(u.callback_query));
+      if (u.message && bufferable(u.message)) burst.push(u.message.chat.id, u.message);
+      else if (u.message) {
+        // A command, media or contact: whatever text was waiting goes first, so the turns keep the order they were sent.
+        burst.flushNow(u.message.chat.id);
+        enqueue(u.message.chat.id, () => onMessage(u.message));
+      } else if (u.callback_query) {
+        const chatId = u.callback_query.message?.chat?.id ?? u.callback_query.from.id;
+        burst.flushNow(chatId);
+        enqueue(chatId, () => onCallback(u.callback_query));
+      }
     }
   }
 }
