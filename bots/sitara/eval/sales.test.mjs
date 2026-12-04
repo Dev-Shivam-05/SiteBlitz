@@ -17,7 +17,9 @@ test("introduction requests are recognised in Roman Hindi, English, Hindi and Gu
 
 test("small talk vs work", () => {
   for (const t of ["Kese ho ?", "Na wahi routine", "kya kar rahi ho?", "hi", "👍"]) assert.ok(isSocial(t), t);
-  for (const t of ["website chahiye", "price kya hai?", "mera salon hai Vadodara me", "who are you?"]) assert.ok(!isSocial(t), t);
+  for (const t of ["website chahiye", "price kya hai?", "mera salon hai Vadodara me", "who are you?", "मुझे वेबसाइट बनवानी है।", "મારે વેબસાઇટ બનાવવી છે.", "Abhi busy hu", "Bot ho kya?", "Please change my colour"]) assert.ok(!isSocial(t), t);
+  assert.ok(!isIntroAsk("Introduce me to your designer"));
+  assert.ok(isIntroAsk("tame kon cho"));
 });
 
 test("the owner's live chat: after the 2nd small-talk message the reply bridges to his work, no price", () => {
@@ -38,15 +40,24 @@ test("first hello: no pivot yet", () => {
 test("no pivot on bye / sad, and an ignored bridge is not repeated", () => {
   assert.equal(salesState({ card: ENGINEER, history: TALK, userText: "chalo bye, baad me baat karte hai" }).pivot, false);
   assert.equal(salesState({ card: ENGINEER, history: TALK, userText: "aaj bahut down feel ho raha hai" }).pivot, false);
-  const bridged = [...TALK, u("haan"), a("Waise aajkal aapke AI projects me kya chal raha hai?")];
+  const bridged = [...TALK, u("wahi routine"), a("Waise aajkal aapke AI projects me kya chal raha hai?")];
   assert.equal(salesState({ card: ENGINEER, history: bridged, userText: "kuch khaas nahi" }).pivot, false);
+  // ...and not two turns later either, while the small talk goes on (one bridge per run).
+  assert.equal(salesState({ card: ENGINEER, history: [...bridged, u("kuch khaas nahi"), a("Achha 😊")], userText: "aur batao" }).pivot, false);
+  // A bare "haan" to her question is an answer, not small talk.
+  assert.equal(salesState({ card: {}, history: [u("hi"), a("Preview bana doon?")], userText: "haan" }).social, 0);
 });
 
 test("stages follow the evidence, not the model's label", () => {
   const salon = { business_type: "beauty parlour", business_name: "Saanjh", city: "Vadodara", person_type: "business" };
   assert.equal(salesState({ card: { business_type: "salon" } }).stage, "knowing");
   assert.equal(salesState({ card: salon }).stage, "ready_for_preview");
-  assert.equal(salesState({ card: salon, previewSent: true }).stage, "preview_seen");
+  // Sent is not seen (round 2): seen once they wrote after it.
+  assert.equal(salesState({ card: salon, previewSent: true, history: [a("[sent the homepage preview for Saanjh]")] }).stage, "preview_sent");
+  assert.equal(salesState({ card: salon, previewSent: true, history: [a("[sent the homepage preview for Saanjh]"), u("hmm")] }).stage, "preview_seen");
+  // Hot interest is not consent; their own "kaise shuru karein?" is.
+  assert.equal(salesState({ card: { ...salon, interest: "hot" } }).stage, "ready_for_preview");
+  assert.equal(salesState({ card: salon, userText: "theek hai, kaise shuru karein?" }).stage, "ordering");
   assert.equal(salesState({ card: salon, previewSent: true, history: [a("Launch ₹7,999, Business ₹17,999.")] }).stage, "deciding");
   assert.equal(salesState({ card: { ...salon, interest: "said_no" } }).stage, "closed");
   assert.equal(salesState({ card: salon, hasOrder: true }).stage, "customer");
@@ -56,8 +67,11 @@ test("stages follow the evidence, not the model's label", () => {
 
 test("next fact: what is known is never asked; budget and decider wait for price talk", () => {
   const salon = { business_type: "beauty parlour", business_name: "Saanjh", city: "Vadodara", person_type: "business" };
-  assert.equal(salesState({ card: salon }).next, "customers");
-  const full = { ...salon, audience: "brides", goal: "more bookings", timeline: "before Diwali" };
+  assert.equal(salesState({ card: salon }).next, "goal");
+  assert.equal(salesState({ card: { ...salon, goal: "more bookings" } }).next, "customers");
+  // Country alone is not the city (round 2).
+  assert.equal(salesState({ card: { business_type: "dental clinic", business_name: "Smile", country: "Canada", goal: "x", audience: "y", channels: ["Google"], worry: "z" } }).next, "city");
+  const full = { ...salon, audience: "brides", channels: ["Instagram"], worry: "enquiries do not book", goal: "more bookings", timeline: "before Diwali" };
   assert.equal(salesState({ card: full }).next, null);
   assert.equal(salesState({ card: full, history: [a("Launch ₹7,999.")] }).next, "decider");
 });
