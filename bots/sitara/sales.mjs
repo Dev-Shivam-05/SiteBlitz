@@ -69,7 +69,7 @@ const PRICE_SAID_RE = /₹\s?\d|US\$\s?\d|\$\s?\d|\{(LAUNCH|BUSINESS|SPECIAL)_PR
 
 /**
  * { stage, known, missing, next, social, pivot, line }. `history` = [{ role, text }], `userText` = this message.
- * Stages: new -> knowing -> ready_for_preview -> preview_seen -> deciding -> ordering / customer; closed after a no.
+ * Stages: new -> knowing -> ready_for_preview -> preview_followed_up -> deciding -> ordering / customer; closed after a no.
  */
 export function salesState({ card = {}, history = [], previewSent = false, userText = "", hasOrder = false } = {}) {
   const individual = card.person_type === "individual" || (card.person_type !== "business" && !card.business_name && filled(card.role));
@@ -79,7 +79,7 @@ export function salesState({ card = {}, history = [], previewSent = false, userT
   // Round 2: only recent price talk counts (an old quote does not pin someone to "deciding" forever).
   const recent = history.slice(-8);
   const priceSaid = PRICE_SAID_RE.test(recent.filter((m) => m.role !== "user").map((m) => m.text || "").join(" "));
-  // Sent is not seen: "preview_seen" means they wrote after the preview went out (this message included, round 3 bug 1;
+  // Sent is not seen: "preview_followed_up" means they wrote after the preview went out (this message included, round 3 bug 1;
   // `history` never holds the current message: sitara.mjs drops it). A reply proves the talk went on, not that they
   // opened it, so the aim for that stage is to ask once what they think.
   const pi = history.map((m) => m.role !== "user" && /^\[sent (the )?(homepage )?preview/i.test(m.text || "")).lastIndexOf(true);
@@ -88,8 +88,14 @@ export function salesState({ card = {}, history = [], previewSent = false, userT
   // order summary on screen, not only in this one message.
   // "preview bana do" asks for the free preview, not to order.
   const wantsOrder = (s) => wantsNextStep(s) && !/preview|demo|sample|dikha/i.test(s);
-  const recentUser = history.slice(-6).filter((m) => m.role === "user").map((m) => m.text || "");
-  const ordering = wantsOrder(userText) || recentUser.some(wantsOrder) || history.slice(-6).some((m) => m.role !== "user" && /^\[showed order summary/i.test(m.text || ""));
+  // Round 5: the latest refusal wins: a go-ahead from before their newest "nahi chahiye" no longer counts.
+  const REFUSE_RE = /\b(nahi|nhi)\s+(chahiye|karna|banwana|lena)|\bnot\s+interested\b|\brehne\s+do\b|\bcancel\b|\bmat\s+karo\b|\bno\s+thanks?\b/i;
+  const window6 = history.slice(-6);
+  const lastNo = Math.max(-1, ...window6.map((m, i) => (m.role === "user" && REFUSE_RE.test(m.text || "") ? i : -1)));
+  const sinceNo = window6.slice(lastNo + 1);
+  const ordering = !REFUSE_RE.test(userText) && (wantsOrder(userText)
+    || sinceNo.some((m) => m.role === "user" && wantsOrder(m.text || ""))
+    || sinceNo.some((m) => m.role !== "user" && /^\[showed order summary/i.test(m.text || "")));
   // A no can be taken back by their own words (round 3 bug 9): asking to start, or a work request in this message.
   const reopened = ordering || (WORK_RE.test(userText) && /\b(chahiye|banwa|bana|want|need|kaise|kitn)\w*/i.test(userText) && !DEFER_RE.test(userText));
   // Stages come from evidence only (round 2): an order in the system, their own words asking to go ahead, a recorded no.
@@ -101,7 +107,7 @@ export function salesState({ card = {}, history = [], previewSent = false, userT
   else if (ordering) stage = "ordering";
   // Round 3 bug 6: only recent price talk (or a custom quote) makes "deciding"; a stored objection alone does not.
   else if (priceSaid || hasOrder === "quote") stage = "deciding";
-  else if (previewSent) stage = seen ? "preview_seen" : "preview_sent";
+  else if (previewSent) stage = seen ? "preview_followed_up" : "preview_sent";
   else if (individual ? known.includes("what") && known.includes("goal") : known.includes("what") && known.includes("name")) stage = "ready_for_preview";
   else if (known.length) stage = "knowing";
 
@@ -148,7 +154,7 @@ export function salesState({ card = {}, history = [], previewSent = false, userT
     knowing: individual ? "learn their goal, then the one fitting help" : "learn the business name for their free preview",
     ready_for_preview: individual ? "suggest the one fitting help" : "their free homepage preview when it fits",
     preview_sent: "let them look; when they write, ask once what they think",
-    preview_seen: "what they think of the preview (\"design aapki pasand ke kareeb hai, ya kuch badalna hai?\"); price only when asked",
+    preview_followed_up: "what they think of the preview (\"design aapki pasand ke kareeb hai, ya kuch badalna hai?\"); price only when asked",
     deciding: "the real concern, one true fact, one easy next step",
     ordering: "they want to go ahead: restate their need and the package in one line, then the order buttons (2 taps); nothing starts without their yes",
     customer: "their order; a new need is scoped like any request",
@@ -161,7 +167,8 @@ export function salesState({ card = {}, history = [], previewSent = false, userT
   // A bare "ok / haan / 👍" gets a short reply with no new question (human eval ok-after-question: "ok" got a long
   // features question).
   const bare = REACTION.test(t) || /^\s*(\p{Extended_Pictographic}|\s)+$/u.test(t);
-  if (next && !intro && !pivot && !bare && !["customer", "closed"].includes(stage)) parts.push(`Ask if it fits (one question): ${next.ask}.`);
+  // Round 5: after a put-off, no discovery questions either (only what they bring up).
+  if (next && !intro && !pivot && !bare && !deferred && !["customer", "closed"].includes(stage)) parts.push(`Ask if it fits (one question): ${next.ask}.`);
   if (pivot) {
     parts.push(`SMALL TALK: a few warm words, then ONE light question that bridges to their ${individual ? "work or goal" : "business"}${next?.key === "what" ? ": ask plainly what they do (\"waise aap kya kaam karte ho?\")" : next ? `, ideally about ${next.ask}` : ""}, through what they just said if you can. No price, no package.`);
   }

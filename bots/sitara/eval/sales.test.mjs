@@ -54,7 +54,7 @@ test("stages follow the evidence, not the model's label", () => {
   assert.equal(salesState({ card: salon }).stage, "ready_for_preview");
   // Sent is not seen (round 2): seen once they wrote after it.
   assert.equal(salesState({ card: salon, previewSent: true, history: [a("[sent the homepage preview for Saanjh]")] }).stage, "preview_sent");
-  assert.equal(salesState({ card: salon, previewSent: true, history: [a("[sent the homepage preview for Saanjh]"), u("hmm")] }).stage, "preview_seen");
+  assert.equal(salesState({ card: salon, previewSent: true, history: [a("[sent the homepage preview for Saanjh]"), u("hmm")] }).stage, "preview_followed_up");
   // Hot interest is not consent; their own "kaise shuru karein?" is.
   assert.equal(salesState({ card: { ...salon, interest: "hot" } }).stage, "ready_for_preview");
   assert.equal(salesState({ card: salon, userText: "theek hai, kaise shuru karein?" }).stage, "ordering");
@@ -106,7 +106,7 @@ test("round 3: a work question she asked counts as the bridge; empty card bridge
 test("round 3: stages - package names are not price talk, current reply counts as seen, ordering persists, quote is deciding, a no can be reopened", () => {
   const salon = { business_type: "beauty parlour", business_name: "Saanjh", city: "Vadodara", person_type: "business" };
   assert.notEqual(salesState({ card: salon, history: [a("Hamare Launch aur Business do packages hain.")] }).stage, "deciding");
-  assert.equal(salesState({ card: salon, previewSent: true, history: [a("[sent the homepage preview for Saanjh]")], userText: "Nice" }).stage, "preview_seen");
+  assert.equal(salesState({ card: salon, previewSent: true, history: [a("[sent the homepage preview for Saanjh]")], userText: "Nice" }).stage, "preview_followed_up");
   assert.equal(salesState({ card: salon, history: [u("order karte hain"), a("Bilkul! Aapka naam?")], userText: "Ravi" }).stage, "ordering");
   assert.notEqual(salesState({ card: salon, userText: "haan preview bana do" }).stage, "ordering");
   assert.equal(salesState({ card: salon, hasOrder: "quote" }).stage, "deciding");
@@ -131,6 +131,17 @@ test("round 3: someone who put the website off gets no unasked bridge while chat
   assert.equal(s.deferred, true);
   // ...until they bring it up themselves.
   assert.equal(salesState({ card: baker, history: h, userText: "waise website kitne ki banti hai?" }).deferred, false);
+  // Round 5: no discovery question for them either.
+  assert.doesNotMatch(s.line, /Ask if it fits/);
+});
+
+test("round 5: the latest refusal beats an earlier go-ahead", () => {
+  const salon = { business_type: "beauty parlour", business_name: "Saanjh", city: "Vadodara", person_type: "business" };
+  const h = [u("order karte hain"), a("Bilkul! Launch ya Business?"), u("nahi rehne do, abhi nahi chahiye"), a("Theek hai ji 😊")];
+  assert.notEqual(salesState({ card: salon, history: h, userText: "ok" }).stage, "ordering");
+  assert.notEqual(salesState({ card: salon, history: [u("order karte hain")], userText: "nahi, cancel karo" }).stage, "ordering");
+  // A new go-ahead after the no counts again.
+  assert.equal(salesState({ card: salon, history: h, userText: "achha theek hai, order kar do" }).stage, "ordering");
 });
 
 test("their own work said in passing gets one curious question about it", () => {
