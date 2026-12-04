@@ -4,6 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { mergeNumbers } from "./calc.mjs";
+import { isClosing } from "./style.mjs";
 
 export function openStore(file) {
   mkdirSync(dirname(file), { recursive: true });
@@ -174,7 +175,8 @@ const CLOSING = /\b(bye|good ?night|gn|tc|take care|later|baad me(in)?|phir baat
  * `[team]` line), the person has been quiet at least `minutes` since it and wrote within `maxMinutes` (default 20: mid-conversation; a
  * 39-minute silence fired live on 2026-12-03 and is not one;
  * the 20-30 h nudge covers older silences), one check-in per silence (keyed on their last message id, so it resets when
- * they write again), at most `perDay` per chat per IST day, none 21:00-09:00 IST, never after stop / take-over (paused) /
+ * they write again), one per conversation (a gap of `maxMinutes`+ starts a new one; owner decision 2026-12-04), at most
+ * `perDay` per chat per IST day, none 21:00-09:00 IST, never after stop / take-over (paused) /
  * "said no" / an order, never after a closing line of theirs, never while the chat is busy (`skip`). Read only: the caller
  * records a sent check-in with markSilence().
  */
@@ -198,10 +200,13 @@ export function silenceDue(store, { now = Date.now(), minutes = 3, maxMinutes = 
     const quietMin = (now - Date.parse(r.last_ts)) / 60_000;
     const sinceUserMin = (now - Date.parse(r.user_ts)) / 60_000;
     if (!(quietMin >= minutes) || !(sinceUserMin <= maxMinutes)) continue;
-    if (CLOSING.test(String(r.user_text || ""))) continue;
+    if (CLOSING.test(String(r.user_text || "")) || isClosing(r.user_text)) continue;
     let st = {};
     try { st = JSON.parse(store.get(`silence:${r.chat_id}`) || "{}"); } catch {}
     if (st.user_id === r.user_id) continue; // already checked in on this silence
+    // Owner decision 2026-12-04 (round 2): once per CONVERSATION. A conversation ends at a gap of `maxMinutes` or more
+    // between two messages (the same line that already separates "mid-conversation" from the 20-30 h nudge).
+    if (st.at && !newConversationSince(store, r.chat_id, Date.parse(st.at), maxMinutes)) continue;
     if (st.day === istDay(now) && (st.n || 0) >= perDay) continue;
     let card = {};
     try { card = JSON.parse(r.card || "{}"); } catch {}
@@ -211,6 +216,16 @@ export function silenceDue(store, { now = Date.now(), minutes = 3, maxMinutes = 
     due.push({ chat_id: r.chat_id, user_id: r.user_id, quietMin, name: card.name || null });
   }
   return due;
+}
+
+/** True when the chat had a gap of `gapMin` or more after `sinceMs` (the last check-in): a new conversation began. */
+function newConversationSince(store, chatId, sinceMs, gapMin) {
+  if (!Number.isFinite(sinceMs)) return true;
+  const ts = store.db.prepare("SELECT ts FROM messages WHERE chat_id = ? AND ts >= ? ORDER BY id").all(chatId, new Date(sinceMs).toISOString())
+    .map((m) => Date.parse(m.ts));
+  let prev = sinceMs;
+  for (const t of ts) { if (t - prev >= gapMin * 60_000) return true; prev = t; }
+  return false;
 }
 
 /** Records a sent check-in: one per silence (their last message id), counted per IST day. */

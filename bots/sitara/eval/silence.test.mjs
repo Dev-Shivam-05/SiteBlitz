@@ -50,7 +50,35 @@ test("fires once after the quiet minutes when Sitara spoke last", () => {
   } finally { done(); }
 });
 
-test("resets when they write again; at most 2 per IST day", () => {
+test("once per conversation (owner 2026-12-04): they answer the check-in, go quiet again -> no second one", () => {
+  const { store, done } = scratch();
+  try {
+    chat(store, 4, {});
+    msg(store, 4, "user", "website chahiye", T0);
+    msg(store, 4, "assistant", "Kis cheez ki dukaan hai?", T0 + 20_000);
+    const due = silenceDue(store, { now: T0 + 4 * MIN, minutes: 3 });
+    assert.equal(due.length, 1);
+    markSilence(store, 4, due[0].user_id, T0 + 4 * MIN);
+    msg(store, 4, "assistant", "Sab theek?", T0 + 4 * MIN + 20_000);
+    msg(store, 4, "user", "haan sorry, kapde ki dukaan hai", T0 + 8 * MIN);
+    msg(store, 4, "assistant", "Achha! Kaunse shehar me?", T0 + 8 * MIN + 20_000);
+    assert.equal(silenceDue(store, { now: T0 + 13 * MIN, minutes: 3 }).length, 0, "same conversation: no second check-in");
+  } finally { done(); }
+});
+
+test("never after thanks / bye, in any of the ways they say it", () => {
+  const { store, done } = scratch();
+  try {
+    ["thank you 🙏", "tysm", "chalo by", "ok 🙏", "talk later", "shukriya ji"].forEach((t, i) => {
+      chat(store, 40 + i, {});
+      msg(store, 40 + i, "user", t, T0);
+      msg(store, 40 + i, "assistant", "Khushi hui!", T0 + 20_000);
+    });
+    assert.deepEqual(silenceDue(store, { now: T0 + 5 * MIN, minutes: 3 }), []);
+  } finally { done(); }
+});
+
+test("a new conversation (20+ min gap) may get one again; at most 2 per IST day", () => {
   const { store, done } = scratch();
   try {
     chat(store, 2, {});
@@ -63,7 +91,7 @@ test("resets when they write again; at most 2 per IST day", () => {
         assert.equal(due.length, 1, `round ${round} fires`);
         markSilence(store, 2, due[0].user_id, t + 5 * MIN);
       } else assert.equal(due.length, 0, "third silence of the day stays quiet");
-      t += 10 * MIN;
+      t += 30 * MIN;
     }
     // Next IST day: allowed again (2026-12-04 10:00 IST).
     const next = Date.parse("2026-12-04T04:30:00Z");
