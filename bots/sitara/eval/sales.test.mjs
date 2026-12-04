@@ -204,3 +204,10 @@ test("a bare ok / 👋 gets no 'Ask if it fits' from the STATE", () => {
   assert.doesNotMatch(salesState({ card: {}, userText: "👋" }).line, /Ask if it fits/);
   assert.match(salesState({ card: salon, userText: "mera gym hai" }).line, /Ask if it fits/);
 });
+
+test("code answer: 'bot ho kya 😂' gets who she is, not the apps / chatbots line", async () => {
+  const { lastResort } = await import("../brain.mjs");
+  const r = lastResort({ userText: "itna fast reply? bot ho kya 😂", card: { lang_key: "hiR", business_name: "Meetha by Nidhi", business_type: "home bakery" }, history: [] });
+  assert.equal(r.lastResortTopic, "intro");
+  assert.doesNotMatch(r.out.bubbles.join(" "), /CRM|chatbots/);
+});
