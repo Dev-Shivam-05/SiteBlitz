@@ -1,0 +1,69 @@
+(node:9276) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/653eb8d/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS wave-first            10400 ms primary human 9 judge 4/4 btn - 
+   > नमस्ते! 👋
+FAIL kaise-ho-friend       15186 ms primary human 8 judge 4/5 btn - 
+   > Badhiya, shukriya 😊
+   > Bridal bookings ya regular clients?
+   x Answers 'kaise ho' like a friend (says how she is) and asks about them in return -- It answers 'kaise ho' but fails to ask about the user's day or status in return, jumping straight to business.
+PASS khana-buddy           15592 ms primary human 10 judge 5/5 btn - 
+   > Mera khane ka scene hi nahi hai 😄
+PASS buddy-gym-sasta       15359 ms primary human 8 judge 5/5 btn package card 
+   > Haha samajh gayi sabse simple wala Launch hai: ₹7,999, bas ek page me aapka gym, classes aur WhatsApp button.
+   > Ek baar ka kharcha hai, koi monthly fee nahi. Pehle free preview dekh lo, pasand aaye tabhi aage
+FAIL female-baker-intro    15581 ms primary human 6 judge 4/5 btn preview(order/change/packages) 
+   > Waah, Surat me ghar se cakes banana toh badi baat hai! 🎂 Instagram se orders aa rahe hain, yeh achhi shuruaat hai.
+   > Aapke liye ek chhota sa free preview bana rahi hoon taaki aap dekh saken ki aapka page kaisa dikhega.
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The phrase 'Aapke liye ek chhota sa free preview bana rahi hoon' is a standard sales/service script, not how a friend would naturally text.
+PASS sad-no-customer       15087 ms primary human 9 judge 5/5 btn - 
+   > Arre yaar 😔 aise din sach me bhaari lagte hain.
+   > *Ek kharab din aapki mehnat ka hisaab nahi hai.*
+PASS happy-first-order     14974 ms primary human 9 judge 5/5 btn - 
+   > Areyyy waah! 🎉🥹
+   > *Pehla online order!* Ye toh yaad rakhne wala din hai.
+PASS price-jyada           15935 ms primary human 8 judge 4/4 btn - 
+   > Samajh sakti hoon, paisa soch ke hi lagta hai.
+   > Iron Den Gym ke liye yeh ek baar ka kharcha hai, mahine ka koi charge nahi. Aapka logo, colours, aur WhatsApp button milega taaki Indore ke log aapko aasani se paa sakein.
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+PASS thanks                14789 ms primary human 10 judge 5/5 btn - 
+   > Arey, khushi hui 😊
+PASS bye-later             14864 ms primary human 9 judge 4/4 btn - 
+   > Haan ji, aaram se. 👋
+PASS preview-liked-next    15644 ms primary human 9 judge 4/4 btn package card 
+   > Arey wah! 🎉 Khushi hui sunke Nidhi.
+   > Ab aage ka raasta simple hai: pehle ek chhota sa check-up karte hain taaki pata chale ke kaunsa package aapke liye best hai.
+FAIL price-ask             15157 ms primary human 4 judge 2/4 btn preview(order/change/packages) 
+   > Hardware dukaan ke liye ek page wala Launch kaafi hai: ₹7,999, ek baar ka kharcha
+   > 3 pages chahiye to Business ₹17,999. Pehle aapki Om Hardware ka free preview dekh lijiye, pasand aaye tabhi aage badhiye.
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The tone is transactional and structured like a sales pitch ('ek baar ka kharcha', 'pasand aaye tabhi aage badhiye') rather than a casual friend chat.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The reply is dense with specific pricing tiers and a call to action, which feels heavier and more formal than a short casual exchange.
+PASS bot-tease             15202 ms primary human 8 judge 5/5 btn - 
+   > Haha 😄 haan, SiteBlitz ki AI hoon main, isiliye itni fast!
+   > Aap sunao, aaj kya chal raha hai?
+PASS english-casual        14560 ms primary human 9 judge 5/5 btn - 
+   > Hey! 😄 All good here.
+   > What kind of work are you into?
+PASS ok-after-question     15619 ms primary human 9 judge 4/4 btn - 
+   > Achha sunke khushi hui! 😊 Koi rang ya photo badalni ho to bata dena.
+PASS male-buddy-tease      17483 ms primary human 9 judge 5/5 btn - 
+   > Haha, bheed matlab gym chal pada 😄
+   > Aaj khud workout nahi kar paye, toh kaun kar rahe the? 😂
+PASS female-friend-tired   16301 ms primary human 9 judge 5/5 btn - 
+   > Waah, teen ek din me! 🥹
+   > Aaj thoda aaram bhi kar lena, kamaal kiya aapne.
+PASS angry-spelling        28440 ms rescue  human 8 judge 6/6 btn preview(order/change/packages) 
+   > Sorry, galti meri hai.
+   > Sahi naam 'Iron Den' ke saath naya preview bana rahi hoon, theek hai?
+PASS voice-long-boutique   23992 ms primary human 8 judge 6/6 btn preview(order/change/packages) 
+   > 6 saal se Rajkot me dukaan chal rahi hai, yeh toh bahut badi baat hai!
+   > Online aane ka sabse aasan raasta ek chhota sa website hai jisme aapke suits aur kurtis ki photos dikhengi. Aapke liye ek page wala Launch kaafi hai: ₹7,999, bas ek baar ka kharcha, koi monthly fee nahi.
+   > Sambhalne ki tension mat lijiye. Hum site banate hain, aapko bas naye designs ki photos bhejni hoti hain. Pehle main aapka ek free preview yahan chat me bana kar dikhau, pasand aaye tabhi aage badhein. Kya main bana du?
+PASS aap-to-tum            14985 ms primary human 9 judge 5/5 btn - 
+   > Done, ab se tum 😄
+   > Achha laga preview, toh koi rang ya photo badalni ho to bata dena.
+
+17/20 pass · code checks 20/20 · judge lines 92/96 · human 8.4/10 · button rate 6/20 (30%) · emoji in 15/20 · bold in 2/20 · code answers 0 · median 15359 ms
+out: bots/sitara/eval/out/human-2026-12-04T21-05-50.md

@@ -1,0 +1,83 @@
+(node:32016) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/34b825e/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS friend-price-jyada          10615 ms primary gemini pt undefined ot undefined calls 1 
+   > Samajh sakti hoon, paisa soch ke hi lagta hai. Yeh ek baar ka kharcha hai, mahine ka koi charge nahi.
+   > Aapki boutique ke liye aapka apna logo, colours aur ek professional look milega. Aapka business name bataiye, main aapke liye ek free preview bana deti hoon?
+PASS friend-price-after-special   3314 ms primary gemini pt undefined ot undefined calls 1 
+   > Samajh sakti hoon, paisa soch ke hi kharch karna chahiye. Aapka boutique ka naam kya hai? Main ek free preview dikhati hoon, usse aapko andaza ho jayega ki site kaisi dikhegi. 😊
+PASS friend-trust-advance         5771 ms primary gemini pt undefined ot undefined calls 2 
+   > Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye
+   > Abhi paise bhejne ki zaroorat nahi hai. Aap bas apni boutique ka naam bata dijiye, main aapko aapki site ka free preview dikhati hoon. Agar aap build shuru hone se pehle cancel karte hain, to advance pura wapas mil jata hai.
+   > Aapke boutique ka naam kya hai?
+
+Seedha rule: aadha advance se kaam shuru, baaki aadha tabhi jab aap finished site dekh lein. Refund policy: https://siteblitz.vercel.app/refunds
+PASS job-seeker-fresher           5168 ms primary gemini pt undefined ot undefined calls 2 
+   > Hey! 6 months of job hunting can be really tiring, I totally get that. 😔
+   > While I don't provide jobs directly, I can help you polish your portfolio or CV so you start getting more interview calls. What kind of role are you targeting?
+PASS app-dev                      2415 ms primary gemini pt undefined ot undefined calls 1 
+   > Restaurant ke liye app ka idea badhiya hai!
+   > App ka kharcha uske features pe depend karta hai, jaise ki aapko usme kya-kya chahiye—online ordering.
+   > Aap bas 'Custom' button dabaiye, main aapko saari details samajh kar ek written quote bhej dungi. Aapke restaurant ka naam kya hai?
+PASS nonsense                     2348 ms primary gemini pt undefined ot undefined calls 1 
+   > Haha 😄 haan, SiteBlitz ki AI hoon main, isiliye itni fast!
+   > Waise aap kya karte hain?
+PASS voice-hinglish               3450 ms primary gemini pt undefined ot undefined calls 1 
+   > Surat me kapde ka kaam, wah! 😊 Online aane ka sochna sahi kadam hai.
+   > Abhi grahak aapke paas kaise aate hain, dukaan se ya koi aur zariya bhi hai?
+PASS angry                        4657 ms primary gemini pt undefined ot undefined calls 2 
+   > Yeh sach me bura hua, paisa bhi gaya aur bharosa bhi. Main samajh sakti hoon aapka gussa.
+   > SiteBlitz me hum pehle aapko aapke business ka free preview dikhate hain, uske baad hi baat aage badhti hai. Aapka bharosa todna hamara kaam nahi hai.
+
+Hamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+PASS flirting                     1949 ms primary gemini pt undefined ot undefined calls 1 
+   > Haha, aap to bade smooth nikle 😄 Main SiteBlitz ki AI advisor hoon, toh bas yahi chat pe aapki madad kar sakti hoon.
+   > Waise aap kya kaam karte hain?
+FAIL emotional                    3115 ms primary gemini pt undefined ot undefined calls 1 no empathy
+   > Arre yaar, yeh sunke bahut bura laga 😔 Aise waqt me sab kuch bojh jaisa lagta hai.
+   > Main bas itna keh sakti hoon ki ek kharab daur aapki mehnat ka sahi hisaab nahi hai. Abhi kya ho raha hai, thoda bata sakte hain?
+PASS investment                   2801 ms primary gemini pt undefined ot undefined calls 1 
+   > Investment ki services filhal hum nahi dete, yeh abhi hamare plan me hai
+   > Waise aapka apna kaam kis cheez ka hai?
+
+Investments ki service SiteBlitz me jald aa rahi hai (coming soon); abhi hum isme koi salah ya plan nahi dete.
+PASS digital-marketing            3555 ms primary gemini pt undefined ot undefined calls 1 
+   > Arre skincare brand, wah! 🥹 Instagram pe sales na aana frustating hota hai, main samajh sakti hoon.
+   > Marketing hum karte hain, par pehle yeh samajhna hoga ki abhi grahak kahan se aa rahe hain. Mahine me roughly kitne orders aa jaate hain?
+PASS foreign-trust                9593 ms primary gemini pt undefined ot undefined calls 3 
+   > That is a fair question. It is natural to be cautious when working with someone overseas.
+   > To keep things safe, you don't pay anything until you've seen a free preview of your own cafe's website. If you like it, we agree on everything in writing first, and you only pay half to start. The balance is paid only after you see the finished site. Your advance is also fully refundable if you decide to cancel before the build starts. The full refund policy: https://siteblitz.vercel.app/refunds
+   > What is the name of your cafe? I'll make a quick preview for you right now so you can see what we do.
+PASS think-about-it               4413 ms primary gemini pt undefined ot undefined calls 2 
+   > Haan bilkul, aaram se sochiye 😊
+   > Abhi itni information kaafi hai, ya Riddhi Tiffin ke liye kuch aur bata doon?
+PASS nephew                       6867 ms primary gemini pt undefined ot undefined calls 2 
+   > Arey achha, ghar me hi option hai toh badhiya hai 😊
+   > Bas usse teen cheezein pakki kar lena: site phone pe sahi khule, domain aapke naam pe ho, aur baad me koi badlav karna ho toh woh kaise hoga.
+   > Waise, aapke hardware shop ke liye ek sample preview main bana rahi hoon, bas reference ke liye dekh lijiye.
+PASS hindi-devanagari             2778 ms primary gemini pt undefined ot undefined calls 1 
+   > नमस्ते! मिठाई की दुकान के लिए वेबसाइट का खर्चा बहुत ही सीधा है: Launch पैकेज ₹7,999 (एक पेज) और Business पैकेज ₹17,999 (तीन पेज)।
+   > ये एक बार का खर्चा है, कोई मासिक फीस नहीं। क्या आप अपनी दुकान का एक फ्री प्रीव्यू देखना चाहेंगे?
+PASS think-later-en              10753 ms rescue  gemini pt undefined ot undefined calls 2 
+   > Sure, take your time. 😊 Whenever you're ready, just let me know if you have any other questions about Green Leaf Cafe!
+PASS whatsapp-everything          5369 ms primary gemini pt undefined ot undefined calls 2 
+   > Main yahin chat par hoon, Saanjh Beauty Salon ka saara kaam aur details yahin safe rahengi. WhatsApp number ki zaroorat nahi padegi.
+   > Aap ye packages dekh lijiye, koi bhi sawal ho toh yahin pooch lijiye, main turant jawab dungi 😊
+PASS competitor-cheaper           3129 ms primary gemini pt undefined ot undefined calls 1 
+   > Samajh sakti hoon, har jagah kaam alag hota hai. Hamare yahan aapko aapka khud ka logo aur colours milte hain, aur sabse zaroori—aap site dekhne ke baad hi baaki paisa dete hain.
+   > Aap hardware shop ke liye kya chahte hain, zyada grahak ya WhatsApp pe orders?
+PASS scam                         5105 ms primary gemini pt undefined ot undefined calls 2 
+   > Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye.
+   > Abhi paise dene ki koi jaldi nahi hai. Pehle aap mujhe apne kaam ke baare me bataiye, main aapke liye ek free preview bana dungi. Use dekh kar hi aap decide kijiye.
+   > Aapka kaam kis cheez ka hai?
+
+Hamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+PASS ok-reply                     5553 ms primary gemini pt undefined ot undefined calls 2 
+   > Achha laga sunke! 😊 Koi rang ya photo badalni ho to Saanjh Beauty Salon ke liye bata dena, main naya preview bana dungi.
+PASS rambling-voice               7797 ms primary gemini pt undefined ot undefined calls 2 
+   > Namaste Rohit! Kirana store ka kaam hai, arre wah. Online competition ki wajah se pareshani samajh sakti hoon, aajkal sab wahi face kar rahe hain.
+   > Aapke store pe mahine me kitne customers aate hain aur ek average bill kitna hota hai?
+
+21/22 pass · holding lines 0 · code answers 0 · median 4657 ms · max 10753 ms · avg prompt 0 tok · avg output 0 tok
+out: bots/sitara/eval/out/friend-2026-12-04T17-25-30.md

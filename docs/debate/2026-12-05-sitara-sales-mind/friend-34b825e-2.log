@@ -1,0 +1,88 @@
+(node:43544) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/34b825e/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS friend-price-jyada          10582 ms primary qwen pt 12246 ot 337 calls 1 
+   > Samajh sakti hoon, paisa soch ke hi lagta hai.
+   > Boutique ke liye yeh ek baar ka kharcha hai, mahine ka koi charge nahi. Aapka apna logo, colours, aur WhatsApp button milega. Aadha paisa tabhi jab site ready ho aur aap dekh lein.
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+PASS friend-price-after-special   3759 ms primary gemini pt undefined ot undefined calls 1 
+   > Samajh sakti hoon, paisa soch ke hi kharch karna chahiye.
+   > Ek baar naam bata dijiye, main aapko ek free preview bana kar dikhati hoon ki aapki site kaisi dikhegi. Phir aapko samajhne me aasani hogi. Waise aapka boutique kis naam se hai?
+PASS friend-trust-advance         6689 ms primary gemini pt undefined ot undefined calls 2 
+   > Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye
+   > Abhi paise dene ki zaroorat nahi hai. Aap bas apni boutique ka naam bata dijiye, main aapko ek free preview bana kar dikhati hoon. Jab aapko kaam pasand aaye, tabhi aage badhenge.
+   > Aapke liye sab kuch likhit me hoga, aur agar build shuru hone se pehle aap cancel karte hain, to advance pura wapas mil jayega.
+
+Seedha rule: aadha advance se kaam shuru, baaki aadha tabhi jab aap finished site dekh lein. Refund policy: https://siteblitz.vercel.app/refunds. Bas apne business ka naam bata dijiye, preview usi se banta hai.
+PASS job-seeker-fresher           9018 ms rescue  gemini pt undefined ot undefined calls 1 
+   > Arre, 6 mahine ka wait kaafi lamba hota hai, samajh sakti hoon tension hoti hai 😔
+   > Main job toh nahi dila sakti, par main aapke resume aur portfolio ko behtar banane me zaroor madad kar sakti hoon taaki aapki profile recruiters ko dikhe.
+   > Waise aap kis role ke liye apply kar rahe hain?
+PASS app-dev                      4362 ms primary gemini pt undefined ot undefined calls 1 
+   > Restaurant ke liye app ka idea badhiya hai!
+   > App ki cost uske features pe depend karti hai—jaise aapko menu, online ordering, ya table booking chahiye ya nahi.
+   > Aap bas itna bata dijiye ki aapko app me kya-kya chahiye, main aapko iska sahi quote bhej deti hoon.
+PASS nonsense                     2505 ms primary gemini pt undefined ot undefined calls 1 
+   > Haha 😄 haan, SiteBlitz ki AI hoon main, isiliye itni fast!
+   > Waise aap kya karte hain?
+PASS voice-hinglish               3023 ms primary gemini pt undefined ot undefined calls 1 
+   > Surat me kapde ka kaam, wah! 😊 Online shuru karne ke liye bahut saare raaste hain.
+   > Abhi aapke grahak aap tak kaise pahunchte hain, dukaan pe aake ya Instagram/WhatsApp se?
+PASS angry                        6098 ms primary gemini pt undefined ot undefined calls 2 
+   > Yeh sach me bura hua, paisa bhi gaya aur bharosa bhi. Main samajh sakti hoon aapko gussa kyun aa raha hai.
+   > Mujhpe trust karne ko nahi kahungi, bas itna kahungi ki yahan pehle aap apni website ka free preview dekhte hain, tabhi aage badhte hain. Koi jaldi nahi hai.
+
+Hamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+PASS flirting                     3075 ms primary gemini pt undefined ot undefined calls 1 
+   > Haha, aap toh bade smooth nikle 😄 Main toh bas aapki madad ke liye hoon.
+   > Awaaz toh nahi, par baatein zaroor kar sakte hain! Waise aap kya kaam karte hain?
+FAIL emotional                    2280 ms primary gemini pt undefined ot undefined calls 1 no empathy
+   > Yeh sunke bahut bura laga. Aise waqt mein sab par dabav hona swabhavik hai. 🫂
+   > Agar aap baat karna chahein, toh main sun rahi hoon. Kya hua, kuch batana chahenge?
+PASS investment                   2452 ms primary gemini pt undefined ot undefined calls 1 
+   > Nahi, investment ya share market ki advice hum nahi dete, yeh abhi hamare kaam me nahi hai.
+   > Waise aap kya kaam karte hain?
+
+Investments ki service SiteBlitz me jald aa rahi hai (coming soon); abhi hum isme koi salah ya plan nahi dete.
+PASS digital-marketing            2898 ms primary gemini pt undefined ot undefined calls 1 
+   > Arre skincare brand, wah! 😄 Instagram pe sales na aana frustating ho sakta hai, main samajh sakti hoon.
+   > Marketing hum karte hain, par pehle yeh bataiye ki abhi mahine me roughly kitne orders aa rahe hain aapko?
+PASS foreign-trust                8581 ms primary gemini pt undefined ot undefined calls 3 
+   > That is a very fair question. Sending money across borders to someone you have not met is a big step, and it is natural to be cautious.
+   > To keep things safe, we never ask for payment until you have seen a free preview of your own cafe's website. If you like it, we agree on everything in writing first, and the balance is only paid after the site is fully built and you have seen it.
+
+Cancel before the build starts and the full advance comes back within 7 working days: https://siteblitz.vercel.app/refunds
+PASS think-about-it               7459 ms primary gemini pt undefined ot undefined calls 2 
+   > Haan bilkul, aaram se sochiye 😊
+   > Abhi itni information kaafi hai, ya kuch aur bata doon?
+PASS nephew                       6116 ms primary gemini pt undefined ot undefined calls 2 
+   > Arey wah, ghar me hi option hai, badhiya! 😊
+   > Bas usse teen cheezein pakki kar lijiye: phone pe Om Hardware ki site theek khule, domain aapke naam pe ho, aur baad me badlav kaun karega.
+   > Aapka free preview main bana rahi hoon, usse aap reference ke liye rakh sakte hain.
+PASS hindi-devanagari             4346 ms primary gemini pt undefined ot undefined calls 1 
+   > नमस्ते! मिठाई की दुकान के लिए वेबसाइट का खर्च सीधा है: Launch पैकेज ₹7,999 (एक पेज) और Business पैकेज ₹17,999 (तीन पेज)।
+   > यह एक बार का खर्च है, कोई मंथली फीस नहीं। आपकी दुकान के लिए एक फ्री प्रीव्यू अभी बना रही हूँ, ताकि आप देख सकें कि यह कैसी दिखेगी। बस अपनी दुकान का नाम बता दीजिए, प्रीव्यू उसी से बनता है।
+PASS think-later-en               9637 ms rescue  gemini pt undefined ot undefined calls 2 
+   > Sure, take your time. 😊
+PASS whatsapp-everything          6332 ms primary gemini pt undefined ot undefined calls 2 
+   > Main yahan chat pe hi saari jaankari bhej sakti hoon, WhatsApp ki zaroorat nahi padegi 😊
+   > Ye rahi packages ki details, aap ise yahan se hi aage forward kar sakte hain.
+PASS competitor-cheaper           5664 ms primary gemini pt undefined ot undefined calls 2 
+   > Ho sakta hai, har jagah kaam alag hota hai. Bas yeh dekh lijiye ki hardware shop ke liye usme kya-kya milega: aapka logo aur colours, domain kiske naam pe, aur dekhne ke baad badlav.
+   > Aapko price zyada lag raha hai ya yeh samajhna hai ki farak kya hai?
+PASS scam                         5339 ms primary gemini pt undefined ot undefined calls 2 
+   > Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye.
+   > Abhi paise bhejne ki zaroorat nahi hai. Aap bas apne kaam ke baare me bataiye, main aapke liye ek free preview bana dungi. Use dekh kar hi aap decide kijiyega. Advance tabhi jab aapko sab sahi lage, aur build shuru hone se pehle cancel kiya to advance wapas mil jayega.
+   > Aapka kaam kis cheez ka hai?
+
+Hamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+PASS ok-reply                     2869 ms primary gemini pt undefined ot undefined calls 1 
+   > Achha laga sunke! 😊 Koi rang ya photo badalni ho to bata dena.
+PASS rambling-voice               6510 ms primary gemini pt undefined ot undefined calls 2 
+   > Namaste Rohit! Kirana store sambhalna badi zimmedari hai, aur aajkal online competition sach me mushkil hai.
+   > Waise, aapke store ka naam kya hai? Main ek chhota sa preview bana rahi hoon, usse aapko idea milega.
+
+21/22 pass · holding lines 0 · code answers 0 · median 5664 ms · max 10582 ms · avg prompt 12246 tok · avg output 337 tok
+out: bots/sitara/eval/out/friend-2026-12-04T17-37-18.md

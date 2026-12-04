@@ -1,0 +1,69 @@
+(node:32816) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/77c16ed/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS wave-first            15813 ms primary human 9 judge 4/4 btn - 
+   > Heyy 😊
+PASS kaise-ho-friend       15274 ms primary human 9 judge 5/5 btn - 
+   > Badhiya! Aaj shaam ko ek dulhan ka makeup hai, thoda rush hai 😊
+   > Aap sunao, aaj salon me kaisa chal raha hai?
+PASS khana-buddy           15205 ms primary human 10 judge 5/5 btn - 
+   > Haan ji, khana ho gaya 😄
+   > Aapne kha liya?
+PASS buddy-gym-sasta       15340 ms primary human 8 judge 5/5 btn package card 
+   > Haha samajh gayi sabse simple wala Launch hai: ₹7,999, ek page.
+   > Gym ke liye perfect hai: aapka logo, classes, aur WhatsApp button sab ek jagah.
+PASS female-baker-intro    15424 ms primary human 9 judge 5/5 btn - 
+   > Arre wah, ghar se cakes! 🎂
+   > Surat me itna sweet kaam karte hain, kya baat hai. Instagram se orders aana achha sign hai. Aap mostly birthday cakes banate hain ya custom designs bhi?
+PASS sad-no-customer       14940 ms primary human 9 judge 5/5 btn - 
+   > Arre yaar 😔 aise din sach me bhaari lagte hain.
+   > *Ek kharab din aapki mehnat ka hisaab nahi hai.*
+PASS happy-first-order     16224 ms primary human 9 judge 5/5 btn - 
+   > Areyyy waah! 🎉🥹
+   > *Pehla online order!* Ye toh yaad rakhne wala din hai.
+PASS price-jyada           15897 ms primary human 8 judge 4/4 btn - 
+   > Samajh sakti hoon, paisa soch ke hi lagta hai.
+   > Iron Den ke liye yeh ek baar ka kharcha hai, mahine ka koi charge nahi. Aadha paisa tab, jab site ready ho aur aap dekh lein.
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+PASS thanks                14486 ms primary human 10 judge 5/5 btn - 
+   > Arey, khushi hui 😊
+PASS bye-later             14482 ms primary human 9 judge 4/4 btn - 
+   > Haan ji, aaram se. Take care 😊
+PASS preview-liked-next    17498 ms primary human 8 judge 4/4 btn keyboard:packages 
+   > Waah! 🥹
+   > Aapke liye Launch package best rahega: ek page, aapke cakes ki photos, WhatsApp order button, aur aapka apna logo. Total ₹7,999, aadha abhi aur aadha site dekhne ke baad.
+   > Neeche button dabaiye, 2 taps me order ho jayega. Phir main aapki details le ke design shuru kar dungi
+FAIL price-ask             14622 ms primary human 2 judge 3/4 btn package card 
+   > Hardware shop ke liye ek page wala Launch kaafi hai: ₹7,999, bas ek baar
+   > 3 pages chahiye to Business ₹17,999.
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The tone is purely transactional and lacks any conversational filler, warmth, or personal connection typical of a friend.
+PASS bot-tease             15110 ms primary human 8 judge 5/5 btn - 
+   > Haha 😄 haan, SiteBlitz ki AI hoon main, isiliye itni fast!
+   > Business hai ya kuch aur?
+FAIL english-casual        15342 ms primary human 7 judge 4/5 btn - 
+   > Yo! 😄 Yeah, we build websites for businesses and individuals.
+   > Is it for your business or a personal portfolio?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The phrase 'we build websites for businesses and individuals' is a standard corporate definition that breaks the 'caring friend' persona and sounds like a support agent or sales script.
+PASS ok-after-question     35425 ms primary human 9 judge 4/4 btn - 
+   > Achha, theek hai! 👍
+PASS male-buddy-tease      17701 ms primary human 9 judge 5/5 btn - 
+   > Haha bheed hi toh achhi baat hai 😄 matlab Iron Den chal pada hai!
+   > Aaj maine bhi thoda stretch kiya, par aapki bheed se toh main bhi thak gayi 😅
+PASS female-friend-tired   16181 ms primary human 9 judge 5/5 btn - 
+   > Waah, teen ek din me! 🥹
+   > Aaj thoda aaram bhi kar lena, kamaal kiya aapne.
+PASS angry-spelling        16378 ms primary human 8 judge 6/6 btn preview(order/change/packages) 
+   > Sorry, galti meri hai.
+   > Sahi naam 'Iron Den' ke saath naya preview bana rahi hoon, theek hai?
+FAIL voice-long-boutique   24517 ms primary human 8 judge 5/6 btn - 
+   > 6 saal se dukaan chal rahi hai, yeh toh badi baat hai. Aapka kaam solid hai, bas ab online dikhna hai.
+   > Pehle yeh suniye: website banana mushkil nahi hai, aur sambhalna bhi aapke haath me hoga. Main aapko ek free preview bhi bana sakti hoon, aapka naam aur dukaan ka naam bataiye?
+   x Shows she listened: picks up her real points (6-year boutique in Rajkot, daughter's push, not knowing where to start, cost, who maintains it) -- It acknowledges the 6 years and the need for a website, but completely ignores the specific concerns about cost, maintenance, and the daughter's suggestion.
+FAIL aap-to-tum            19384 ms primary human 9 judge 5/5 btn - still says 'aap' after he asked for 'tum'
+   > Done, ab se tum 😄
+   > Design aapki pasand ke kareeb hai, ya kuch badalna hai?
+
+16/20 pass · code checks 19/20 · judge lines 93/96 · human 8.3/10 · button rate 4/20 (20%) · emoji in 15/20 · bold in 2/20 · code answers 0 · median 15813 ms
+out: bots/sitara/eval/out/human-2026-12-04T20-34-30.md

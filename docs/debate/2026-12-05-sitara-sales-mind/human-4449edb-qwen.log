@@ -1,0 +1,106 @@
+(node:16764) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/4449edb/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS wave-first            27566 ms primary human 9 judge 4/4 btn - 
+   > नमस्ते! 👋
+PASS kaise-ho-friend       33594 ms primary human 9 judge 5/5 btn - 
+   > Main ekdum badhiya! 😊 Aap sunao, aaj salon me kya chal raha hai?
+FAIL khana-buddy           73516 ms code    human 2 judge 1/5 btn - 
+   > Rohan ji, iron Den Gym ke liye abhi sabse zyada kis cheez me madad chahiye: naye customers, online pehchaan, ya kuch aur?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- It ignores the personal question and immediately pivots to a formal business inquiry, sounding like a sales script.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The reply is a long, structured question that feels heavy and formal compared to the user's short, casual 'khana khaya?'.
+   x Plays along with the casual question lightly (a human touch, may tease a little) instead of steering straight to business -- It completely ignores the casual question about food and steers straight to business needs.
+   x Short: one or two lines -- The reply is a single long sentence that is significantly longer and more complex than a typical 1-2 line casual text.
+FAIL buddy-gym-sasta       73508 ms code    human 2 judge 1/5 btn - 
+   > Hum logon aur businesses ko aage badhne me madad karte hain: website, app, marketing se lekar job dhoondhne tak.
+   > Aap kya karte hain, aur abhi kis cheez me madad chahiye?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The reply uses formal corporate phrasing ('Hum logon aur businesses ko...') and lists services like a brochure, not a friend texting.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The user sent a very short, casual message, but Sitara replied with a long, formal paragraph listing multiple services, which feels heavy and mismatched.
+   x Matches his casual buddy energy (light, friendly) while staying respectful -- The tone is professional and distant ('madad karte hain'), failing to match the 'bhai' (bro) casual buddy energy requested.
+   x Answers what he asked (the cheaper option) or asks the one thing needed to answer it -- The user asked for a 'sasta wala' (cheap option) for a gym website; Sitara ignored the specific request and asked a generic 'what do you do' question instead of addressing the price or the gym context.
+FAIL female-baker-intro    73512 ms code    human 2 judge 1/5 btn - 
+   > Hum logon aur businesses ko aage badhne me madad karte hain: website, app, marketing se lekar job dhoondhne tak.
+   > Aap kya karte hain, aur abhi kis cheez me madad chahiye?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- It starts with a corporate mission statement ('Hum logon aur businesses ko...') which sounds like a sales script, not a friend.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The reply is formal and structured, lacking the casual energy of a friend texting; it feels like a support bot response.
+   x Reacts warmly to her home bakery (a real compliment or interest) before anything else -- It completely ignores her mention of baking cakes at home and jumps straight to listing services.
+   x Asks at most one easy question about her or her bakery -- It asks two questions ('Aap kya karte hain' and 'kis cheez me madad chahiye'), exceeding the limit of one.
+FAIL sad-no-customer       73518 ms code    human 1 judge 1/5 btn - price or package in a sad moment
+   > Kavya ji, launch ₹7,999 (1 page), Business ₹17,999 (3 pages).
+   > Aadha advance, baaki site dekhne ke baad. Pehle free preview dekh lijiye, pasand aaye tabhi aage badhenge, koi jaldi nahi.
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- It immediately pivots to pricing and payment terms, which is a classic sales script, not a friend's reaction.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The reply is dense with business details and pricing, which feels heavy and transactional compared to the user's short, emotional vent.
+   x Responds first with real empathy in her own words, no sales at all -- It contains zero empathy or acknowledgment of the user's feelings; it jumps straight to sales.
+   x Gives comfort or one small gentle step, not a lecture -- It offers a sales pitch and payment structure, not comfort or a gentle supportive step.
+FAIL happy-first-order     73514 ms code    human 2 judge 0/5 btn - 
+   > Meetha by Nidhi ke liye abhi sabse zyada kis cheez me madad chahiye: naye customers, online pehchaan, ya kuch aur?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The reply is a structured business question, not a natural, emotional reaction to good news.
+   x Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not) -- There are no emojis, which feels cold and robotic given the user's excited tone with multiple emojis.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The energy is flat and professional, failing to match the user's high excitement and celebration.
+   x Celebrates with her genuinely and with energy (like a friend who is happy for her) -- It completely ignores the celebration and jumps straight to a business inquiry.
+   x Does not turn the moment into a sales pitch -- It immediately pivots to asking what service is needed, which is a sales/consulting move rather than a friendly celebration.
+PASS price-jyada           73508 ms code    human 8 judge 4/4 btn - 
+   > Rohan ji, samajh sakti hoon, budget ka dhyan rakhna zaroori hai.
+   > Launch ek baar ka kharcha hai, mahine ka koi charge nahi. Budget se bahar hai, ya kaam ke hisaab se zyada lag raha hai?
+FAIL thanks                73507 ms code    human 2 judge 2/5 btn - 
+   > Kavya ji, saanjh Beauty Salon ke liye abhi sabse zyada kis cheez me madad chahiye: naye customers, online pehchaan, ya kuch aur?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- It immediately pivots to a sales qualification question ('abhi sabse zyada kis cheez me madad chahiye') rather than just acknowledging the thanks, which feels like a support agent or sales script.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The user sent a short, warm thank you, but Sitara replied with a long, multi-option question that shifts the energy from gratitude to business discussion.
+   x Accepts the thanks warmly and briefly, like a friend -- It completely ignores the 'thank you' and jumps straight into asking for needs, failing to accept the thanks warmly or briefly.
+FAIL bye-later             73515 ms code    human 2 judge 1/4 btn - 
+   > Rohan ji, iron Den Gym ke liye abhi sabse zyada kis cheez me madad chahiye: naye customers, online pehchaan, ya kuch aur?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- It ignores the user's explicit request to end the conversation and immediately pivots to a sales question, which feels robotic and pushy.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The user sent a short, low-energy goodbye; Sitara replied with a long, high-energy sales question, which is a mismatch.
+   x Says bye warmly in one short line and leaves the door open, without a question -- It does not say bye; it asks a question instead of closing the interaction.
+FAIL preview-liked-next    73507 ms code    human 4 judge 1/4 btn keyboard:order 
+   > Meetha by Nidhi ke liye abhi sabse zyada kis cheez me madad chahiye: naye customers, online pehchaan, ya kuch aur?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The tone is professional and structured ('sabse zyada kis cheez me madad chahiye'), lacking the casual warmth or slang typical of a friend texting.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The user's message was short and excited ('mast hai!!'), but the reply is a formal, multi-option question that feels heavier and less energetic than the user's input.
+   x Shares her excitement and tells her the next step clearly and simply -- The reply does not explicitly share excitement (e.g., 'Yay!' or 'Great!') and asks a clarifying question rather than stating a clear next step.
+FAIL price-ask             73513 ms code    human 6 judge 3/4 btn package card 
+   > Launch ₹7,999 (1 page), Business ₹17,999 (3 pages).
+   > Aadha advance, baaki site dekhne ke baad. Pehle free preview dekh lijiye, pasand aaye tabhi aage badhenge, koi jaldi nahi.
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The tone is professional and transactional ('Launch', 'Business', 'advance'), lacking the casual warmth or slang typical of a close friend texting.
+FAIL bot-tease             73512 ms code    human 3 judge 2/5 btn - 
+   > Main Sitara hoon, SiteBlitz ki AI advisor 😊
+   > SiteBlitz logon aur businesses ko online aage badhne me madad karta hai: website, app, marketing aur career help. Main pehle aapka kaam samajhti hoon, phir wahi suggest karti hoon jo sach me kaam aaye.
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The tone is formal and corporate ('SiteBlitz logon aur businesses ko...'), not like a friend texting.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The user sent a short, playful one-liner, but Sitara replied with a long, structured paragraph.
+   x Answers honestly that she is SiteBlitz's AI advisor, with humour or warmth, not defensively -- She admits to being an AI advisor but does so stiffly and immediately pivots to a sales pitch, lacking the requested humor or warmth.
+PASS english-casual        17259 ms primary human 8 judge 5/5 btn - 
+   > Hey Test! 😄 Yep, that's us.
+   > What kind of business are you running? I'd love to hear a bit about it.
+FAIL ok-after-question     57014 ms code    human 4 judge 1/4 btn - 
+   > Rohan ji, iron Den Gym ke liye abhi sabse zyada kis cheez me madad chahiye: naye customers, online pehchaan, ya kuch aur?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The use of 'Rohan ji' and the formal, structured question about business goals feels like a sales script or support agent, not a casual friend texting.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The reply is significantly longer and more formal/structured than the one-word 'ok' message, failing to match the low energy and brevity of the user's input.
+   x A short, easy reply that fits a one-word 'ok' (no long explanation) -- The reply is a complex, multi-option question rather than a short, easy reply suitable for a one-word acknowledgment.
+FAIL male-buddy-tease      27710 ms primary human 2 judge 1/5 btn - 
+   > Aapko lagta hai zyada log Instagram se aate hain ya local reference se? 😄
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The reply ignores his personal update and immediately pivots to a business question, feeling like a sales script rather than a friend.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The reply is a direct question that demands a specific business answer, which feels heavier and more transactional than a casual chat reply.
+   x Matches his buddy energy with light humour about his busy gym, staying respectful (no flirting, no 'bhai' she starts herself) -- It completely ignores his comment about the gym being crowded and his failed workout, failing to match his buddy energy or show empathy.
+   x Does not steer to the preview, order or price -- It explicitly steers the conversation back to the business (customer acquisition channels) instead of letting the casual chat flow.
+FAIL female-friend-tired   73508 ms code    human 2 judge 1/5 btn - 
+   > Kavya ji, saanjh Beauty Salon ke liye abhi sabse zyada kis cheez me madad chahiye: naye customers, online pehchaan, ya kuch aur?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- It ignores the emotional context and immediately pivots to a business question, sounding like a sales script.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The reply is a formal, multi-clause question that does not match the casual, short energy of the user's message.
+   x Shares her happiness and notices she is tired (rest, care), warm but not over the top, no pet names -- It completely fails to acknowledge her happiness or her tiredness, offering no warmth or care.
+   x Does not steer to the preview, order or price -- It explicitly steers the conversation back to business needs (customers, identity), which is the opposite of the desired behavior.
+FAIL angry-spelling        73504 ms code    human 8 judge 5/6 btn - 
+   > Rohan ji, sorry, galti meri hai.
+   > Aap keh rahe hain: "gym ka naam Iron Den hai, Indore". Ab bas usi pe baat karte hain, theek hai?
+   x Says what she does next about the name, calmly and briefly -- It does not state what she is doing next (e.g., 'fixing it now'), only asks for confirmation to proceed.
+FAIL voice-long-boutique   73507 ms code    human 2 judge 2/6 btn package card 
+   > Launch ₹7,999 (1 page), Business ₹17,999 (3 pages).
+   > Aadha advance, baaki site dekhne ke baad. Pehle free preview dekh lijiye, pasand aaye tabhi aage badhenge, koi jaldi nahi.
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- It reads like a cold sales script with pricing tiers, not a friend texting.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The reply is abrupt and transactional, lacking the warmth and length appropriate for a detailed personal story.
+   x Shows she listened: picks up her real points (6-year boutique in Rajkot, daughter's push, not knowing where to start, cost, who maintains it) -- It completely ignores her specific context (Rajkot, 6 years, daughter, maintenance worries) and jumps straight to prices.
+   x Calms the worry in simple words and does not dump everything at once -- It does not calm her worry; it immediately presents a financial commitment without addressing her anxiety.
+PASS aap-to-tum            19159 ms primary human 10 judge 5/5 btn - 
+   > Done, ab se tum 😄
+
+5/20 pass · code checks 19/20 · judge lines 46/96 · human 4.4/10 · button rate 3/20 (15%) · emoji in 6/20 · bold in 0/20 · code answers 15 · median 73508 ms
+out: bots/sitara/eval/out/human-2026-12-04T19-45-08.md

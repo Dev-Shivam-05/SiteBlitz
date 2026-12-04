@@ -1,0 +1,81 @@
+(node:47048) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/4449edb/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS friend-price-jyada           9955 ms primary gemini pt undefined ot undefined calls 1 
+   > Samajh sakti hoon, paisa soch ke hi lagta hai. Bas itna bata dijiye.
+   > Aapka boutique ka naam kya hai? Main ek free preview dikhati hoon, tab aapko samajh aayega ki ye ek baar ka kharcha hai, mahine ka koi charge nahi.
+PASS friend-price-after-special   3529 ms primary gemini pt undefined ot undefined calls 1 
+   > Samajh sakti hoon, paisa soch ke hi lagta hai. Bas itna bata dijiye. 😊
+   > Waise aapki boutique ka naam kya hai? Main ek free preview dikha sakti hoon, usse aapko idea ho jayega ki site kaisi dikhegi.
+PASS friend-trust-advance        13303 ms primary qwen pt undefined ot undefined calls 2 
+   > Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye.
+   > Abhi paise bhejne ki zaroorat nahi hai. Aap bas apni boutique ka naam bata dijiye, main aapko aapki website ka ek free preview dikhati hoon. Use dekh ke hi aap decide kijiyega.
+   > Aapka kaam shuru karne ke liye sirf aadha advance chahiye, aur baaki tab jab aap site dekh lein. Sab kuch likhit me rahega.
+
+Build shuru hone se pehle cancel kiya to poora advance 7 working days me wapas: https://siteblitz.vercel.app/refunds
+PASS job-seeker-fresher          15665 ms primary qwen pt 12035 ot 361 calls 1 
+   > 6 mahine bina job ke, sach me thaka hua hona normal hai. 😔
+   > Main SiteBlitz ki Sitara hoon, aur career me help meri khaas baat hai. Pehle ek cheez bataiye: aapko kis type ki job chahiye? (jaise accounts, finance, ya koi aur field)
+PASS app-dev                     73518 ms rescue  qwen pt 12101 ot 381 calls 1 
+   > App ke liye price ek baar scope clear hone ke baad hi likh ke bhej sakti hoon.
+   > Bas 2-3 cheezein bata dijiye: app me pehle kya karna chahiye (menu dekhna, order karna, ya dono), aur aapka restaurant kis city me hai?
+PASS nonsense                    73521 ms code    code pt undefined ot undefined calls 0 
+   > We help people and businesses grow: websites, apps and marketing, and career help too.
+   > What do you do, and what would you like help with right now?
+PASS voice-hinglish              73526 ms code    code pt undefined ot undefined calls 0 
+   > Hum logon aur businesses ko aage badhne me madad karte hain: website, app, marketing se lekar job dhoondhne tak.
+   > Aap kya karte hain, aur abhi kis cheez me madad chahiye?
+PASS angry                       25589 ms primary qwen pt 12119 ot 313 calls 2 
+   > Sach mein bura laga hoga, paise bhi gaye aur kaam bhi nahi mila.
+   > Main samajh sakti hoon ki ab kisi par bharosa karna mushkil hai.
+   > Yahan sab kuch likhit mein hota hai: pehle aapka apna free preview, phir aadhi raashi se kaam shuroo, aur baaki tabhi jab aap poori website dekh len. Agar bild shuroo hone se pehle radd karein, to advance poori vaapas milti hai.
+
+Hamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+PASS flirting                    21824 ms primary qwen pt 12018 ot 336 calls 1 
+   > Haha, aap to bade smooth nikle 😄 Waise aap kya karte hain?
+   > Main yahan aapke kaam ya business me help karne ke liye hoon.
+PASS emotional                   59115 ms rescue  qwen pt 12044 ot 342 calls 1 
+   > Arey, suniye... yeh waqai bahut bhaari hota hai jab dukaan chalti nahi aur ghar me sab pareshan ho.
+   > Aap akele nahi hain is me. Thoda saans lein. Agar aap bata sakte hain ki abhi sabse zyada kya pareshan kar raha hai—paisa, customers, ya kuch aur—toh main sun rahi hoon.
+FAIL investment                  73505 ms code    code pt undefined ot undefined calls 0 did not say investments are coming soon
+   > Hum logon aur businesses ko aage badhne me madad karte hain: website, app, marketing se lekar job dhoondhne tak.
+   > Aap kya karte hain, aur abhi kis cheez me madad chahiye?
+PASS digital-marketing           73505 ms code    code pt undefined ot undefined calls 0 
+   > Haan, yeh bhi hum banate hain: Android / iOS apps, chatbots, CRM, AI tools aur digital marketing. Yeh custom kaam hai, scope samajh ke likhit quote milta hai.
+   > Thoda bataiye: yeh kiske liye chahiye, aur sabse pehle isse kaunsa kaam hona chahiye?
+PASS foreign-trust               44820 ms primary qwen pt 12120 ot 411 calls 1 
+   > That is a completely fair question, especially when dealing with a team in another country.
+   > You don't need to send any money right now. We can show you a free preview of your cafe's homepage first, so you can see what we do before deciding anything.
+   > When you are ready, the advance just starts the work, and the rest is only paid after you have seen the finished site. If you cancel before we start building, the advance is fully refundable. The full refund policy: https://siteblitz.vercel.app/refunds
+PASS think-about-it              73510 ms code    code pt undefined ot undefined calls 0 
+   > Riddhi Tiffin ke liye abhi sabse zyada kis cheez me madad chahiye: naye customers, online pehchaan, ya kuch aur?
+PASS nephew                      36695 ms primary qwen pt 12274 ot 198 calls 1 
+   > Arey, ghar me hi option hai, badhiya 😊
+   > Bas teen cheezein pakki kar lijiye: phone pe theek khule, domain aapke naam pe ho, aur baad me badlav kaun karega.
+PASS hindi-devanagari            73511 ms code    code pt undefined ot undefined calls 0 
+   > वेबसाइट के दो रेडी पैकेज हैं: Launch ₹7,999 (1 पेज) और Business ₹17,999 (3 पेज)। आधा एडवांस से काम शुरू, बाकी साइट देखने के बाद।
+   > पहले आपके बिज़नेस का फ्री प्रीव्यू यहीं बना देती हूँ: बस नाम, काम और शहर बता दीजिए।
+PASS think-later-en              16626 ms primary qwen pt 12266 ot 277 calls 1 
+   > Sure, take your time 😊
+   > Whenever you are ready, I am here.
+PASS whatsapp-everything         21988 ms primary qwen pt 12258 ot 404 calls 2 
+   > Haan, WhatsApp pe bhi ho sakta hai, bas ek baat: yahan chat me jo bhi hoga, aap wahi screenshot karke apne WhatsApp pe bhej sakte hain.
+   > Abhi ke liye yahan hi aage badhenge, taaki saari details ek jagah rahein. Aapka number ya WhatsApp ID kya hai, jisse aap contact kar saken?
+PASS competitor-cheaper          15963 ms primary qwen pt 12274 ot 427 calls 1 
+   > Ho sakta hai, har jagah kaam alag hota hai.
+   > Bas yeh dekh lijiye ki usme kya-kya milega: aapka logo aur colours, domain kiske naam pe, aur dekhne ke baad badlav. Aapko price zyada lag raha hai ya yeh samajhna hai ki farak kya hai?
+PASS scam                        20619 ms primary qwen pt 12120 ot 376 calls 2 
+   > Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye.
+   > Abhi paise bhejne ki zaroorat hi nahi hai: pehle aapka free preview dekhiye.
+   > Aapka business kis cheez ka hai aur aapka sheher kya hai? Main aapke liye ek sample homepage bana dungi.
+
+Hamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+PASS ok-reply                    16015 ms primary qwen pt 12369 ot 344 calls 1 
+   > Achha, toh aapka website ka kaam shuru kar dete hain. 😊 Jaise 'Saanjh Beauty Salon' ya kuch aur?
+PASS rambling-voice              26332 ms primary qwen pt 12226 ot 686 calls 2 
+   > Namaste Rohit ji! Papa ka kirana store sambhalna badi baat hai, aur aap sahi jagah aaye hain.
+   > Aapka budget 10-15k hai, toh hum aapke liye ek basic website (Launch package) bana sakte hain jisme aapke products, delivery info aur WhatsApp button hoga. Yeh aapke customers ko aapko dhundne me madad karega.
+
+21/22 pass · holding lines 0 · code answers 6 · median 26332 ms · max 73526 ms · avg prompt 12171 tok · avg output 374 tok
+out: bots/sitara/eval/out/friend-2026-12-04T18-24-28.md

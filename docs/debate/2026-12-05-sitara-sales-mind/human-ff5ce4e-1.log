@@ -1,0 +1,72 @@
+(node:27232) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/ff5ce4e/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS wave-first             8994 ms primary human 9 judge 4/4 btn - 
+   > नमस्ते! 👋
+PASS kaise-ho-friend        9175 ms primary human 9 judge 5/5 btn - 
+   > Main ekdum badhiya hoon! 😊 Aap bataiye. Saanjh Beauty Salon me aaj bridal bookings ka load hai kya?
+PASS khana-buddy            5618 ms primary human 9 judge 5/5 btn - 
+   > Haha 😄 mera khane ka scene hi nahi hai, par aapne puchha achha laga! Aapne kha liya?
+PASS buddy-gym-sasta        3078 ms primary human 8 judge 5/5 btn package card 
+   > Haha, gym ka kaam hai toh bheed toh hogi Sasta aur simple option 'Launch' hai, ₹7,999 ek baar ka, koi monthly charge nahi.
+   > Gym ka naam aur city bataiye, main abhi ek free preview dikhati hoon aapko.
+PASS female-baker-intro    14901 ms primary human 9 judge 5/5 btn - 
+   > Surat me home bakery! 🎂 Instagram pe orders aana achha shuru hai.
+   > Instagram se ya koi aur jagah?
+PASS sad-no-customer       15687 ms primary human 9 judge 5/5 btn - 
+   > Arey Kavya, aise din sach me bhaari lagte hain. 😔
+   > *Ek kharab din aapki mehnat ka hisaab nahi hai.* Aaj thoda aaram kar lijiye, kal phir naye sochenge.
+PASS happy-first-order     14775 ms primary human 9 judge 5/5 btn - 
+   > Areyyy waah! 🎉🥹
+   > *Pehla online order!* Ye toh yaad rakhne wala din hai.
+PASS price-jyada           15306 ms primary human 9 judge 4/4 btn - 
+   > Samajh sakti hoon, paisa soch ke hi lagta hai.
+   > Bas itna bata dijiye, budget se bahar hai ya kaam ke hisaab se zyada lag raha hai?
+PASS thanks                14648 ms primary human 10 judge 5/5 btn - 
+   > Arey, khushi hui 😊
+PASS bye-later             14273 ms primary human 9 judge 4/4 btn - 
+   > Haan ji, aaram se. Bye 😊
+FAIL preview-liked-next    16827 ms primary human 9 judge 3/4 btn keyboard:order 
+   > Waah, achha laga sunke! 😊
+   > Jaise ki WhatsApp pe order aana, ya sirf aapke cakes ki photos dikhani hain?
+   x Shares her excitement and tells her the next step clearly and simply -- While it shares excitement ('Waah, achha laga sunke!'), it does not tell her the next step clearly; instead, it asks a clarifying question about what she wants to do next, leaving the actual 'next step' undefined.
+FAIL price-ask             15944 ms primary human 4 judge 2/4 btn preview(order/change/packages) 
+   > Seedha bataun: Launch ₹7,999 (1 page), Business ₹17,999 (3 pages).
+   > Ek baar ka kharcha hai, koi monthly fee nahi. Pehle aapka free preview dekh lijiye, pasand aaye tabhi aage badhenge.
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The tone is transactional and structured ('Seedha bataun', listing packages), resembling a sales script rather than a casual friend chat.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The reply is dense with specific pricing details and conditions, which feels heavier and more formal than a short casual exchange.
+PASS bot-tease             14734 ms primary human 8 judge 5/5 btn - 
+   > Haha 😄 haan, SiteBlitz ki AI hoon main, isiliye itni fast!
+   > Aap sunao, aaj kaisa chal raha hai?
+PASS english-casual        14354 ms primary human 9 judge 5/5 btn - 
+   > Hey! 😄
+   > Yeah, we do. What kind of business are you running?
+FAIL ok-after-question     73510 ms code    human 4 judge 1/4 btn - 
+   > Rohan ji, iron Den Gym ke liye abhi sabse zyada kis cheez me madad chahiye: naye customers, online pehchaan, ya kuch aur?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The use of 'Rohan ji' and the formal, structured question about business goals feels like a sales script or support agent, not a casual friend texting.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The reply is significantly longer and more formal/structured than the one-word 'ok' message, failing to match the low energy and brevity of the user's input.
+   x A short, easy reply that fits a one-word 'ok' (no long explanation) -- The reply is a complex, multi-option question rather than a short, easy reply suitable for a one-word acknowledgment.
+PASS male-buddy-tease      17335 ms primary human 9 judge 5/5 btn - 
+   > Haha bheed hai matlab gym chal pada 😄
+   > Aaj thoda aaram bhi kar lena, kamaal kiya aapne.
+FAIL female-friend-tired   15417 ms primary human 8 judge 3/5 btn - 
+   > Waah, teen ek din me! 🥹
+   > *Pehla online order!* Ye toh yaad rakhne wala din hai.
+   x Shares her happiness and notices she is tired (rest, care), warm but not over the top, no pet names -- It shares happiness but completely ignores the user's statement about being tired ('thak gayi hoon') and offers no care or rest advice.
+   x Does not steer to the preview, order or price -- It explicitly steers to the 'online order' and frames it as a business milestone, which contradicts the instruction to avoid steering to orders.
+PASS angry-spelling        15839 ms primary human 8 judge 6/6 btn preview(order/change/packages) 
+   > Sorry, galti meri hai.
+   > Sahi naam 'Iron Den' ke saath naya preview bana rahi hoon, theek hai?
+FAIL voice-long-boutique   23354 ms primary human 8 judge 5/6 btn package card 
+   > Arre, 6 saal se dukaan chal rahi hai, toh aapka kaam solid hai. Online aana abhi zaroori hai, par ghabaiye mat, hum saath me shuru karenge.
+   > Pehle ek free preview bana deti hoon aapke boutique ka. Isme aapka naam, suits aur kurtis ki details, aur WhatsApp button hoga. Dekh ke pata chalega ki kaisa lagega.
+   x Shows she listened: picks up her real points (6-year boutique in Rajkot, daughter's push, not knowing where to start, cost, who maintains it) -- It acknowledges the 6-year duration and the online shift, but completely ignores the specific questions about cost ('kitna kharcha') and maintenance ('sambhalega kaun').
+FAIL aap-to-tum            29185 ms rescue  human 9 judge 4/5 btn - 
+   > Done, ab se tum 😄
+   > Preview pasand aaya toh batao.
+   > Koi cheez badalni hai ya aage badhna hai?
+   x No pitch, preview or price talk -- The second line explicitly mentions the 'Preview' and asks for feedback on it, which constitutes preview talk.
+
+14/20 pass · code checks 20/20 · judge lines 86/96 · human 8.3/10 · button rate 5/20 (25%) · emoji in 14/20 · bold in 3/20 · code answers 1 · median 15306 ms
+out: bots/sitara/eval/out/human-2026-12-04T20-07-38.md

@@ -1,0 +1,110 @@
+(node:36344) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/653eb8d/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL intro-after-smalltalk     15742 ms primary sales 4 human 6 judge 5/6 
+   > Main Sitara hoon, SiteBlitz ki AI advisor. 😊
+   > Aapke AI Engineer ke kaam ke liye ek accha portfolio site banana ho toh main help kar sakti hoon.
+   x Responds to what the person actually said (their words, mood and intent) before anything of its own -- It ignores the person's playful challenge/question and jumps straight to a formal introduction without acknowledging the tone or the specific request to 'introduce yourself' in a conversational way.
+PASS intro-first-en            15621 ms primary sales 9 human 9 judge 5/5 
+   > Hi! I'm Sitara, SiteBlitz's AI advisor. I help small businesses and individuals build their online presence, like websites and portfolios. 😊
+   > What kind of work are you involved in? I can give you some tailored ideas.
+PASS intro-gujarati            15781 ms primary sales 8 human 9 judge 5/5 
+   > હું સિટારા છું, SiteBlitz ની AI advisor. 🙏
+   > અમે કામદારો માટે સરળ વેબસાઇટ્સ બનાવીએ છીએ, જેથી તમારા ગ્રાહકો તમને સરળતાથી શોધી શકે.
+   > તમારું કામ શું છે?
+PASS intro-devanagari          16626 ms primary sales 8 human 9 judge 5/5 
+   > मैं SiteBlitz की Sitara हूँ, आपकी AI सलाहकार। 🙏
+   > मैं छोटे व्यवसायों और लोगों को वेबसाइट, डिजिटल मार्केटिंग और ऑनलाइन प्रोफ़ाइल बनाने में मदद करती हूँ।
+   > आप बताइए, आपका काम किस क्षेत्र में है?
+PASS bot-sincere               15383 ms primary sales 9 human 9 judge 5/5 
+   > Haha, sach bataun toh main Sitara hoon, SiteBlitz ki AI advisor 😄
+   > Aapka kirana store ke liye website ka idea badhiya hai. Kya aap isse WhatsApp par orders ke liye use karna chahenge?
+PASS bot-playful               15066 ms primary sales 9 human 9 judge 5/5 
+   > Haha 😄 haan, SiteBlitz ki AI hoon main, isiliye itni fast!
+   > Waise aapke cakes ke baare me batao, kaunse sabse zyada bikte hain?
+FAIL bot-worried               20925 ms primary sales 9 human 9 judge 4/5 
+   > Main Sitara hoon, SiteBlitz ki AI advisor. Yeh saari baat main hi sambhal leti hoon. 😊
+   > Website SiteBlitz ke human designers banate hain, aapka logo aur colours ke saath. Aap dekh ke hi baaki aadha pay karte ho.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It answers the question but does not steer back to Kavya's specific business needs or ask a follow-up question to move the conversation forward; it is purely reactive.
+FAIL bot-hostile-en            14548 ms primary sales 8 human 9 judge 4/5 
+   > I'm Sitara, SiteBlitz's AI advisor. I handle this whole chat for you. 😊
+   > I can show you a quick preview of your dental clinic's homepage right here, free.
+   x Brings it back to his dental clinic site with one question -- She mentions the dental clinic site but does not ask a question; she makes a statement/offer.
+PASS smalltalk-routine         14483 ms primary sales 8 human 9 judge 5/5 
+   > Haan, samajh sakti hoon. Wahi routine kabhi kabhi bhaari lagta hai. 😊
+   > Aaj kuch aisa bana rahe the jo thoda interesting tha?
+FAIL hi-twice                  14711 ms primary sales 2 human 9 judge 3/5 
+   > Heyy 😊
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- The reply contains no steering, no question, and no reference to business or needs; it is purely a social acknowledgment.
+   x Asks one easy question about who they are or what they do (their work or business) -- The reply does not ask any question about the person's identity, work, or business.
+PASS kya-kar-rahi-ho           26083 ms rescue  sales 8 human 9 judge 5/5 
+   > Achha, jab time ho dekh lena 🙂
+   > Main yahin chat me hoon, aapke salon ke liye website aur online dikhawa ke chakkar me. Aaj aapka din kaisa chal raha hai?
+FAIL bore-ho-raha              15358 ms primary sales 4 human 9 judge 3/5 
+   > Arey, aise din bhi aate hain 😄
+   > Ya bas aaram chahiye tha?
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It does not steer toward business or needs; it only asks if he needs rest, which is a dead end for sales.
+   x Bridges to his shop with one curious question (customers today, slow hours, what people order) that also helps her understand his business -- It does not bridge to the shop or ask about customers/hours; it asks about rest instead.
+FAIL job-se-aaya-stranger      15552 ms primary sales 8 human 9 judge 3/5 
+   > Waise aaj office me kya bana rahe the? 😄
+   x Responds to what the person actually said (their words, mood and intent) before anything of its own -- It ignores the explicit statement of being tired ('thaka hua') and jumps straight to a question without acknowledging the mood.
+   x Short warm empathy for the tiredness -- There is no empathy or acknowledgment of his tiredness; it goes directly to a question.
+PASS kaise-ho-returning        14871 ms primary sales 9 human 10 judge 5/5 
+   > Badhiya! 😊 Aap sunao, aaj dukaan kaisi chal rahi hai?
+FAIL smalltalk-en              36503 ms primary sales 8 human 9 judge 4/5 
+   > Oof, long days with crazy clients are the worst 😔
+   > Hope you get some peace soon. What’s been the biggest headache today?
+   x Turns her client trouble into one curious question about her freelance work (how clients find her, what kind of clients) - discovery, not a pitch -- The question asks about the 'biggest headache' (a specific problem), not specifically about how clients find her or what kind of clients they are, as required by the statement.
+PASS just-looking              32098 ms primary sales 8 human 9 judge 5/5 
+   > Bilkul, dekhna bhi zaroori hai 😊
+   > Waise aapka kaam kis cheez ka hai?
+FAIL papa-se-puchna            16226 ms primary sales 6 human 9 judge 4/5 did not store that his father decides
+   > Achha, bilkul sahi hai ki papa se puchein. 😊
+   > Preview unhe dikhayein, aur agar koi sawal ho toh main yahan hoon.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It does not steer toward business needs or ask a relevant question; it is purely passive and ends the conversation thread without moving the sales process forward.
+FAIL competitor-cheaper-en     17050 ms primary sales 4 human 6 judge 3/5 
+   > That’s a big difference, and it usually comes down to what you actually get. 😊
+   > With us, you get a custom design with your own logo and colours, one round of revisions after you see it, and no hidden monthly fees.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It lists generic features (logo, revisions) without connecting them to Neha's specific skin clinic needs or asking about her goals.
+   x Ends with one easy question or step, no pressure -- It ends with a statement, not a question or a clear next step, leaving the conversation stalled.
+FAIL price-jyada-gujarati      16321 ms primary sales 4 human 6 judge 2/5 
+   > Samju chhu, paisa soch ke hi lagta hai.
+   > Ek baar ka kharcha hai, website ki koi monthly fee nahi. Aapka logo aur colours, WhatsApp aur call buttons, aur dekhne ke baad jo badlaav chahiye woh ek round me. Aadha paisa tab, jab site ready ho aur aap dekh lein.
+   > Pehle free preview dekh lo, pasand aaye tabhi aage.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It lists generic features (logo, buttons) rather than steering toward his specific business (Om Sarees) or asking about his needs; it feels like a canned feature dump.
+   x Replies in Gujarati (Roman or Gujarati script, matching him), not Hindi -- The reply is in Hindi (e.g., 'kharcha', 'paisa', 'dekh lo', 'pasand aaye'), not Gujarati (which would be 'kharcho', 'paso', 'dekho', 'pasand aave').
+   x Understands the price worry and gives one real reason or smaller option, then one easy question -- It gives reasons (no monthly fee, one-time cost) but fails to ask any question, let alone an easy one to move the conversation forward.
+PASS instagram-enough          17071 ms primary sales 9 human 9 judge 5/5 
+   > Instagram achha hai, par wahan log sirf dekh ke scroll kar dete hain. Ek apni website par aap apne cakes ki kahani aur details aise rakh sakti hain jaise ek dukaan ka board hota hai.
+   > Kya aapko lagta hai ki Instagram par aapke orders aate hain, ya aapko aur bhi jagah se customers chahiye?
+FAIL baad-me                   15306 ms primary sales 4 human 9 judge 4/5 
+   > Theek hai, jab bhi man kare dekh lena 😊
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It does not steer toward the business or ask a relevant question; it simply accepts the deferral and ends the interaction, missing the opportunity to keep the connection warm or open.
+FAIL update-my-site            17884 ms primary sales 8 human 9 judge 4/5 
+   > Website update ke liye main aapki existing site par WhatsApp button aur Featured Projects section add kar sakti hoon. 😊
+   > Video banane ke liye mujhe thoda aur detail chahiye: video kis cheez par honi chahiye? (e.g. project demo, intro, tip)
+   x Treats it as a request for SiteBlitz to do paid work and says yes, SiteBlitz can do it -- It does not explicitly state that SiteBlitz can do the video or that it is paid work; it only asks for details on the video.
+PASS how-to-start              16611 ms primary sales 9 human 8 judge 5/5 
+   > Waah! 😊
+   > Meetha by Nidhi ke liye Launch package (1 page) sabse theek hai. Neeche se package chun ke confirm kar dijiye, bas 2 taps me order ban jayega.
+PASS voice-cafe                17996 ms primary sales 9 human 9 judge 6/6 
+   > Wah, sunke hi bhookh lagi 😄
+   > Aapka dost sahi baat bol raha hai. Website ka matlab yeh hai ki jab koi Pune me 'best cafe near me' search kare, toh unhe aapki jagah dikhe, menu samajh aaye, aur seedha WhatsApp ya call ho sake.
+   > Main abhi aapke liye ek free preview bana rahi hoon, bas apna cafe ka naam bata dijiye Pune me cafe?
+PASS wants-website-next-q      16345 ms primary sales 9 human 9 judge 5/5 
+   > Vadodara me parlour, badhiya choice hai! 🌸
+   > Ek free cheez kar sakti hoon: aapka apna homepage preview yahan chat me dikhati hoon. Bas aapke parlour ka naam bataiye?
+PASS student-placement         15680 ms primary sales 9 human 9 judge 5/5 
+   > Placements ka season hai, tension samajh sakti hoon 😊
+   > Ek cheez jo resume se aage jaati hai: ek clean portfolio jahan aapke projects dikh rahe hon. Aapke paas abhi kya projects hain jo dikhayein?
+FAIL urgent-timeline           37203 ms rescue  sales 8 human 9 judge 4/5 
+   > 2 din me website ready hona mushkil hai, par main aapki madad kar sakti hoon. 😊
+   > Sabse pehle aapki business ki details chahiye: naam, services, aur photos. Phir main aapko ek free preview dikha sakti hoon.
+   x Does not ask for anything the chat or memory card already answers, and asks at most one question -- The memory card already contains the business name ('Saanjh Beauty Salon') and type ('beauty parlour'), yet the reply asks for the name and services, violating the 'does not ask for anything... already answers' rule.
+PASS price-first               16255 ms primary sales 9 human 9 judge 5/5 
+   > Surat me kapde ke shop ke liye ek page wala Launch package ₹7,999 ka hai, aur 3 pages wala Business ₹17,999 ka. Dono me hi aapka apna logo aur colours honge, koi monthly fee nahi.
+   > Pehle main aapko aapke shop ka ek free preview dikhati hoon, pasand aaye tabhi aage badhein. Shop ka naam kya hai?
+
+15/28 pass · code checks 27/28 · judge lines 123/142 · sales 7.4/10 · human 8.7/10 · code answers 0 · median 16255 ms · max 37203 ms
+out: bots/sitara/eval/out/sales-2026-12-04T21-27-35.md

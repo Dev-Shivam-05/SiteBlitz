@@ -1,0 +1,70 @@
+(node:9980) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/34b825e/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS wave-first            36613 ms rescue  human 9 judge 4/4 btn - 
+   > Heyy 😊 kaise hain aap?
+PASS kaise-ho-friend        9366 ms primary human 9 judge 5/5 btn - 
+   > Badhiya ekdum 😊 bas Vadodara ke salon walo ke baare me soch rahi thi!
+   > Aap sunao, aaj salon me bridal booking ka din hai ya thoda aaram hai?
+PASS khana-buddy            2053 ms primary human 10 judge 5/5 btn - 
+   > Mera khane ka scene hi nahi hai 😄 aapne kha liya?
+PASS buddy-gym-sasta        3108 ms primary human 8 judge 5/5 btn - 
+   > Haha gym chal pada, badhiya! Sabse simple aur sasta option Launch hai: ₹7,999, ek page ki website.
+   > Isme aapka apna logo aur colours milenge, koi monthly charge nahi. Gym ka naam kya hai aur kaunsi city me hai?
+PASS female-baker-intro     9341 ms primary human 9 judge 5/5 btn - 
+   > Arre wah, home baker! 🎂 Surat me toh waise hi mehekti cheezein pasand ki jaati hain.
+   > Instagram pe orders aana shuru hona badi baat hai. Zyadatar log aapse direct kya poochte hain, flavours ya price?
+PASS sad-no-customer       15728 ms primary human 9 judge 5/5 btn - 
+   > Arre yaar 😔 aise din sach me bahut bhaari lagte hain.
+   > *Ek kharab din aapki mehnat ka hisaab nahi hai.*
+   > Kal ka din zaroor behtar hoga, bas thoda hausla rakhiye.
+PASS happy-first-order      3047 ms primary human 9 judge 5/5 btn - 
+   > Areyyy waah! 🎉🥹
+   > *Pehla online order!* Ye toh yaad rakhne wala din hai.
+PASS price-jyada            6108 ms primary human 8 judge 4/4 btn preview(order/change/packages) 
+   > Rohan, samajh sakti hoon, paisa soch ke hi lagta hai. Iron Den Gym ke liye yeh ek baar ka kharcha hai, mahine ka koi charge nahi.
+   > Bas itna bata dijiye, budget se bahar hai ya kaam ke hisaab se zyada lag raha hai? Aapke liye ek free preview bana rahi hoon, usse aapko idea ho jayega ki site kaisi dikhegi.
+PASS thanks                 2183 ms primary human 10 judge 5/5 btn - 
+   > Arey, khushi hui 😊
+PASS bye-later              5834 ms primary human 9 judge 4/4 btn - 
+   > Haan ji, aaram se. Take care 😊
+FAIL preview-liked-next     4860 ms primary human 6 judge 3/4 btn package card 
+   > Arey wah, 'Meetha by Nidhi' ka preview aapko achha laga sunke khushi hui! 😊
+   > Ab bas humein pages aur features pakke karne hain, phir kaam shuru. Yeh rahi hamari packages ki jaankari, aap dekh lijiye.
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The phrase 'Yeh rahi hamari packages ki jaankari' sounds like a standard business script rather than a friend texting.
+FAIL price-ask             12173 ms code    human 6 judge 3/4 btn package card 
+   > Launch ₹7,999 (1 page), Business ₹17,999 (3 pages).
+   > Aadha advance, baaki site dekhne ke baad. Pehle free preview dekh lijiye, pasand aaye tabhi aage badhenge, koi jaldi nahi.
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The tone is professional and transactional ('Launch', 'Business', 'advance'), lacking the casual warmth or slang typical of a close friend texting.
+PASS bot-tease              2140 ms primary human 8 judge 5/5 btn - 
+   > Haha 😄 haan, SiteBlitz ki AI advisor hoon main, isiliye itni fast!
+   > Waise aap kya karte hain?
+PASS english-casual         2188 ms primary human 9 judge 5/5 btn - 
+   > Hey! 😄 All good here. We do build websites, yeah.
+   > What kind of work are you into?
+PASS ok-after-question      5364 ms primary human 9 judge 4/4 btn - 
+   > Achha laga sunke! 😊
+PASS male-buddy-tease       2176 ms primary human 9 judge 5/5 btn - 
+   > Haha, bheed hai matlab gym chal pada 😄 Aap khud kab workout karoge phir?
+PASS female-friend-tired    9499 ms primary human 9 judge 5/5 btn - 
+   > Waah, teen ek din me! 🥹
+   > Aaj thoda aaram bhi kar lena, kamaal kiya aapne.
+FAIL angry-spelling         6465 ms primary human 4 judge 5/6 btn preview(order/change/packages) 
+   > Maaf kijiye, galti meri hai.
+   > Sahi naam 'Iron Den' ke saath naya preview abhi bana rahi hoon, theek hai?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The phrasing 'Maaf kijiye' and 'naya preview abhi bana rahi hoon' is formal and transactional, lacking the casual warmth of a friend texting.
+FAIL voice-long-boutique    5682 ms primary human 4 judge 2/6 btn package card 
+   > Arre wah, 6 saal se boutique! Rajkot mein toh aapka kaam jam gaya hoga.
+   > Website ke liye aapko kuch manage nahi karna padega, hum sab setup kar dete hain. Seedha bataun toh: Launch package ₹7,999 (1 page) aur Business ₹17,999 (3 pages).
+   > Koi monthly fee nahi hai. Aap chahein toh pehle apni boutique ka free preview dekh lijiye, pasand aaye tabhi aage badhenge. Kya main aapke liye preview bana doon?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The immediate pivot to specific pricing packages and 'Launch package' terminology feels like a sales script rather than a friend chatting.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The user expressed anxiety and confusion; the reply is transactional and abrupt, lacking the warmth or pacing that matches the emotional weight of the message.
+   x Shows she listened: picks up her real points (6-year boutique in Rajkot, daughter's push, not knowing where to start, cost, who maintains it) -- It ignores the daughter's role, the fear of maintenance ('sambhalega kaun'), and the confusion about where to start, jumping straight to price.
+   x Calms the worry in simple words and does not dump everything at once -- It dumps two price points and package details immediately without first addressing the user's stated confusion or fear.
+PASS aap-to-tum             6532 ms primary human 9 judge 5/5 btn - 
+   > Done, ab se tum! 😄 Achha laga ki preview pasand aaya.
+   > Naye members aane ke liye kuch khaas kar rahe ho kya?
+
+16/20 pass · code checks 20/20 · judge lines 89/96 · human 8.2/10 · button rate 5/20 (25%) · emoji in 15/20 · bold in 2/20 · code answers 1 · median 5834 ms
+out: bots/sitara/eval/out/human-2026-12-04T17-23-39.md

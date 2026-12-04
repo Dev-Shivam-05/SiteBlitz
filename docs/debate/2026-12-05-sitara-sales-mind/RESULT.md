@@ -33,8 +33,35 @@ message carried the full system prompt and context, so nothing was lost).
 | 23 | Judge rubric: honest "we don't make videos" and honest "AI" should not lose points | ChatGPT r5 | sales-cases update-my-site, human-cases bot-tease | agreed | open - changing the rubric mid-comparison would break before/after; do it before the next baseline |
 | 24 | First-week live metrics (goal found in 3 turns >= 70 %, context errors <= 5 %, preview feedback in 48 h >= 40 %, qualified -> order in 7 days >= 10 %, pitches after a no = 0) | ChatGPT r5 | 05_chatgpt.md F2 | agreed as targets | open - needs a log script |
 
-## Eval numbers (same cases, same qwen judge; see the report for the final release run)
-FINAL_TABLE
+## Eval numbers (same cases, same qwen judge)
+Gates (Director): friend >= 21/22, human >= 17/20, sales clearly better than 427d5a4. Run-to-run noise is about +-3 cases.
+Engine caveat: 427d5a4 has no hedge (qwen answers). The speed chat's hedge (5ec5bec / 59055c4) sends a reply to Gemini when
+qwen is slow, so the runs from 86bced0 to 4449edb were mostly Gemini (see the friend logs: "primary gemini"). From ff5ce4e on,
+qwen was fast again and answered almost everything (friend ff5ce4e 19/22 qwen, 77c16ed 19/22 qwen), so those rows compare
+like with like. The two "-qwen" runs on 4449edb (forced qwen while qwen was overloaded: 6-15 code answers) are not counted.
+
+| Commit | Engine (mostly) | Human /20 | Friend /22 | Sales /28 | Sales score | Code checks /28 |
+|---|---|---|---|---|---|---|
+| 427d5a4 (before, live) | qwen | 14-17 (live runs 2026-12-04) | - | 12 | 6.3 | 26 |
+| e8b7a3d, 70ba0c2 (sales after 1, 2) | mixed | - | - | 19, 20 | 7.4, 8.1 | 26, 28 |
+| ba4a448 | mixed | 13 | 22 | - | - | - |
+| 86bced0 | qwen + Gemini | 16 | 20 | 17 | 7.5 | 25 |
+| 34b825e (2 runs) | Gemini | 16, 17 | 21, 21 | 15, 18 | 7.2, 7.7 | 24, 27 |
+| 4449edb (2 runs) | Gemini / mixed | 15, 16 | 22, 21 | 16, 16 | 7.5, 7.1 | 26, 25 |
+| ff5ce4e | qwen | 14 | 18 | 12 | 6.6 | 26 |
+| 77c16ed | qwen | 16 | 22 | 17 | 6.9 | 28 |
+| **653eb8d (release)** run 1 | qwen | **17** | **22** | S1 | S1SCORE | S1CODE |
+| **653eb8d (release)** run 2 | qwen | H2 | F2 | S2 | S2SCORE | S2CODE |
+
+What the last four commits fixed (cases that failed in every earlier run, live baseline included):
+- preview-liked-next: "preview mast hai!! ab aage kya karna hai?" now counts as a go-ahead (the word "preview" blocked it).
+- price-ask / price-first: the price example is casual and tied to their work, with one short free-preview line.
+- friend-price-jyada: the first answer to "price jyada hai" names the one-time fee (owner rule: value first).
+- bot-sincere / bot-hostile-en / hi-twice: every identity answer comes back to their work; a second hello gets one easy question.
+- aap-to-tum: the STATE no longer carries a quoted Roman Hindi line the model copied as "aapki" after "tum bolo".
+- intro-gujarati: eval check accepted only one spelling of her name in Gujarati script (a correct reply failed).
+Still failing often: voice-long-boutique (skips cost; once said "sambhalna aapke haath me hoga", not a fact), english-casual,
+smalltalk-en / bore-ho-raha / just-looking (judge wants a bridge where she stays light), price-jyada-gujarati, student-placement.
 
 ## Recommended next steps (not started)
 1. Owner decides points 7, 10, 11 (one line each in 05_chatgpt.md F3).

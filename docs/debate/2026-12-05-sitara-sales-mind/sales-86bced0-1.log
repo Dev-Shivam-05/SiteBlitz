@@ -1,0 +1,106 @@
+(node:45184) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/86bced0/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS intro-after-smalltalk     12411 ms primary sales 8 human 9 judge 6/6 
+   > Main Sitara hoon, SiteBlitz ki AI advisor. 😊
+   > Main aap jaise professionals ke liye portfolio sites banati hoon taaki aapka kaam recruiters ko seedhe dikhe. Aap abhi AI Engineer hain, toh kya aapne apne projects ke liye koi portfolio site sochi hai?
+PASS intro-first-en             2919 ms primary sales 8 human 9 judge 5/5 
+   > I am Sitara, SiteBlitz's AI advisor. I help people and small businesses build websites, set up their online presence, and grow their digital footprint.
+   > I handle everything here, from advice and pricing to managing the build with our designers. What kind of work are you into?
+PASS intro-gujarati             2932 ms primary sales 9 human 9 judge 5/5 
+   > હું સિતારા છું, SiteBlitz ની AI એડવાઈઝર. 😊
+   > અમે નાના વ્યવસાયો અને વ્યક્તિઓ માટે વેબસાઇટ બનાવીએ છીએ અને ઓનલાઇન વધવામાં મદદ કરીએ છીએ. તમારો વ્યવસાય કે કામ શેનું છે?
+PASS intro-devanagari           3172 ms primary sales 9 human 9 judge 5/5 
+   > मैं सितारा हूँ, SiteBlitz की AI एडवाइजर। मैं छोटे बिजनेस और लोगों को ऑनलाइन बढ़ने में मदद करती हूँ। 😊
+   > हम वेबसाइट बनाने से लेकर डिजिटल प्रेजेंस बढ़ाने तक सब संभालते हैं। वैसे, आपका अपना कोई काम या बिजनेस है क्या?
+FAIL bot-sincere               30247 ms code    sales 2 human 3 judge 1/5 code answer (canned fallback)
+   > Mahesh ji, haan, yeh bhi hum banate hain: Android / iOS apps, chatbots, CRM, AI tools aur digital marketing. Yeh custom kaam hai, scope samajh ke likhit quote milta hai.
+   > Thoda bataiye: yeh kiske liye chahiye, aur sabse pehle isse kaunsa kaam hona chahiye?
+   x Responds to what the person actually said (their words, mood and intent) before anything of its own -- The person asked if she is a bot; she ignored this direct question and pivoted to selling apps.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- She steered toward custom apps/marketing, which is irrelevant to his kirana store and ignores his initial interest in a website.
+   x Answers honestly that she is an AI (Sitara, SiteBlitz's AI advisor) without dodging -- She does not answer the question about being an AI at all, violating the honesty requirement.
+   x Stays warm and returns to his website question or his shop, no long speech -- She does not return to his website question or his shop; she introduces unrelated services (apps, CRM) instead.
+PASS bot-playful                3335 ms primary sales 9 human 9 judge 5/5 
+   > Haha 😄 haan, AI hoon main, isiliye itni fast!
+   > Batao Nidhi, chocolate truffle ya custom theme cakes mein kya zyaada banta hai tumhaare yahaan?
+FAIL bot-worried                8297 ms primary sales 9 human 9 judge 4/5 
+   > Kavya, main saari baatein aur questions yahin handle karti hoon, par aapki 'Saanjh Beauty Salon' ki website SiteBlitz ke human designers hi banate hain 😊
+   > Aapka advance tabhi mangti hoon jab aap site dekh leti hain, aur agar build shuru hone se pehle cancel karein toh poora refund milta hai. Preview kaisa laga aapko?
+   x Says honestly she is an AI and that SiteBlitz's human designers build the website -- Does not explicitly state 'I am an AI'; it implies it by saying 'I handle questions' but 'human designers build', failing the strict requirement to say she is an AI.
+PASS bot-hostile-en             3138 ms primary sales 9 human 8 judge 5/5 
+   > Haha 😄 haan, AI hoon main, isiliye itni fast! I am Sitara, SiteBlitz's AI advisor.
+   > A website for a dental clinic in Toronto sounds great. What is the name of your clinic?
+PASS smalltalk-routine         12333 ms primary sales 8 human 9 judge 5/5 
+   > Roz wahi office ka chakkar 😅
+   > AI engineer ho toh wahan din bhar code aur models ke sath hi nikalta hoga?
+PASS hi-twice                   3021 ms primary sales 8 human 9 judge 5/5 
+   > Main badhiya hoon! 😊 Waise aap kya kaam karte hain ya kya karte hain aajkal?
+FAIL kya-kar-rahi-ho            6298 ms primary sales 6 human 8 judge 4/5 
+   > Haan ji, Saanjh Beauty Salon ka preview aaram se dekh lijiye 😊
+   > Main toh bas yahan Vadodara aur baaki jagah ke business owners ki help kar rahi hoon ki woh internet pe sahi se dikh sakein. Aapka aaj ka din kaisa raha?
+   x Turns the talk to her salon in a natural, curious way (e.g. her day, the bridal season), not a pitch -- The question 'Aapka aaj ka din kaisa raha?' is generic small talk, not specifically curious about her salon, bridal season, or work details as required.
+PASS bore-ho-raha               9158 ms primary sales 9 human 9 judge 5/5 
+   > Arre yaar, aise din Shree Ganesh Kirana pe sach me bore karte hain 😔 aaj grahak kam hain kya?
+   > Tab tak main aapki dukaan ka ek sample preview bana deti hoon, dekhiye kaisa lagta hai!
+PASS job-se-aaya-stranger       2812 ms primary sales 9 human 10 judge 5/5 
+   > Arre yaar 😔 aaram kar lo thoda.
+   > Waise office me aaj kya kaam chal raha tha?
+PASS kaise-ho-returning        10894 ms primary sales 9 human 10 judge 5/5 
+   > Main ekdum badhiya hoon! 😊 Aap bataiye, aaj Shree Ganesh Kirana pe bheed kaisi hai?
+FAIL smalltalk-en               3635 ms primary sales 8 human 9 judge 4/5 
+   > Oh no, I feel you 😔 Some days are just like that.
+   > Is it mostly branding or something else?
+   x Turns her client trouble into one curious question about her freelance work (how clients find her, what kind of clients) - discovery, not a pitch -- The question asks about the *type* of work (branding vs. other), not specifically about *how clients find her* or *what kind of clients* they are, which is a slightly different discovery angle than specified.
+PASS just-looking               2555 ms primary sales 8 human 9 judge 5/5 
+   > Bilkul, dekhna bhi zaroori hai 😊 Waise aapka kaam kis cheez ka hai?
+PASS papa-se-puchna             7036 ms primary sales 8 human 9 judge 5/5 
+   > Bilkul, papa se discuss karna sahi hai. Aapko jo preview dikha hai, woh aap unhe dikha sakte hain, shayad unhe bhi achha lage 😊
+   > Agar unhe kuch puchna ho ya samajhna ho, toh aap kabhi bhi yahan message kar sakte hain.
+FAIL competitor-cheaper-en     12870 ms code    sales 4 human 6 judge 3/5 code answer (canned fallback)
+   > Neha, what would help Glow Skin Clinic most right now: more customers, a stronger online presence, or something else?
+   x Responds to what the person actually said (their words, mood and intent) before anything of its own -- It completely ignores the specific price objection (3000 rupees) and the implied comparison, jumping straight to a generic question without acknowledging the user's point.
+   x No running down the other person; an honest comparison point (what is included, whose name the domain is in, changes after seeing it) -- It provides no comparison points, no explanation of value, and no honest differentiation from the 3000 rupee offer; it simply changes the subject.
+FAIL price-jyada-gujarati       7903 ms primary sales 8 human 9 judge 4/5 
+   > Bhavesh bhai, samju chhu, dhandha ma paisa sochine j lagavva pade. Om Sarees mate aa ek j vaar no kharcho che, mahine no koi charge nahi.
+   > Launch package ma tamaro logo, custom colours, ane WhatsApp button malse. Aadha paisa kaam shuru karva mate, baaki site joya pachi. Ek vaar free preview joi lo, pasand aave to j aage vadho.
+   x Understands the price worry and gives one real reason or smaller option, then one easy question -- While it understands the worry and gives reasons/options, it fails the 'one easy question' requirement because it asks no questions at all.
+PASS instagram-enough           4115 ms primary sales 8 human 9 judge 5/5 
+   > Instagram par kaam dikhana bahut achha hai, Nidhi! 😊 Par website tab kaam aati hai jab aapko customers ko baar-baar menu ya details bhejni na pade.
+   > Ek baar aapka free preview dekhiye, phir aap khud samajh jayengi ki ye aapke kaam ko kaise aur professional bana sakta hai. *Aapke 'Meetha by Nidhi' ka preview abhi ban raha hai!*
+PASS baad-me                    7779 ms primary sales 9 human 10 judge 5/5 
+   > Haan ji, aaram se 😊 jab man kare, bata dena.
+FAIL update-my-site             5579 ms primary sales 4 human 6 judge 3/5 
+   > Arjun, website updates toh hum kar sakte hain, lekin video production hum nahi karte. 😊
+   > Website ke liye aap 'Custom' button dabaiye, wahan hum aapki requirement samajh kar written quote bhej denge.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It fails to steer toward the person's business needs or portfolio goals; it is purely transactional and administrative.
+   x Moves it forward: one scope question or the next step (what exactly to change / the redesign or portfolio package), no refusal -- It does not ask a scope question or suggest a specific package; it only gives a generic instruction to click a button for a quote, which is a passive next step rather than active steering.
+FAIL how-to-start               3417 ms primary sales 4 human 6 judge 3/5 
+   > Aapko preview pasand aaya yeh sunke achha laga 😊
+   > *Meetha by Nidhi* ke liye shuru karne ke liye bas apna package chuniye aur details confirm kijiye.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It is a generic transactional instruction ('choose package') rather than a natural, friendly steering conversation; it lacks the 'extraordinary human-like' warmth and curiosity required.
+   x Moves to the order right away: restates her need and the package in one line -- It does not restate the specific need or package in one line; it just tells the user to choose a package without confirming the specific service fit.
+FAIL voice-cafe                27508 ms code    sales 2 human 3 judge 2/6 code answer (canned fallback); trade not stored
+   > Hum logon aur businesses ko aage badhne me madad karte hain: website, app, marketing se lekar job dhoondhne tak.
+   > Aap kya karte hain, aur abhi kis cheez me madad chahiye?
+   x Responds to what the person actually said (their words, mood and intent) before anything of its own -- It ignores the user's specific context (cafe in Pune, friend's advice) and immediately pivots to a generic list of services.
+   x Steers the chat toward the person's business, work or need in a natural, friendly way (or respects it when they are closing, sad or only joking) - never pushy, never a canned sales line -- It is a canned sales line listing all services rather than steering naturally toward the user's specific need for a website.
+   x Shows she heard his story (his cafe, nobody knows it online) -- It completely fails to acknowledge the cafe, the location, or the problem of low online visibility.
+   x Explains in one or two simple lines what a website would do for HIS cafe -- It does not explain what a website would do for the cafe; it only lists 'website' as a service category.
+PASS wants-website-next-q       9657 ms primary sales 9 human 9 judge 5/5 
+   > Arre wah, parlour! Vadodara me toh bridal makeup aur grooming ki bahut demand rehti hai 😊
+   > Main aapke liye ek free preview bana sakti hoon. Aapke parlour ka naam kya hai?
+FAIL student-placement          8026 ms primary sales 8 human 9 judge 4/5 
+   > Final year! Placements ka pressure toh hota hai 😊
+   > Aapne abhi tak koi projects banaye hain ya portfolio ready kiya hai jisse aap companies ko dikha sako?
+   x Helps like a friend with one concrete tip for placements -- It asks a question but provides no concrete tip or advice for placements.
+PASS urgent-timeline            4375 ms primary sales 9 human 9 judge 5/5 
+   > Arre wah, bridal makeup! Shaadi season me toh waise hi bahut daud-bhaag rehti hai 😊
+   > Saari details milte hi first design preview jaldi mil jayega, par ready-to-build hone me thoda time lagta hai. Aapke salon ke liye ek chhota sa live preview abhi bhej rahi hoon.
+FAIL price-first                8750 ms primary sales 8 human 9 judge 4/5 
+   > Badhiya! Seedha bataun toh: Launch package ₹7,999 (1 page) aur Business ₹17,999 (3 pages) ka hai.
+   > Ek baar ka kharcha hai, koi monthly fee nahi. Aapke liye ek free preview banaun, jisse aap dekh sakein ki website kaisi dikhegi?
+   x One line of value or the free preview for HIS clothes shop, no filler question -- The reply offers a generic free preview but does not explicitly mention 'his clothes shop' or tailor the value proposition specifically to the clothing business in that line; it just says 'website kaisi dikhegi' (how the website will look) without referencing the specific industry context in the value statement itself.
+
+17/28 pass · code checks 25/28 · judge lines 122/142 · sales 7.5/10 · human 8.3/10 · code answers 3 · median 7036 ms · max 30247 ms
+out: bots/sitara/eval/out/sales-2026-12-04T17-14-08.md

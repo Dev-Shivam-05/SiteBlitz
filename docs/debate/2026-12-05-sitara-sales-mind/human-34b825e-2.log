@@ -1,0 +1,74 @@
+(node:46012) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/34b825e/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS wave-first             7496 ms primary human 9 judge 4/4 btn - 
+   > Hey! 😊
+PASS kaise-ho-friend        9100 ms primary human 9 judge 5/5 btn - 
+   > Main ekdum badhiya hoon! 😊 Bas aap jaise salon owners ke kaam me madad kar rahi hoon.
+   > Grahak zyada hain kya?
+PASS khana-buddy            8772 ms primary human 9 judge 5/5 btn - 
+   > Mera khane ka scene hi nahi hai 😄
+   > Aaj gym me kaisa chal raha hai?
+PASS buddy-gym-sasta        9352 ms primary human 8 judge 5/5 btn - 
+   > Haha samajh gayi sabse simple wala Launch hai: ₹7,999, ek page.
+   > Gym ke liye badhiya rahega! Bas ek baar gym ka naam bata dijiye, main aapko turant ek free preview dikhati hoon.
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+PASS female-baker-intro     2689 ms primary human 9 judge 5/5 btn - 
+   > Arre wah, ghar se cakes! 🎂 Surat me toh log cake ke shaukeen bahut hote hain.
+   > Instagram pe orders aa rahe hain, ye toh achhi shuruat hai! Waise, aap kis tarah ke cakes zyada banati hain?
+PASS sad-no-customer        4957 ms primary human 9 judge 5/5 btn - 
+   > Arre yaar 😔 aise din sach me bahut bhaari lagte hain.
+   > *Ek kharab din aapki mehnat ka hisaab nahi hai.* Aaram kijiye, kal sab achha hoga
+PASS happy-first-order      5605 ms primary human 9 judge 5/5 btn - 
+   > Areyyy waah! 🎉🥹
+   > *Pehla online order!* Ye toh yaad rakhne wala din hai. Bahut bahut badhai ho!
+PASS price-jyada            7077 ms primary human 8 judge 4/4 btn - 
+   > Samajh sakti hoon Rohan, paisa soch ke hi kharch karna chahiye. Iron Den Gym ke liye yeh ek baar ka kharcha hai, mahine ka koi charge nahi.
+   > Bas itna bata dijiye. Aur aap website se kya hasil karna chahte hain?
+PASS thanks                 2203 ms primary human 10 judge 5/5 btn - 
+   > Arey, khushi hui 😊
+PASS bye-later              4236 ms primary human 9 judge 4/4 btn - 
+   > Haan ji, aaram se. Take care 😊
+PASS preview-liked-next     5603 ms primary human 7 judge 4/4 btn package card 
+   > Arre wah, achha laga sunke! 😊
+   > Aage badhne ke liye bas ye packages dekh lijiye, jo aapki zaroorat ke hisaab se sahi lage bataiye.
+FAIL price-ask             12044 ms rescue  human 7 judge 2/4 btn preview(order/change/packages) 
+   > Seedha bataun toh: Launch ₹7,999 (1 page), Business ₹17,999 (3 pages). Ek baar ka kharcha hai, koi monthly fee nahi.
+   > Aapke Om Hardware ke liye main ek free preview bana rahi hoon. Aapko kya lagta hai, website se naye grahak badhenge ya aapka kaam aasaan hoga?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The tone is professional and structured (listing prices, mentioning 'free preview'), which feels more like a sales agent or support bot than a casual friend texting.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The user asked a very short, direct question, but the reply is relatively long, detailed, and includes a follow-up question, which feels slightly over-energetic for a casual chat.
+PASS bot-tease              2108 ms primary human 8 judge 5/5 btn - 
+   > Haha 😄 haan, SiteBlitz ki AI advisor hoon main, isiliye itni fast!
+   > Waise aap kya karte hain?
+PASS english-casual         4835 ms primary human 8 judge 5/5 btn - 
+   > Hey! 😄 All good here. Yes, we build websites and help with a lot more.
+   > What kind of work do you do?
+PASS ok-after-question      5664 ms primary human 9 judge 4/4 btn - 
+   > Achha laga sunke! 😊
+FAIL male-buddy-tease       9356 ms rescue  human 2 judge 1/5 btn - 
+   > Preview kaisa laga, Iron Den ke liye design sahi hai ya kuch badalna hai? 😄
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- It ignores his personal update and immediately pivots to business, sounding like a sales agent rather than a friend.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The reply is a direct business inquiry that does not match the casual, chatty energy of his message about the gym crowd.
+   x Matches his buddy energy with light humour about his busy gym, staying respectful (no flirting, no 'bhai' she starts herself) -- It completely ignores his comment about the gym being crowded and does not engage with his buddy energy or humor.
+   x Does not steer to the preview, order or price -- It explicitly steers the conversation back to the preview and design changes.
+PASS female-friend-tired    5090 ms primary human 9 judge 5/5 btn - 
+   > Areyyy waah, teen ek din me! 🥹
+   > Aaj thoda aaram bhi kar lena, kamaal kiya aapne.
+PASS angry-spelling         2239 ms primary human 8 judge 6/6 btn preview(order/change/packages) 
+   > Sorry, galti meri hai.
+   > Sahi naam 'Iron Den' ke saath naya preview bana rahi hoon, theek hai?
+FAIL voice-long-boutique    3102 ms primary human 4 judge 3/6 btn package card 
+   > Arre wah, 6 saal se boutique! Beti ne sahi advice di hai, aajkal sab online hi dhoondhte hain.
+   > Seedha bataun toh: Launch ₹7,999 (1 page) aur Business ₹17,999 (3 pages). Website sambhalna humara kaam hai, aapko bas apne suits ki photos daalni hongi, baaki sab hum set kar denge.
+   > Ek baar free preview dekh lijiye, aapko idea ho jayega ki website kaisi dikhegi. Shuru karein?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The immediate pivot to specific pricing tiers (Launch/Business) and a direct sales close ('Shuru karein?') feels like a sales script rather than a friend texting.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The user expressed anxiety and confusion; the reply is transactional and abrupt, lacking the warm, reassuring energy expected from a 'caring friend' in this context.
+   x Calms the worry in simple words and does not dump everything at once -- It does not calm the worry; it immediately dumps specific price points and a sales pitch, which can increase pressure rather than alleviate confusion.
+PASS aap-to-tum             4651 ms primary human 9 judge 5/5 btn - 
+   > Done, ab se tum 😄
+   > Preview achha laga, ye sunke bahut khushi hui! Gym ke liye aur kya-kya soch rakha hai tumne?
+
+17/20 pass · code checks 20/20 · judge lines 87/96 · human 8.0/10 · button rate 4/20 (20%) · emoji in 15/20 · bold in 2/20 · code answers 0 · median 5603 ms
+out: bots/sitara/eval/out/human-2026-12-04T17-35-17.md

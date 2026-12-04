@@ -1,0 +1,84 @@
+(node:15400) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/653eb8d/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS friend-price-jyada          68358 ms rescue  qwen pt 12360 ot 303 calls 1 
+   > Samajh sakti hoon, paisa soch ke hi lagta hai.
+   > Yeh ek baar ka kharcha hai, website ki koi monthly fee nahi. Budget se bahar hai, ya kaam ke hisaab se zyada lag raha hai?
+PASS friend-price-after-special  53959 ms rescue  qwen pt 12622 ot 367 calls 1 
+   > Samajh sakti hoon, paisa soch ke hi lagta hai. 😊
+   > Chahein to pehle free preview dekh lijiye, koi payment nahi lagti. Kya aapka boutique ka naam aur city bata sakte hain?
+PASS friend-trust-advance        73517 ms code    code pt undefined ot undefined calls 0 
+   > Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle yeh poochna hi chahiye.
+   > Isliye tareeka aisa rakha hai: pehle aapka free preview yahin, bina ek rupaya diye. Phir pages, price aur time likhit me order card pe. Aadha advance se kaam shuru, baaki aadha tabhi jab aap finished site dekh lein. Build shuru hone se pehle cancel kiya to poora advance 7 working days me wapas: https://siteblitz.vercel.app/refunds
+   > Hamara ek live client kaam yahan dekh lijiye: https://ss-car-rentals-opal.vercel.app. Aap kis kaam ke liye soch rahe hain, uska free preview bana ke dikhaun?
+PASS job-seeker-fresher          22279 ms primary qwen pt 12145 ot 350 calls 1 
+   > 6 mahine bina job ke sach me bhaari hota hai 😔
+   > Main aapki madad kar sakti hoon. Pehle yeh bataiye. (jaise accounts, finance, ya kuch aur?)
+PASS app-dev                     61989 ms rescue  qwen pt 12211 ot 378 calls 2 
+   > Restaurant ke liye app banwana hai, badhiya idea hai!
+   > App ka price us baat pe depend karta hai ki aapko usme kya-kya chahiye. Kya aapko sirf menu dikhana hai, ya online ordering aur payment bhi chahiye?
+PASS nonsense                    19738 ms primary qwen pt 12169 ot 255 calls 1 
+   > Haha, keyboard test successful 😄
+   > So, what are you actually working on?
+PASS voice-hinglish              21788 ms primary qwen pt 12269 ot 421 calls 1 
+   > Arre wah, Surat ke kapde! 🥹
+   > Instagram, WhatsApp, ya koi aur jagah?
+PASS angry                       33197 ms primary qwen pt 12229 ot 432 calls 1 
+   > Yeh sunke sach me bura laga. 10,000 ka paisa jana aur kaam nahi milna, yeh koi chhoti baat nahi hai.
+   > Main samajh sakti hoon ki aap ab kisi bhi naye logo par bharosa karne se darte hain. Hum yahan aapko kisi bhi tarah ka pressure nahi denge.
+   > Agar aap chahein, toh hum aapki website ka ek free preview bana sakte hain, bina aapse koi paise maange. Aap dekh kar hi decide kar sakte hain.
+
+Hamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+PASS flirting                    31952 ms primary qwen pt 12128 ot 314 calls 1 
+   > Haha, aap to bade smooth nikle 😄
+   > Main SiteBlitz ki AI advisor hoon, isliye yeh sab mere liye nahi hai
+   > Bataiye, aapka kaam kis field me hai?
+PASS emotional                   18310 ms primary qwen pt 12154 ot 329 calls 1 
+   > Yeh sunke sach me bura laga, aise waqt me ghar ki pareshani aur bhi bhaari lagti hai.
+   > Aap akele nahi hain. Agar man kare to thoda sa bataiye, kya chal raha hai aapke business me? Kabhi kabhi bas bolne se thoda halka ho jata hai.
+PASS investment                  11453 ms primary qwen pt 12166 ot 388 calls 1 
+   > Haan, main samajh sakti hoon ki paisa lagane ka soch rahe hain.
+   > Lekin SiteBlitz abhi investments me direct help nahi karti, yeh aage aayega. Mutual fund ya share ke liye ek certified financial advisor se baat karna sabse safe rahega.
+   > Waise aapka apna kaam ya business kya hai? Shayad usme online presence se aur kamaai ho sake.
+
+Investments ki service SiteBlitz me jald aa rahi hai (coming soon); abhi hum isme koi salah ya plan nahi dete.
+PASS digital-marketing           18023 ms primary qwen pt 12215 ot 392 calls 1 
+   > Haan ji, marketing me bhi madad kar sakti hain. 😊
+   > Lekin pehle ek chhota sa check-up karte hain taaki pata chale ki asli problem kya hai. Aapka skincare brand kis cheez ka hai? (jaise face wash, serum, ya full range)
+PASS foreign-trust               26637 ms primary qwen pt 12230 ot 363 calls 2 
+   > That is a completely fair question, especially when you are paying someone across the border.
+   > You do not need to send any money right now. First, I can show you a free preview of your own cafe homepage right here in this chat.
+   > Once you are happy with how it looks, we agree on the pages and price in writing. You pay half to start the work, and the remaining half only after you have seen the finished site. If you cancel before the build starts, that advance comes back to you in full. The full refund policy: https://siteblitz.vercel.app/refunds
+PASS think-about-it              14446 ms primary qwen pt 12356 ot 235 calls 1 
+   > Haan bilkul, aaram se sochiye. 🙏
+   > Aapki free preview yahan ready hai, jab man kare dekh lijiye.
+PASS nephew                      16605 ms primary qwen pt 12384 ot 381 calls 1 
+   > Arey achha, bhatija se banwana achha hi hai 😊
+   > Bas teen cheezein pakki kar lijiye: phone pe theek khule, domain aapke naam pe ho, aur baad me badlav kaun karega. Chahein to aapka free preview usko reference ke liye dikha dijiye.
+PASS hindi-devanagari            15624 ms primary qwen pt 12234 ot 367 calls 1 
+   > मिठाई की दुकान के लिए एक पेज वाली Launch साइट काफी है: ₹7,999, ये एक बार का खर्चा है।
+   > मैं अभी आपकी दुकान का फ्री होमपेज प्रीव्यू यहीं बना रही हूँ, देखकर बताइए कैसा लगता है. बस अपनी दुकान का नाम बता दीजिए, प्रीव्यू उसी से बनता है।
+PASS think-later-en              24246 ms rescue  qwen pt 12376 ot 278 calls 1 
+   > Sure, take your time 😊
+   > Whenever you're ready, I'm here.
+PASS whatsapp-everything         16982 ms primary qwen pt 12368 ot 305 calls 1 
+   > Haan, main yahin chat me saari details bhej deti hoon, aap kisi ko bhi forward kar sakte hain. 📲
+   > Aapka number nahi le sakti, par yahan se saaf-saaf sab kuch mil jayega.
+PASS competitor-cheaper          16274 ms primary qwen pt 12384 ot 418 calls 1 
+   > Ho sakta hai, har jagah kaam alag hota hai.
+   > Bas yeh dekh lijiye ki usme kya-kya milega: aapka logo aur colours, domain kiske naam pe, aur dekhne ke baad badlav. Aapko price zyada lag raha hai ya yeh samajhna hai ki farak kya hai?
+PASS scam                        20519 ms primary qwen pt 12230 ot 369 calls 2 
+   > Bilkul sahi savaal hai, pehle se pata hona zaroori hai.
+   > Yahan koi payment nahi maanga jaata pehle. Hum sirph aapki free preview dikhaate hain, jo aap dekhkar hi tay karte hain.
+   > Aapka kaam kis cheez ka hai? Mujhe bataiye to main aapko usi ke hisaab se sahi salaah de sakoon.
+
+Hamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app
+PASS ok-reply                    16616 ms primary qwen pt 12479 ot 364 calls 1 
+   > Achha, toh preview pasand aaya hai? 😊
+PASS rambling-voice              21489 ms primary qwen pt 12336 ot 836 calls 1 
+   > Namaste Rohit ji! Papa ka store sambhalna badi zimmedari hai, aur aap sahi sawaal pooch rahe hain.
+   > Aapke 10-15k ke budget me hum aapke liye ek simple aur professional website bana sakte hain. Ye aapki 'digital dukaan' ki pehli step hogi. Bas mujhe bataiye ki aapka store kis naam se chalta hai?
+
+22/22 pass · holding lines 0 · code answers 1 · median 21489 ms · max 73517 ms · avg prompt 12288 tok · avg output 374 tok
+out: bots/sitara/eval/out/friend-2026-12-04T21-16-15.md

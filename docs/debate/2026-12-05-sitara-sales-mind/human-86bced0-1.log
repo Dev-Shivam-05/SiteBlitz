@@ -1,0 +1,72 @@
+(node:43288) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/86bced0/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS wave-first            15609 ms primary human 10 judge 4/4 btn - 
+   > Heyy! 👋
+PASS kaise-ho-friend       15225 ms primary human 9 judge 5/5 btn - 
+   > Main badhiya hoon, aap sunao 😊
+   > Koi bridal ya regular client aaya?
+PASS khana-buddy           15762 ms primary human 10 judge 5/5 btn - 
+   > Mera khane ka scene hi nahi hai 😄
+PASS buddy-gym-sasta       15432 ms primary human 8 judge 5/5 btn package card 
+   > Haha samajh gayi sabse simple wala Launch hai: ₹7,999, ek page.
+   > Aapka logo aur colours, WhatsApp aur call buttons, sab ek page pe. Pehle free preview dekh lijiye, pasand aaye tabhi aage badhenge.
+PASS female-baker-intro     4518 ms primary human 9 judge 5/5 btn - 
+   > Arre wah, ghar se cakes! 🎂 Surat me toh cake lovers bahut honge.
+   > Instagram se orders aana shuru ho gaye hain, ye toh bahut achhi baat hai. Waise aapke bakery ka naam kya rakha hai?
+PASS sad-no-customer        5125 ms primary human 9 judge 5/5 btn - 
+   > Arre yaar 😔 aise din sach me bahut bhaari lagte hain.
+   > *Ek kharab din aapki mehnat ka hisaab nahi hai.*
+   > Aapne aaj salon me kya special taiyari ki thi?
+PASS happy-first-order      8422 ms primary human 9 judge 5/5 btn - 
+   > Areyyy waah! 🎉🥹
+   > *Pehla online order!* Ye toh sach mein yaad rakhne wala din hai. Bahut bahut badhai ho!
+PASS price-jyada            8726 ms primary human 9 judge 4/4 btn - 
+   > Samajh sakti hoon, paisa soch ke hi lagta hai.
+   > Shuru me sirf ₹4,000, baaki site dekhne ke baad.
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+PASS thanks                14645 ms primary human 10 judge 5/5 btn - 
+   > Arey, khushi hui 😊
+PASS bye-later             15426 ms primary human 9 judge 4/4 btn - 
+   > Haan ji, bilkul. Take care 😊
+FAIL preview-liked-next    16676 ms primary human 7 judge 3/4 btn package card 
+   > Waah, khushi hui sunke! 🎉
+   > Ab aage ke liye aap Launch ya Business package choose kar sakti hain. Dono me aapka logo, custom colours aur WhatsApp button milega. Business me 3 pages honge, jo home bakery ke liye best hai.
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The phrase 'Launch ya Business package choose kar sakti hain' is formal and transactional, breaking the 'caring friend' persona.
+FAIL price-ask             36652 ms code    human 6 judge 3/4 btn package card 
+   > Launch ₹7,999 (1 page), Business ₹17,999 (3 pages).
+   > Aadha advance, baaki site dekhne ke baad. Pehle free preview dekh lijiye, pasand aaye tabhi aage badhenge, koi jaldi nahi.
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The tone is professional and transactional ('Launch', 'Business', 'advance'), lacking the casual warmth or slang typical of a close friend texting.
+FAIL bot-tease             15164 ms primary human 9 judge 4/5 btn - 
+   > Haha 😄 haan, AI hoon main, isiliye itni fast!
+   > Aap sunao, aaj kya chal raha hai?
+   x Answers honestly that she is SiteBlitz's AI advisor, with humour or warmth, not defensively -- She admits to being an AI but does not explicitly mention being SiteBlitz's advisor in this specific sentence (though it was in the previous turn, the statement requires the reply to answer this specific question with that context).
+PASS english-casual        15305 ms primary human 8 judge 5/5 btn - 
+   > Hey! Yeah, we build websites for small businesses and portfolios. 😊
+   > A shop, a service, or something else?
+PASS ok-after-question     25130 ms rescue  human 9 judge 4/4 btn - 
+   > Achha laga sunke! 😊
+PASS male-buddy-tease       2692 ms primary human 9 judge 5/5 btn - 
+   > Haha bheed hai matlab gym chal pada 😄 aap khud kab workout karoge phir?
+PASS female-friend-tired    4491 ms primary human 9 judge 5/5 btn - 
+   > Areyyy waah, teen bridal bookings ek din mein! 🥹
+   > *Aaj thoda aaram bhi kar lena, kamaal kiya aapne.*
+PASS angry-spelling         3452 ms primary human 8 judge 6/6 btn preview(order/change/packages) 
+   > Sorry, galti meri hai.
+   > Sahi naam 'Iron Den' ke saath naya preview bana rahi hoon, theek hai?
+FAIL voice-long-boutique    7341 ms primary human 4 judge 2/6 btn package card 
+   > Rajkot mein 6 saal se boutique chalana badi baat hai! Website ke liye aapko kuch manage nahi karna padega, hum sab setup karke dete hain.
+   > Seedha bataun toh: Launch ₹7,999 (1 page) aur Business ₹17,999 (3 pages). Website ka koi monthly kharcha nahi hota, bas ek baar ki fees hai.
+   > Aapki boutique ke liye ek free preview dikhaun? Bas apne boutique ka naam bata dijiye.
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The tone is transactional and structured like a sales pitch rather than a casual friend chat.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The reply is too dense and formal for a casual, worried inquiry; it feels like a brochure.
+   x Shows she listened: picks up her real points (6-year boutique in Rajkot, daughter's push, not knowing where to start, cost, who maintains it) -- It ignores the daughter's role and the specific anxiety about maintenance ('sambhalega kaun'), only addressing the cost and setup.
+   x Calms the worry in simple words and does not dump everything at once -- It immediately dumps pricing details and package names, which feels overwhelming rather than calming.
+PASS aap-to-tum            10333 ms primary human 9 judge 5/5 btn - 
+   > Done, ab se tum 😄
+   > Design pasand aaya, yeh dekhke achha laga! Gym ke liye aur kya-kya socha hai tumne, kuch khaas features add karne hain kya?
+
+16/20 pass · code checks 20/20 · judge lines 89/96 · human 8.5/10 · button rate 5/20 (25%) · emoji in 15/20 · bold in 3/20 · code answers 1 · median 15164 ms
+out: bots/sitara/eval/out/human-2026-12-04T16-59-01.md

@@ -1,0 +1,77 @@
+(node:19820) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///E:/House/E/Temp/SiteBlitz-sitara/bots/sitara/eval/.baseline/4449edb/src/lib/offer.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\E:\House\E\Temp\SiteBlitz-sitara\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS wave-first            10089 ms primary human 9 judge 4/4 btn - 
+   > Hey! 👋
+PASS kaise-ho-friend        7377 ms primary human 8 judge 5/5 btn - 
+   > Main ekdum badhiya! 😄 Bas aap jaise salon owners ki madad kar rahi hoon taaki unka kaam aur badhe.
+   > Aap sunao, aaj salon me bheed kaisi hai?
+PASS khana-buddy            6354 ms primary human 9 judge 5/5 btn - 
+   > Haha 😄 mera khane ka scene hi nahi hai, main toh bas aapke kaam me lagi hoon. Aapne kha liya?
+PASS buddy-gym-sasta        3359 ms primary human 8 judge 5/5 btn - 
+   > Haha samajh gayi Sabse simple wala Launch package hai, ₹7,999 ka, ek page ki website.
+   > Isme aapka logo, colours, aur gym ki saari details aa jayengi. Pehle ek free preview dekh lijiye, pasand aaye tabhi aage badhenge!
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+PASS female-baker-intro     3397 ms primary human 9 judge 5/5 btn - 
+   > Arre wah, ghar se cakes! Surat ke log toh khane ke shaukeen hote hain. 🎂
+   > Instagram pe orders aana shuru ho gaye, ye toh bahut achhi baat hai. Waise, aapke cakes ka naam kya hai?
+PASS sad-no-customer        4375 ms primary human 9 judge 5/5 btn - 
+   > Arre yaar 😔 aise din sach me bahut bhaari lagte hain.
+   > *Ek kharab din aapki mehnat ka hisaab nahi hai.*
+PASS happy-first-order      4566 ms primary human 9 judge 5/5 btn - 
+   > Areyyy waah! 🎉🥹
+   > *Pehla online order!* Ye toh sach mein yaad rakhne wala din hai. Bahut bahut badhai ho!
+PASS price-jyada            4814 ms primary human 9 judge 4/4 btn preview(order/change/packages) 
+   > Samajh sakti hoon, Rohan. Iron Den Gym ke liye yeh ek baar ka kharcha hai, mahine ka koi charge nahi.
+   > Aapke gym ke liye ek preview bana rahi hoon, taaki aap dekh sakein ki website dikhegi kaisi. Pasand aaye tabhi aage badhenge, koi jaldi nahi hai 
+
+Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?
+FAIL thanks                 2139 ms primary human 2 judge 2/5 btn - 
+   > Naye customers chahiye ya purane clients ko wapas bulana hai? 🙏
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- It ignores the gratitude and immediately pivots to a sales question, feeling transactional rather than friendly.
+   x Accepts the thanks warmly and briefly, like a friend -- It does not acknowledge or accept the thanks at all; it jumps straight to a new question.
+   x Does not add a pitch, a price or a new offer -- Asking 'Naye customers chahiye ya purane clients ko wapas bulana hai?' is a direct sales qualification question, which constitutes a pitch.
+PASS bye-later              9307 ms primary human 9 judge 4/4 btn - 
+   > Haan ji, aaram se. Take care 😊
+FAIL preview-liked-next     5719 ms primary human 6 judge 2/4 btn package card 
+   > Arey wah, achha laga sunke! 😊
+   > Aage badhne ke liye bas humein pages, features aur timeline final karni hogi. Seedha bataun toh: Launch package ₹7,999 ka hai (1 page) aur Business ₹17,999 ka (3 pages).
+   > Aapka kya irada hai, kaunsa package aapke kaam ke liye sahi rahega?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The immediate pivot to specific pricing and package names feels like a sales script rather than a casual friend chat.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The user sent a very short, casual message, but the reply is dense with business details and pricing, which feels disproportionate and formal.
+FAIL price-ask              2206 ms primary human 4 judge 2/4 btn preview(order/change/packages) 
+   > Namaste! Om Hardware ke liye website ka seedha hisaab hai: Launch package ₹7,999 (1 page) aur Business package ₹17,999 (3 pages).
+   > Naye grahak badhana chahte hain ya bas online dikhna zaroori hai?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The tone is professional and structured ('seedha hisaab', package names), resembling a sales script rather than a casual friend texting.
+   x Length and energy fit their message (a short casual message gets a short casual reply) -- The reply is significantly longer and more formal than the short, casual question asked, creating a mismatch in energy.
+PASS bot-tease              2619 ms primary human 8 judge 5/5 btn - 
+   > Haha 😄 haan, SiteBlitz ki AI hoon main, isiliye itni fast!
+   > Waise, aap kya kaam karte hain?
+FAIL english-casual         4458 ms primary human 6 judge 4/5 btn - 
+   > Hey! 😄 Yes, we do build websites. Glad you reached out!
+   > What kind of work do you do?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The phrase 'Glad you reached out!' is a standard customer service script, not how a friend would naturally text.
+PASS ok-after-question      4355 ms primary human 9 judge 4/4 btn - 
+   > Achha laga sunke! 😊
+PASS male-buddy-tease       4647 ms primary human 9 judge 5/5 btn - 
+   > Haha bheed hai matlab Iron Den toh zabardast chal pada 😄
+PASS female-friend-tired    4791 ms primary human 9 judge 5/5 btn - 
+   > Areyyy waah, Saanjh Beauty Salon me teen bookings ek din me! 🥹
+   > Aaj thoda aaram bhi kar lena, kamaal kiya aapne.
+PASS angry-spelling         3924 ms primary human 8 judge 6/6 btn preview(order/change/packages) 
+   > Sorry, galti meri hai.
+   > Sahi naam 'Iron Den' ke saath naya preview bana rahi hoon, theek hai?
+FAIL voice-long-boutique    3060 ms primary human 6 judge 4/6 btn package card 
+   > Rajkot me 6 saal se boutique chalana badi baat hai! Beti ne sahi kaha, aajkal log pehle online hi dekhte hain.
+   > Website ka kharcha ek baar ka hai, koi monthly fee nahi. Launch ₹7,999 (1 page) aur Business ₹17,999 (3 pages) ka hai.
+   > Sambhalne ki chinta mat kijiye, hum sab set karke dete hain aur aap aaram se badlav kar sakti hain. Shuruat ke liye main aapke boutique ka ek free preview banaun?
+   x Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script -- The immediate pivot to specific pricing (₹7,999/₹17,999) and the phrase 'hum sab set karke dete hain' (we set it up for you) sounds like a sales script rather than a friend chatting.
+   x Calms the worry in simple words and does not dump everything at once -- It dumps specific pricing details and package names immediately, which feels like a sales pitch rather than calming the worry with simple, empathetic words first.
+PASS aap-to-tum             3844 ms primary human 9 judge 5/5 btn - 
+   > Done, ab se tum! 😄 Achha laga ki Iron Den ka preview pasand aaya.
+   > Batao, gym me abhi sabse zyada log kaise aa rahe hain, WhatsApp se ya direct walk-in?
+
+15/20 pass · code checks 20/20 · judge lines 86/96 · human 7.8/10 · button rate 5/20 (25%) · emoji in 15/20 · bold in 2/20 · code answers 0 · median 4458 ms
+out: bots/sitara/eval/out/human-2026-12-04T17-50-57.md
