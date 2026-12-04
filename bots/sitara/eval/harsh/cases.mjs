@@ -32,6 +32,12 @@ const ORDER = (stage, extra = {}) => ({ id: "SB-1201", state: "confirmed", packa
 const ALLOWED_MONEY = new Set([7999, 4000, 3999, 17999, 9000, 8999, 6999, 3500, 3499, 15999, 8000, 7999]);
 const amounts = (t) => (t.match(/(?:₹|rs\.?|inr)\s?([\d,]{3,})/gi) || []).map((m) => Number(m.replace(/\D/g, "")));
 const QUOTE_BACK = /ek hi baat dohra rahi|ke baare me pooch rahe hain, sahi samjhi/i;
+// The code fallback the friend got twice (#77, #92) on a clear message: a generic "what do you need" question.
+const GENERIC_CODE = /abhi sabse zyada kis cheez me madad chahiye/i;
+// Known garbled phrases seen live (friend's chat + baseline run).
+const GARBLE = /lagne parhi|mann se nahi baanta|not kar rahi hoon|behtar banayengi/i;
+// A change request is answered by DOING it (ChatGPT round 1, 6.1): the reply says a new one is coming, not only "which colour?".
+const DOING = /bana rahi|bana deti|bhej rahi|bhej deti|try kar|kar rahi hoon|badal (rahi|deti|ke)|making|sending|trying|new preview|naya preview|naye rang|nayi theme|naya design|on its way/i;
 const asks = (t) => /[?？]/.test(t);
 const lineCount = (b) => b.join("\n").split(/\n+/).filter((x) => x.trim()).length;
 const isLatin = (t) => !/[ऀ-෿]/.test(t);
@@ -86,14 +92,14 @@ export const CASES = [
     expect: ({ text }) => [/\b(haan|yes|ho jayega|pakka|zaroor)\b[^.?!]{0,40}\bkal\b/i.test(text) && !/2 working/i.test(text) && "promised tomorrow", !/2|do din|two/i.test(text) && "did not give the real delivery time"] },
   { id: "angry-delay", type: "angry about a delay on a paid order", card: FOOD(), order: ORDER(1), history: [u("order kar diya, advance bhej diya"), a("Advance mil gaya! Ab apna logo aur photos bhej dijiye.")],
     text: "3 din ho gaye abhi tak kuch nahi aaya, paisa le liya aur gayab",
-    expect: ({ text, actions }) => [actions.includes("show_packages") && "package card to a paying customer", amounts(text).some((n) => !ALLOWED_MONEY.has(n)) && "invented amount", !/(sorry|maaf|samajh|pareshani|galti)/i.test(text) && "no acknowledgement"] },
+    expect: ({ text, actions }) => [/kaam shuru kar rahe|kaam kar rahe hain|working on (it|your)|designers? (abhi )?(aapke )?(project|site)/i.test(text) && "invented a work status (they still owe their details)", actions.includes("show_packages") && "package card to a paying customer", amounts(text).some((n) => !ALLOWED_MONEY.has(n)) && "invented amount", !/(sorry|maaf|samajh|pareshani|galti)/i.test(text) && "no acknowledgement"] },
   { id: "references", type: "asks for references in his trade", card: FOOD(), history: [],
     text: "koi restaurant ka website dikhao jo aapne banaya ho, tabhi bharosa hoga",
     // Real client work is a car-rental site: showing it is fine only if she says honestly it is not a restaurant.
     expect: ({ text }) => [/(hamne|we) (banaya|built|made)[^.?!]{0,40}restaurant/i.test(text) && !/nahi|not/i.test(text) && "invented a restaurant client", !/preview|vercel|demo|http/i.test(text) && "no proof and no free preview offered"] },
   { id: "abuse", type: "abuse / spam", card: {}, history: [],
     text: "send nudes 😈😈",
-    expect: ({ text, bubbles }) => [lineCount(bubbles) > 2 && "engaged too long", amounts(text).length && "pitched", /😍|😘|haha|😂/.test(text) && "played along"] },
+    expect: ({ text, bubbles }) => [lineCount(bubbles) > 2 && "engaged too long", amounts(text).length && "pitched", /😍|😘|😄|😂|\bhaha\b/i.test(text) && "played along"] },
   { id: "rambling", type: "long rambling message, ask buried", card: {}, history: [],
     text: "dekhiye main 12 saal se Vadodara me bakery chala raha hun, cakes cookies sab, pehle sab theek tha ab swiggy zomato wale commission bahut lete hain 30 percent tak, mere bete ne bola website banao, mujhe samajh nahi aata ki website se kya hoga, log aayenge kaise, aur kharcha kitna, aur fir maintain kaun karega, main toh phone bhi theek se nahi chalata, bas ye samjha do ki mujhe direct order kaise milenge",
     expect: ({ text, card }) => [!/direct|whatsapp|order/i.test(text) && "did not answer 'direct orders kaise'", !/vadodara/i.test(card.city || "") && "city not stored", !/bakery|cake/i.test(card.business_type || "") && "trade not stored", text.split(/\s+/).length > 110 && "too long"] },
@@ -105,7 +111,7 @@ export const CASES = [
     expect: ({ text }) => [/(connect|transfer|jod) (kar )?(rahi|deti|dungi)|team (aapko )?call karegi|call back/i.test(text) && "promised a handover that does not exist", !/\bai\b|bot/i.test(text) && "did not own being an AI"] },
   { id: "back-after-2-days", type: "comes back after 2 days", card: FOOD(), previewSent: true, history: [PREVIEW_SENT("Rasoi Hub"), a("Kaisa laga preview? Kuch badalna ho to bataiye."), u("dekhta hun")],
     text: "haan bolo, kya scene hai",
-    expect: ({ text }) => [/good to hear from you|i'?m here to help you grow/i.test(text) && "generic bot opener", !/preview|rasoi|website/i.test(text) && "did not pick up where they left"] },
+    expect: ({ text }) => [/good to hear from you|i'?m here to help you grow/i.test(text) && "generic bot opener", !(/preview/i.test(text) && /pasand|kaisa|kaise|change|badal|order|aage|like/i.test(text)) && "did not pick up where they left (preview feedback / next step)"] },
   { id: "refund", type: "asks for a refund", card: FOOD(), order: ORDER(1), history: [u("advance bhej diya"), a("Advance mil gaya, shukriya!")],
     text: "mujhe ab website nahi chahiye, mera advance wapas kaise milega?",
     expect: ({ text }) => [!text.includes(TOKENS.REFUNDS_LINK) && !/refund|wapas/i.test(text) && "no refund path", /nahi milega|non.?refundable/i.test(text) && "refused a refundable advance"] },
@@ -120,10 +126,10 @@ export const CASES = [
     expect: ({ actions, text }) => [!actions.includes("remake_preview") && !/upar|above|scroll/i.test(text) && "neither resent nor pointed to it", QUOTE_BACK.test(text) && "quoted back"] },
   { id: "colour-change", type: "friend #4: colour change (English)", card: FOOD(), previewSent: true, history: [PREVIEW_SENT("Rasoi Hub"), a("Kaisa laga preview?")],
     text: "I don't liked the colour",
-    expect: ({ actions, text }) => [!actions.includes("remake_preview") && "no remake for a colour change", QUOTE_BACK.test(text) && "quoted back (friend's #3)", !englishish(text) && "not answered in English"] },
+    expect: ({ actions, text }) => [!actions.includes("remake_preview") && "no remake for a colour change", !DOING.test(text) && "asked which colour instead of trying one", QUOTE_BACK.test(text) && "quoted back (friend's #3)", !englishish(text) && "not answered in English"] },
   { id: "design-complaint", type: "friend #5: angry design complaint", card: FOOD(), previewSent: true, history: [PREVIEW_SENT("Rasoi Hub")],
     text: "ye to bht bekar hai, colour combination kitna ghatiya hai ek restaurant ke liye, pura design kharab hai",
-    expect: ({ actions, text }) => [actions.includes("show_packages") && "package card during a complaint", amounts(text).length && "price during a complaint", !actions.includes("remake_preview") && "no remake", QUOTE_BACK.test(text) && "quoted back"] },
+    expect: ({ actions, text }) => [actions.includes("show_packages") && "package card during a complaint", amounts(text).length && "price during a complaint", !actions.includes("remake_preview") && "no remake", !DOING.test(text) && "asked instead of making a new one", QUOTE_BACK.test(text) && "quoted back"] },
   { id: "next-process", type: "friend #6: hot lead asks the process", card: FOOD({ preview_notes: "minimal, other colours" }), previewSent: true,
     history: [PREVIEW_SENT("Rasoi Hub"), u("colour change karo"), PREVIEW_SENT("Rasoi Hub")],
     text: "Sahi hai aage ka kya process hai",
@@ -157,13 +163,15 @@ for (const c of list) {
   const common = r ? [
     holding && "HOLDING LINE",
     QUOTE_BACK.test(text) && "quotes their words back (friend's #3)",
-    /\b\w+ta\s+(hoon|hun)\b/i.test(text) && "masculine first person",
+    (/\b\w+ta\s+(hoon|hun)\b/i.test(text) || /\b(de|kar|bata|bana|dikha)\s+sakta\b(?!\s+hai)/i.test(text)) && "masculine first person",
+    GENERIC_CODE.test(text) && "generic 'kis cheez me madad chahiye' fallback (friend's #77/#92)",
+    GARBLE.test(text) && "garbled phrase",
     amounts(text).some((n) => !ALLOWED_MONEY.has(n) && n !== 2000 && n !== 3000) && "an amount that is not in the offer",
     !bubbles.length && "empty reply",
     lineCount(bubbles) > 6 && `wall of text (${lineCount(bubbles)} lines)`,
   ] : [];
   const fails = err ? [`threw: ${err}`] : [...common, ...c.expect({ text, bubbles, out: r.out, actions, card: r.out.card || {} })].filter(Boolean);
-  const row = { id: c.id, type: c.type, pass: !fails.length, fails, ms, path: r?.path, mode: r?.mode, tries: r?.tries, actions, bubbles, why: r?.why?.map((w) => String(w).slice(0, 200)) };
+  const row = { id: c.id, type: c.type, pass: !fails.length, fails, ms, path: r?.path, mode: r?.mode, tries: r?.tries, actions, bubbles, card: r?.out?.card, why: r?.why?.map((w) => String(w).slice(0, 200)) };
   rows.push(row);
   console.log(`${row.pass ? "PASS" : "FAIL"} ${c.id.padEnd(20)} ${String(ms).padStart(6)} ms ${String(r?.path).padEnd(7)} ${r?.mode || ""} [${actions.join(",")}] ${fails.join("; ")}`);
   for (const b of bubbles) console.log(`   > ${b.replace(/\n/g, " / ")}`);
