@@ -200,4 +200,5 @@ test("parseJson: plain, fenced, or with a line before it", async () => {
   assert.deepEqual(parseJson('Here you go:\n{"a":{"b":2}}'), { a: { b: 2 } });
   assert.deepEqual(parseJson("Sorry, design pasand nahi aaya.\n\nKya badlein?").bubbles, ["Sorry, design pasand nahi aaya.", "Kya badlein?"]);
   assert.throws(() => parseJson("{ broken"));
+  assert.deepEqual(parseJson("Samajh gayi. Advance {REFUNDS_LINK} se wapas milega.").bubbles, ["Samajh gayi. Advance {REFUNDS_LINK} se wapas milega."]);
 });

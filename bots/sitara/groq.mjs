@@ -221,7 +221,8 @@ export function parseJson(text) {
   const a = s.indexOf("{"), b = s.lastIndexOf("}");
   // Plain text with no object at all (harsh run 4: "Sorry, design pasand nahi aaya. Kya colour ya layout..."): the
   // reply itself, kept as the bubbles (brain.mjs's checks still judge it; the card just does not change this turn).
-  if (a < 0 && s && s.length <= 700) return { bubbles: s.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).slice(0, 3), heard: "(plain text reply)" };
+  // Offer tokens such as {REFUNDS_LINK} are braces too (run 6): text with no "key": pair is still plain text.
+  if (s && s.length <= 700 && !/"\s*:/.test(s) && !s.startsWith("{")) return { bubbles: s.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean).slice(0, 3), heard: "(plain text reply)" };
   if (a < 0 || b <= a) throw new Error("no JSON object");
   return JSON.parse(s.slice(a, b + 1));
 }
