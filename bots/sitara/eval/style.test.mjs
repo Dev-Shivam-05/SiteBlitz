@@ -128,6 +128,7 @@ test("humanize round 2: emojis mirror theirs, none on money or anger; price push
   assert.deepEqual(humanize(["Achha laga sunke 😊 Kuch badalna ho to bata dena."], { userText: "👍", history: hist }).bubbles, ["Achha laga sunke 😊 Kuch badalna ho to bata dena."]);
   const asked = [...hist, { role: "assistant", text: "Preview kaisa laga? Kuch badalna ho to bataiye." }];
   assert.ok(humanize(["Achha laga 😊", "Koi rang ya photo badalna hai?"], { userText: "👍", history: asked }).bubbles.join(" ").includes("badalna hai?"), "soft next step kept");
+  assert.deepEqual(humanize(["Achha laga sunke!", "Koi rang ya photo badalni ho to bata dena."], { userText: "👍", history: asked }).bubbles, ["Achha laga sunke! Koi rang ya photo badalni ho to bata dena."]);
   assert.ok(!humanize(["Achha laga 😊", "Package dekhna hai?"], { userText: "ok", history: asked }).bubbles.join(" ").includes("Package"), "a pitch question goes");
   assert.deepEqual(humanize(["Khushi hui 😊", "Kuch aur?"], { userText: "thanks 🙏", history: asked }).bubbles, ["Khushi hui 😊"]);
   // The AI answer, then stop (debate round 4, R6).

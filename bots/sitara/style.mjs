@@ -147,7 +147,7 @@ export function humanize(bubbles, ctx = {}) {
     const softOk = small && !closing && isQ(herLast);
     keep(out.map((b) => sentences(b).filter((s) => !isQ(s) || (softOk && !PITCH_RE.test(s))).join("")), "dropped a question after thanks / bye / ok");
     keep(out.map((b) => sentences(b).filter((s) => !DOOR_RE.test(s)).join("")), "dropped a repeated 'jab man kare' line");
-    if (out.length > 1) keep(softOk && out.some(isQ) ? [out.join(" ")] : out.slice(0, 1), "one bubble for thanks / bye / ok");
+    if (out.length > 1) keep(softOk ? [out.slice(0, 2).join(" ")] : out.slice(0, 1), "one bubble for thanks / bye / ok");
     // Round 2 (human-cases ok-after-question: "Badhiya! Ab aage badhne ke liye, aap packages dekh sakte hain..."): the
     // reply stops before its first sales sentence.
     keep(out.map((b) => { const ss = sentences(b); const i = ss.findIndex((s) => PITCH_RE.test(s)); return i > 0 ? ss.slice(0, i).join("") : b; }), "stopped before a pitch after thanks / bye / ok");
