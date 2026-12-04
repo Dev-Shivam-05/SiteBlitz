@@ -54,6 +54,8 @@ export const wantsNextStep = (t) => /\b(aage\s+kya|ab\s+kya\s+(karna|karu|karun|
 export const isAngry = (t) => /\b(bakwas|faltu|bekaar|bekar|worst|pathetic|ridiculous|time\s*waste|waste\s*(of|kar|ho)|kitni\s*baar|\d+\s*baar\s*bola|kab\s*se\s*bol|ghatiya|fraud|cheat\w*|irritat\w*|gussa|angry|annoyed)\b|😡|🤬|😠|😤/i.test(String(t || ""));
 /** A price objection, not a question ("price jyada hai yaar", "too expensive"). */
 export const isPricePushback = (t) => !/[?？]/.test(String(t || "")) && /\b(price|rate|rates|kharcha|paisa|paise|cost|budget|charges?|fees?)\b[^.!?]{0,25}\b(jyada|zyada|jada|bahut|high|mehnga|mehenga|mehngi|costly|expensive)\b|\btoo\s+(much|expensive|costly)\b|\b(mehnga|mehenga|mehngi)\s+(hai|he|lag)/i.test(String(t || ""));
+/** They ask whether she is a bot / AI / a real person. */
+export const isAiQuestion = (t) => /\b(bot|chatbot|robot|ai|a\.i\.|insaan|human|real\s+person|machine)\b[^.!]{0,20}[?？]|\bbot\s+ho\b|\bare\s+you\s+(a\s+)?(bot|ai|human|real)\b/i.test(String(t || ""));
 /** They asked to be called "tum" ("tum bolo", "aap aap mat karo", "call me tum"). */
 export const asksForTum = (t) => /\b(tum\s*(bolo|bol|kaho|keh|se\s*baat|hi\s*bolo|chalega)|aap\s*aap\s*mat|aap\s*mat\s*(bolo|kaho|karo)|aap\s*nahi\s*tum)\b/i.test(String(t || ""));
 // Words that make a message about the work (website, preview, price, ...), not chit-chat.
@@ -140,7 +142,12 @@ export function humanize(bubbles, ctx = {}) {
     keep(out.map((b) => sentences(b).filter((s) => !isQ(s)).join("")), "dropped a question after thanks / bye / ok");
     keep(out.map((b) => sentences(b).filter((s) => !DOOR_RE.test(s)).join("")), "dropped a repeated 'jab man kare' line");
     if (out.length > 1) keep(out.slice(0, 1), "one bubble for thanks / bye / ok");
+    // Round 2 (human-cases ok-after-question: "Badhiya! Ab aage badhne ke liye, aap packages dekh sakte hain..."): the
+    // reply stops before its first sales sentence.
+    keep(out.map((b) => { const ss = sentences(b); const i = ss.findIndex((s) => FUNNEL_RE.test(s)); return i > 0 ? ss.slice(0, i).join("") : b; }), "stopped before a pitch after thanks / bye / ok");
   }
+  // 3a. Asked if she is a bot: the honest answer, then stop (debate round 4, R6: the follow-up question restarted the funnel).
+  if (isAiQuestion(t)) keep(out.map((b) => sentences(b).filter((s) => !isQ(s)).join("")), "no question after the AI answer");
   // 3b. The one question goes last, the way people text (friend-cases 2026-12-04: "Samajh sakti hoon ... budget se bahar
   // hai ya kaam ke hisaab se zyada?" / "Boutique ke liye ye ek baar ka kharcha hai ..." left the person with a statement).
   {
@@ -172,7 +179,7 @@ export function humanize(bubbles, ctx = {}) {
   // Money talk (a price question, even a playful "sasta wala batao 😅") gets none either (debate round 4, R3).
   const allowed = !angry && !pushback && !(asksPrice(t) && !happy) && (happy || sad || theirs > 0);
   let n = 0;
-  const cap = happy ? 3 : theirs >= 2 ? 2 : 1;
+  const cap = happy || theirs >= 2 ? 2 : 1;
   keep(out.map((b) => b.replace(EMOJI_RE, (e) => {
     if (!allowed || BANNED_EMOJI.test(e) || (sad && PARTY_EMOJI.test(e))) return "";
     return ++n > cap ? "" : e;

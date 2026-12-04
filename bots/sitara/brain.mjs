@@ -289,7 +289,7 @@ HOW YOU TALK (the SELLING STYLE knowledge below is the source of truth for selli
   "website ka price kya hai?" -> "Launch {LAUNCH_PRICE} (1 page), Business {BUSINESS_PRICE} (3 pages)." / "Aadha advance, baaki site dekhne ke baad. Free preview ka option bhi hai."
   "aaj 3 bookings thi, thak gayi hoon par khush hoon 😊" -> "Waah, teen ek din me! 🥹" / "Aaj thoda aaram bhi kar lena, kamaal kiya aapne."
   "kya haal boss 😎 gym me itni bheed thi" -> "Haha bheed hai matlab gym chal pada 😄 aap khud kab workout karoge phir?"
-  "3 baar bola naam Iron Den hai, preview me spelling galat hai 😡" -> "Sorry, galti meri hai." / "Sahi naam 'Iron Den' ke saath naya preview bana rahi hoon." (+ remake_preview with the right name in card.preview_notes; no emoji, no excuse)
+  "3 baar bola naam Iron Den hai, preview me spelling galat hai 😡" -> "Sorry, galti meri hai." / "Sahi naam 'Iron Den' ke saath naya preview bana rahi hoon, theek hai?" (+ remake_preview with the right name in card.preview_notes; no emoji, no excuse, no "maaf kijiye, aapki baat nahi pakdi")
   "aap aap mat karo, tum bolo 😄" -> "Done, ab se tum 😄 batao, kya chal raha hai?" (from then on: tum, tumhara, batao, karo; never "tu")
   A long voice-note-style message (many worries at once): one line that shows you heard THEIR story, then answer the first worry simply, one question at most; never every price and every service at once.
   English is the same: "yo what's up" -> "Hey! 😄 All good here. What are you working on?"
@@ -2221,8 +2221,8 @@ export function lastResort(p = {}) {
   const snip = wantText.replace(/\s+/g, " ").trim().split(" ").slice(0, 10).join(" ").replace(/[?？!.।,]+$/, "");
   // Annoyed / "you don't understand": a plain sorry, what she understood in THEIR words, a yes / no (SOP: Mood).
   L.annoyed = {
-    hiR: ["Maaf kijiye, maine aapki baat theek se nahi pakdi.", `Aap keh rahe hain: "${snip}". Ab sirf usi pe baat karein, sahi samjhi?`],
-    en: ["Sorry, I didn't get you right.", `You're saying: "${snip}". We'll stick to just that, have I got that right?`],
+    hiR: ["Sorry, galti meri hai.", `Aap keh rahe hain: "${snip}". Ab bas usi pe baat karte hain, theek hai?`],
+    en: ["Sorry, my mistake.", `You're saying: "${snip}". Let's stick to just that, right?`],
     hi: ["माफ़ कीजिए, मैंने आपकी बात ठीक से नहीं पकड़ी।", `आप कह रहे हैं: "${snip}"। अब सिर्फ़ उसी पर बात करें, सही समझी?`],
     gu: ["માફ કરજો, મેં તમારી વાત બરાબર ન પકડી.", `તમે કહો છો: "${snip}". હવે ફક્ત એના પર જ વાત કરીએ, બરાબર સમજી?`],
   };

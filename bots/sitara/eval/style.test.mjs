@@ -2,7 +2,7 @@
 // node --test bots/sitara/eval/style.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buttonPlan, packagesCardOk, toTelegramHtml, plainText, humanize, isSmallTalk, isClosing, isSad, isHappyNews, wantsNextStep, staleKeyboards, keepKeyboard, hasInlineButtons, asksForTum, isAngry, isPricePushback } from "../style.mjs";
+import { buttonPlan, packagesCardOk, toTelegramHtml, plainText, humanize, isSmallTalk, isClosing, isSad, isHappyNews, wantsNextStep, staleKeyboards, keepKeyboard, hasInlineButtons, asksForTum, isAngry, isPricePushback, isAiQuestion } from "../style.mjs";
 import { feminize } from "../brain.mjs";
 
 const AFTER_PREVIEW = { orderState: null, wantsOrder: false, willPreview: false, ready: true, previewSent: true, showPackages: false };
@@ -98,7 +98,7 @@ test("humanize: the one question goes to the end", () => {
 
 test("humanize: emojis fit the mood", () => {
   assert.deepEqual(humanize(["Arre yaar 😂 aise din bhaari lagte hain 😔"], { userText: "aaj ek bhi customer nahi aaya, down feel ho raha hai" }).bubbles, ["Arre yaar aise din bhaari lagte hain 😔"]);
-  assert.deepEqual(humanize(["Waah 🎉🥳🔥🙌 pehla order!"], { userText: "aaj pehla online order aaya!!!" }).bubbles, ["Waah 🎉🥳🔥 pehla order!"]);
+  assert.deepEqual(humanize(["Waah 🎉🥳🔥🙌 pehla order!"], { userText: "aaj pehla online order aaya!!!" }).bubbles, ["Waah 🎉🥳 pehla order!"]);
   assert.deepEqual(humanize(["Launch 🚀 sahi rahega 😊 ✅ 👍"], { userText: "kaunsa lu? 🤔🤔" }).bubbles, ["Launch sahi rahega 😊 👍"]);
 });
 
@@ -122,6 +122,11 @@ test("humanize round 2: emojis mirror theirs, none on money or anger; price push
   assert.ok(asksForTum("arre yaar aap aap mat karo, tum bolo") && asksForTum("tum bolo na") && !asksForTum("tum kaise ho"));
   assert.ok(isAngry("time waste ho raha hai 😡") && !isAngry("thak gayi hoon"));
   assert.ok(isPricePushback("price jyada hai yaar") && isPricePushback("too expensive") && !isPricePushback("price kya hai?"));
+  // "ok" gets no pitch (AFTER run 07-01: "Badhiya! Ab aage badhne ke liye, aap packages dekh sakte hain. ...").
+  assert.deepEqual(humanize(["Badhiya! Ab aage badhne ke liye, aap packages dekh sakte hain. Isme saari zaroori cheezein hain."], { userText: "ok", history: hist }).bubbles, ["Badhiya!"]);
+  // The AI answer, then stop (debate round 4, R6).
+  assert.deepEqual(humanize(["Haha 😄 haan, main Sitara hoon, SiteBlitz ki AI advisor.", "Aap sunao, aaj kya chal raha hai?"], { userText: "itna fast reply? tum bot ho kya 😂" }).bubbles, ["Haha 😄 haan, main Sitara hoon, SiteBlitz ki AI advisor."]);
+  assert.ok(isAiQuestion("are you a bot?") && isAiQuestion("tum bot ho kya 😂") && !isAiQuestion("chatbot bhi banate ho"));
 });
 
 test("humanize: one bold span, none in short or casual replies", () => {
