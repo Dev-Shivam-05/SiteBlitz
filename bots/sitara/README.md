@@ -116,6 +116,23 @@ question was never answered; a two-part message got half an answer). Root causes
 Proof: `node --test bots/sitara/eval/understand.test.mjs`; live: `node bots/sitara/eval/understand-cases.mjs` (11 misreads
 from the live chat and the evals, code checks + a qwen judge per case, `eval/out/understand-<time>.md`).
 
+**2026-12-04 human feel (owner: "performs well but not worth it yet"; 3 ChatGPT rounds in
+`docs/debate/2026-12-04-sitara-human-feel/RESULT.md`):** buttons were the loudest bot signal: after the preview EVERY reply
+carried "Order this website" (also under "kaise ho", "thanks", "bye", sad news), after an order every reply carried "See
+status". `style.mjs` now decides every keyboard (`buttonPlan`, `packagesCardOk`): none under a greeting, ok, thanks, bye,
+an emoji, small talk, sad or good news, stop / not interested; the order button only when THEIR words ask for the next
+step ("aage kya karna hai", "order karna hai", "payment kaise"), the package card only on a price / scope ask or a fresh
+special price, status only when they ask, one keyboard per turn; `/start` shows 2 shortcuts (voice stays in `/voice`).
+The log has a `buttons` line per reply. `humanize()` (after the model, in `brain.mjs`): emojis fitted to the mood (cap 2,
+3 on good news, none laughing at sad news, no 🚀💰📈✨✅ / hearts), one `*bold*` span (sent as Telegram HTML, plain text if
+refused; never in short / casual / sad replies), no bhabhi / didi / dear they never used, no check-in tail ("kya abhi baat
+karein?"), thanks / bye / ok -> one bubble without a question or "jab man kare message kar dena", a sent preview never
+"taiyaar ho raha", the one question goes last. Prompt: length by moment, WARM / PRACTICAL / BUDDY tone, emoji table,
+short playful "bot ho kya" answer, friend examples. Proof: `node --test bots/sitara/eval/style.test.mjs`; live:
+`node bots/sitara/eval/human-cases.mjs` (15 cases, qwen judge + 0-10 human score + button rate): before 1/15, human 6.9,
+buttons 11/15; after 13/15, human 8.6, buttons 3/15 (the three price / next-step cases). Open: the 3-minute silence check-in
+(ChatGPT: disable; the owner asked for it), emoji-free button labels, emoji still in 13/15 replies (target about half).
+
 ## Try it
 - Customer: open https://t.me/sitara_siteblitz_bot, press START, write about your business (any language, or a voice
   note, or a photo of a shop board / visiting card).
