@@ -130,8 +130,21 @@ karein?"), thanks / bye / ok -> one bubble without a question or "jab man kare m
 "taiyaar ho raha", the one question goes last. Prompt: length by moment, WARM / PRACTICAL / BUDDY tone, emoji table,
 short playful "bot ho kya" answer, friend examples. Proof: `node --test bots/sitara/eval/style.test.mjs`; live:
 `node bots/sitara/eval/human-cases.mjs` (15 cases, qwen judge + 0-10 human score + button rate): before 1/15, human 6.9,
-buttons 11/15; after 13/15, human 8.6, buttons 3/15 (the three price / next-step cases). Open: the 3-minute silence check-in
-(ChatGPT: disable; the owner asked for it), emoji-free button labels, emoji still in 13/15 replies (target about half).
+buttons 11/15; after 13/15, human 8.6, buttons 3/15 (the three price / next-step cases).
+
+**2026-12-04 round 2 (debate round 4: men vs women, aap / tum, 6 replies judged):** emojis MIRROR theirs (none when they
+sent none, except good / sad news; none on any money talk or anger; cap 1, 2 if they used 2+ or good news); a price
+question gets the two prices + split + "free preview ka option bhi hai" (2 bubbles if it asked only the price), a price
+pushback drops feature lists (2 bubbles); no sales question under mid-chat chit-chat, no pitch after ok / thanks (a bare
+"👍" to her own question keeps one soft next step), no question after the AI answer; "tum" when they ask (a `check`
+issue otherwise), same warmth for men and women, no gender guess from a name. Owner decisions: the silence check-in runs
+once per conversation (a 20+ min gap starts a new one) and never after thanks / bye; button labels keep at most one emoji;
+stale keyboards are cleared (the first send of a newer turn removes the chat's older inline buttons; founder alerts
+excluded; kv `kb:<chat>`, log `buttons cleared`). Eval now 20 cases: final 15/20, human 7.9, emoji 10/20, buttons 5/20;
+the 5 new cases went 0/5, 5.8 -> 4/5, 7.8. friend-cases 22/22; understand-cases 9/12 (the 11 of 2026-12-03: 9/11, judge
+23/25, was 6/11, 22/25; five runs ranged 6-9, the shared model server is noisy). Open: the qwen judge marks the founder's
+honest "SiteBlitz ki AI advisor" line and the short price answer as "company-like" (bot-tease 4, price-ask 4); offering
+the preview on a business intro (ChatGPT: interest first) is the owner's call.
 
 ## Try it
 - Customer: open https://t.me/sitara_siteblitz_bot, press START, write about your business (any language, or a voice
