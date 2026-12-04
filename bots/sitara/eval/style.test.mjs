@@ -138,6 +138,9 @@ test("humanize round 2: emojis mirror theirs, none on money or anger; price push
   const asked = [...hist, { role: "assistant", text: "Preview kaisa laga? Kuch badalna ho to bataiye." }];
   assert.ok(humanize(["Achha laga 😊", "Koi rang ya photo badalna hai?"], { userText: "👍", history: asked }).bubbles.join(" ").includes("badalna hai?"), "soft next step kept");
   assert.deepEqual(humanize(["Haha bheed hai matlab gym chal pada 😄", "Kuch badalna ho to bata dena."], { userText: "kya haal boss 😎 gym me bheed thi", history: hist }).bubbles, ["Haha bheed hai matlab gym chal pada 😄"]);
+  assert.deepEqual(humanize(["Haha bheed achhi baat hai 😄", "Kuch badalna chahiye ya theek hai?"], { userText: "kya haal boss 😎 gym me bheed thi", history: hist }).bubbles, ["Haha bheed achhi baat hai 😄"]);
+  // Price question: the bubble with the prices stays (AFTER 08-53 kept the intro and the last line, not the prices).
+  assert.deepEqual(humanize(["Hardware shop ke liye website kaam aati hai.", "Launch ₹1 (1 page), Business ₹2 (3 pages).", "Pehle free preview dekh lijiye."], { userText: "website ka price kya hai?" }).bubbles, ["Launch ₹1 (1 page), Business ₹2 (3 pages).", "Pehle free preview dekh lijiye."]);
   assert.deepEqual(humanize(["Achha laga sunke!", "Koi rang ya photo badalni ho to bata dena."], { userText: "👍", history: asked }).bubbles, ["Achha laga sunke! Koi rang ya photo badalni ho to bata dena. 😊"]);
   assert.ok(!humanize(["Achha laga 😊", "Package dekhna hai?"], { userText: "ok", history: asked }).bubbles.join(" ").includes("Package"), "a pitch question goes");
   assert.deepEqual(humanize(["Khushi hui 😊", "Kuch aur?"], { userText: "thanks 🙏", history: asked }).bubbles, ["Khushi hui 😊"]);

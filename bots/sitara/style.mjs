@@ -73,7 +73,7 @@ const BUSINESS_TALK = /\b(website|site|web|preview|price|rate|package|packages|d
 // Sentences that steer back to the sale.
 // A pitch (not a soft "kuch badalna ho to bata dena" about the preview): cut after "ok" / thanks.
 const PITCH_RE = /\b(package|packages|launch|order|payment|advance|price)\b|₹/i;
-const NUDGE_RE = /(kuch|koi)\s+(cheez\s+|rang\s+|photo\s+)?(badal\w*|change)\s+(karna\s+)?(ho|hai)\b[^.!?]{0,25}(bata|bol)/i;
+const NUDGE_RE = /(kuch|koi)\s+(cheez\s+|rang\s+|photo\s+)?(badal\w*|change)\s+(karna\s+)?((ho|hai)\b[^.!?]{0,25}(bata|bol)|chahiye\b[^.!?]{0,20}[?？])/i;
 const FUNNEL_RE =/\b(preview|order|package|packages|launch|website|site|payment|advance)\b|₹/i;
 
 /** They ask the price or what is included. */
@@ -188,7 +188,12 @@ export function humanize(bubbles, ctx = {}) {
   }
   // 3e. A price question: two bubbles at most, the first (the prices) and the last (debate round 4: 15-30 words).
   // Only a short price-only question: "price, kitne din, domain?" needs every answer (understand-cases multi-ask).
-  if (asksPrice(t) && isQ(t) && wordsOf(t).length <= 8 && (t.match(/[?？]/g) || []).length === 1 && out.length > 2) keep([out[0], out[out.length - 1]], "two bubbles for a price question");
+  if (asksPrice(t) && isQ(t) && wordsOf(t).length <= 8 && (t.match(/[?？]/g) || []).length === 1 && out.length > 2) {
+    // The bubble WITH the prices stays (round 3: first + last dropped the prices themselves).
+    const priced = out.find((b) => /₹|\$|\{(LAUNCH|BUSINESS)_PRICE\}|\b(Launch|Business)\b/.test(b)) || out[0];
+    const last = out[out.length - 1];
+    keep(priced === last ? [out[0], last] : [priced, last], "two bubbles for a price question");
+  }
   // 3d. A price pushback stays short (human-cases: a feature list + 3 bubbles read as a sales script): list sentences
   // (3+ commas) go, and at most two bubbles stay (the first and the last, which carries the one question).
   const angry = isAngry(t), pushback = isPricePushback(t);
