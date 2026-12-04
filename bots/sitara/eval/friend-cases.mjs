@@ -8,7 +8,11 @@ if (existsSync(envFile)) for (const line of readFileSync(envFile, "utf8").split(
   const m = line.match(/^([A-Z0-9_]+)=(.*)$/);
   if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
 }
-const { replyBounded, HOLDING, TOKENS } = await import("../brain.mjs");
+// --brain <dir with brain.mjs, relative to bots/sitara> runs a committed snapshot (see sales-cases.mjs), e.g.
+// eval/.baseline/427d5a4/bots/sitara; default: the live bots/sitara/brain.mjs.
+const brainArg = process.argv.includes("--brain") ? process.argv[process.argv.indexOf("--brain") + 1] : ".";
+const brainUrl = new URL(`../${brainArg.replace(/\\/g, "/").replace(/\/?$/, "/")}brain.mjs`, import.meta.url);
+const { replyBounded, HOLDING, TOKENS } = await import(brainUrl);
 
 const args = process.argv.slice(2);
 const only = args.includes("--only") ? args[args.indexOf("--only") + 1].split(",") : null;

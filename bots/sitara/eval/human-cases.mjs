@@ -13,9 +13,12 @@ if (existsSync(envFile)) for (const line of readFileSync(envFile, "utf8").split(
   const m = line.match(/^([A-Z0-9_]+)=(.*)$/);
   if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
 }
-const { replyBounded, HOLDING } = await import("../brain.mjs");
-const { withLookUp } = await import("../research.mjs");
-const { buttonPlan, packagesCardOk } = await import("../style.mjs");
+// --brain <dir with brain.mjs, relative to bots/sitara> runs a committed snapshot (see sales-cases.mjs).
+const brainArg = process.argv.includes("--brain") ? process.argv[process.argv.indexOf("--brain") + 1] : ".";
+const brainBase = new URL(`../${brainArg.replace(/\\/g, "/").replace(/\/?$/, "/")}`, import.meta.url);
+const { replyBounded, HOLDING } = await import(new URL("brain.mjs", brainBase));
+const { withLookUp } = await import(new URL("research.mjs", brainBase));
+const { buttonPlan, packagesCardOk } = await import(new URL("style.mjs", brainBase));
 const { qwenJson } = await import("./llm.mjs");
 
 const args = process.argv.slice(2);
