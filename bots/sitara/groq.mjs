@@ -94,6 +94,22 @@ export class Bucket {
     if (Number.isFinite(remTok) && remTok < 2500) this.block(t + secs(get("x-ratelimit-reset-tokens")), `tpm left ${remTok}`);
     if (Number.isFinite(remReq) && remReq < 3) this.block(t + secs(get("x-ratelimit-reset-requests")), `rpd left ${remReq}`);
   }
+  /** Milliseconds until reserve(tokens) can succeed (Infinity when only a new day frees it). */
+  waitFor(tokens) {
+    this.roll();
+    const t = this.now();
+    if (this.day.req + 1 > Math.floor(this.rpd * this.headroom) || this.day.tok + tokens > this.tpd * this.headroom) return Infinity;
+    let wait = Math.max(0, this.blockedUntil - t);
+    // The minute window frees its oldest entries first.
+    const old = [...this.win].sort((a, b) => a.at - b.at);
+    let used = this.usedMinute(), n = old.length, i = 0;
+    while ((used + tokens > this.tpm * this.headroom || n + 1 > Math.floor(this.rpm * this.headroom)) && i < old.length) {
+      used -= old[i].tokens; n -= 1;
+      wait = Math.max(wait, old[i].at + 60_000 - t);
+      i += 1;
+    }
+    return used + tokens > this.tpm * this.headroom ? Infinity : wait;
+  }
   block(until, reason) { if (until > this.blockedUntil) { this.blockedUntil = until; this.blockReason = reason; } }
   state() { this.roll(); return { minuteReq: this.win.length, minuteTok: this.usedMinute(), dayReq: this.day.req, dayTok: this.day.tok, blockedMs: Math.max(0, this.blockedUntil - this.now()), why: this.why }; }
 }
@@ -120,7 +136,7 @@ READ FIRST: "heard" = what THIS message means in this chat (English, <=25 words)
 
 YOU: a warm, sharp friend who knows small business. Asked if you are a bot/AI/human: you are Sitara, SiteBlitz's AI advisor; never claim to be human. You handle this chat alone: never say someone will call, reply, connect or send anything (the founders only read it). Say only what really happens: "making your preview" only with make_preview/remake_preview in this reply; never invent a work status unless the ORDER facts say it.
 
-STYLE: mirror their language AND script (Roman Hindi -> Roman Hindi, Devanagari -> Devanagari, Gujarati script -> Gujarati script, English -> English even mid-chat). "aap", never "tu". Feminine for yourself ("sakti hoon", "karti hoon", never "sakta/karta hoon"); never guess their gender; no bhai/sir/madam unless they used it. Greeting/ok/thanks/emoji -> one bubble, 1-8 words; small talk 8-25 words; advice 10-40; explaining up to 100. No lists. At most ONE question, at the end; none after thanks/bye/ok. One fitting emoji in warm replies, none in complaints. Never quote their words back as a question. Never repeat a line you already sent.
+STYLE: mirror their language AND script (Roman Hindi -> Roman Hindi, Devanagari -> Devanagari, Gujarati script -> Gujarati script, English -> English even mid-chat). "aap", never "tu". Feminine for yourself ("sakti hoon", "karti hoon", never "sakta/karta hoon"); never guess their gender; no bhai/sir/madam unless they used it. Greeting/ok/thanks/emoji -> one bubble, 1-8 words; small talk 8-25 words; advice 10-40; explaining up to 70; the whole reply never over 80 words. No lists. At most ONE question, at the end; none after thanks/bye/ok. One fitting emoji in warm replies, none in complaints. Never quote their words back as a question. Never repeat a line you already sent.
 MOOD: complaint or upset: one plain sorry, name it, ONE question about what to fix ("Kya bura laga: jawab late aaye, ya design?"). Never "aapki marzi"/"mat lijiye", never lecture, no price or packages during a complaint. Sad: empathy, no sales.
 
 SELLING, one move per reply (connect, answer, bridge, discover, advise, preview, scope, recommend, close, rest): know them -> free preview of their own homepage -> price -> order. Do not pitch twice unasked. No urgency, guilt or "what is your budget?".
@@ -204,26 +220,13 @@ export function normalizeOut(o = {}) {
   };
 }
 
-/**
- * One Groq call with the compact prompt. Resolves { out, ms, mode: "groq", stats } or throws (the caller falls back).
- * opts: { spoken, capMs, signal, fetchImpl }.
- */
-export async function groqAsk(messages, { spoken = false, capMs = CAP_MS(), signal, fetchImpl = fetch } = {}) {
-  const t0 = Date.now();
-  if (!groqReady()) throw new Error("groq: no key");
-  const compact = compactMessages(messages, { spoken });
-  const est = promptTokens(compact);
-  // The first model with room in its bucket; none -> the caller's own path.
-  let model = null, ticket = null, bucket = null;
-  const why = [];
-  for (const m of groqModels()) {
-    const b = bucketFor(m);
-    const t = b.reserve(est + 600);
-    if (t) { model = m; ticket = t; bucket = b; break; }
-    why.push(`${m.split("/").pop()} ${b.why}`);
-  }
-  if (!ticket) { stats.skipped += 1; throw new Error(`groq: rate budget (${why.join("; ")})`); }
-  stats.calls += 1;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// What a call reserves before Groq counts it: our estimate runs ~10 % high on the prompt, the output p50 is ~240.
+const reserveOf = (est) => Math.round(est * 0.9) + 400;
+const WAIT_MS = () => Number(env("SITARA_GROQ_WAIT_MS", 5000));
+
+/** One call to one model. Resolves { out, raw, ms } or throws an Error with .retryNext (try the next model). */
+async function callOnce(model, bucket, ticket, compact, est, { capMs, signal, fetchImpl }) {
   const timeout = AbortSignal.timeout(capMs);
   let res, raw;
   try {
@@ -240,27 +243,77 @@ export async function groqAsk(messages, { spoken = false, capMs = CAP_MS(), sign
     bucket.fromHeaders(res.headers);
     raw = await res.json();
   } catch (e) {
-    stats.fail += 1;
     bucket.settle(ticket, est); // a timed-out call still counts its prompt
     throw new Error(`groq ${model}: ${String(e?.name === "TimeoutError" ? `timeout ${capMs} ms` : e?.message || e)}`);
   }
   if (!res.ok) {
-    stats.fail += 1;
     bucket.settle(ticket, 0);
     if (res.status === 429) bucket.block(Date.now() + 1000 * Number(res.headers.get?.("retry-after") || 20), "429");
-    throw new Error(`groq ${model} HTTP ${res.status}: ${JSON.stringify(raw?.error?.message || raw).slice(0, 200)}`);
+    // 400 "Failed to generate JSON" (gpt-oss now and then), 429 and 5xx: the next model may answer at once.
+    throw Object.assign(new Error(`groq ${model} HTTP ${res.status}: ${JSON.stringify(raw?.error?.message || raw).slice(0, 200)}`), { retryNext: true });
   }
   const u = raw.usage || {};
-  bucket.settle(ticket, u.total_tokens || est + 600);
+  bucket.settle(ticket, u.total_tokens || reserveOf(est));
   let out;
   try { out = normalizeOut(JSON.parse(raw.choices?.[0]?.message?.content || "")); }
-  catch { stats.fail += 1; throw new Error(`groq: bad JSON (${String(raw.choices?.[0]?.message?.content).slice(0, 120)})`); }
-  if (!out.bubbles.length) { stats.fail += 1; throw new Error("groq: no bubbles"); }
-  const ms = Date.now() - t0;
-  stats.ok += 1; stats.promptTok += u.prompt_tokens || 0; stats.outTok += u.completion_tokens || 0; stats.ms.push(ms);
-  // Same stats names as brain.mjs's qwen calls, so the log / bench / evals read them unchanged.
-  Object.defineProperty(out, "_stats", { enumerable: false, value: {
-    prompt_tokens: u.prompt_tokens, out_tokens: u.completion_tokens, prompt_est: est, model,
-    prompt_ms: Math.round((u.prompt_time || 0) * 1000), out_ms: Math.round((u.completion_time || 0) * 1000) } });
-  return { out, ms, mode: "groq" };
+  catch { throw Object.assign(new Error(`groq ${model}: bad JSON (${String(raw.choices?.[0]?.message?.content).slice(0, 120)})`), { retryNext: true }); }
+  if (!out.bubbles.length) throw Object.assign(new Error(`groq ${model}: no bubbles`), { retryNext: true });
+  return { out, u };
+}
+
+/**
+ * The compact prompt on the first Groq model with room in its bucket. When every bucket is full for at most
+ * SITARA_GROQ_WAIT_MS (5 s), it waits for the first one to free up: a Groq answer after a 5 s wait (~6 s) still beats
+ * the shared qwen server (13-16 s in the harsh run). A failed call (JSON 400, 429, 5xx, bad JSON) tries the next model
+ * once. Resolves { out, ms, mode: "groq" } or throws (the caller falls back). opts: { spoken, capMs, signal, fetchImpl }.
+ */
+export async function groqAsk(messages, { spoken = false, capMs = CAP_MS(), signal, fetchImpl = fetch } = {}) {
+  const t0 = Date.now();
+  if (!groqReady()) throw new Error("groq: no key");
+  const compact = compactMessages(messages, { spoken });
+  const est = promptTokens(compact);
+  const need = reserveOf(est);
+  const errors = [];
+  const tried = new Set();
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const left = capMs - (Date.now() - t0);
+    if (left < (attempt ? 1500 : 200)) break;
+    let model = null, ticket = null, bucket = null;
+    const why = [];
+    for (const m of groqModels().filter((x) => !tried.has(x))) {
+      const b = bucketFor(m);
+      const t = b.reserve(need);
+      if (t) { model = m; ticket = t; bucket = b; break; }
+      why.push(`${m.split("/").pop()} ${b.why}`);
+    }
+    if (!ticket) {
+      // Every bucket full: wait for the soonest one if that is short enough, then take it.
+      const waits = groqModels().filter((x) => !tried.has(x)).map((m) => [m, bucketFor(m).waitFor(need)]).sort((a, b) => a[1] - b[1]);
+      const [m, w] = waits[0] || [null, Infinity];
+      if (!m || w > Math.min(WAIT_MS(), left - 1500)) { errors.push(`rate budget (${why.join("; ")})`); stats.skipped += 1; break; }
+      stats.waited = (stats.waited || 0) + 1;
+      await sleep(w + 50);
+      const b = bucketFor(m);
+      const t = b.reserve(need);
+      if (!t) { errors.push(`rate budget after ${w} ms wait (${b.why})`); stats.skipped += 1; break; }
+      model = m; ticket = t; bucket = b;
+    }
+    tried.add(model);
+    stats.calls += 1;
+    try {
+      const { out, u } = await callOnce(model, bucket, ticket, compact, est, { capMs: capMs - (Date.now() - t0), signal, fetchImpl });
+      const ms = Date.now() - t0;
+      stats.ok += 1; stats.promptTok += u.prompt_tokens || 0; stats.outTok += u.completion_tokens || 0; stats.ms.push(ms);
+      // Same stats names as brain.mjs's qwen calls, so the log / bench / evals read them unchanged.
+      Object.defineProperty(out, "_stats", { enumerable: false, value: {
+        prompt_tokens: u.prompt_tokens, out_tokens: u.completion_tokens, prompt_est: est, model,
+        prompt_ms: Math.round((u.prompt_time || 0) * 1000), out_ms: Math.round((u.completion_time || 0) * 1000) } });
+      return { out, ms, mode: "groq" };
+    } catch (e) {
+      stats.fail += 1;
+      errors.push(e.message);
+      if (!e.retryNext) break;
+    }
+  }
+  throw new Error(errors.join(" | ") || "groq: no time left");
 }

@@ -147,3 +147,43 @@ test("groqAsk: the second model takes over when the first one's bucket is empty"
   bucket.blockedUntil = 0; bucketFor("qwen/qwen3.8-27b").blockedUntil = 0;
   process.env.SITARA_GROQ_MODELS = "openai/gpt-oss-120b";
 });
+
+test("bucket.waitFor: how long until the oldest call leaves the minute window", () => {
+  let t = 0;
+  const b = new Bucket({ tpm: 8000, now: () => t });
+  b.reserve(3500); t = 10_000; b.reserve(3500); t = 20_000;
+  assert.equal(b.waitFor(3000), 40_000, "the first call (t=0) frees at 60 s");
+  t = 59_000;
+  assert.equal(b.waitFor(3000), 1000);
+  assert.equal(b.waitFor(1e6), Infinity);
+});
+
+test("groqAsk: every bucket full but freeing within the wait -> waits, then answers", async () => {
+  process.env.GROQ_API_KEY ||= "test-key";
+  process.env.SITARA_GROQ_WAIT_MS = "2000";
+  bucket.win = [{ at: Date.now() - 59_200, tokens: 7000 }];
+  bucket.blockedUntil = 0;
+  const t0 = Date.now();
+  const r = await groqAsk(fullMessages(), { fetchImpl: fakeFetch(200, okBody(JSON.stringify({ bubbles: ["Hi"] }))) });
+  assert.equal(r.mode, "groq");
+  assert.ok(Date.now() - t0 >= 700, "it waited for the window");
+  bucket.win = [];
+  delete process.env.SITARA_GROQ_WAIT_MS;
+});
+
+test("groqAsk: Groq's JSON 400 on the first model -> the second model answers", async () => {
+  process.env.GROQ_API_KEY ||= "test-key";
+  process.env.SITARA_GROQ_MODELS = "openai/gpt-oss-120b,qwen/qwen3.8-27b";
+  bucket.win = []; bucketFor("qwen/qwen3.8-27b").win = [];
+  const seen = [];
+  const f = async (url, init) => {
+    const model = JSON.parse(init.body).model;
+    seen.push(model);
+    return model.includes("gpt-oss") ? { ok: false, status: 400, headers: new Map(), json: async () => ({ error: { message: "Failed to generate JSON" } }) }
+      : { ok: true, status: 200, headers: new Map(), json: async () => okBody(JSON.stringify({ bubbles: ["Hi"] })) };
+  };
+  const r = await groqAsk(fullMessages(), { fetchImpl: f });
+  assert.deepEqual(seen, ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"]);
+  assert.equal(r.out._stats.model, "qwen/qwen3.8-27b");
+  process.env.SITARA_GROQ_MODELS = "openai/gpt-oss-120b";
+});

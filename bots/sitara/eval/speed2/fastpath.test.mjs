@@ -216,3 +216,17 @@ test("helpers", () => {
   assert.equal(langOf({ userText: "What is the price of a website?" }), "en");
   assert.equal(langOf({ userText: "ராஜா வெப்சைட்" }), null);
 });
+
+test("ack: harsh one-word ('hmm' after the price): short, no price block, no generic question, no echo", () => {
+  const r = run({ userText: "hmm", card: IN({ business_type: "boutique", business_name: "Rang Boutique" }), history: [u("price kya hai"), PRICE_SAID] });
+  common(r);
+  assert.equal(r.fastTopic, "ack");
+  assert.ok(!/7,999[^]*17,999/.test(r.text));
+  assert.ok(!/kis cheez me madad chahiye|ek hi baat dohra rahi/i.test(r.text));
+  assert.equal(r.out.bubbles.length, 1);
+});
+
+test("ack: 'haan' / 'ok' right after a question of hers is an answer: the model's", () => {
+  assert.equal(fastTopic({ userText: "ok", history: [a("Free preview bana doon?")] }), null);
+  assert.equal(fastTopic({ userText: "haan", history: [a("Pehle free preview dekh lijiye.")] }), null, "haan is not an ack word");
+});
