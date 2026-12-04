@@ -1919,8 +1919,10 @@ export async function reply(p, o = {}) {
   // 2a. A preview promised while the business name or trade is unknown never arrives (the code needs both; friend-cases
   // final run: "अभी मैं आपके लिए एक फ्री प्रीव्यू भेज रही हूँ" with no shop name): the one missing question is added.
   const cardHas = { ...card, ...Object.fromEntries(Object.entries(res.out.card || {}).filter(([, v]) => filled(v))) };
-  if (!p.previewSent && promisesPreview(said()) && !(cardHas.business_name && cardHas.business_type) && !/[?？]/.test(said())) {
-    const missing = cardHas.business_type ? "name" : "trade";
+  const missing = cardHas.business_type ? "name" : "trade";
+  // Her own line may already ask for it without a "?" ("Aapka shop ka naam batayiye": sales eval price-first asked twice).
+  const alreadyAsks = missing === "name" ? /\b(naam|name)\b|नाम|નામ/i.test(said()) : /\b(kya\s+kaam|kaam\s+kya|kya\s+karte|what\s+you\s+do|kis\s+cheez)\b|क्या\s+काम|શું\s+કામ/i.test(said());
+  if (!p.previewSent && promisesPreview(said()) && !(cardHas.business_name && cardHas.business_type) && !/[?？]/.test(said()) && !alreadyAsks) {
     addInline(userScript === "devanagari" ? (missing === "name" ? "बस अपनी दुकान का नाम बता दीजिए, प्रीव्यू उसी से बनता है।" : "बस बताइए आप क्या काम करते हैं, प्रीव्यू उसी से बनता है।")
       : userScript === "gujarati" ? (missing === "name" ? "બસ તમારી દુકાનનું નામ કહો, પ્રિવ્યૂ એનાથી જ બને છે." : "બસ કહો તમે શું કામ કરો છો, પ્રિવ્યૂ એનાથી જ બને છે.")
       : hinglish ? (missing === "name" ? "Bas apne business ka naam bata dijiye, preview usi se banta hai." : "Bas bataiye aap kya kaam karte hain, preview usi se banta hai.")
