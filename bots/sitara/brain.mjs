@@ -626,6 +626,8 @@ export { toRomanHindi };
 const TRUST_RE = /bharos|bharoas|vishwas|bhrosa|fraud|scam|dhokha|thag|trust|vanish|bhaag ja|bhag ja|guarantee|pehle\s+(hi\s+)?(paisa|paise|payment|advance)|advance\s+kyu|paise?\s+(pehle\s+)?kyu|why\s+(pay\s+)?(first|upfront|advance)|safe\s+hai|legit/i;
 const CRITIQUE_RE = /\b(simple|sasta|sasti|cheap|basic|plain|boring|generic|dull|bekar|bakwas|ganda|average|normal sa)\b|\bai\s*(jaisa|jaisi|jesa|wala|wali|made|generated|type)\b|(accha|achha|acha|acchi|achhi|thik|theek)\s+nahi|pasand\s+nahi|not\s+(good|great|nice)|don'?t\s+like|didn'?t\s+like/i;
 const STYLE_RE = /\b(dark|light|black|white|gold|golden|silver|colou?rs?|rang|premium|luxury|luxurious|minimal|modern|classic|elegant|royal|bold|font|style|theme|vibe|feel)\b/i;
+// "Spelling galat hai", "naam galat likha" (human-cases angry-spelling, round 3): a fix to their preview = a remake.
+export const NAME_FIX_RE = /\b(spelling|spelled|naam|name)\b[^.!?]{0,30}\b(galat|wrong|sahi nahi|theek nahi|mistake)\b|\bgalat\s+(spelling|naam)\b|\bwrong\s+(name|spelling)\b/i;
 const REMAKE_RE = /\b(naya|nayi|naye|dobara|dubara|phir se|fir se|remake|redo|another|new one|ek aur)\b[^.!?]{0,30}\b(bana|banao|banado|bana do|bhejo|bhej do|make|send|chahiye|dikhao)|\b(change|badal)\s*(kar|karo|do|dijiye)/i;
 
 /**
@@ -826,7 +828,9 @@ export function check(out, ctx) {
   }
   // Director review 2026-12-03 (owner-cases "annoyed"): an annoyed or confused message gets, at the end, a short restate of
   // what she understood and a yes / no ("Aapko bas Google pe dikhna hai, sahi samjhi?").
-  if (moodAboutHer(ctx.userText) && !CONFIRM_RE.test(text)) {
+  // A concrete fix they asked for (a wrong name in the preview) is answered by owning it and saying the fix; no restate.
+  const ownsFix = ctx.previewSent && NAME_FIX_RE.test(ctx.userText || "") && /galti|sorry|maaf|my mistake/i.test(text);
+  if (moodAboutHer(ctx.userText) && !CONFIRM_RE.test(text) && !ownsFix) {
     issues.push("they are annoyed / confused: end with one short line that says back what you understood in their words and asks yes / no (\"Aapko bas Google pe dikhna hai, sahi samjhi?\")");
   }
   if (hasPromise(text)) issues.push("promised to check / look / update later - you cannot act after this message: say what you can see right now (this chat, the ORDER facts) and ask for the ONE smallest thing you need (a payment screenshot, a screenshot of their site), or answer now from what you know");
@@ -892,7 +896,8 @@ export function check(out, ctx) {
   if (acts.includes("remake_preview") && !notesNew) {
     issues.push(`${SOFT}remake_preview without a change to make - only when they ask for a change, written in card.preview_notes`);
   }
-  if (promisesPreview(text) && ctx.previewSent && !(acts.includes("remake_preview") && notesNew)) {
+  // A name fix is remade by the code after the checks (reply() step 2), so the promise of a corrected preview is true.
+  if (promisesPreview(text) && ctx.previewSent && !(acts.includes("remake_preview") && notesNew) && !NAME_FIX_RE.test(ctx.userText || "")) {
     // Hard since owner-cases 2026-12-03 ("ek free preview bana rahi hoon, thodi der me dikhaungi" after it was sent):
     // no new preview follows, so it is a broken promise.
     issues.push(`promised a preview, but their preview was already sent: talk about the one they have, or remake_preview only if they asked for changes`);
@@ -1784,10 +1789,10 @@ export async function reply(p, o = {}) {
   const critique = p.previewSent && !of && CRITIQUE_RE.test(p.userText || "") && !/wapas|vapas|refund|paisa|paise|money back/i.test(p.userText || "");
   const styleAnswer = p.previewSent && !of && STYLE_RE.test(p.userText || "") && !/[?？]/.test(p.userText || "")
     && /(look|style|colou?rs?|rang|design)[^?？\n]{0,80}[?？]/i.test(lastSitara);
-  const remakeAsked = p.previewSent && !of && REMAKE_RE.test(p.userText || "");
+  const remakeAsked = p.previewSent && !of && (REMAKE_RE.test(p.userText || "") || NAME_FIX_RE.test(p.userText || ""));
   if (critique || styleAnswer || remakeAsked) {
     const notesNow = res.out.card?.preview_notes;
-    if (!(filled(notesNow) && notesNow !== card.preview_notes) && (critique || styleAnswer)) {
+    if (!(filled(notesNow) && notesNow !== card.preview_notes) && (critique || styleAnswer || NAME_FIX_RE.test(p.userText || ""))) {
       res.out.card = { ...(res.out.card || {}), preview_notes: [card.preview_notes, String(p.userText).slice(0, 200)].filter(Boolean).join("; ") };
     }
     res.out.actions = [...new Set([...(res.out.actions || []), "remake_preview"])];

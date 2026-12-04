@@ -3,7 +3,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buttonPlan, packagesCardOk, toTelegramHtml, plainText, humanize, isSmallTalk, isClosing, isSad, isHappyNews, wantsNextStep, staleKeyboards, keepKeyboard, hasInlineButtons, asksForTum, isAngry, isPricePushback, isAiQuestion } from "../style.mjs";
-import { feminize } from "../brain.mjs";
+import { feminize, NAME_FIX_RE } from "../brain.mjs";
+
+test("a wrong name in the preview is a fix to remake (round 3, angry-spelling)", () => {
+  assert.ok(NAME_FIX_RE.test("3 baar bola naam Iron Den hai aur preview me spelling galat hai 😡"));
+  assert.ok(NAME_FIX_RE.test("naam galat likha hai") && NAME_FIX_RE.test("wrong name on it"));
+  assert.ok(!NAME_FIX_RE.test("naam Iron Den hai") && !NAME_FIX_RE.test("price galat lag raha hai"));
+});
 
 const AFTER_PREVIEW = { orderState: null, wantsOrder: false, willPreview: false, ready: true, previewSent: true, showPackages: false };
 
