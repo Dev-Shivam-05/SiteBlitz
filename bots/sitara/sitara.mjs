@@ -15,7 +15,7 @@ import { buttonPlan, packagesCardOk, toTelegramHtml, plainText, staleKeyboards, 
 import { AsyncLocalStorage } from "node:async_hooks";
 import { post, getBuffer, formBody, deadlineFor } from "./tg-http.mjs";
 import { FAMILIES, DENSITIES, themeChoices } from "./preview-page.mjs";
-import { previewPageHtml, previewStageHtml, previewBezelHtml, previewFilmHtml, previewPlan, filmOffer, themesHtml, THEME_LABEL, SCREEN, LAPTOP, FILM_HOLE, orderHtml, statusHtml, STAGES } from "./cards.mjs";
+import { previewPageHtml, previewStageHtml, previewBezelHtml, previewFilmHtml, previewPlan, filmOffer, themesHtml, stillPageHtml, THEME_LABEL, SCREEN, LAPTOP, FILM_HOLE, orderHtml, statusHtml, STAGES } from "./cards.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const DATA = join(here, "data");
@@ -561,6 +561,19 @@ async function sendPreview(chatId, opts = {}) {
         if (!ok) { log("film send failed", chatId); r = null; }
       } else { log("film failed", chatId, String(r.error || "")); r = null; }
     }
+    // A failed film gets ONE cheap still of their homepage with the same caption and buttons (harsh review round 2: the
+    // fallback must not start the old 28 s album render while the machine is already struggling). The album path stays
+    // only for SITARA_PREVIEW_FILM=0.
+    if (!r && process.env.SITARA_PREVIEW_FILM !== "0") {
+      how = "still";
+      const out = mediaPath("png");
+      const st = await work("render", { html: stillPageHtml(card, copy), out, width: 390, height: 844, dpr: 2 }, 30_000);
+      if (!st.ok) throw new Error(st.error || "preview still failed");
+      files.push(out);
+      const ok = await tgFile("sendPhoto", "photo", out, { chat_id: chatId, parse_mode: "HTML", caption: pick(COPY.filmCaption, key)(person.card.business_name), reply_markup: buttons });
+      if (!ok) throw new Error("sendPhoto failed");
+      r = { ms: st.ms, timings: null };
+    }
     if (!r) {
       how = "album";
       r = await work("preview", {
@@ -582,12 +595,12 @@ async function sendPreview(chatId, opts = {}) {
     store.set(`pvpal:${chatId}`, JSON.stringify({ ...plan.palette, seen: seenPal }));
     store.setFlag(chatId, "preview_sent", 1);
     store.setCard(chatId, { ...person.card, stage: "preview" });
-    const what = how === "film" ? `a ${Math.round(r.seconds)} s video: their name, the site on a phone and a laptop, an end card with the Launch price` : "3 phone screens + a scrolling video";
+    const what = how === "film" ? `a ${Math.round(r.seconds)} s video: their name, the site on a phone and a laptop, an end card with the Launch price` : how === "still" ? "one phone screenshot of the homepage (the video failed)" : "3 phone screens + a scrolling video";
     store.addMessage(chatId, "assistant", `[sent the homepage preview (${what}) for ${person.card.business_name}: colours ${plan.palette.name}, headline "${copy.headline}", line "${copy.local_line}", services ${copy.services.map((s) => s.title).join(", ")}]`, "photo");
     stop();
     log("preview", chatId, Date.now() - t0, "ms", { how, copyReused: reuse, copyMs: tCopy, renderMs: r.ms, palette: plan.palette.name, timings: r.timings });
     for (const admin of ADMINS) {
-      if (admin !== chatId) await tgFile("sendVideo", "video", r.video, { chat_id: admin, caption: `Preview sent #c${chatId}` });
+      if (admin !== chatId && r.video) await tgFile("sendVideo", "video", r.video, { chat_id: admin, caption: `Preview sent #c${chatId}` });
     }
   } catch (e) {
     stop();

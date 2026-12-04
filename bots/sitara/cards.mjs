@@ -298,6 +298,11 @@ export function filmOffer(card = {}) {
   return { price: fmt(p.launch), adv: adv != null ? fmt(adv) : null, bal: bal != null ? fmt(bal) : null, days };
 }
 
+/** Their homepage for a still screenshot: every entrance animation ends at once (a screenshot caught the headline half faded in). */
+export function stillPageHtml(card, copy) {
+  const still = "<style>*,*:before,*:after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}</style>";
+  return previewPageHtml(card, copy).replace("</head>", `${still}</head>`);
+}
 const THEMES_TEXT = {
   hiR: { title: "Kaunsa theme? A, B ya C dabaiye", note: "Wahi website, sirf colour alag. Photos, services, prices = sample." },
   hi: { title: "कौन सा थीम? A, B या C दबाइए", note: "वही वेबसाइट, सिर्फ़ रंग अलग। फ़ोटो, सर्विस, दाम = सैंपल।" },
@@ -313,9 +318,7 @@ export function themesHtml(card, copy, key = "en", names = []) {
   const t = THEMES_TEXT[key] || THEMES_TEXT.en;
   const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   const cols = names.slice(0, 3).map((n, i) => {
-    // A still image: every entrance animation ends at once (a screenshot caught the headline half faded in).
-    const still = "<style>*,*:before,*:after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}</style>";
-    const page = previewPageHtml({ ...card, _force: n }, copy).replace("</head>", `${still}</head>`);
+    const page = stillPageHtml({ ...card, _force: n }, copy);
     return `<div class="col"><div class="ph"><iframe srcdoc="${attr(page)}" scrolling="no"></iframe></div><div class="lb"><b>${"ABC"[i]}</b><span>${esc(THEME_LABEL[n] || n)}</span></div></div>`;
   }).join("");
   return `<!doctype html><html><head><meta charset="utf-8"><style>
