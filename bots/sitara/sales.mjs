@@ -150,7 +150,7 @@ export function salesState({ card = {}, history = [], previewSent = false, userT
     preview_sent: "let them look; when they write, ask once what they think",
     preview_seen: "what they think of the preview (\"design aapki pasand ke kareeb hai, ya kuch badalna hai?\"); price only when asked",
     deciding: "the real concern, one true fact, one easy next step",
-    ordering: "explain the next step; the order starts only on their clear yes",
+    ordering: "they want to go ahead: restate their need and the package in one line, then the order buttons (2 taps); nothing starts without their yes",
     customer: "their order; a new need is scoped like any request",
     closed: "sales paused: answer only what they ask, no pitch",
   }[stage];
