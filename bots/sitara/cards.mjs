@@ -298,6 +298,40 @@ export function filmOffer(card = {}) {
   return { price: fmt(p.launch), adv: adv != null ? fmt(adv) : null, bal: bal != null ? fmt(bal) : null, days };
 }
 
+const THEMES_TEXT = {
+  hiR: { title: "Kaunsa theme? A, B ya C dabaiye", note: "Wahi website, sirf colour alag. Photos, services, prices = sample." },
+  hi: { title: "कौन सा थीम? A, B या C दबाइए", note: "वही वेबसाइट, सिर्फ़ रंग अलग। फ़ोटो, सर्विस, दाम = सैंपल।" },
+  gu: { title: "કયો થીમ? A, B કે C દબાવો", note: "એ જ વેબસાઇટ, ફક્ત રંગ અલગ. ફોટો, સર્વિસ, ભાવ = સેમ્પલ." },
+  en: { title: "Which theme? Tap A, B or C", note: "The same website, only the colours change. Photos, services, prices = sample." },
+};
+export const THEME_LABEL = { green: "Green", maroon: "Maroon", black: "Black & gold", navy: "Navy", teal: "Teal", gold: "Gold", purple: "Plum", blue: "Blue", brown: "Brown", pink: "Pink" };
+/**
+ * One 1080 x 1180 image with their homepage in three themes side by side (the second colour rejection: choose, do not
+ * guess again). Each column is the real page (an iframe of previewPageHtml with that theme), letter + name below.
+ */
+export function themesHtml(card, copy, key = "en", names = []) {
+  const t = THEMES_TEXT[key] || THEMES_TEXT.en;
+  const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  const cols = names.slice(0, 3).map((n, i) => {
+    // A still image: every entrance animation ends at once (a screenshot caught the headline half faded in).
+    const still = "<style>*,*:before,*:after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}</style>";
+    const page = previewPageHtml({ ...card, _force: n }, copy).replace("</head>", `${still}</head>`);
+    return `<div class="col"><div class="ph"><iframe srcdoc="${attr(page)}" scrolling="no"></iframe></div><div class="lb"><b>${"ABC"[i]}</b><span>${esc(THEME_LABEL[n] || n)}</span></div></div>`;
+  }).join("");
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1180px;background:#0a0a0c;color:#f5f5f0;font-family:"Segoe UI","Nirmala UI",system-ui,sans-serif;overflow:hidden}
+  h1{position:absolute;left:48px;right:48px;top:40px;font:700 50px/1.15 "Segoe UI","Nirmala UI",sans-serif}
+  .row{position:absolute;left:30px;right:30px;top:150px;display:flex;gap:30px}
+  .col{width:320px}
+  .ph{width:320px;height:760px;border-radius:34px;overflow:hidden;border:6px solid #2a2a30;background:#fff;position:relative}
+  .ph iframe{position:absolute;left:0;top:0;width:390px;height:947px;border:0;transform:scale(.7897);transform-origin:0 0}
+  .lb{margin-top:22px;display:flex;align-items:center;gap:18px;font:600 40px/1.1 "Segoe UI","Nirmala UI",sans-serif}
+  .lb b{width:72px;height:72px;border-radius:20px;background:#f5f5f0;color:#0a0a0c;display:grid;place-items:center;font:800 44px/1 "Segoe UI",sans-serif}
+  .nt{position:absolute;left:48px;right:48px;bottom:44px;font:500 30px/1.3 "Segoe UI","Nirmala UI",sans-serif;color:#bdbdb4}
+  </style></head><body><h1>${esc(t.title)}</h1><div class="row">${cols}</div><div class="nt">${esc(t.note)}</div></body></html>`;
+}
+
 /** Where their site shows on the film (1080 x 1920 CSS px): ~92 % of the width, the name band above, the sample line below. */
 export const FILM_HOLE = { x: 45, y: 226, w: 990, h: 1596 };
 /** Laptop screen hole on the film's desk scene, in 1080 x 1920 CSS px (the worker lays the desktop screenshot here). */

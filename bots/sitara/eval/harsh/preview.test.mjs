@@ -122,3 +122,11 @@ test("the end card shows the exact split from offer.ts, prices are labelled samp
   assert.match(again, /Naya colour kaisa laga/);
   assert.doesNotMatch(again, /Order.{0,3} dabaiye/);
 });
+
+test("the second colour rejection offers 3 themes, none already shown, and a picked theme is used as is", async () => {
+  const { themeChoices } = await import("../../preview-page.mjs");
+  const names = themeChoices({ _last_palette: { name: "green", accent: "#166534", seen: ["default", "green"] } });
+  assert.equal(names.length, 3);
+  assert.ok(!names.includes("green"));
+  assert.equal(colourWish({ preview_notes: "green karo", _force: "navy" }).name, "navy");
+});

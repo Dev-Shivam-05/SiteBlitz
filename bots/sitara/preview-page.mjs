@@ -199,6 +199,8 @@ const mixHex = (a, b, t) => {
 /** Which colour the owner asked for, from card.preview_notes: { name, palette } or null. `current` = the accent the page would use. */
 export function colourWish(card = {}, current = "#c2410c") {
   const notes = String(card.preview_notes || "").toLowerCase();
+  // card._force: they picked a theme from the 3-option image (sitara.mjs sendThemes).
+  if (card._force && WISH_PAL[card._force]) return { name: card._force, palette: { ...WISH_PAL[card._force] } };
   // card._rotate: they tapped "Another colour" under the preview (sitara.mjs): rotate, whatever the notes say.
   if (!notes.trim() && !card._rotate) return null;
   const said = [];
@@ -248,6 +250,22 @@ export function colourWish(card = {}, current = "#c2410c") {
   const fits = (n, skip) => !skip.has(n) && !avoided.has(n) && (WISH_PAL[n].dark ? !last?.dark : hueGap(WISH_PAL[n].accent, seen) > 70);
   const pick = ROTATION.find((n) => fits(n, shown)) || ROTATION.find((n) => fits(n, new Set([last?.name]))) || "green";
   return { name: pick, palette: { ...WISH_PAL[pick] } };
+}
+
+/** Three themes for the second colour rejection (harsh review round 2): never one already shown, clearly apart. */
+export function themeChoices(card = {}, current = "#c2410c") {
+  const last = card._last_palette || null;
+  const shown = new Set([last?.name, ...(last?.seen || [])].filter(Boolean));
+  const seenAccent = last?.accent || current;
+  const out = [];
+  for (const n of [...ROTATION, "purple", "blue", "brown", "pink"]) {
+    if (out.length >= 3 || shown.has(n)) continue;
+    const p = WISH_PAL[n];
+    if (!p.dark && hueGap(p.accent, seenAccent) < 40) continue;
+    if (out.some((o) => !WISH_PAL[o].dark && !p.dark && hueGap(WISH_PAL[o].accent, p.accent) < 40)) continue;
+    out.push(n);
+  }
+  return out;
 }
 
 /** A full page palette from a wish: light (bg + accent) or dark (warm dark ground). */

@@ -14,8 +14,8 @@ import { knowledgeSummary } from "./knowledge.mjs";
 import { buttonPlan, packagesCardOk, toTelegramHtml, plainText, staleKeyboards, keepKeyboard, hasInlineButtons } from "./style.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { post, getBuffer, formBody, deadlineFor } from "./tg-http.mjs";
-import { FAMILIES, DENSITIES } from "./preview-page.mjs";
-import { previewPageHtml, previewStageHtml, previewBezelHtml, previewFilmHtml, previewPlan, filmOffer, SCREEN, LAPTOP, FILM_HOLE, orderHtml, statusHtml, STAGES } from "./cards.mjs";
+import { FAMILIES, DENSITIES, themeChoices } from "./preview-page.mjs";
+import { previewPageHtml, previewStageHtml, previewBezelHtml, previewFilmHtml, previewPlan, filmOffer, themesHtml, THEME_LABEL, SCREEN, LAPTOP, FILM_HOLE, orderHtml, statusHtml, STAGES } from "./cards.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const DATA = join(here, "data");
@@ -538,7 +538,7 @@ async function sendPreview(chatId, opts = {}) {
     // The palette they saw last (preview-page.mjs colourWish): a second "colour pasand nahi" must move somewhere else.
     let lastPal = null;
     try { lastPal = JSON.parse(store.get(`pvpal:${chatId}`) || "null"); } catch {}
-    const card = { ...person.card, _last_palette: lastPal, _rotate: !!opts.recolour };
+    const card = { ...person.card, _last_palette: lastPal, _rotate: !!opts.recolour && !opts.force, _force: opts.force || null };
     const plan = previewPlan(card, copy);
     // After "Another colour" the question is the new colour, not the sale (harsh review round 2): Liked it / Change more.
     const buttons = opts.recolour ? kb([[{ text: b("liked", key), callback_data: "ord" }], [{ text: b("more_change", key), callback_data: "chg" }]])
@@ -596,6 +596,29 @@ async function sendPreview(chatId, opts = {}) {
   } finally {
     for (const f of files) { try { unlinkSync(f); } catch {} }
   }
+}
+
+// The second "another colour" (one recolour already shown): three themes in one image to choose from, not a third guess
+// (harsh review round 2). Cheap: one screenshot, the page copy is the cached one.
+function themesDue(chatId) {
+  try { return (JSON.parse(store.get(`pvpal:${chatId}`) || "null")?.seen || []).length >= 2; } catch { return false; }
+}
+async function sendThemes(chatId) {
+  const person = store.getPerson(chatId);
+  const key = keyOf(person);
+  let lastPal = null, cached = null;
+  try { lastPal = JSON.parse(store.get(`pvpal:${chatId}`) || "null"); cached = JSON.parse(store.get(`pvcopy:${chatId}`) || "null"); } catch {}
+  const card = { ...person.card, _last_palette: lastPal };
+  store.addMessage(chatId, "user", "(tapped: another colour)");
+  const names = themeChoices(card);
+  if (names.length < 2 || !cached?.copy) return sendPreview(chatId, { recolour: true });
+  const stop = busy(chatId, "upload_photo");
+  const png = await render(themesHtml(card, cached.copy, key, names), 1080, 1180);
+  stop();
+  if (!png) return sendPreview(chatId, { recolour: true });
+  const rows = [names.map((n, i) => ({ text: `${"ABC"[i]} · ${THEME_LABEL[n] || n}`, callback_data: `pal:${n}` }))];
+  try { await tgFile("sendPhoto", "photo", png, { chat_id: chatId, reply_markup: kb(rows) }); } finally { try { unlinkSync(png); } catch {} }
+  store.addMessage(chatId, "assistant", `[showed 3 colour themes to choose from: ${names.join(", ")}]`);
 }
 
 async function showPackages(chatId) {
@@ -928,11 +951,17 @@ async function onCallback(q) {
     store.addMessage(chatId, "assistant", "[showed the change menu: another colour / name, text, services]");
     return tg("sendMessage", { chat_id: chatId, text: pick(CHANGE_ASK, key), reply_markup: kb([[{ text: b("recolour", key), callback_data: "chg:c" }], [{ text: b("other_change", key), callback_data: "chg:t" }]]) });
   }
+  if (cmd === "chg" && arg === "c" && person.card?.business_name && person.card?.business_type && themesDue(chatId)) return sendThemes(chatId);
   if (cmd === "chg" && arg === "c" && person.card?.business_name && person.card?.business_type) {
     store.addMessage(chatId, "user", "(tapped: another colour)");
     await tg("sendMessage", { chat_id: chatId, text: pick(RECOLOUR_ACK, keyOf(person)) });
     store.addMessage(chatId, "assistant", pick(RECOLOUR_ACK, keyOf(person)));
     return sendPreview(chatId, { recolour: true });
+  }
+  if (cmd === "pal" && THEME_LABEL[arg] && person.card?.business_name) {
+    store.addMessage(chatId, "user", `(picked theme: ${arg})`);
+    await tg("sendMessage", { chat_id: chatId, text: pick(RECOLOUR_ACK, keyOf(person)) });
+    return sendPreview(chatId, { recolour: true, force: arg });
   }
   if (cmd === "chg") {
     store.addMessage(chatId, "user", "(tapped: change something in the preview)");
