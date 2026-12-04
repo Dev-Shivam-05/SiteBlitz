@@ -158,7 +158,10 @@ export function salesState({ card = {}, history = [], previewSent = false, userT
   const parts = [`SALES (code): stage ${stage}; aim: ${STEP}.`];
   if (knownText) parts.push(`Known: ${knownText}.`);
   // An introduction request or a bridge replaces the ordinary "ask next" (no competing instructions).
-  if (next && !intro && !pivot && !["customer", "closed"].includes(stage)) parts.push(`Ask if it fits (one question): ${next.ask}.`);
+  // A bare "ok / haan / 👍" gets a short reply with no new question (human eval ok-after-question: "ok" got a long
+  // features question).
+  const bare = REACTION.test(t) || /^\s*(\p{Extended_Pictographic}|\s)+$/u.test(t);
+  if (next && !intro && !pivot && !bare && !["customer", "closed"].includes(stage)) parts.push(`Ask if it fits (one question): ${next.ask}.`);
   if (pivot) {
     parts.push(`SMALL TALK: a few warm words, then ONE light question that bridges to their ${individual ? "work or goal" : "business"}${next?.key === "what" ? ": ask plainly what they do (\"waise aap kya kaam karte ho?\")" : next ? `, ideally about ${next.ask}` : ""}, through what they just said if you can. No price, no package.`);
   }

@@ -175,3 +175,21 @@ test("code answer (debate round 4): a plain hi is not answered with 'main badhiy
   const again = lastResort({ userText: "Nice hai", card: { lang_key: "hiR" }, history: h }).out.bubbles.join(" ");
   assert.doesNotMatch(again, /pooch rahe hain/);
 });
+
+test("the AI guard catches Devanagari / Gujarati self-labels on a plain hello (human eval wave-first: 'मैं सितारा हूँ, SiteBlitz की AI एडवाइजर')", () => {
+  const ctx = (t) => ({ userText: t, card: {}, tokens: {}, historyText: "", sitaraSaid: "" });
+  const o = (b) => ({ bubbles: [b], intents: [], actions: [], card: {} });
+  for (const b of ["नमस्ते! 😊 मैं सितारा हूँ, SiteBlitz की AI एडवाइजर।", "मैं SiteBlitz की AI हूँ", "નમસ્તે! હું સિતારા, SiteBlitz ની AI એડવાઇઝર છું."]) {
+    assert.ok(check(o(b), ctx("👋")).some((i) => /called yourself an AI/.test(i)), b);
+    assert.ok(!check(o(b), ctx("आप कौन हो?")).some((i) => /called yourself an AI/.test(i)), b);
+  }
+  // Talking about AI tools is not a self-label.
+  assert.ok(!check(o("AI tools se aapka kaam fast ho sakta hai"), ctx("👋")).some((i) => /called yourself an AI/.test(i)));
+});
+
+test("a bare ok / 👋 gets no 'Ask if it fits' from the STATE", () => {
+  const salon = { business_type: "gym", business_name: "Iron Den Gym", city: "Pune", person_type: "business" };
+  assert.doesNotMatch(salesState({ card: salon, history: [a("Kis time tak chahiye site?")], userText: "ok" }).line, /Ask if it fits/);
+  assert.doesNotMatch(salesState({ card: {}, userText: "👋" }).line, /Ask if it fits/);
+  assert.match(salesState({ card: salon, userText: "mera gym hai" }).line, /Ask if it fits/);
+});
