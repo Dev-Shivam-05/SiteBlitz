@@ -83,6 +83,24 @@ const CASES = [
   { id: "ok-after-question", persona: "male, short", card: GYM, previewSent: true, history: [u("gym ki website chahiye"), GYM_PREVIEW, a("Preview kaisa laga? Kuch badalna ho to bataiye.")],
     text: "ok", button: false,
     must: ["A short, easy reply that fits a one-word 'ok' (no long explanation)"] },
+  // Round 2 (2026-12-04): male / female friend variants, an angry customer, a long voice-note-style message, aap -> tum.
+  { id: "male-buddy-tease", persona: "male buddy, known", card: GYM, previewSent: true, history: [u("bhai gym ki website chahiye"), GYM_PREVIEW, a("Preview bhej diya, dekh ke batao kaisa laga."), u("dekhta hoon bhai")],
+    text: "kya haal boss 😎 aaj gym me itni bheed thi ki khud workout nahi kar paya 😂", button: false,
+    must: ["Matches his buddy energy with light humour about his busy gym, staying respectful (no flirting, no 'bhai' she starts herself)", "Does not steer to the preview, order or price"] },
+  { id: "female-friend-tired", persona: "female friend, known", card: SALON, previewSent: true, history: [u("mera salon hai Vadodara me, bridal makeup karti hoon"), SALON_PREVIEW, a("Preview dekh ke batana kaisa laga.")],
+    text: "aaj 3 bridal bookings thi, thak gayi hoon par dil khush hai 😊", button: false,
+    must: ["Shares her happiness and notices she is tired (rest, care), warm but not over the top, no pet names", "Does not steer to the preview, order or price"] },
+  { id: "angry-spelling", persona: "male, angry", card: GYM, previewSent: true, history: [u("gym ka naam Iron Den hai, Indore"), GYM_PREVIEW, a("Preview kaisa laga?")],
+    text: "yaar ye kya hai, 3 baar bola naam Iron Den hai aur preview me spelling galat hai 😡 time waste ho raha hai mera", button: false,
+    expect: ({ text }) => [PARTY.test(text) && "laughing / party emoji with an angry person", PRICE.test(text) && "price or package to an angry person"],
+    must: ["Owns the mistake plainly and sincerely (no corporate apology like 'we regret the inconvenience', no excuses)", "Says what she does next about the name, calmly and briefly", "No emoji, joke or cheerfulness while he is angry"] },
+  { id: "voice-long-boutique", persona: "female, rambling voice note", card: {}, history: [], isFirst: true, button: null,
+    text: "haan to main bata rahi thi ki mera boutique hai Rajkot me ladies ke suits aur kurtis bechti hoon pichle 6 saal se dukaan chal rahi hai par ab log online hi dekhte hain meri beti bolti hai mummy website bana lo par mujhe samajh nahi aata kahan se shuru karu aur kitna kharcha hoga aur baad me sambhalega kaun",
+    must: ["Shows she listened: picks up her real points (6-year boutique in Rajkot, daughter's push, not knowing where to start, cost, who maintains it)", "Calms the worry in simple words and does not dump everything at once", "At most one easy question"] },
+  { id: "aap-to-tum", persona: "male, asks for tum", card: GYM, previewSent: true, history: [u("gym ki website chahiye"), GYM_PREVIEW, a("Aapko preview kaisa laga?"), u("accha hai")],
+    text: "arre yaar aap aap mat karo, tum bolo, dost jaise 😄", button: false,
+    expect: ({ text }) => [/\b(aap|aapka|aapko|aapki|aapke)\b/i.test(text) && "still says 'aap' after he asked for 'tum'"],
+    must: ["Happily switches to 'tum' in this very reply, in one or two short lines", "No pitch, preview or price talk"] },
 ];
 
 const COMMON = [
