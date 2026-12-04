@@ -2145,10 +2145,10 @@ export function lastResort(p = {}) {
     price: {
       // Debate round 4: the two prices in one line, the split, the preview as an option; 15-30 words, no question.
       hiR: placeKnown ? ["Launch {LAUNCH_PRICE} (1 page), Business {BUSINESS_PRICE} (3 pages).",
-        "Aadha advance, baaki site dekhne ke baad. Free preview ka option bhi hai."]
+        "Aadha advance, baaki site dekhne ke baad. Pehle free preview dekh lijiye, pasand aaye tabhi aage badhenge, koi jaldi nahi."]
         : ["Price aapke shehar / desh ke hisaab se hota hai: aapka business kis shehar me hai?"],
       en: placeKnown ? ["Launch {LAUNCH_PRICE} (1 page), Business {BUSINESS_PRICE} (3 pages).",
-        "Half as advance, the rest after you see the site. There is a free preview too."]
+        "Half as advance, the rest after you see the site. See your free preview first; we only go ahead if you like it, no rush."]
         : ["Prices depend on where the business is: which city and country are you in?"],
       hi: ["वेबसाइट के दो रेडी पैकेज हैं: Launch {LAUNCH_PRICE} (1 पेज) और Business {BUSINESS_PRICE} (3 पेज)। आधा एडवांस से काम शुरू, बाकी साइट देखने के बाद।",
         "पहले आपके बिज़नेस का फ्री प्रीव्यू यहीं बना देती हूँ: बस नाम, काम और शहर बता दीजिए।"],
