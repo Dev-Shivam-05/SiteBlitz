@@ -89,6 +89,13 @@ test("humanize: closings get one short bubble, a sent preview is never 'being ma
   assert.deepEqual(humanize(["Aapka preview taiyaar ho raha hai."], { userText: "koi update?", previewSent: false }).bubbles, ["Aapka preview taiyaar ho raha hai."]);
 });
 
+test("humanize: the one question goes to the end", () => {
+  assert.deepEqual(humanize(["Samajh sakti hoon, paisa soch ke hi lagta hai. Waise, budget se bahar hai ya kaam ke hisaab se zyada lag raha hai?", "Boutique ke liye ye ek baar ka kharcha hai."], { userText: "price jyada hai" }).bubbles,
+    ["Samajh sakti hoon, paisa soch ke hi lagta hai.", "Boutique ke liye ye ek baar ka kharcha hai. Waise, budget se bahar hai ya kaam ke hisaab se zyada lag raha hai?"]);
+  // A bubble that is only the question is not emptied into nothing: it moves whole.
+  assert.deepEqual(humanize(["Aap kahan se ho?", "Main Surat ke ek salon ke liye kaam kar rahi thi."], { userText: "hello ji, website chahiye" }).bubbles, ["Aap kahan se ho?", "Main Surat ke ek salon ke liye kaam kar rahi thi."]);
+});
+
 test("humanize: emojis fit the mood", () => {
   assert.deepEqual(humanize(["Arre yaar 😂 aise din bhaari lagte hain 😔"], { userText: "aaj ek bhi customer nahi aaya, down feel ho raha hai" }).bubbles, ["Arre yaar aise din bhaari lagte hain 😔"]);
   assert.deepEqual(humanize(["Waah 🎉🥳🔥🙌 pehla order!"], { userText: "aaj pehla online order aaya!!!" }).bubbles, ["Waah 🎉🥳🔥 pehla order!"]);

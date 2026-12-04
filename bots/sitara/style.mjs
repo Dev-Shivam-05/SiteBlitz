@@ -130,6 +130,17 @@ export function humanize(bubbles, ctx = {}) {
     keep(out.map((b) => sentences(b).filter((s) => !DOOR_RE.test(s)).join("")), "dropped a repeated 'jab man kare' line");
     if (out.length > 1) keep(out.slice(0, 1), "one bubble for thanks / bye / ok");
   }
+  // 3b. The one question goes last, the way people text (friend-cases 2026-12-04: "Samajh sakti hoon ... budget se bahar
+  // hai ya kaam ke hisaab se zyada?" / "Boutique ke liye ye ek baar ka kharcha hai ..." left the person with a statement).
+  {
+    const parts = out.map((b) => sentences(b));
+    const qs = parts.flatMap((ss, i) => ss.filter(isQ).map((s) => ({ i, s })));
+    if (qs.length === 1 && qs[0].i < out.length - 1) {
+      const { i, s } = qs[0];
+      const moved = out.map((b, k) => (k === i ? parts[k].filter((x) => x !== s).join("") : b));
+      if (moved.every((b) => /[\p{L}\p{N}]/u.test(b))) keep([...moved.slice(0, -1), `${moved[moved.length - 1].trim()} ${s.trim()}`], "moved the question to the end");
+    }
+  }
   // 4. Emojis: banned ones go; none that laughs at sad news; at most 3 on good news, else 2.
   let n = 0;
   const cap = happy ? 3 : 2;
