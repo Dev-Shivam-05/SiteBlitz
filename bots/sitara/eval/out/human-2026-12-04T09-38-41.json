@@ -1,0 +1,57 @@
+[
+  {
+    "id": "price-ask",
+    "persona": "male, direct",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "human": 8,
+    "judged": 4,
+    "judgePassed": 4,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "The tone is casual and direct ('Seedha bataun toh'), avoiding corporate jargon or overly formal sales language."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "No emojis are used, which is acceptable and fits the neutral/informative mood of the question."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is concise, matching the brevity of the user's question without adding unnecessary fluff."
+      },
+      {
+        "must": "Answers the price question directly",
+        "ok": true,
+        "why": "It explicitly states the prices for Launch and Business packages immediately."
+      }
+    ],
+    "ms": 35227,
+    "path": "primary",
+    "mode": "qwen",
+    "bubbles": [
+      "Seedha bataun toh: Launch ₹7,999 (1 page), Business ₹17,999 (3 pages).",
+      "Pehle aapka apna homepage free me dekh lijiye, pasand aaye tabhi aage badhenge, koi jaldi nahi."
+    ],
+    "buttons": [
+      "preview(order/change/packages)"
+    ],
+    "hasButton": true,
+    "emojis": [],
+    "bold": 0,
+    "words": 27,
+    "heard": "They have a hardware shop in Bharuch and are asking for the website price.",
+    "actions": [
+      "show_packages",
+      "make_preview"
+    ],
+    "intents": [
+      "price"
+    ]
+  }
+]

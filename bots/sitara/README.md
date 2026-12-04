@@ -146,6 +146,17 @@ the 5 new cases went 0/5, 5.8 -> 4/5, 7.8. friend-cases 22/22; understand-cases 
 honest "SiteBlitz ki AI advisor" line and the short price answer as "company-like" (bot-tease 4, price-ask 4); offering
 the preview on a business intro (ChatGPT: interest first) is the owner's call.
 
+**2026-12-04 rounds 3-4 (owner: "relevant emojis and bold quotes"):** the round-2 emoji mirror is reverted: one relevant
+emoji in most warm replies even when they sent none (`moodEmoji` in style.mjs; still none on money, anger, complaints),
+one *bold* line on good news / encouragement / a key takeaway (about one reply in four). The AI answer gets a playful
+follow-up question again; the short price answer ends with "pasand aaye tabhi aage badhenge, koi jaldi nahi". Round 4
+fixed the checks that rejected correct drafts: domain advice about someone else's site ("bhatija bana de to domain
+aapke naam pe ho, pakka kar lijiye") is not a package claim, and saying their budget back ("10-15 hazaar" = "15k", a
+range gives both ends the unit) is neither an agreed price nor an invented figure. A job seeker must hear the career
+help (`check` issue). The code answer (`lastResort`) has a warm nephew / DIY answer and an "offered budget" answer (not a
+pushback), and stores name / city / budget / role from their own words (`factsFromText`). A code-added refund link or
+name ask joins its bubble inline (a trust answer stays within 4 lines). Unit tests: `eval/checks.test.mjs`.
+
 ## Try it
 - Customer: open https://t.me/sitara_siteblitz_bot, press START, write about your business (any language, or a voice
   note, or a photo of a shop board / visiting card).

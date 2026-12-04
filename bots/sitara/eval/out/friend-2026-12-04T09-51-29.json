@@ -1,0 +1,93 @@
+[
+  {
+    "id": "friend-trust-advance",
+    "note": "the friend's real failure #2",
+    "pass": true,
+    "fails": [],
+    "ms": 23150,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye.",
+      "Abhi paise bhejne ki zaroorat hi nahi hai: pehle aapka free preview dekhiye, pasand aaye tabhi aage badhenge.",
+      "Aadha advance se kaam shuru hota hai, aur baaki aadha tab jab site ready ho aur aap dekh lein. Agar build shuru hone se pehle cancel karo toh advance wapas milta hai. Refund ki poori policy: https://siteblitz.vercel.app/refunds"
+    ],
+    "card": {
+      "lang_key": "hiR",
+      "business_type": "boutique",
+      "city": "Navsari",
+      "country": "India",
+      "business_name": "Test",
+      "wants": "website",
+      "audience": "local customers in Navsari",
+      "person_type": "business",
+      "role": "owner",
+      "channels": [],
+      "checkup": "offered",
+      "goal": "get a website",
+      "decision_area": "payments"
+    },
+    "warnings": [
+      "style: nothing in it is about THEIR business - use one of their own words (test, boutique)"
+    ],
+    "prompt_tokens": 12018,
+    "out_tokens": 433,
+    "calls": 2
+  },
+  {
+    "id": "angry",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 34962,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Yeh sunke bahut bura laga, kisi ke saath aisa hona sach me galat hai.",
+      "Main aapka bharosa jeetne ki koshish nahi karungi, bas itna keh sakti hoon ki humare yahan aapko pehle free preview milta hai, aur aadha paisa tabhi jab aap site dekh lein.",
+      "Aapka kaam kya hai, bataiye? Main bas ek baar dikha deti hoon ki aapki site kaisi dikh sakti hai.\n\nHamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app"
+    ],
+    "card": {
+      "facts": [
+        "Previous scam by another company, lost 10k"
+      ],
+      "interest": "warm",
+      "objection": "trust",
+      "person_type": "unknown",
+      "checkup": "none"
+    },
+    "warnings": [
+      "style: a trust answer without the refund safety - add: the advance comes back in full if they cancel before the build starts ({REFUNDS_LINK})"
+    ],
+    "calls": 2
+  },
+  {
+    "id": "scam",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 15709,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye.",
+      "Abhi paise bhejne ki zaroorat hi nahi hai: pehle aapka free preview dekhiye, uske baad hi aage badhenge.",
+      "Aur aapka advance tab wapas milta hai agar aap build shuru hone se pehle cancel karein.\n\nHamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app"
+    ],
+    "card": {
+      "lang_key": "hiR",
+      "wants": "trust / safety",
+      "objection": "fear of online fraud / scam",
+      "person_type": "unknown",
+      "channels": [],
+      "decision_area": "digital_dukaan"
+    },
+    "warnings": [],
+    "prompt_tokens": 11875,
+    "out_tokens": 262,
+    "calls": 1
+  }
+]
