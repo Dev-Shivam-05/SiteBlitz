@@ -86,8 +86,10 @@ export function salesState({ card = {}, history = [], previewSent = false, userT
   const seen = previewSent && pi >= 0 && (history.slice(pi + 1).some((m) => m.role === "user") || !!String(userText || "").trim());
   // Ordering lasts while they go through it (round 3 bug 7): their "kaise shuru karein" in the last few messages, or the
   // order summary on screen, not only in this one message.
-  // "preview bana do" asks for the free preview, not to order.
-  const wantsOrder = (s) => wantsNextStep(s) && !/preview|demo|sample|dikha/i.test(s);
+  // "preview bana do" asks for the free preview, not to order. But "preview mast hai!! ab aage kya karna hai?" (preview
+  // only mentioned, not asked for) is a go-ahead: the human eval case preview-liked-next got the goal question instead.
+  const PREVIEW_ASK_RE = /\b(preview|demo|sample)\b[^.!?]{0,20}\b(bana|banao|bhej|dikha|chahiye|de\s*do|send|make|show)|\b(bana|bhej|dikha)\w*(\s+(do|de|dena))?\s+(ek\s+)?(preview|demo|sample)|\bdikha(o|na|iye|do)?\b/i;
+  const wantsOrder = (s) => wantsNextStep(s) && !PREVIEW_ASK_RE.test(s);
   // Round 5: the latest refusal wins: a go-ahead from before their newest "nahi chahiye" no longer counts.
   const REFUSE_RE = /\b(nahi|nhi)\s+(chahiye|karna|banwana|lena)|\bnot\s+interested\b|\brehne\s+do\b|\bcancel\b|\bmat\s+karo\b|\bno\s+thanks?\b/i;
   const window6 = history.slice(-6);

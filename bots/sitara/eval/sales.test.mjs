@@ -211,3 +211,11 @@ test("code answer: 'bot ho kya 😂' gets who she is, not the apps / chatbots li
   assert.equal(r.lastResortTopic, "intro");
   assert.doesNotMatch(r.out.bubbles.join(" "), /CRM|chatbots/);
 });
+
+test("'preview mast hai, ab aage kya karna hai?' is a go-ahead; asking for a preview or demo is not (human eval preview-liked-next)", () => {
+  const bake = { business_type: "home bakery", business_name: "Cake Ghar", city: "Surat", person_type: "business" };
+  const hist = [{ role: "user", text: "main ghar se cakes banati hoon Surat me" }, a("Kaisa laga preview?")];
+  assert.equal(salesState({ card: bake, history: hist, userText: "preview mast hai!! ab aage kya karna hai?", previewSent: true }).stage, "ordering");
+  for (const t of ["haan preview bana do", "pehle demo dikhao", "ek sample bhej do", "bana do ek preview"])
+    assert.notEqual(salesState({ card: bake, userText: t }).stage, "ordering", t);
+});
