@@ -155,7 +155,8 @@ describe("brain checks", () => {
     const issues = brain.check({ ...base, bubbles: ["Thank you for reaching out! How can I help you today?", "- point one\n- point two?"] }, ctx);
     expect(issues.some((i: string) => i.includes("software or a call centre"))).toBe(true);
     expect(issues.some((i: string) => i.includes("list, bullet"))).toBe(true);
-    expect(issues.some((i: string) => i.includes("more than one question"))).toBe(true);
+    // Since 2026-12-03 two questions are not a check issue: reply() keeps only the last one (oneQuestion).
+    expect(brain.oneQuestion(["Kaise ho?", "Website chahiye?"]).dropped).toBe(1);
   });
 
   it("never asks the audience twice or a business figure already on the card", () => {
