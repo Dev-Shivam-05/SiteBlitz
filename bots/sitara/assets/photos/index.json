@@ -903,5 +903,67 @@
   "licence": "CC BY-SA 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Account_books_(40161579285).jpg",
   "subject": "A shelf of bound account books"
+ },
+ {
+  "id": "food-gthali-1",
+  "file": "assets/photos/food-gthali-1.webp",
+  "family": "food",
+  "tags": [
+   "india",
+   "thali",
+   "gujarati",
+   "restaurant"
+  ],
+  "role": "hero",
+  "focus": "50% 50%",
+  "tone": "mid",
+  "w": 960,
+  "h": 695,
+  "bytes": 201886,
+  "author": "Nittu Gogoi",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gujarati_Thali_-_Ahmedabad.jpg",
+  "subject": "A Gujarati thali in Ahmedabad"
+ },
+ {
+  "id": "food-dosa-1",
+  "file": "assets/photos/food-dosa-1.webp",
+  "family": "food",
+  "tags": [
+   "india",
+   "dosa",
+   "south-indian",
+   "restaurant"
+  ],
+  "role": "hero",
+  "focus": "50% 50%",
+  "tone": "mid",
+  "w": 1280,
+  "h": 960,
+  "bytes": 203044,
+  "author": "OdetomyLife",
+  "licence": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Masala_Dosa_or_Dosai.JPG",
+  "subject": "A masala dosa served on a banana leaf"
+ },
+ {
+  "id": "food-gthali-2",
+  "file": "assets/photos/food-gthali-2.webp",
+  "family": "food",
+  "tags": [
+   "india",
+   "thali",
+   "gujarati"
+  ],
+  "role": "detail",
+  "focus": "50% 50%",
+  "tone": "mid",
+  "w": 1280,
+  "h": 721,
+  "bytes": 219856,
+  "author": "Dvivektx",
+  "licence": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Authentic_gujarati_thali.jpg",
+  "subject": "An authentic Gujarati thali"
  }
 ]

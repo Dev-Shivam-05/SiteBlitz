@@ -65,3 +65,6 @@ Round 2 (2026-12-02): the Nigeria set no longer borrows Western boutique interio
 | `assets/photos/health-clinic-3.webp` | A hand holding a stethoscope chest piece | Stethoscopes | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Stethoscope_in_use.jpg |
 | `assets/photos/services-accounts-1.webp` | A desk calculator beside a coffee | Dennis Wong | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Latte_and_calculator.jpg |
 | `assets/photos/services-accounts-2.webp` | A shelf of bound account books | Luke McKernan | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Account_books_(40161579285).jpg |
+| `assets/photos/food-gthali-1.webp` | A Gujarati thali in Ahmedabad | Nittu Gogoi | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gujarati_Thali_-_Ahmedabad.jpg |
+| `assets/photos/food-dosa-1.webp` | A masala dosa served on a banana leaf | OdetomyLife | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Masala_Dosa_or_Dosai.JPG |
+| `assets/photos/food-gthali-2.webp` | An authentic Gujarati thali | Dvivektx | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Authentic_gujarati_thali.jpg |

@@ -373,6 +373,8 @@ const TAG_WORDS = [
   [/ramen|noodle|soba|udon/, ["ramen"]], [/sushi|sashimi/, ["sushi"]], [/japan|izakaya|teishoku|bento|yakitori|tonkatsu|日本|ラーメン/, ["japan"]],
   [/sweet|mithai|mithaa?i|kaju|halwai|ladd?oo|barfi|peda|farsan|namkeen|jalebi|mishtan/, ["mithai"]],
   [/thali|dhaba|bhojan|tiffin|mess|indian restaurant|biryani|pure veg/, ["thali"]], [/restaurant|izakaya|diner|eatery|canteen/, ["restaurant"]],
+  // S5 2026-12-05: a South Indian + Gujarati family restaurant only had the plain thali photo (the friend's test chat).
+  [/south indian|dosa|dosai|idli|uttapam|udupi|vada sambar/, ["dosa"]], [/gujarati|gujrati|kathiyawadi|kathiawadi|ગુજરાતી/, ["gujarati"]],
   [/dentist|dental|teeth|tooth|orthodont|implant|smile/, ["dentist"]],
   [/boutique|couture|gown|abaya|kaftan|jalabiya|designer wear|bridal wear|fashion/, ["boutique"]], [/abaya|kaftan|jalabiya|modest/, ["abaya"]],
   [/ankara|aso ?ebi|wax print|lace|african print|fabric|textile/, ["ankara"]], [/sari|saree|kurti|dupatta|chaniya|lehenga/, ["textile"]],
@@ -403,7 +405,7 @@ const AVOID = { "retail-boutique-1": ["ankara"], "retail-boutique-2": ["ankara"]
   "health-clinic-1": ["dentist"], "health-clinic-2": ["dentist"], "health-clinic-3": ["dentist"] };
 const NEEDS = { "retail-asooke-1": ["ankara"], "retail-asooke-2": ["ankara"], "retail-asooke-3": ["ankara"], "retail-abaya-1": ["abaya", "gulf"], "retail-abaya-2": ["abaya", "gulf"], "food-ramen-1": JP, "food-teishoku-1": JP, "food-sushi-1": JP,
   "food-jp-room-1": JP, "food-jp-counter-1": JP, "food-mithai-1": ["mithai"], "food-mithai-2": ["mithai"], "food-mithai-3": ["mithai"], "food-mithai-4": ["mithai"],
-  thali: ["thali"], "retail-ankara-1": ["ankara"], "retail-ankara-2": ["ankara"],
+  thali: ["thali"], "food-gthali-1": ["thali"], "food-gthali-2": ["thali"], "food-dosa-1": ["dosa"], "retail-ankara-1": ["ankara"], "retail-ankara-2": ["ankara"],
   // A family clinic never gets a dental chair; a dentist never gets the GP's stethoscope (AVOID below).
   "health-dental-1": ["dentist"], "health-dental-2": ["dentist"], "health-dental-3": ["dentist"],
   "health-clinic-1": ["clinic"], "health-clinic-2": ["clinic"], "health-clinic-3": ["clinic"],
