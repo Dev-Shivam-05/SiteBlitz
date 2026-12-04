@@ -73,7 +73,8 @@ const BUSINESS_TALK = /\b(website|site|web|preview|price|rate|package|packages|d
 // Sentences that steer back to the sale.
 // A pitch (not a soft "kuch badalna ho to bata dena" about the preview): cut after "ok" / thanks.
 const PITCH_RE = /\b(package|packages|launch|order|payment|advance|price)\b|₹/i;
-const FUNNEL_RE = /\b(preview|order|package|packages|launch|website|site|payment|advance)\b|₹/i;
+const NUDGE_RE = /(kuch|koi)\s+(cheez\s+|rang\s+|photo\s+)?(badal\w*|change)\s+(karna\s+)?(ho|hai)\b[^.!?]{0,25}(bata|bol)/i;
+const FUNNEL_RE =/\b(preview|order|package|packages|launch|website|site|payment|advance)\b|₹/i;
 
 /** They ask the price or what is included. */
 export const asksPrice = (t) => /\b(price|prices|pricing|rate|rates|cost|kitna|kitne|kitni|kharcha|kharch|charges?|fees?|budget|sasta|sasti|package|packages|plan|plans|how much)\b|₹|कितना|कीमत|ખર્ચ|કેટલા/i.test(String(t || ""));
@@ -180,6 +181,10 @@ export function humanize(bubbles, ctx = {}) {
   // statement stays ("Iron Den ka preview bana rahi hoon" may answer their name), never the whole reply.
   if ((ctx.history || []).length && !BUSINESS_TALK.test(t) && !asksPrice(t) && !wantsNextStep(t)) {
     keep(out.map((b) => sentences(b).filter((s) => !((isQ(s) && FUNNEL_RE.test(s)) || /₹|\{(LAUNCH|BUSINESS)_PRICE\}/.test(s))).join("")), "dropped a sales question under chit-chat");
+    // Round 3: the "kuch badalna ho to bata dena" nudge (from the 👍 example) was copied under small talk; it stays only
+    // when a bare "👍" / "ok" answers her own question.
+    const herQ = isQ([...(ctx.history || [])].reverse().find((m) => m.role !== "user")?.text || "");
+    if (!(isSmallTalk(t) && herQ)) keep(out.map((b) => sentences(b).filter((s) => !NUDGE_RE.test(s)).join("")), "dropped a 'kuch badalna ho' nudge under chit-chat");
   }
   // 3e. A price question: two bubbles at most, the first (the prices) and the last (debate round 4: 15-30 words).
   // Only a short price-only question: "price, kitne din, domain?" needs every answer (understand-cases multi-ask).
