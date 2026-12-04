@@ -17,6 +17,7 @@ import { pageLanguage } from "./preview-page.mjs";
 import { toRomanHindi } from "./roman.mjs";
 import { pickCtx, noteLoaded } from "./qwen-ctx.mjs";
 import { humanize, asksForTum } from "./style.mjs";
+import { salesState, isIntroAsk } from "./sales.mjs";
 
 export const MODEL = process.env.SITARA_MODEL || "qwen3.8:27b";
 const THINK_CAP_MS = Number(process.env.SITARA_THINK_CAP_MS || 25_000);
@@ -393,6 +394,7 @@ const INTENTS = [
   "business_numbers", "advice_request", "checkup", "portfolio", "small_talk",
 ];
 
+export const MOVES = ["connect", "answer", "bridge", "discover", "advise", "preview", "scope", "recommend", "close", "rest"];
 const nullableString = { type: ["string", "null"] };
 const nullableNumber = { type: ["number", "null"] };
 const SCHEMA = {
@@ -402,6 +404,8 @@ const SCHEMA = {
     // this order), so the reply answers the message read in context, not the nearest rule. Never shown to the person.
     heard: { type: "string" },
     their_asks: { type: "array", items: { type: "string" }, maxItems: 4 },
+    // Sales mind (debate 2026-12-05): the one move this reply makes, chosen after reading them; code reads it (style, log, eval).
+    move: { type: "string", enum: MOVES },
     language: { type: "string" },
     script: { type: "string", enum: ["latin", "devanagari", "gujarati", "tamil", "bengali", "arabic", "telugu", "kannada", "malayalam", "gurmukhi", "other"] },
     voice: { type: "string" },
@@ -437,7 +441,7 @@ const SCHEMA = {
     bubbles: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 3 },
     spoken: { type: "string" },
   },
-  required: ["heard", "their_asks", "language", "script", "voice", "card", "intents", "actions", "team_note", "extra_pages", "asks_for", "topic", "bubbles", "spoken"],
+  required: ["heard", "their_asks", "move", "language", "script", "voice", "card", "intents", "actions", "team_note", "extra_pages", "asks_for", "topic", "bubbles", "spoken"],
 };
 // The same reply without the voice-note script, for text-only chats (round 2 speed).
 const SCHEMA_TEXT = { ...SCHEMA, properties: Object.fromEntries(Object.entries(SCHEMA.properties).filter(([k]) => k !== "spoken")), required: SCHEMA.required.filter((k) => k !== "spoken") };
@@ -960,7 +964,9 @@ export function check(out, ctx) {
   // Proactive self-labels (owner 2026-12-02: "she must not feel like an AI"). Only a sincere "are you a bot / AI / real
   // person?" gets the honest answer; it is never denied.
   const askedWhat = /\b(bot|ai|a\.i\.|robot|chat ?bot|machine|automated|real (person|human)|human|insaan|insan|asli|computer)\b|बॉट|इंसान|असली|રોબોટ|માણસ|بوت|إنسان|ロボット|人間|KI\b|mensch|manusia|robot/i.test(`${ctx.userText || ""}`);
-  if (!askedWhat && !(out.intents || []).includes("ai_question")
+  // "Introduce yourself / aap kaun ho?" asks what she is (owner's live chat 2026-12-04 14:09: both intro drafts said "SiteBlitz
+  // ki AI advisor", were rejected as unprompted, and a canned career line went out instead of an introduction).
+  if (!askedWhat && !isIntroAsk(ctx.userText) && !(out.intents || []).includes("ai_question")
     && /\b(i('m| am)|main|me|this is)\b[^.!?।]{0,30}\b(an? )?(ai|a\.i\.|bot|chatbot|virtual assistant|assistant)\b|\b(ai|virtual) (advisor|assistant)\b|एआई|AI एडवाइज़र|AI એડવાઇઝર/i.test(text)) {
     issues.push("called yourself an AI / bot / assistant without being asked - you are Sitara from SiteBlitz; say what you are only if they ask");
   }
@@ -1357,7 +1363,7 @@ const OFFER_PREVIEW_RE = /free (homepage )?preview|preview (bana|bhej|dikha)|म
  * What the chat itself says, worked out by code for the STATE (friend v2): her last message and the question in it,
  * what she already offered, whether she used their name last time, and the language of a message with no words.
  */
-export function chatState({ history = [], card = {}, previewSent = false, userText = "", langText = "" } = {}) {
+export function chatState({ history = [], card = {}, previewSent = false, userText = "", langText = "", hasOrder = false } = {}) {
   const hers = history.filter((m) => m.role !== "user" && !/^\[sent /.test(m.text || ""));
   const last = hers[hers.length - 1]?.text || "";
   const lines = [];
@@ -1380,6 +1386,8 @@ export function chatState({ history = [], card = {}, previewSent = false, userTe
   }
   // Investments are not offered (FACTS): a yes to an investment question contradicted the code's "coming soon" line.
   if (INVEST_RE.test(userText || "")) lines.push("They ask about investments: SiteBlitz does NOT offer that yet (coming soon). Never say yes or 'we help with it', and give no investment advice.");
+  // The sales mind (debate 2026-12-05): stage, what is known, the next fact worth learning, the small-talk pivot, the intro.
+  lines.push(salesState({ card, history, previewSent, userText, hasOrder }).line);
   return lines.join("\n");
 }
 
@@ -1565,7 +1573,7 @@ export async function reply(p, o = {}) {
   // Knowledge for this person and this message: country / state card, the SOP core, the decision area, audience hints.
   const kn = knowledgeFor(card, { userText: `${p.userText || ""} ${p.event || ""}`, history: fullHistory, budget: knChars });
   const fit = fitHistory(fullHistory, Math.max(500, room - Math.ceil(kn.text.length / 4.0)));
-  const chatNow = chatState({ history: fullHistory, card, previewSent: !!p.previewSent, userText: p.userText, langText });
+  const chatNow = chatState({ history: fullHistory, card, previewSent: !!p.previewSent, userText: p.userText, langText, hasOrder: !!of });
   // The calculator, on their own figures in their currency. Payback is against the package prices THEY would pay (India).
   // A figure outside its guard range (calc-spec) is used only once the owner confirmed it: it is asked back once, and the
   // same value still standing on the next turn counts as confirmed (card.figures_checked, code-owned).
@@ -1869,7 +1877,7 @@ export async function reply(p, o = {}) {
   // 2f. Human feel (2026-12-04, style.mjs): no relationship word they never used ("Kavya bhabhi"), no check-in tail
   // ("kya abhi baat karein?"), no question after thanks / bye / ok, emojis fitted to the mood, one *bold* span at most.
   {
-    const hz = humanize(res.out.bubbles, { userText: p.userText, history: p.history, previewSent: !!p.previewSent });
+    const hz = humanize(res.out.bubbles, { userText: p.userText, history: p.history, previewSent: !!p.previewSent, move: res.out.move });
     if (hz.notes.length) { res.out.bubbles = hz.bubbles; res.warnings = [...(res.warnings || []), ...hz.notes.map((n) => `${SOFT}${n}`)]; }
   }
   // 3. Roman Hindi in, Devanagari still out after the retry: transliterate rather than send a script they do not read.

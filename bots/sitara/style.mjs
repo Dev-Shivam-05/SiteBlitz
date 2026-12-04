@@ -180,7 +180,10 @@ export function humanize(bubbles, ctx = {}) {
   // (human-cases round 2, male-buddy-tease). Only a sales QUESTION or a price line goes ("Preview kaisa laga?"); a
   // statement stays ("Iron Den ka preview bana rahi hoon" may answer their name), never the whole reply.
   if ((ctx.history || []).length && !BUSINESS_TALK.test(t) && !asksPrice(t) && !wantsNextStep(t)) {
-    keep(out.map((b) => sentences(b).filter((s) => !((isQ(s) && FUNNEL_RE.test(s)) || /₹|\{(LAUNCH|BUSINESS)_PRICE\}/.test(s))).join("")), "dropped a sales question under chit-chat");
+    // Sales mind (debate 2026-12-05): a "bridge" / "discover" question about their work stays ("Portfolio pe kaunse projects
+    // daal rahe ho?"); a pitch question (price, package, order, preview) still goes.
+    const bridging = ["bridge", "discover"].includes(ctx.move);
+    keep(out.map((b) => sentences(b).filter((s) => !((isQ(s) && FUNNEL_RE.test(s) && !(bridging && !PITCH_RE.test(s) && !/\bpreview\b/i.test(s))) || /₹|\{(LAUNCH|BUSINESS)_PRICE\}/.test(s))).join("")), "dropped a sales question under chit-chat");
     // Round 3: the "kuch badalna ho to bata dena" nudge (from the 👍 example) was copied under small talk; it stays only
     // when a bare "👍" / "ok" answers her own question.
     const herQ = isQ([...(ctx.history || [])].reverse().find((m) => m.role !== "user")?.text || "");
