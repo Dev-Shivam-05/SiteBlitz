@@ -47,6 +47,18 @@ const HEDGE_AFTER_MS = Number(process.env.SITARA_HEDGE_AFTER_MS || 6_500);
 // A style-only re-ask costs a whole second model call (5-12 s) and fixed its warning in few bench turns: it runs only when
 // the first answer came this fast, or when the style issue changes what the person learns (MUST_FIX_SOFT).
 const SOFT_RETRY_WITHIN_MS = Number(process.env.SITARA_SOFT_RETRY_WITHIN_MS || 4_000);
+// The shared qwen server is slow for minutes at a time (other clients' batches evict its prompt cache: prompt eval 9 s
+// instead of 0.2-1.2 s, plus a queue). After-bench 2026-12-04: Gemini won 13 of 20 turns at 8-15 s, i.e. 6.5 s of hedge
+// wait + 2-9 s of Gemini. So while the last qwen answer (or a Gemini win over it) in the past 3 minutes took
+// QWEN_SLOW_MS or more, Gemini starts at once beside qwen; a fast qwen answer brings the 6.5 s hedge back.
+const QWEN_SLOW_MS = Number(process.env.SITARA_QWEN_SLOW_MS || 9_000);
+const QWEN_MEMORY_MS = 180_000;
+const qwenSeen = { ms: 0, at: 0 };
+const noteQwen = (ms, now = Date.now()) => Object.assign(qwenSeen, { ms, at: now });
+/** ms before Gemini starts beside a chat reply's qwen call. `seen` is injectable for tests. */
+export function hedgeDelay(now = Date.now(), seen = qwenSeen) {
+  return seen.at && now - seen.at < QWEN_MEMORY_MS && seen.ms >= QWEN_SLOW_MS ? 0 : HEDGE_AFTER_MS;
+}
 const MUST_FIX_SOFT = /asked the price but|trust answer without|they asked \d+ things|already promised to send|an internal word|assumed the customer is a woman|called them "|to say "tum"/;
 const NUM_PREDICT = Number(process.env.SITARA_NUM_PREDICT || 1100);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -1113,61 +1125,91 @@ export function geminiCoolDown(model, keyIndex, code, now = Date.now()) {
   geminiCool.set(pairId(model, keyIndex), now + (code === 429 ? COOL_MS[429] : code === "daily" ? COOL_MS.daily : code === "timeout" ? COOL_MS.timeout : COOL_MS.busy));
 }
 
-async function gemini(parts, { system, schema, capMs = 30_000, models = chatModels(), deadline = 0 }) {
+// `fanout` (S2 2026-12-04): a 503 "high demand" answer took 2-3.5 s before the next pair was tried, so a chat reply
+// sends its first `fanout` usable pairs (different models and keys) at once; the first answer wins and the others are
+// aborted. Whatever is left is then tried one by one as before. STT and the eval keep fanout 1.
+async function gemini(parts, { system, schema, capMs = 30_000, models = chatModels(), deadline = 0, fanout = 1 }) {
   const GEMINI_KEYS = geminiKeys();
   const errors = [];
   const t0 = Date.now();
   const stopAt = deadline || t0 + 45_000;
   const busyOnce = new Set();
+  const cooling = (model, ki) => (geminiCool.get(pairId(model, ki)) || 0) > Date.now();
+  // One model + key: the schema call, then (on a 400) plain JSON mode; a thinking level it does not take is dropped.
+  // -> out, or throws (cool-downs recorded here).
+  const tryPair = async (model, ki, key, signal = null) => {
+    const shapes = schema ? [true, false] : [false];
+    for (let si = 0; si < shapes.length; si++) {
+      const withSchema = shapes[si];
+      const think = noThinking.has(model) ? null : thinkingFor(model);
+      let j, res;
+      try {
+        // One hung model must not take the whole budget: at most 22 s per attempt.
+        const limit = AbortSignal.timeout(Math.max(1000, Math.min(capMs, 22_000, stopAt - Date.now())));
+        res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-goog-api-key": key },
+          body: JSON.stringify({
+            ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
+            contents: parts,
+            generationConfig: { temperature: 0.5, responseMimeType: "application/json", ...(withSchema ? { responseJsonSchema: schema } : {}), ...(think ? { thinkingConfig: think } : {}) },
+          }),
+          signal: signal ? AbortSignal.any([signal, limit]) : limit,
+        });
+        j = await res.json();
+      } catch (e) {
+        if (signal?.aborted) throw new Error(`${model} lost the race`);
+        errors.push(`${model} ${e.name}`);
+        if (e.name === "TimeoutError") geminiCoolDown(model, ki, "timeout");
+        throw e;
+      }
+      // This model takes no such thinking level: the same call without one (remembered for this process).
+      if (!res.ok && think && /thinking/i.test(String(j.error?.message || ""))) { noThinking.add(model); si--; continue; }
+      const text = j.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("");
+      if (res.ok && text) {
+        const out = JSON.parse(text);
+        // Which model answered and what failed before it (the reply log's "calls").
+        Object.defineProperty(out, "_stats", { enumerable: false, value: { model, failed: [...new Set(errors)].slice(-4) } });
+        return out;
+      }
+      const code = j.error?.code || res.status;
+      errors.push(`${model} ${code}${withSchema ? "" : " (no schema)"}`);
+      if (code === 429) geminiCoolDown(model, ki, /PerDay/i.test(JSON.stringify(j.error?.details || "")) ? "daily" : 429);
+      else if (code >= 500) { if (busyOnce.has(pairId(model, ki))) geminiCoolDown(model, ki, 503); busyOnce.add(pairId(model, ki)); }
+      if (code !== 400) throw new Error(`${model} ${code}`);
+    }
+    throw new Error(`${model} 400`);
+  };
+  const tried = new Set();
+  if (fanout > 1) {
+    // Different models first, each on the next key: [m0 k0, m1 k1, m2 k0, ...], skipping cooling pairs.
+    const wave = [];
+    for (const [mi, model] of models.entries()) {
+      for (let s = 0; s < GEMINI_KEYS.length && wave.length < fanout; s++) {
+        const ki = (mi + s) % GEMINI_KEYS.length;
+        if (!cooling(model, ki)) { wave.push([model, ki]); break; }
+      }
+    }
+    if (wave.length > 1) {
+      const ctrl = new AbortController();
+      try {
+        return await Promise.any(wave.map(([model, ki]) => { tried.add(pairId(model, ki)); return tryPair(model, ki, GEMINI_KEYS[ki], ctrl.signal); }));
+      } catch { /* every pair of the wave failed: on to the rest */ } finally { ctrl.abort(); }
+    }
+  }
   // Two passes: busy models (503) and per-minute limits (429) often clear within seconds.
   for (let pass = 0; pass < 2; pass++) {
     if (pass) await new Promise((r) => setTimeout(r, 2500));
     for (const model of models) {
       for (const [ki, key] of GEMINI_KEYS.entries()) {
-        if ((geminiCool.get(pairId(model, ki)) || 0) > Date.now()) { errors.push(`${model} cooling`); continue; }
+        if (cooling(model, ki)) { errors.push(`${model} cooling`); continue; }
+        if (!pass && tried.has(pairId(model, ki))) continue;
         if (Date.now() > stopAt - 1500) throw new Error(`gemini failed: ${errors.slice(-4).join(", ") || "no time left"}`);
-        // A 400 means this model rejected the schema: the same call in plain JSON mode (the prompt describes the shape).
-        const shapes = schema ? [true, false] : [false];
-        for (let si = 0; si < shapes.length; si++) {
-          const withSchema = shapes[si];
-          const think = noThinking.has(model) ? null : thinkingFor(model);
-          try {
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-              method: "POST",
-              headers: { "content-type": "application/json", "x-goog-api-key": key },
-              body: JSON.stringify({
-                ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
-                contents: parts,
-                generationConfig: { temperature: 0.5, responseMimeType: "application/json", ...(withSchema ? { responseJsonSchema: schema } : {}), ...(think ? { thinkingConfig: think } : {}) },
-              }),
-              // One hung model must not take the whole budget: at most 22 s per attempt.
-              signal: AbortSignal.timeout(Math.max(1000, Math.min(capMs, 22_000, stopAt - Date.now()))),
-            });
-            const j = await res.json();
-            // This model takes no such thinking level: the same call without one (remembered for this process).
-            if (!res.ok && think && /thinking/i.test(String(j.error?.message || ""))) { noThinking.add(model); si--; continue; }
-            const text = j.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("");
-            if (res.ok && text) {
-              const out = JSON.parse(text);
-              // Which model answered and what failed before it (the reply log's "calls").
-              Object.defineProperty(out, "_stats", { enumerable: false, value: { model, failed: [...new Set(errors)].slice(-4) } });
-              return out;
-            }
-            const code = j.error?.code || res.status;
-            errors.push(`${model} ${code}${withSchema ? "" : " (no schema)"}`);
-            if (code === 429) geminiCoolDown(model, ki, /PerDay/i.test(JSON.stringify(j.error?.details || "")) ? "daily" : 429);
-            else if (code >= 500) { if (busyOnce.has(pairId(model, ki))) geminiCoolDown(model, ki, 503); busyOnce.add(pairId(model, ki)); }
-            if (code !== 400) break;
-          } catch (e) {
-            errors.push(`${model} ${e.name}`);
-            if (e.name === "TimeoutError") geminiCoolDown(model, ki, "timeout");
-            break;
-          }
-        }
+        try { return await tryPair(model, ki, key); } catch { /* next pair */ }
       }
     }
     // Everything left is cooling: a second pass would only repeat that.
-    if (!models.some((m) => GEMINI_KEYS.some((_, i) => (geminiCool.get(pairId(m, i)) || 0) <= Date.now()))) break;
+    if (!models.some((m) => GEMINI_KEYS.some((_, i) => !cooling(m, i)))) break;
   }
   throw new Error(`gemini failed: ${[...new Set(errors)].slice(-4).join(", ")}`);
 }
@@ -1287,7 +1329,7 @@ async function ask(messages, format = SCHEMA, deadline = 0, forceMode = null) {
     if (left() < 4000) throw why;
     const { system, contents } = toGemini(messages);
     // 12 s per model / key attempt: a hung or overloaded pair hands over to the next one quickly.
-    const out = await gemini(contents, { system, schema: format, capMs: cap(12_000), deadline: deadline || 0 });
+    const out = await gemini(contents, { system, schema: format, capMs: cap(12_000), deadline: deadline || 0, fanout: 2 });
     return { out, ms: Date.now() - t0, mode: "gemini" };
   };
   const viaQwen = async () => {
@@ -1318,9 +1360,10 @@ async function ask(messages, format = SCHEMA, deadline = 0, forceMode = null) {
     const ctrl = new AbortController();
     let done = false, qErr = null, timer;
     const q = callModel(messages, { think: THINK, capMs: deadline ? Math.max(5000, left()) : THINK_CAP_MS + PLAIN_CAP_MS, format, signal: ctrl.signal })
-      .then((out) => ({ out, ms: Date.now() - t0, mode: THINK ? "think" : "qwen" }));
-    // A chat reply (it has a deadline) hedges at HEDGE_AFTER_MS; preview copy and status lines keep the long cap.
-    const startG = new Promise((r) => { timer = setTimeout(r, deadline ? HEDGE_AFTER_MS : THINK_CAP_MS); q.catch((e) => { qErr = e; r(); }); });
+      .then((out) => { noteQwen(Date.now() - t0); return { out, ms: Date.now() - t0, mode: THINK ? "think" : "qwen" }; });
+    // A chat reply (it has a deadline) hedges at hedgeDelay() (0 while the shared server is slow, else HEDGE_AFTER_MS);
+    // preview copy and status lines keep the long cap.
+    const startG = new Promise((r) => { timer = setTimeout(r, deadline ? hedgeDelay() : THINK_CAP_MS); q.catch((e) => { qErr = e; r(); }); });
     const g = startG.then(async () => {
       if (done) throw new Error("qwen answered");
       if (!geminiAvailable()) throw qErr || new Error("gemini cooling (429 / 503)");
@@ -1328,6 +1371,8 @@ async function ask(messages, format = SCHEMA, deadline = 0, forceMode = null) {
     });
     try {
       const r = await Promise.any([q, g]);
+      // Gemini won while qwen was still busy past the slow mark: the server is slow right now.
+      if (r.mode === "gemini" && Date.now() - t0 >= QWEN_SLOW_MS) noteQwen(Date.now() - t0);
       return r;
     } catch (agg) {
       throw new Error((agg.errors || [agg]).map((e) => String(e?.message || e)).join(" | "));

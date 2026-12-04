@@ -24,6 +24,15 @@ test("pickCtx wait:false: a size seen < 2 min ago is used at once and refreshed 
   assert.equal(r.source, "loaded", "over 2 minutes old: checked first");
 });
 
+test("hedgeDelay: Gemini at once while qwen was slow in the last 3 minutes, else after 6.5 s", async () => {
+  const { hedgeDelay } = await import("../brain.mjs");
+  const now = 10_000_000;
+  assert.equal(hedgeDelay(now, { ms: 0, at: 0 }), 6500, "nothing seen yet");
+  assert.equal(hedgeDelay(now, { ms: 14_000, at: now - 60_000 }), 0, "slow a minute ago");
+  assert.equal(hedgeDelay(now, { ms: 14_000, at: now - 200_000 }), 6500, "slow, but over 3 minutes ago: try qwen again");
+  assert.equal(hedgeDelay(now, { ms: 5_000, at: now - 10_000 }), 6500, "fast just now");
+});
+
 test("telegram deadlines: typing 6 s, messages 12 s, long poll 70 s", () => {
   assert.equal(deadlineFor("sendChatAction"), 6000);
   assert.equal(deadlineFor("sendMessage"), 12000);
