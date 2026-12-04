@@ -156,3 +156,10 @@ test("code answer: a business name given or a preview asked for gets the preview
   // Already sent: no second preview from the code answer.
   assert.notEqual(lastResort({ userText: "preview accha hai", card: { ...c, business_name: "Saanjh" }, previewSent: true, history: [] }).lastResortTopic, "preview");
 });
+
+test("Roman Gujarati is named in the CHAT STATE (it was answered in Hindi); Hinglish is not", async () => {
+  const { chatState } = await import("../brain.mjs");
+  const txt = (t) => [chatState({ history: [], card: {}, userText: t, langText: t })].flat().join(" ");
+  for (const t of ["bhav bahu vadhare che bhai", "website no bhav su che?", "kem cho, maro dhandho saru chale che"]) assert.match(txt(t), /Roman Gujarati/, t);
+  for (const t of ["bahut jyada hai bhai", "main abhi ghar pe hu, ane wala hu", "kya chal raha hai"]) assert.doesNotMatch(txt(t), /Roman Gujarati/, t);
+});
