@@ -32,6 +32,35 @@ Code: `bots/sitara/style.mjs` (buttonPlan, packagesCardOk, humanize, toTelegramH
 | 23 | Target button rate 5-15% of a normal chat; eval measures per reply turn | r3 §2 | eval has 3/15 decision-point cases by design | agreed | eval counts turns with any keyboard / card / preview |
 
 ## Points still open
-- 13 silence check-in (owner asked for it; ChatGPT twice says disable or soften) - owner decides.
-- 21 emoji-free button labels - owner decides.
-- 22 stale-keyboard lifecycle - separate phase.
+- 13 silence check-in - decided in round 2 (see below).
+- 21 button labels - decided in round 2 (at most one emoji).
+- 22 stale keyboards - decided and built in round 2.
+
+## Round 4 (2026-12-04, `04_*`): male vs female users + 6 Sitara replies judged
+No real customer wrote after the 06:40 UTC release, so the 6 replies came from the released code answering eval chats
+(`eval/out/human-2026-12-04T06-35-16.md`), labelled as such to ChatGPT. ChatGPT scored them 6.2/10 on average
+(R1 price pushback 3, R2 price ask 7, R3 buddy sasta 6, R4 baker intro 6, R5 preview liked 8, R6 bot tease 7).
+Its diagnosis: "she understands, but moves the sale one step too early".
+
+| # | Point | Proposed by | Evidence | Claude's verdict | Status |
+|---|---|---|---|---|---|
+| 24 | Same warmth and respect for men and women; adapt to behaviour, not gender; no romantic compliment, pet name, "yaad kiya?", 😘 ❤️ 🥺 at a person | r4 A1-A2 | - | agreed | prompt "MEN AND WOMEN"; 😘 ❤️ already banned in code |
+| 25 | Never guess gender from a name; neutral Hindi ("Aapka kaam kis field me hai?") | r4 A5 | brain `check` already flags "aap ... rahi hain" | agreed | prompt |
+| 26 | Tease situations, never the person (looks, age, marriage, family, money, caste), not even after their own self-joke | r4 A3 | - | agreed | prompt |
+| 27 | aap -> tum only when asked or clearly mutual; never "tu"; same for men and women; confirm in one line ("Achha, ab se tum 😊") | r4 A4 | BEFORE aap-to-tum: still "aap"-free but no "tum" | agreed | prompt example + `check` (they asked for tum -> any "aap" is a style issue, retried) |
+| 28 | Over-familiar / flirty: one friendly line that sets the line, then back to them | r4 A4 | - | agreed | prompt |
+| 29 | Price ask: the two prices in one line + split + preview option, 15-30 words, no question, no emoji | r4 (a), R2 | AFTER-1 price-ask: corporate code answer, 6/10 | agreed | prompt example + the code answer (`lastResort` price) rewritten to exactly this |
+| 30 | Price pushback: 10-25 words, no feature list, **no question** | r4 (a), R1 | AFTER-1 price-jyada: ~80 words | **partly**: short + no list agreed (code `humanize` drops list sentences, 2 bubbles max; code answer rewritten); the one question stays - owner rule 2026-12-03 "a price objection never ends flat" | code + prompt |
+| 31 | No emoji on any money / price talk, even a playful "sasta wala batao 😅" | r4 (b), R3 | - | agreed | code (`humanize`: price ask, pushback, anger -> no emoji) |
+| 32 | Emoji in 40-55% of replies (13/15 too many); never add one because the last reply had none | r4 (b) | AFTER-1 13/15 | agreed | code: emojis mirror theirs (none when they sent none, except good / sad news), cap 1 (2 if they used 2+, 3 on good news) |
+| 33 | Answer, then stop: a price question needs no qualifying question; an AI question no business question; liking is not buying | r4 final | R3, R6 | agreed | prompt "ANSWER, THEN STOP"; AI example without the follow-up question; code drops a sales QUESTION (preview / order / price) under mid-chat chit-chat |
+| 34 | "Haha pakad liya" implies she was hiding | r4 R6 | - | agreed | example now "Haha 😄 haan, main Sitara hoon, SiteBlitz ki AI advisor." |
+| 35 | A business introduction gets interest, not a preview offer (R4 baker) | r4 R4 | - | **open** - the free preview is the funnel's core offer (owner's plan); changing when it is offered needs the owner's call and a friend / understand re-run | not changed |
+| 36 | "Aapka apna website" - website is feminine in Hindi | r4 R5 | - | agreed, minor | not coded (model wording) |
+
+## Owner decisions applied in round 2 (Director defaults, 2026-12-04)
+- 13 silence check-in: kept, now **once per conversation** (a 20+ min gap starts a new one, the same line that already
+  separates mid-conversation from the 20-30 h nudge) and never after thanks / bye in any form (`store.mjs silenceDue`).
+- 21 button labels: keep at most one emoji (test reads every label in `sitara.mjs`).
+- 22 stale keyboards: **cleared** - the first send of a newer turn removes the chat's older inline buttons; buttons sent
+  in one turn stay together; founder alerts are excluded (`sitara.mjs beforeSend / afterSend`, kv `kb:<chat>`).
