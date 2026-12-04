@@ -84,3 +84,41 @@ test("abroad the film shows the international price, never rupees", () => {
   assert.match(offer.price, /^US\$/);
   assert.doesNotMatch(visible(previewFilmHtml(card, { family: "food", lang: "ja" }, "en", offer)), /₹/);
 });
+
+// ---- round 2 of the harsh review (02_chatgpt.md) ----
+test("shades and roles: dark / light green stay green on a light page; black text is not a black page; less orange moves away", () => {
+  const dg = colourWish({ preview_notes: "dark green rakho" });
+  assert.equal(dg.palette.dark, undefined);
+  assert.match(dg.name, /green/);
+  const lg = colourWish({ preview_notes: "green thoda halka chahiye" });
+  assert.match(lg.name, /light-green/);
+  assert.notEqual(lg.palette.accent, colourWish({ preview_notes: "green karo" }).palette.accent);
+  assert.equal(colourWish({ preview_notes: "black colour ka text rakho" }), null);
+  assert.equal(colourWish({ preview_notes: "Black nahi, white background" }), null);
+  assert.notEqual(colourWish({ preview_notes: "orange thoda kam karo" }, "#c2410c")?.name, "orange");
+});
+
+test("'pehle wala colour better tha' goes back to the palette shown before the last one", () => {
+  assert.equal(colourWish({ preview_notes: "pehle wala colour better tha", _last_palette: { name: "maroon", accent: "#7f1d2d", seen: ["green", "maroon"] } }).name, "green");
+});
+
+test("the film's callout and example panel follow the site's real button (LINE in Japan, Book in the US, WhatsApp in India)", () => {
+  const jp = visible(previewFilmHtml({ business_name: "Menya Kaze", business_type: "ramen restaurant", city: "Osaka", country: "Japan" }, { family: "food", lang: "en" }, "en"));
+  assert.match(jp, /on LINE/);
+  assert.doesNotMatch(jp, /WhatsApp/);
+  const us = visible(previewFilmHtml({ business_name: "Maple Ridge Family Dental", business_type: "dentist", city: "Columbus", country: "United States" }, { family: "health", lang: "en" }, "en"));
+  assert.match(us, /book right here/i);
+  assert.doesNotMatch(us, /WhatsApp/);
+  assert.match(visible(previewFilmHtml(food.card, food.copy, "hiR", filmOffer(food.card))), /WhatsApp/);
+});
+
+test("the end card shows the exact split from offer.ts, prices are labelled sample, and a colour remake asks about the colour", () => {
+  const o = filmOffer(food.card);
+  const html = visible(previewFilmHtml(food.card, food.copy, "hiR", o));
+  assert.match(html, /₹4,000 abhi, ₹3,999 site dekhne ke baad/);
+  assert.match(html, /prices = sample/);
+  assert.doesNotMatch(html, /aap tak aayega|Aadha/);
+  const again = visible(previewFilmHtml(food.card, food.copy, "hiR", { ...o, mode: "recolour" }));
+  assert.match(again, /Naya colour kaisa laga/);
+  assert.doesNotMatch(again, /Order.{0,3} dabaiye/);
+});

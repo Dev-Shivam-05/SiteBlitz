@@ -142,7 +142,7 @@ const ASK_LOOK = [["minimal", /\b(simple|minimal\w*|mimal\w*|minimel\w*|modern|c
 // Returns null when the notes say nothing about colour. Both page engines (v1 buildCtx, v2 renderV2) apply it last.
 // ---------------------------------------------------------------------------------------------------------------------
 const NEG_BEFORE = String.raw`(?:no|not|without|bina|avoid|except)`;
-const NEG_AFTER = String.raw`(?:nahi|nahin|nai|mat|not|no|hatao|hata do|nathi)`;
+const NEG_AFTER = String.raw`(?:nahi|nahin|nai|mat|not|no|hatao|hata do|nathi|kam|less)`;
 const COLOUR_WORDS = [
   ["red", /\b(red|laal|lal|crimson)\b|लाल|લાલ/i], ["green", /\b(green|hara|hari|haraa|leelo|lilo)\b|हरा|हरी|લીલો|લીલા|લીલું/i],
   ["blue", /\b(blue|neela|nila|neeli|nili)\b|नीला|नीली|વાદળી/i], ["navy", /\bnavy\b/i], ["teal", /\b(teal|turquoise|firozi)\b/i],
@@ -174,6 +174,27 @@ const hueOf = (hex) => {
   return (h * 60 + 360) % 360;
 };
 const hueGap = (a, b) => { const d = Math.abs(hueOf(a) - hueOf(b)); return Math.min(d, 360 - d); };
+// Harsh review round 2: "dark green rakho" made the whole page dark, "halka green" gave the same dark green, "black text"
+// made a black page, and "pehle wala colour better tha" moved on to yet another colour.
+const PREV_WISH = /pehle? ?wala|pehla wala|pichla|pichhla|previous|earlier one|old one|purana wala|પહેલા વાળો|पहले वाला/i;
+const BLACK_TEXT = /\b(?:black|kala|kaala)\s+(?:colou?r\s+)?(?:ka\s+|ke\s+|ki\s+)?(?:text|font|letters?|akshar)|\b(?:text|font|letters?)\s+(?:\w+\s+)?(?:black|kala|kaala)/i;
+const SHADE_BEFORE = { dark: /(?:dark|gehr[aie]|deep|ghat[aio])\s+(?:sa\s+|si\s+)?$/i, light: /(?:light|halk[aie]|soft|pastel|fik[aie])\s+(?:sa\s+|si\s+)?$/i };
+const SHADE_AFTER = { dark: /^\s+(?:thod[aio]\s+|zara\s+|થોડો\s+|थोड़ा\s+)?(?:dark|gehr[aie]|ઘાટ)/i, light: /^\s+(?:thod[aio]\s+|zara\s+|થોડો\s+|थोड़ा\s+)?(?:light|halk[aie]|soft|હળવ|हल्क)/i };
+/** "dark green" / "green thoda halka": the shade said next to a colour ("dark" | "light" | null). */
+function shadeOf(notes, name) {
+  const re = (COLOUR_WORDS.find(([n]) => n === name) || [])[1];
+  const m = re && notes.match(re);
+  if (!m) return null;
+  const i = notes.indexOf(m[0]);
+  const before = notes.slice(Math.max(0, i - 24), i), after = notes.slice(i + m[0].length, i + m[0].length + 24);
+  for (const s of ["light", "dark"]) if (SHADE_BEFORE[s].test(before) || SHADE_AFTER[s].test(after)) return s;
+  return null;
+}
+const mixHex = (a, b, t) => {
+  const p = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const [x, y] = [p(a), p(b)];
+  return `#${x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("")}`;
+};
 
 /** Which colour the owner asked for, from card.preview_notes: { name, palette } or null. `current` = the accent the page would use. */
 export function colourWish(card = {}, current = "#c2410c") {
@@ -192,17 +213,31 @@ export function colourWish(card = {}, current = "#c2410c") {
     const negated = new RegExp(`\\b${NEG_BEFORE}\\s+${m[0]}|${m[0]}\\s+(?:\\w+\\s+)?${NEG_AFTER}\\b`, "i").test(around);
     said.push({ name, negated });
   }
-  const wanted = said.filter((s) => !s.negated).map((s) => s.name);
-  const avoided = new Set(said.filter((s) => s.negated).map((s) => s.name));
   const last = card._last_palette || null;
-  if (wanted.length && !card._rotate) {
-    // "black and gold": a dark page with the other colour as the accent.
-    const darkWish = wanted.includes("black") || (DARK_WISH.test(notes) && !LIGHT_WISH.test(notes));
-    const main = wanted.find((w) => w !== "black") || "black";
-    const p = WISH_PAL[main];
-    return { name: darkWish && main !== "black" ? `black-${main}` : main, palette: darkWish ? { accent: main === "black" ? "#e0a43a" : p.accent, dark: true } : { ...p } };
+  // "pehle wala colour better tha": back to the palette shown before the last one (harsh review round 2).
+  if (!card._rotate && PREV_WISH.test(notes) && last?.seen?.length >= 2) {
+    const prev = last.seen[last.seen.length - 2];
+    if (WISH_PAL[prev]) return { name: prev, palette: { ...WISH_PAL[prev] } };
+    if (prev === "default") return null;
   }
-  if (!card._rotate && DARK_WISH.test(notes) && COLOUR_TOPIC.test(notes)) return { name: "black", palette: { ...WISH_PAL.black } };
+  // "black text" / "text black karo": the text colour, not a black page; ignored here (the page text is already dark).
+  const textBlack = BLACK_TEXT.test(notes);
+  const wanted = said.filter((s) => !s.negated && !(s.name === "black" && textBlack)).map((s) => s.name);
+  const avoided = new Set(said.filter((s) => s.negated).map((s) => s.name));
+  if (wanted.length && !card._rotate) {
+    const main = wanted.find((w) => w !== "black") || "black";
+    // "dark green" / "gehra green" is a shade of the accent; "halka green" / "light green" a lighter one. Only "black",
+    // or "dark" said about the page or theme (not next to a colour), makes the page dark.
+    const shade = shadeOf(notes, main);
+    const darkWish = wanted.includes("black") || (shade !== "dark" && DARK_WISH.test(notes) && !LIGHT_WISH.test(notes));
+    const p = { ...WISH_PAL[main] };
+    if (shade && main !== "black") p.accent = mixHex(p.accent, shade === "light" ? "#ffffff" : "#000000", shade === "light" ? 0.32 : 0.3);
+    const name = `${darkWish && main !== "black" ? "black-" : ""}${shade && main !== "black" ? `${shade}-` : ""}${main}`;
+    return { name, palette: darkWish ? { accent: main === "black" ? "#e0a43a" : p.accent, dark: true } : p };
+  }
+  if (!card._rotate && !textBlack && DARK_WISH.test(notes.replace(/\b(?:no|not|without|bina)\s+(?:black|dark)|(?:black|dark)\s+(?:nahi|nahin|nai|mat|not)/g, " ")) && COLOUR_TOPIC.test(notes)) return { name: "black", palette: { ...WISH_PAL.black } };
+  // "black nahi, white background": they want the light page back, not a new accent.
+  if (!card._rotate && avoided.has("black") && avoided.size === 1 && LIGHT_WISH.test(notes)) return null;
   // "orange nahi chahiye" names only a colour to drop: that is a dislike too.
   if (!card._rotate && !avoided.size && !(COLOUR_TOPIC.test(notes) && DISLIKE.test(notes))) return null;
   // A dislike without a colour: the first rotation palette far from what they saw (and not the one before).
