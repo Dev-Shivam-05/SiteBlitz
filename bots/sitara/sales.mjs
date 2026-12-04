@@ -156,7 +156,8 @@ export function salesState({ card = {}, history = [], previewSent = false, userT
     knowing: individual ? "learn their goal, then the one fitting help" : "learn the business name for their free preview",
     ready_for_preview: individual ? "suggest the one fitting help" : "their free homepage preview when it fits",
     preview_sent: "let them look; when they write, ask once what they think",
-    preview_followed_up: "what they think of the preview (\"design aapki pasand ke kareeb hai, ya kuch badalna hai?\"); price only when asked",
+    // No quoted Roman Hindi here: the model copied "design aapki pasand..." word for word right after "tum bolo" (human eval aap-to-tum).
+    preview_followed_up: "what they think of the preview (does the design feel like theirs, anything to change), in their own register; price only when asked",
     deciding: "the real concern, one true fact, one easy next step",
     ordering: "they want to go ahead: restate their need and the package in one line, then the order buttons (2 taps); nothing starts without their yes",
     customer: "their order; a new need is scoped like any request",
