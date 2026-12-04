@@ -11,6 +11,7 @@ import { openStore, silenceDue, markSilence, silenceEvent, checkInText } from ".
 import { replyBounded, previewCopy, statusLine, fillTokens, dominantScript, TOKENS, transcribeGemini, geminiReady, speakGemini, termsFor, splitOf, codeOf, moneyOf } from "./brain.mjs";
 import { priceFor, usd, tiers } from "./pricing.mjs";
 import { knowledgeSummary } from "./knowledge.mjs";
+import { buttonPlan, packagesCardOk, toTelegramHtml, plainText } from "./style.mjs";
 import { FAMILIES, DENSITIES } from "./preview-page.mjs";
 import { previewPageHtml, previewStageHtml, previewBezelHtml, SCREEN, orderHtml, statusHtml, STAGES } from "./cards.mjs";
 
@@ -221,17 +222,18 @@ async function sendBubbles(chatId, bubbles, markup) {
       // Short natural gap between bubbles (debate 2026-12-01: 250-900 ms; never hold back a finished answer for long).
       await sleep(Math.min(900, 300 + list[i].length * 4));
     }
-    await tg("sendMessage", {
-      chat_id: chatId, text: list[i], link_preview_options: { is_disabled: true },
-      ...(i === list.length - 1 && markup ? { reply_markup: markup } : {}),
-    });
+    const base = { chat_id: chatId, link_preview_options: { is_disabled: true }, ...(i === list.length - 1 && markup ? { reply_markup: markup } : {}) };
+    // A *bold* line (human feel, 2026-12-04) goes as Telegram HTML; if Telegram refuses the HTML, the plain text goes.
+    const { html, bold } = toTelegramHtml(list[i]);
+    const ok = bold ? await tg("sendMessage", { ...base, text: html, parse_mode: "HTML" }) : null;
+    if (!ok) await tg("sendMessage", { ...base, text: bold ? plainText(list[i]) : list[i] });
   }
 }
 
 async function sendVoice(chatId, spoken, caption, locale, markup) {
   const stop = busy(chatId, "record_voice");
   const out = mediaPath("ogg");
-  const text = fillTokens(spoken).replace(/https?:\/\/\S+/g, "");
+  const text = plainText(fillTokens(spoken)).replace(/https?:\/\/\S+/g, "");
   const t0 = Date.now();
   let r = { ok: false };
   if (geminiReady()) {
@@ -242,7 +244,7 @@ async function sendVoice(chatId, spoken, caption, locale, markup) {
   stop();
   if (!r.ok) { log("tts failed", r.error); return false; }
   const sent = await tgFile("sendVoice", "voice", out, {
-    chat_id: chatId, caption: fillTokens(caption).slice(0, 1000), ...(markup ? { reply_markup: markup } : {}),
+    chat_id: chatId, caption: plainText(fillTokens(caption)).slice(0, 1000), ...(markup ? { reply_markup: markup } : {}),
   });
   try { unlinkSync(out); } catch {}
   return !!sent;
@@ -374,11 +376,16 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   // Someone who already ordered gets their status button, never a second "order" button.
   const existing = store.latestOrder(chatId);
   const ordered = existing && ["confirmed", "quote", "done"].includes(existing.state);
-  let markup = null;
-  if (ordered) markup = existing.state === "confirmed" ? kb([[{ text: b("status", key), callback_data: "st" }]]) : null;
   // Every country has a price now (USD tiers outside India, 2026-12-02), so everyone gets the package buttons.
-  else if (out.wants_order) markup = packageButtons(key, store.nego(chatId), codeOf(card));
-  else if (!willPreview && ready && person.preview_sent) markup = kb([[{ text: b("order", key), callback_data: "ord" }]]);
+  // Buttons only at decision points (human feel 2026-12-04, debate round 3): the package card only when they ask the
+  // price / what is included (or a special price is given), the keyboard never under small talk, thanks, bye or feelings.
+  const packageCard = acts.has("show_packages") && !out.wants_order && !ordered && packagesCardOk({ intents: out.intents, actions: out.actions, userText: text });
+  const plan = buttonPlan({ orderState: existing?.state || null, wantsOrder: out.wants_order, willPreview, ready, previewSent: !!person.preview_sent,
+    showPackages: packageCard, intents: out.intents, userText: text });
+  log("buttons", chatId, { plan, packageCard, preview: !!willPreview });
+  const markup = plan === "status" ? kb([[{ text: b("status", key), callback_data: "st" }]])
+    : plan === "packages" ? packageButtons(key, store.nego(chatId), codeOf(card))
+    : plan === "order" ? kb([[{ text: b("order", key), callback_data: "ord" }]]) : null;
 
   const textOut = out.bubbles.map(fillTokens);
   const wantsVoice = kind === "voice" || !!person.voice_pref;
@@ -391,7 +398,7 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
   if (isFirst) await alertAdmins(person, "🌟 New conversation", `<b>First message:</b> ${esc(text)}`);
   if (out.team_note) await alertAdmins(person, "📝 Sitara's note (FYI)", `${esc(out.team_note)}\n<b>They wrote:</b> ${esc(text)}`);
   if (willPreview) await sendPreview(chatId);
-  else if (acts.has("show_packages") && !out.wants_order && !ordered) await showPackages(chatId);
+  else if (packageCard) await showPackages(chatId);
 }
 
 const rs = (n) => `₹${n.toLocaleString("en-IN")}`;

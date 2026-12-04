@@ -1,0 +1,107 @@
+// Human feel (2026-12-04): buttons only at decision points, *bold* to Telegram HTML, the humanize() tidy.
+// node --test bots/sitara/eval/style.test.mjs
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { buttonPlan, packagesCardOk, toTelegramHtml, plainText, humanize, isSmallTalk, isClosing, isSad, isHappyNews, wantsNextStep } from "../style.mjs";
+import { feminize } from "../brain.mjs";
+
+const AFTER_PREVIEW = { orderState: null, wantsOrder: false, willPreview: false, ready: true, previewSent: true, showPackages: false };
+
+test("no order button under small talk, thanks, bye, sad or happy news after the preview (live chat 2026-12-03)", () => {
+  for (const userText of ["Kese ho ?", "Khana ho gaya ?m", "thank you so much, bahut help hui 🙏", "chalo baad me baat karte hai, bye", "👀🙏", "Haa", "ok",
+    "aaj ek bhi customer nahi aaya... bahut down feel ho raha hai", "aaj pehla online order aaya!!! 🥳🥳"]) {
+    assert.equal(buttonPlan({ ...AFTER_PREVIEW, userText, intents: ["small_talk"] }), null, userText);
+  }
+});
+
+test("the order button comes back when they want the next step", () => {
+  assert.equal(buttonPlan({ ...AFTER_PREVIEW, userText: "preview mast hai!! ab aage kya karna hai?", intents: ["other"] }), "order");
+  assert.equal(buttonPlan({ ...AFTER_PREVIEW, userText: "chalo order karte hain", intents: [] }), "order");
+  assert.equal(buttonPlan({ ...AFTER_PREVIEW, userText: "how do I pay?", intents: ["payment"] }), "order");
+  // The package card or the preview carry their own buttons: no second keyboard.
+  assert.equal(buttonPlan({ ...AFTER_PREVIEW, showPackages: true, userText: "ab aage kya karna hai?" }), null);
+});
+
+test("package buttons for a clear go-ahead, never for a bare 'ok'", () => {
+  assert.equal(buttonPlan({ ...AFTER_PREVIEW, wantsOrder: true, userText: "Business wala le lete hain, kaise shuru karein?" }), "packages");
+  assert.equal(buttonPlan({ ...AFTER_PREVIEW, wantsOrder: true, userText: "ok" }), null);
+});
+
+test("status button after an order only when they ask about it", () => {
+  const o = { orderState: "confirmed", ready: true, previewSent: true };
+  assert.equal(buttonPlan({ ...o, userText: "website kab tak ready hogi?", intents: ["status_question"] }), "status");
+  assert.equal(buttonPlan({ ...o, userText: "thank you 🙏", intents: ["small_talk"] }), null);
+  assert.equal(buttonPlan({ ...o, userText: "kaise ho?", intents: ["small_talk"] }), null);
+  assert.equal(buttonPlan({ orderState: "quote", userText: "status?" }), null);
+});
+
+test("the package card only on a price / scope ask or a special price", () => {
+  assert.equal(packagesCardOk({ userText: "website ka price kya hai?", intents: ["price"] }), true);
+  assert.equal(packagesCardOk({ userText: "bhai sasta wala batao 😅", intents: [] }), true);
+  assert.equal(packagesCardOk({ userText: "price jyada hai yaar", intents: ["price_pushback"] }), false);
+  assert.equal(packagesCardOk({ userText: "abhi bhi jyada hai", intents: ["price_pushback"], actions: ["give_special_price"] }), true);
+  assert.equal(packagesCardOk({ userText: "thanks", intents: ["price"] }), false);
+});
+
+test("message kinds", () => {
+  assert.ok(isSmallTalk("👋") && isSmallTalk("ok") && isSmallTalk("Haa") && isSmallTalk("chalo baad me baat karte hai"));
+  assert.ok(!isSmallTalk("website ka price kya hai?") && !isSmallTalk("ok, Business wala order karna hai"));
+  assert.ok(isClosing("Jii toh baad me baat karege by") && isClosing("thanks 🙏") && !isClosing("thanks, price kya hai?"));
+  assert.ok(isSad("business band hone wala hai") && isSad("aaj ek bhi customer nahi aaya") && !isSad("mera salon hai"));
+  assert.ok(isHappyNews("aaj pehla online order aaya!!! 🥳") && !isHappyNews("order kaise karu?"));
+  assert.ok(wantsNextStep("ab aage kya karna hai?") && !wantsNextStep("aaj pehla order aaya!"));
+});
+
+test("*bold* -> Telegram HTML, maths and stray asterisks stay text, HTML is escaped", () => {
+  assert.deepEqual(toTelegramHtml("Bas *aadha abhi, aadha baad me* <ok> & done"), { html: "Bas <b>aadha abhi, aadha baad me</b> &lt;ok&gt; &amp; done", bold: 1 });
+  assert.deepEqual(toTelegramHtml("**Launch** wala"), { html: "<b>Launch</b> wala", bold: 1 });
+  assert.deepEqual(toTelegramHtml("2 * 3 * 4 = 24"), { html: "2 * 3 * 4 = 24", bold: 0 });
+  assert.equal(plainText("Bas *ek baat* yaad rakhna"), "Bas ek baat yaad rakhna");
+});
+
+test("humanize: relationship words they never used go, the ones they used stay", () => {
+  assert.deepEqual(humanize(["Kavya bhabhi, aapki madad ho saki toh bahut khushi hui."], { userText: "thank you so much" }).bubbles, ["Kavya, aapki madad ho saki toh bahut khushi hui."]);
+  assert.deepEqual(humanize(["Haan bhai, Launch sabse simple hai."], { userText: "bhai sasta wala batao" }).bubbles, ["Haan bhai, Launch sabse simple hai."]);
+  assert.deepEqual(humanize(["Arre yaar, aise din bhaari lagte hain."], { userText: "aaj customer nahi aaya" }).bubbles, ["Arre yaar, aise din bhaari lagte hain."]);
+});
+
+test("humanize: check-in tails and questions after thanks / bye go, never the whole reply", () => {
+  // Live 2026-12-04 ("Kese ho ?"): the whole tacked-on sentence goes.
+  assert.deepEqual(humanize(["Main theek hoon.", "Waise aapki website ke suggestions dena tha, kya abhi baat karein?"], { userText: "Kese ho ?" }).bubbles, ["Main theek hoon."]);
+  const r = humanize(["Main theek hoon.", "Kya abhi baat karein?"], { userText: "Kese ho ?" });
+  assert.deepEqual(r.bubbles, ["Main theek hoon."]);
+  assert.deepEqual(humanize(["Hey! 👋", "How can I help you today?"], { userText: "👋" }).bubbles, ["Hey! 👋"]);
+  assert.deepEqual(humanize(["Arey, khushi hui 😊", "Preview kaisa laga?"], { userText: "thank you so much, bahut help hui 🙏" }).bubbles, ["Arey, khushi hui 😊"]);
+  // A reply that is only the question keeps it (nothing else to send).
+  assert.deepEqual(humanize(["Kya abhi baat karein?"], { userText: "hi" }).bubbles, ["Kya abhi baat karein?"]);
+  // A real question after "kaise ho" stays.
+  assert.deepEqual(humanize(["Badhiya! Aap sunao, aaj kaisa chal raha hai?"], { userText: "kaise ho?" }).bubbles, ["Badhiya! Aap sunao, aaj kaisa chal raha hai?"]);
+});
+
+test("humanize: closings get one short bubble, a sent preview is never 'being made' (debate round 2, R2 / R8)", () => {
+  assert.deepEqual(humanize(["Bilkul, aaram se. Jab man kare bas yahan message kar dena.", "Main yahin hoon. Apna kaam karte rahiye!"], { userText: "Jii toh baad me baat karege by" }).bubbles, ["Bilkul, aaram se."]);
+  assert.deepEqual(humanize(["Haan, bilkul. Jab man kare message kar dena. 😊"], { userText: "👀🙏" }).bubbles, ["Haan, bilkul. 😊"]);
+  assert.deepEqual(humanize(["Main bilkul theek hoon. Abhi aapka portfolio preview taiyaar ho raha hai.", "Preview dekha?"], { userText: "Kese ho kya chal raha hai koi update", previewSent: true }).bubbles, ["Main bilkul theek hoon.", "Preview dekha?"]);
+  // Before the preview went out, the same words are true and stay.
+  assert.deepEqual(humanize(["Aapka preview taiyaar ho raha hai."], { userText: "koi update?", previewSent: false }).bubbles, ["Aapka preview taiyaar ho raha hai."]);
+});
+
+test("humanize: emojis fit the mood", () => {
+  assert.deepEqual(humanize(["Arre yaar 😂 aise din bhaari lagte hain 😔"], { userText: "aaj ek bhi customer nahi aaya, down feel ho raha hai" }).bubbles, ["Arre yaar aise din bhaari lagte hain 😔"]);
+  assert.deepEqual(humanize(["Waah 🎉🥳🔥🙌 pehla order!"], { userText: "aaj pehla online order aaya!!!" }).bubbles, ["Waah 🎉🥳🔥 pehla order!"]);
+  assert.deepEqual(humanize(["Launch 🚀 sahi rahega 😊 ✅ 👍"], { userText: "kaunsa lu?" }).bubbles, ["Launch sahi rahega 😊 👍"]);
+});
+
+test("humanize: one bold span, none in short or casual replies", () => {
+  const long = "Dekhiye, kaam ka simple rule hai: *aadha abhi, aadha site dekhne ke baad* aur **advance refundable** hai build se pehle.";
+  assert.equal(humanize([long], { userText: "payment kaise hoga?" }).bubbles[0], "Dekhiye, kaam ka simple rule hai: *aadha abhi, aadha site dekhne ke baad* aur advance refundable hai build se pehle.");
+  assert.equal(humanize(["*Badhiya* aap sunao 😊"], { userText: "kaise ho" }).bubbles[0], "Badhiya aap sunao 😊");
+});
+
+test("feminize: a first-person masculine habitual without 'hoon'", () => {
+  assert.equal(feminize("Main toh yahin chat pe hoon, khana toh nahi khata."), "Main toh yahin chat pe hoon, khana toh nahi khati.");
+  assert.equal(feminize("Main samajh gaya."), "Main samajh gayi.");
+  // Someone else's verb is left alone.
+  assert.equal(feminize("Customer website pe aata hai."), "Customer website pe aata hai.");
+  assert.equal(feminize("Wo website main dekhta hai."), "Wo website main dekhta hai.");
+});

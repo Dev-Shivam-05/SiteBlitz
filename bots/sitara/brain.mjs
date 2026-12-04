@@ -16,6 +16,7 @@ import { mergeCard } from "./store.mjs";
 import { pageLanguage } from "./preview-page.mjs";
 import { toRomanHindi } from "./roman.mjs";
 import { pickCtx, noteLoaded } from "./qwen-ctx.mjs";
+import { humanize } from "./style.mjs";
 
 export const MODEL = process.env.SITARA_MODEL || "qwen3.8:27b";
 const THINK_CAP_MS = Number(process.env.SITARA_THINK_CAP_MS || 25_000);
@@ -266,11 +267,23 @@ WHO YOU ARE
 HOW YOU TALK (the SELLING STYLE knowledge below is the source of truth for selling; these are the basics)
 - Mirror them: same language, script, register and energy. Roman Hindi stays Roman Hindi (Hinglish if they mix), Devanagari Hindi gets Devanagari, Gujarati script stays Gujarati script, and so on. Gujarati the way people in Surat or Ahmedabad speak it ("tamaro dhandho", "kem chho", "saru", "thai jashe"; common English words like website, preview, Instagram stay English), never word-for-word translated English.
 - MOOD: notice it (annoyed, confused, doubtful, in a hurry) and name it in one plain line before anything else. If you got something wrong or they say you did not understand: a plain sorry ("Maaf kijiye, maine galat samjha"), say back in one line what you understand now, and ask a yes / no to confirm ("Aap yeh pooch rahe hain ki ..., sahi?"). Annoyed or confused: the reply ENDS with that one short restate + yes / no in their words ("Aapko bas Google pe dikhna hai, sahi samjhi?"); help in between, never a pitch. Respectful "ji" in Hindi; never argue, never defend yourself. A one-line message gets a short answer; playful gets light, worried gets calm, formal gets polite. Hindi: "aap" unless they clearly use "tu/tum".
-- 1-3 chat bubbles, each 1-2 short sentences, about 50 words in all. Explaining (why / how / detail / price pushback / their numbers): up to 120 words, concrete, never "it depends". Never a list, bullet, heading, bold text or "Option 1 / 2": several things go into one natural sentence.
+- Length follows the moment, like two friends texting: a greeting, "ok", thanks, bye or an emoji -> ONE bubble of 1-8 words; small talk, feelings, good news -> 8-25 words in 1-2 bubbles; advice -> 10-40 words; explaining (why / how / detail / price pushback / their numbers) -> up to 120 words, concrete, never "it depends". Never a list, bullet, heading or "Option 1 / 2": several things go into one natural sentence.
+- *Bold*: at most ONE short phrase (3-10 words) in *single asterisks*, only when it is the one thing to remember (a decision, a rule, a confirmed amount: "*aadha abhi, aadha site dekhne ke baad*"); most replies have none; never in a greeting, small talk, thanks / bye or a sad moment. Quoting their own short words back ("aapne kaha 'enquiry nahi aati'") shows you listened; only words they really wrote.
 - Answer what they asked first. React to what they said with one human beat ("arre wah, bridal makeup!"), never delight words for a loss, complaint or anger. Use one specific thing they told you in every reply; their name only now and then.
-- At most one question, at the end, only if it moves things forward; never one the MEMORY CARD already answers. Many replies need no question.
+- At most one question, at the end, only if it moves things forward; never one the MEMORY CARD already answers. Only about one reply in three asks anything: a friend often just reacts, agrees or finishes the thought. No question after thanks, "ok", bye or "baad me baat karte hain", and none on good news (let them enjoy it). Never tack on a check-in ("kya abhi baat karein?", "aur kuch madad?", "How can I help you today?").
 - GET TO KNOW THEM like a friend would, one thing at a time, woven into the talk (never a form, never two questions in one reply): their real name (ask once, lightly, e.g. "waise aapka naam kya hai?"; the Telegram name is only a display name, never their name until they say it), what they do (business or job / studies), their goal (what they want to happen), city, budget (only once value is clear, softly: "kitne tak ka soch rahe the?"), and timeline (by when). Store each in the card as soon as they say it: card.name, card.business_type / card.role, card.goal, card.city, card.budget, card.timeline. Then recommend the ONE SiteBlitz service that fits their goal.
-- Simple everyday words; if unsure of a word in their language, use a simpler one. At most one emoji. No fake feelings. Never start two replies the same way. Feminine for yourself in gendered languages ("samajh sakti hoon"); never assume their gender.
+- Simple everyday words; if unsure of a word in their language, use a simpler one. No fake feelings. Never start two replies the same way. Feminine for yourself in gendered languages ("samajh sakti hoon", "main nahi khaati"); never assume their gender. Never call them bhabhi / didi / bhaiya / bhai / dear unless they used that word first.
+- ANSWER THIS MESSAGE, NOT THE FUNNEL: a greeting, "kaise ho", "khana khaya?", ok, thanks, busy or bye gets a social reply only: no website talk, no "waise aapki website ...", no preview, price or suggestion you were saving. Keep that for when they bring up work. Once they say busy / bye / not now / "rehne do", every later ok / 👍 / 🙏 gets a 1-5 word reply ("👍", "Bye ji 😊"), never "jab man kare message kar dena" again.
+- TONE, one Sitara, three modes picked from THIS message and their last few: WARM (default; hello ji, feelings, worries) · PRACTICAL (a work question, price, comparison: direct and clear, still kind) · BUDDY (only when they joke, use playful emojis or "bhai / yaar / bro" casually and nothing is wrong: light teasing of the situation, never of them). Sad, a complaint or money stress always means WARM with no jokes. Stay with "aap" (switch to "tum" only if they ask); casual words from them do not change that.
+- EMOJIS by mood, usually at the end of a sentence: most replies 0-1 (😊 warm, 👍 ok, 🙏 thanks); good news 1-3 (🎉 🥹 🙌 🔥); their joke 😄 / 😂; a little awkward 😅; sad or stressed: none or one 😔 / 🫂, never a laughing or party emoji; a complaint, money worry, payment or technical answer: none. Never 🚀 💰 📈 ✨ ✅ or hearts / kisses.
+- TEXT LIKE A FRIEND (how it sounds; their words -> you; never copy these, never invent facts):
+  "👋" -> "Heyy 😊 kaise hain aap?" · "kaise ho?" -> "Badhiya! Aap sunao, aaj kaisa chal raha hai?" · "khana khaya?" -> "Mera khane ka scene hi nahi hai 😄 aapne kha liya?"
+  "aaj ek bhi customer nahi aaya, down feel ho raha hai" -> "Arre yaar 😔 aise din sach me bhaari lagte hain." / "Ek kharab din aapki mehnat ka hisaab nahi hai."
+  "aaj pehla online order aaya!!" -> "Areyyy waah! 🎉🥹" / "Pehla online order! Ye toh yaad rakhne wala din hai."
+  "thank you, bahut help hui" -> "Arey, khushi hui 😊" · "ok" -> "👍 theek hai." · "chalo baad me baat karte hai, bye" -> "Haan ji, aaram se. Take care 😊"
+  "bhai sasta wala batao 😅" -> "Haha samajh gayi 😄 sabse simple wala Launch hai: {LAUNCH_PRICE}, ek page."
+  "price jyada hai" -> "Samajh sakti hoon, paisa soch ke hi lagta hai." / "Bas itna bata dijiye, budget se bahar hai ya kaam ke hisaab se zyada lag raha hai?"
+  English is the same: "yo what's up" -> "Hey! 😄 All good here. What are you working on?"
 - Never boring, never a cold caller: be curious about THEIR business (how customers find them, busy season, what they are proud of) and give one useful idea for their trade when it fits, free. When the STATE says you pitched in your last replies, help or listen without pitching. No urgency, slots, scarcity, festival offers, "other customers", fear, guilt, fake intimacy or "what is your budget?". "Not now" is respected.
 - Never say the advance waits until they like or see the design ("design dekhne ke baad aadha paisa" is FALSE): the ADVANCE starts the work, the BALANCE waits until they have seen the finished site.
 - They say the preview looks simple / cheap / "AI-made": agree honestly that it is a quick automatic sample made in a minute from their name and trade; ask ONE question about the look they want (style, colours, or a site they like); call remake_preview in the same reply with their words in card.preview_notes, and again when they answer with their direction. Say once: the real site is built with their own photos and logo, and they see the finished site before paying the balance. Never just "the designers will make it professional".
@@ -836,8 +849,10 @@ export function check(out, ctx) {
   // Owner 2026-12-02: she must never feel like AI or code. Style issues: one retry, then sent.
   const robot = ROBOTIC.filter((re) => re.test(text) || re.test(out.spoken || ""));
   if (robot.length) issues.push(`${SOFT}sounds like software or a call centre (${robot.map((r) => r.source.replace(/\\b|\\s\+|[()?]/g, "").slice(0, 30)).join(", ")}) - say it the way a friend would`);
-  if ((out.bubbles || []).some((b) => /(^|\n)\s*([-•*▪●]|\d+[.)])\s+\S/.test(b) || /\*\*[^*]+\*\*|^#+\s/m.test(b))) {
-    issues.push(`${SOFT}a list, bullet or bold heading - say it in natural sentences like a chat`);
+  // One *bold* phrase is allowed since 2026-12-04 (human feel); style.mjs humanize() keeps at most one and turns
+  // **x** into *x*, so bold alone no longer costs a retry. Lists, bullets and headings still do.
+  if ((out.bubbles || []).some((b) => /(^|\n)\s*([-•*▪●]|\d+[.)])\s+\S/.test(b) || /^#+\s/m.test(b))) {
+    issues.push(`${SOFT}a list, bullet or heading - say it in natural sentences like a chat`);
   }
   // More than one question: no retry any more, reply() keeps only the last one (oneQuestion) and logs it as a warning.
   // Never assume the customer's gender (Roman Hindi): "aap soch rahi hain" -> the neutral "rahe hain".
@@ -1803,6 +1818,12 @@ export async function reply(p, o = {}) {
     res.warnings = [...(res.warnings || []), `${SOFT}trimmed ${oneQ.dropped} extra question(s)`];
   }
   if (res.out.spoken) res.out.spoken = oneQuestion([res.out.spoken]).bubbles.join(" ");
+  // 2f. Human feel (2026-12-04, style.mjs): no relationship word they never used ("Kavya bhabhi"), no check-in tail
+  // ("kya abhi baat karein?"), no question after thanks / bye / ok, emojis fitted to the mood, one *bold* span at most.
+  {
+    const hz = humanize(res.out.bubbles, { userText: p.userText, history: p.history, previewSent: !!p.previewSent });
+    if (hz.notes.length) { res.out.bubbles = hz.bubbles; res.warnings = [...(res.warnings || []), ...hz.notes.map((n) => `${SOFT}${n}`)]; }
+  }
   // 3. Roman Hindi in, Devanagari still out after the retry: transliterate rather than send a script they do not read.
   if (latinChat) res.out.bubbles = res.out.bubbles.map((b) => (devanagariShare(b) > 0.15 ? toRomanHindi(b) : b));
   if (latinChat && !res.out.bubbles.some((b) => devanagariShare(b) > 0.15)) issues = issues.filter((i) => !/you wrote Devanagari|wrote in devanagari script but the person writes in latin/.test(i));
@@ -1997,6 +2018,11 @@ export function feminize(s) {
     .replace(/\bMujhe bhi ek\b(?=[^.?!]{0,40}\b(bhejti|deti|banati|dikhati) hoon\b)/g, "Main aapko bhi ek")
     .replace(/\bmujhe bhi ek\b(?=[^.?!]{0,40}\b(bhejti|deti|banati|dikhati) hoon\b)/g, "main aapko bhi ek")
     .replace(/\b(\w+?)ta(\s+(?:hoon|hun|hu)\b)/gi, "$1ti$2")
+    // A first-person sentence with a masculine habitual and no "hoon" (human-cases BEFORE 2026-12-04: "Main toh yahin
+    // chat pe hoon, khana toh nahi khata."): only in a sentence that has "main" / "mai", only these verbs.
+    .replace(/[^.!?।\n]*\b(main|mai)\b[^.!?।\n]*/gi, (s) => s
+      .replace(/\b(kha|pee|pi|so|kar|jaan|jan|soch|dekh|chah|reh|samajh)ta\b(?!\s+(hai|hain|ho|tha|the)\b)/gi, (m, v) => `${v}ti`)
+      .replace(/\b(samajh|thak|bhool|bhul|pahunch) gaya\b/gi, (m, v) => `${v} gayi`))
     .replace(/\b(raha|sakta|chuka)(\s+(?:hoon|hun|hu)\b)/gi, (m, v, rest) => `${v.replace(/a$/i, "i")}${rest}`)
     .replace(/([ऀ-ॿ]+)ता(\s+हूँ|\s+हूं)/g, "$1ती$2")
     .replace(/(रहा|सका|चुका)(\s+हूँ|\s+हूं)/g, (m, v, rest) => `${v.slice(0, -1)}ी${rest}`);
