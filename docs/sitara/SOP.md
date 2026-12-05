@@ -81,3 +81,12 @@ their own words. Missing key fields are asked naturally, one at a time, only whe
 ## 7. Proof
 - Unit tests: `node --test bots/sitara/eval/sales-mind.test.mjs bots/sitara/eval/groq-pool.test.mjs` (+ every existing suite).
 - Objection suite (20 cases, Hinglish / Hindi / Gujarati / English): `SITARA_GROQ=0 node bots/sitara/eval/objection/cases.mjs`.
+
+### C1 gate results (2026-12-05, `SITARA_GROQ=0`, shared qwen server)
+| Suite | Gate | Result | Notes |
+|---|---|---|---|
+| Unit (`node --test bots/sitara/**/*.test.mjs`) | all pass | 218/218 | vitest `tests/sitara-*.test.ts` not run: this worktree has no `node_modules` |
+| Objection (21 cases) | ≥17/20 | 21/21 (qwen, c1-2) · 20/21 (qwen, c1-final) · 21/21 (c1-final2, Gemini: qwen was unreachable) | the c1-final fail (model's said_no at the reason step) is fixed in code |
+| Harsh (30) | ≥26/30, p90 ≤ 26.7 s | 30/30 (p90 66 s, server load) · 28/30 (p90 24.3 s) | interleaved A/B on the 8 slowest cases, same window: old p90 72.1 / 30.0 s, new 38.0 / 34.3 s (no code slowdown) |
+| Friend (22) | 22/22 | 20/22 (2 server-timeout code answers) · 22/22 | |
+| Human (20) | ≥17/20 | 15 · 15 · 17 · 16 · 16 | baseline runs on d242705: 15, 15, 15, 17. Steady fails: khana-buddy (model, baseline too), angry-spelling (the judge marks any team handoff as "support desk"; the handoff itself is the owner's rule). The last run had 2 server-timeout code answers |

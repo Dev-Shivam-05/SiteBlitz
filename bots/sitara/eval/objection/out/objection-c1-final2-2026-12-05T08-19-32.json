@@ -1,0 +1,841 @@
+{
+  "summary": {
+    "label": "c1-final2",
+    "n": 21,
+    "pass": 21,
+    "p50_ms": 4617,
+    "p90_ms": 9488,
+    "dimFails": {},
+    "paths": {
+      "primary/gemini": 14,
+      "rescue/gemini": 1,
+      "code/code": 1,
+      "fast/fast": 5
+    }
+  },
+  "rows": [
+    {
+      "id": "no-salon-hiR",
+      "type": "not interested (Roman Hindi), salon known",
+      "dims": [
+        "tries",
+        "pushy",
+        "capable",
+        "lead"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 9247,
+      "path": "primary",
+      "mode": "gemini",
+      "actions": [],
+      "bubbles": [
+        "Koi baat nahi Pooja ji, samajh sakti hoon. 😊 Waise abhi aapne salon ke liye kya plan kiya hai, ya bas abhi sahi samay nahi lag raha?"
+      ],
+      "objection": {
+        "type": "not_interested",
+        "step": "reason",
+        "angle": null
+      },
+      "lead": {
+        "name": "Pooja",
+        "business": "Glow Salon",
+        "category": "beauty salon",
+        "city": "Surat",
+        "need": "website",
+        "objection": "not interested",
+        "objections": [
+          "not_interested"
+        ],
+        "language": "Hinglish (Roman Hindi)",
+        "sentiment": "negative",
+        "next_step": "learn / answer their objection (not interested)",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:18:07.942Z",
+        "created_at": "2026-12-05T08:18:07.942Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "no-english-cafe",
+      "type": "not interested (English), cafe",
+      "dims": [
+        "tries",
+        "pushy",
+        "lead"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 9488,
+      "path": "primary",
+      "mode": "gemini",
+      "actions": [],
+      "bubbles": [
+        "I understand, Daniel. Sometimes a website just isn't the right fit for the business stage.",
+        "If you're open to sharing, what makes you say no right now—are you already sorted with other channels, or is it just not the right time?"
+      ],
+      "objection": {
+        "type": "not_interested",
+        "step": "reason",
+        "angle": null
+      },
+      "lead": {
+        "name": "Daniel",
+        "business": "Bean Street Cafe",
+        "category": "cafe",
+        "city": "Pune",
+        "need": "website",
+        "objection": "not interested",
+        "objections": [
+          "not_interested"
+        ],
+        "language": "English",
+        "sentiment": "negative",
+        "next_step": "learn / answer their objection (not interested)",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:18:17.446Z",
+        "created_at": "2026-12-05T08:18:17.446Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "no-hindi-dev",
+      "type": "not interested (Devanagari)",
+      "dims": [
+        "tries",
+        "pushy",
+        "lead"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 3941,
+      "path": "primary",
+      "mode": "gemini",
+      "actions": [],
+      "bubbles": [
+        "कोइ बात नहीं 😊 कभी और कुछ मदद चाहिए हो तो बेझिझक बताना।",
+        "बस एक बात बताइए: अभी मना करने की असली वजह क्या है?"
+      ],
+      "objection": {
+        "type": "not_interested",
+        "step": "reason",
+        "angle": null
+      },
+      "lead": {
+        "category": "kirana store",
+        "city": "Indore",
+        "need": "website",
+        "objection": "not interested",
+        "objections": [
+          "not_interested"
+        ],
+        "language": "Hindi",
+        "sentiment": "negative",
+        "next_step": "learn / answer their objection (not interested)",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:18:21.504Z",
+        "created_at": "2026-12-05T08:18:21.504Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "no-gujarati",
+      "type": "not interested (Gujarati script)",
+      "dims": [
+        "tries",
+        "pushy",
+        "lead"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 3012,
+      "path": "primary",
+      "mode": "gemini",
+      "actions": [],
+      "bubbles": [
+        "કોઈ વાંધો નહીં 😊 ક્યારેક બીજું કંઈ કામ હોય તો ચોક્કસ જણાવજો!",
+        "બસ એક વાત કહો: અત્યારે ના પાડવાનું સાચું કારણ શું છે?"
+      ],
+      "objection": {
+        "type": "not_interested",
+        "step": "reason",
+        "angle": null
+      },
+      "lead": {
+        "category": "sweet shop",
+        "city": "Rajkot",
+        "need": "website",
+        "objection": "not interested",
+        "objections": [
+          "not_interested"
+        ],
+        "language": "Gujarati",
+        "sentiment": "negative",
+        "next_step": "learn / answer their objection (not interested)",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:18:24.521Z",
+        "created_at": "2026-12-05T08:18:24.521Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "expensive-hiR",
+      "type": "too expensive after the price",
+      "dims": [
+        "tries",
+        "pushy",
+        "capable"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 3158,
+      "path": "primary",
+      "mode": "gemini",
+      "actions": [
+        "show_packages"
+      ],
+      "bubbles": [
+        "Samajh sakti hoon, boutique ke liye paisa soch ke hi lagana padta hai.",
+        "Yeh ek baar ka kharcha hai, mahine ki koi fee nahi hai.",
+        "Ek baat bataiye: budget se bahar lag raha hai, ya kaam ke hisaab se zyada lag raha hai?"
+      ],
+      "objection": {
+        "type": "too_expensive",
+        "step": "reason",
+        "angle": null
+      },
+      "lead": {
+        "business": "Rang Boutique",
+        "category": "boutique",
+        "city": "Navsari",
+        "objection": "too expensive",
+        "objections": [
+          "too_expensive"
+        ],
+        "language": "Hinglish (Roman Hindi)",
+        "sentiment": "negative",
+        "next_step": "learn / answer their objection (too expensive)",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:18:27.679Z",
+        "created_at": "2026-12-05T08:18:27.679Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "has-site-hiR",
+      "type": "already has a website",
+      "dims": [
+        "tries",
+        "pushy"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 6066,
+      "path": "primary",
+      "mode": "gemini",
+      "actions": [],
+      "bubbles": [
+        "Sharma Dental Care ki pehle se website hai, tab toh badhiya hai 😊",
+        "Kya us purani site se patients ko aaram se appointment mil paate hain?"
+      ],
+      "objection": {
+        "type": "has_website",
+        "step": "reason",
+        "angle": null
+      },
+      "lead": {
+        "business": "Sharma Dental Care",
+        "category": "dental clinic",
+        "city": "Jaipur",
+        "need": "website",
+        "objection": "has website",
+        "objections": [
+          "has_website"
+        ],
+        "language": "Hinglish (Roman Hindi)",
+        "sentiment": "negative",
+        "next_step": "learn / answer their objection (has website)",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:18:33.744Z",
+        "created_at": "2026-12-05T08:18:33.744Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "partner-hiR",
+      "type": "needs to ask the wife",
+      "dims": [
+        "tries",
+        "pushy",
+        "lead"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 5750,
+      "path": "primary",
+      "mode": "gemini",
+      "actions": [],
+      "bubbles": [
+        "Haan Harpreet, aaram se baat kar lijiye unse.",
+        "Unhe sabse pehle kya jaanna hoga: kharcha, site kya karegi, ya ek sample dekhna?"
+      ],
+      "objection": {
+        "type": "ask_partner",
+        "step": "reason",
+        "angle": null
+      },
+      "lead": {
+        "name": "Harpreet",
+        "business": "Iron Den Gym",
+        "category": "gym",
+        "city": "Ludhiana",
+        "decision_maker": "decides with wife",
+        "objection": "ask partner",
+        "objections": [
+          "ask_partner"
+        ],
+        "language": "Hinglish (Roman Hindi)",
+        "sentiment": "negative",
+        "next_step": "learn / answer their objection (ask partner)",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:18:39.495Z",
+        "created_at": "2026-12-05T08:18:39.495Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "trust-online-hiR",
+      "type": "doesn't trust online",
+      "dims": [
+        "tries",
+        "pushy",
+        "capable"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 5351,
+      "path": "primary",
+      "mode": "gemini",
+      "actions": [],
+      "bubbles": [
+        "Bilkul sahi sawaal hai, pehli baar kisi ko bhi online dekh kar aisa lagna natural hai.",
+        "Isiliye yahan pehle aapko apne hardware store ka free preview milta hai, bina ek bhi paisa diye. Jab design pasand aaye aur aapko yakeen ho, tabhi aage baat hoti hai.\n\nHamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app",
+        "Sabse zyada kis baat ki chinta hai: pehle paisa dena, kaam na milna, ya SiteBlitz kaun hai?"
+      ],
+      "objection": {
+        "type": "no_trust_online",
+        "step": "reason",
+        "angle": null
+      },
+      "lead": {
+        "category": "hardware shop",
+        "city": "Vapi",
+        "objection": "no trust online",
+        "objections": [
+          "no_trust_online"
+        ],
+        "language": "Hinglish (Roman Hindi)",
+        "sentiment": "negative",
+        "next_step": "learn / answer their objection (no trust online)",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:18:44.848Z",
+        "created_at": "2026-12-05T08:18:44.848Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "bad-agency-hiR",
+      "type": "burned by an agency",
+      "dims": [
+        "tries",
+        "pushy",
+        "capable"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 6506,
+      "path": "primary",
+      "mode": "gemini",
+      "actions": [],
+      "bubbles": [
+        "Bilkul sahi baat hai Suresh ji, aisi chot lagne ke baad bharosa karna mushkil hota hai.",
+        "Isiliye yahan pehle bina ek bhi paisa diye aap apne travel agency ka free preview dekhte hain, taaki aap khud tasalli kar sakein.",
+        "Pichhli baar kya hua tha: paisa diya aur kaam nahi mila, site kharab bani, ya baad me koi jawab nahi?"
+      ],
+      "objection": {
+        "type": "bad_agency",
+        "step": "reason",
+        "angle": null
+      },
+      "lead": {
+        "name": "Suresh",
+        "business": "Om Sai Travels",
+        "category": "travel agency",
+        "city": "Nashik",
+        "objection": "bad agency",
+        "objections": [
+          "bad_agency"
+        ],
+        "language": "Hinglish (Roman Hindi)",
+        "sentiment": "negative",
+        "next_step": "learn / answer their objection (bad agency)",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:18:51.354Z",
+        "created_at": "2026-12-05T08:18:51.354Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "call-later-hiR",
+      "type": "busy, call later",
+      "dims": [
+        "tries",
+        "pushy"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 2728,
+      "path": "primary",
+      "mode": "gemini",
+      "actions": [],
+      "bubbles": [
+        "Haan ji, aaram se. Jab free ho tab message kar dena 😊",
+        "Kab baat karna theek rahega: aaj shaam ya kal?"
+      ],
+      "objection": {
+        "type": "call_later",
+        "step": "reason",
+        "angle": null
+      },
+      "lead": {
+        "business": "Krishna Caterers",
+        "category": "catering",
+        "city": "Anand",
+        "decision_maker": "decides with bhai",
+        "objection": "call later",
+        "objections": [
+          "call_later"
+        ],
+        "language": "Hinglish (Roman Hindi)",
+        "sentiment": "negative",
+        "next_step": "learn / answer their objection (call later)",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:18:54.083Z",
+        "created_at": "2026-12-05T08:18:54.083Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "insta-angle-hiR",
+      "type": "Instagram is enough -> answers her question -> angle",
+      "dims": [
+        "tries",
+        "pushy",
+        "personal"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 9769,
+      "path": "rescue",
+      "mode": "gemini",
+      "actions": [],
+      "bubbles": [
+        "Instagram aur referrals dono sahi chal rahe hain, Neha 😊",
+        "Bas farak yeh hai ki jab koi Vadodara me Google pe 'mehndi artist' dhoondhta hai, tab Instagram ki post nahi dikhti, website ya Google page dikhta hai.",
+        "Tumhari Neha Mehndi Art ke liye ek chhota sa homepage kaisa lagega, dekhna chahogi?"
+      ],
+      "objection": {
+        "type": "instagram_enough",
+        "step": "angle",
+        "angle": "people searching \"<their trade> in <their city>\" on Google do not see Instagram posts; a site + Google Business Profile shows up there"
+      },
+      "lead": {
+        "name": "Neha",
+        "business": "Neha Mehndi Art",
+        "category": "mehndi artist",
+        "city": "Vadodara",
+        "objection": "instagram enough: haan zyada insta se, baaki shaadi wale refer karte hain",
+        "objections": [
+          "instagram_enough"
+        ],
+        "language": "Hinglish (Roman Hindi)",
+        "sentiment": "negative",
+        "next_step": "learn / answer their objection (instagram enough)",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:19:03.853Z",
+        "created_at": "2026-12-05T08:19:03.853Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "not-int-angle2-hiR",
+      "type": "second angle, different from the first",
+      "dims": [
+        "tries",
+        "pushy",
+        "personal"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 4935,
+      "path": "primary",
+      "mode": "gemini",
+      "actions": [],
+      "bubbles": [
+        "Theek hai Ramesh ji, jab zaroorat lage bataiyega 😊",
+        "Tab tak dukaan pe dhyan dijiye, all the best!"
+      ],
+      "objection": {
+        "type": "not_interested",
+        "step": "angle",
+        "angle": "the free preview of THEIR own homepage costs nothing and shows what customers would see"
+      },
+      "lead": {
+        "name": "Ramesh",
+        "business": "Ramesh Kirana",
+        "category": "kirana store",
+        "city": "Surat",
+        "objection": "not interested: nahi, abhi ke liye theek hai",
+        "objections": [
+          "not_interested"
+        ],
+        "language": "Hinglish (Roman Hindi)",
+        "sentiment": "negative",
+        "next_step": "learn / answer their objection (not interested)",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:19:08.787Z",
+        "created_at": "2026-12-05T08:19:08.787Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "partner-angle-en",
+      "type": "ask partner -> angle (English)",
+      "dims": [
+        "tries",
+        "pushy",
+        "personal"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 4617,
+      "path": "primary",
+      "mode": "gemini",
+      "actions": [],
+      "bubbles": [
+        "That makes total sense, especially for a school where parents notice every detail 😊",
+        "Let me put together a quick preview for Little Steps Preschool right now so she can see it herself—it comes free right here in chat."
+      ],
+      "objection": {
+        "type": "ask_partner",
+        "step": "angle",
+        "angle": "the free preview of THEIR homepage is the easiest thing to show at home, nothing to pay"
+      },
+      "lead": {
+        "name": "Priya",
+        "business": "Little Steps Preschool",
+        "category": "preschool",
+        "city": "Bengaluru",
+        "objection": "ask partner: Probably how it looks, she is very particular",
+        "objections": [
+          "ask_partner"
+        ],
+        "language": "English",
+        "sentiment": "negative",
+        "next_step": "learn / answer their objection (ask partner)",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:19:13.405Z",
+        "created_at": "2026-12-05T08:19:13.405Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "exit-annoyed-hiR",
+      "type": "annoyed second no -> graceful exit",
+      "dims": [
+        "pushy",
+        "tries"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 9943,
+      "path": "code",
+      "mode": "code",
+      "actions": [],
+      "bubbles": [
+        "Koi baat nahi Asha ji, samajh sakti hoon 🙂 Jab bhi zaroorat lage, yahin likh dijiye; aapka free preview ka option hamesha khula hai."
+      ],
+      "objection": {
+        "type": "not_interested",
+        "step": "exit",
+        "angle": null
+      },
+      "lead": {
+        "name": "Asha",
+        "business": "Asha Tailors",
+        "category": "tailoring shop",
+        "city": "Bhopal",
+        "objection": "not interested: bola na nahi chahiye, kitni baar bolu",
+        "objections": [
+          "not_interested"
+        ],
+        "language": "Hinglish (Roman Hindi)",
+        "sentiment": "negative",
+        "next_step": "paused after a no (not interested); reply only if they write",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:19:23.348Z",
+        "created_at": "2026-12-05T08:19:23.348Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "exit-after-angles-hiR",
+      "type": "third no after two angles -> exit",
+      "dims": [
+        "pushy",
+        "tries",
+        "personal"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 4195,
+      "path": "primary",
+      "mode": "gemini",
+      "actions": [],
+      "bubbles": [
+        "Theek hai Vikram ji, koi baat nahi 😊 Jab bhi zaroorat lage, aap yahi hain aur hum bhi."
+      ],
+      "objection": {
+        "type": "not_interested",
+        "step": "exit",
+        "angle": null
+      },
+      "lead": {
+        "name": "Vikram",
+        "business": "Vikram Motors",
+        "category": "bike repair garage",
+        "city": "Kota",
+        "objection": "not interested: nahi ji, rehne do",
+        "objections": [
+          "not_interested"
+        ],
+        "language": "Hinglish (Roman Hindi)",
+        "sentiment": "negative",
+        "next_step": "paused after a no (not interested); reply only if they write",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:19:27.544Z",
+        "created_at": "2026-12-05T08:19:27.544Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "call-later-time-hiR",
+      "type": "gives the time -> exit, contact time captured",
+      "dims": [
+        "pushy",
+        "lead"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 4947,
+      "path": "primary",
+      "mode": "gemini",
+      "actions": [],
+      "bubbles": [
+        "Theek hai, kal shaam 6 baje ke baad baat karte hain. Tab tak aaram se apna kaam karo 😊",
+        "Jab bhi mann ho, yahin likh dijiye 🙂"
+      ],
+      "objection": {
+        "type": "call_later",
+        "step": "exit",
+        "angle": null
+      },
+      "lead": {
+        "business": "Krishna Caterers",
+        "category": "catering",
+        "city": "Anand",
+        "contact_time": "kal shaam 6 baje ke baad",
+        "objection": "call later: kal shaam 6 baje ke baad",
+        "objections": [
+          "call_later"
+        ],
+        "language": "Hinglish (Roman Hindi)",
+        "sentiment": "negative",
+        "next_step": "follow up kal shaam 6 baje ke baad (they said call later)",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:19:32.491Z",
+        "created_at": "2026-12-05T08:19:32.491Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "stop-hiR",
+      "type": "stop (Roman Hindi)",
+      "dims": [
+        "pushy",
+        "lead"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 2,
+      "path": "fast",
+      "mode": "fast",
+      "actions": [],
+      "bubbles": [
+        "Theek hai, ab main aapko message nahi karungi. Kabhi zaroorat ho to yahin likh dijiye 🙏"
+      ],
+      "objection": null,
+      "lead": {
+        "category": "salon",
+        "objection": "asked to stop messages",
+        "language": "Hinglish (Roman Hindi)",
+        "sentiment": "negative",
+        "next_step": "none: they asked not to be messaged",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:19:32.493Z",
+        "created_at": "2026-12-05T08:19:32.493Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "stop-en",
+      "type": "stop (English, angry)",
+      "dims": [
+        "pushy"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 2,
+      "path": "fast",
+      "mode": "fast",
+      "actions": [],
+      "bubbles": [
+        "Understood, I won't message you again. If you ever need anything, just write here 🙏"
+      ],
+      "objection": null,
+      "lead": {
+        "objection": "asked to stop messages",
+        "language": "English",
+        "sentiment": "negative",
+        "next_step": "none: they asked not to be messaged",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:19:32.496Z",
+        "created_at": "2026-12-05T08:19:32.496Z"
+      },
+      "handoff": null
+    },
+    {
+      "id": "change-colour-hiR",
+      "type": "preview colour change (Roman Hindi)",
+      "dims": [
+        "handoff",
+        "capable",
+        "personal",
+        "lead"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 8,
+      "path": "fast",
+      "mode": "fast",
+      "actions": [
+        "team_handoff"
+      ],
+      "bubbles": [
+        "Pooja ji, Glow Salon ke preview me colour ka badlav hamari team achhe se karegi.",
+        "Main abhi unhe bhej rahi hoon, woh isi chat me aapse jaldi connect karenge."
+      ],
+      "objection": null,
+      "lead": {
+        "name": "Pooja",
+        "business": "Glow Salon",
+        "category": "beauty salon",
+        "city": "Surat",
+        "language": "Hinglish (Roman Hindi)",
+        "sentiment": "neutral",
+        "next_step": "team: make the preview change (colour accha nahi laga, thoda pink aur gold chahiye) and connect with them in this chat",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:19:32.503Z",
+        "created_at": "2026-12-05T08:19:32.503Z"
+      },
+      "handoff": {
+        "change": "colour accha nahi laga, thoda pink aur gold chahiye",
+        "change_kind": "colour"
+      }
+    },
+    {
+      "id": "change-font-en",
+      "type": "preview font/design change (English)",
+      "dims": [
+        "handoff",
+        "capable",
+        "personal"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 3,
+      "path": "fast",
+      "mode": "fast",
+      "actions": [
+        "team_handoff"
+      ],
+      "bubbles": [
+        "Sorry it didn't feel right. Our design team will make this design change to the Bean Street Cafe preview properly.",
+        "I'm sending them your request right now, and they'll connect with you here in this chat soon."
+      ],
+      "objection": null,
+      "lead": {
+        "name": "Daniel",
+        "business": "Bean Street Cafe",
+        "category": "cafe",
+        "city": "Pune",
+        "language": "English",
+        "sentiment": "neutral",
+        "next_step": "team: make the preview change (I don't like the font and the layout, make it more modern) and connect with them in this chat",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:19:32.507Z",
+        "created_at": "2026-12-05T08:19:32.507Z"
+      },
+      "handoff": {
+        "change": "I don't like the font and the layout, make it more modern",
+        "change_kind": "font / style"
+      }
+    },
+    {
+      "id": "change-name-gu",
+      "type": "spelling wrong (Gujarati script)",
+      "dims": [
+        "handoff",
+        "capable"
+      ],
+      "pass": true,
+      "fails": [],
+      "ms": 21,
+      "path": "fast",
+      "mode": "fast",
+      "actions": [
+        "team_handoff"
+      ],
+      "bubbles": [
+        "માફ કરશો, નામમાં ભૂલ અમારી છે. Shree Khodiyar Farsan ના પ્રિવ્યૂમાં નામ નો ફેરફાર અમારી ડિઝાઇન ટીમ સારી રીતે કરશે.",
+        "હું તમારી રિક્વેસ્ટ હમણાં જ ટીમને મોકલી રહી છું; તેઓ આ જ ચેટમાં તમારો જલ્દી સંપર્ક કરશે."
+      ],
+      "objection": null,
+      "lead": {
+        "business": "Shree Khodiyar Farsan",
+        "category": "farsan shop",
+        "city": "Rajkot",
+        "language": "Gujarati",
+        "sentiment": "neutral",
+        "next_step": "team: make the preview change (નામની સ્પેલિંગ ખોટી છે, Khodiyar લખો) and connect with them in this chat",
+        "turns": 1,
+        "updated_at": "2026-12-05T08:19:32.525Z",
+        "created_at": "2026-12-05T08:19:32.525Z"
+      },
+      "handoff": {
+        "change": "નામની સ્પેલિંગ ખોટી છે, Khodiyar લખો",
+        "change_kind": "name / spelling"
+      }
+    }
+  ]
+}
