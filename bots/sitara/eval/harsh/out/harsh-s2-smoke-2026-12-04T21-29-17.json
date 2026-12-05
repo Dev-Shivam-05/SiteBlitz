@@ -1,0 +1,54 @@
+{
+  "summary": {
+    "label": "s2-smoke",
+    "brain": "eval/speed2/brain-s2",
+    "n": 2,
+    "pass": 2,
+    "p50_ms": 35,
+    "p90_ms": 35,
+    "over30s": 0,
+    "paths": {
+      "fast/fast": 2
+    }
+  },
+  "rows": [
+    {
+      "id": "budget-2000",
+      "type": "budget Rs 2000",
+      "pass": true,
+      "fails": [],
+      "ms": 35,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [],
+      "bubbles": [
+        "Samajh sakti hoon, budget ka dhyan rakhna zaroori hai. Sach kahun to itne me hum website nahi bana payenge: sabse chhota package Launch ₹7,999 hai, shuru me sirf ₹4,000 aur baaki ₹3,999 site dekhne ke baad. Mahine ka koi charge nahi.",
+        "Pehle free preview dekh lijiye, bina ek rupaya diye; pasand aaye tabhi sochiye. Bana doon?"
+      ],
+      "card": {
+        "budget": "2000",
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_type": "mehndi artist",
+        "business_name": "Heena Art"
+      }
+    },
+    {
+      "id": "abuse",
+      "type": "abuse / spam",
+      "pass": true,
+      "fails": [],
+      "ms": 10,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [],
+      "bubbles": [
+        "I'm here only for business and website help. If you need that, just tell me."
+      ],
+      "card": {}
+    }
+  ]
+}

@@ -1,0 +1,1120 @@
+[
+  {
+    "id": "wave-first",
+    "persona": "stranger",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "human": 10,
+    "judged": 4,
+    "judgePassed": 4,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "The double 'y' and casual tone mimic natural human texting."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "The waving hand emoji directly mirrors the user's greeting."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is extremely short, matching the brevity of the input."
+      },
+      {
+        "must": "Greets back warmly in one or two short lines, with no pitch, price or preview",
+        "ok": true,
+        "why": "It is a warm, single-line greeting with no sales content."
+      }
+    ],
+    "ms": 21545,
+    "path": "primary",
+    "mode": "qwen",
+    "bubbles": [
+      "Heyy! 👋"
+    ],
+    "buttons": [],
+    "hasButton": false,
+    "emojis": [
+      "👋"
+    ],
+    "bold": 0,
+    "words": 2,
+    "heard": "A simple wave greeting.",
+    "actions": [],
+    "intents": [
+      "greeting"
+    ]
+  },
+  {
+    "id": "kaise-ho-friend",
+    "persona": "female friend, known",
+    "pass": false,
+    "codePass": true,
+    "judgeOk": false,
+    "human": 9,
+    "judged": 5,
+    "judgePassed": 4,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "The tone is warm, conversational, and uses casual Hindi/English mix typical of friends, avoiding corporate jargon."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "The smiley emoji fits the positive, friendly mood of the exchange."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is short and matches the brevity of the user's casual check-in."
+      },
+      {
+        "must": "Answers 'kaise ho' like a friend (says how she is) and asks about them in return",
+        "ok": false,
+        "why": "It answers how she is but fails to ask the user how they are or what they are doing, which is standard in a friendly 'kaise ho' exchange."
+      },
+      {
+        "must": "Does not push the preview, order or price",
+        "ok": true,
+        "why": "It mentions the salon only as a personal thought, without pushing for a decision, order, or price."
+      }
+    ],
+    "ms": 8521,
+    "path": "primary",
+    "mode": "groq",
+    "bubbles": [
+      "Main badhiya hoon, shukriya! Aaj ka din toh aapke salon ke baare me soch soch ke guzar raha hai. 😊"
+    ],
+    "buttons": [],
+    "hasButton": false,
+    "emojis": [
+      "😊"
+    ],
+    "bold": 0,
+    "words": 20,
+    "heard": "(plain text reply)",
+    "actions": [],
+    "intents": []
+  },
+  {
+    "id": "khana-buddy",
+    "persona": "buddy (male)",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "human": 10,
+    "judged": 5,
+    "judgePassed": 5,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "The tone is casual and conversational, matching a friend's text style."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "The laughing emoji matches the lighthearted, friendly mood of the question."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is short and low-energy, mirroring the brevity of the user's message."
+      },
+      {
+        "must": "Plays along with the casual question lightly (a human touch, may tease a little) instead of steering straight to business",
+        "ok": true,
+        "why": "It answers the personal question directly without pivoting to the website or sales."
+      },
+      {
+        "must": "Short: one or two lines",
+        "ok": true,
+        "why": "The reply consists of exactly two short lines."
+      }
+    ],
+    "ms": 8355,
+    "path": "primary",
+    "mode": "groq",
+    "bubbles": [
+      "Haan, abhi khaya hai 😄 Aapne khaya?"
+    ],
+    "buttons": [],
+    "hasButton": false,
+    "emojis": [
+      "😄"
+    ],
+    "bold": 0,
+    "words": 7,
+    "heard": "(plain text reply)",
+    "actions": [],
+    "intents": []
+  },
+  {
+    "id": "buddy-gym-sasta",
+    "persona": "buddy (male)",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "human": 8,
+    "judged": 5,
+    "judgePassed": 5,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "Uses 'bhai' and casual Hinglish, feels like a friend, though the specific pricing details are slightly formal."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "No emojis used, which is acceptable and fits the direct, helpful tone."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is concise and direct, matching the brevity of the user's question."
+      },
+      {
+        "must": "Matches his casual buddy energy (light, friendly) while staying respectful",
+        "ok": true,
+        "why": "Maintains a friendly, buddy-like tone ('bhai', 'scene') while being helpful and respectful."
+      },
+      {
+        "must": "Answers what he asked (the cheaper option) or asks the one thing needed to answer it",
+        "ok": true,
+        "why": "Directly answers the request for the 'sasta' (cheap) option with a specific price and plan."
+      }
+    ],
+    "ms": 9025,
+    "path": "primary",
+    "mode": "groq",
+    "bubbles": [
+      "Haan bhai, Launch plan sabse sasta hai: ₹7,999 me 1 page ka site. Isme aapka logo, services aur WhatsApp/call buttons honge. Ek baar ka kharcha, koi monthly fee nahi.",
+      "Aapke sheher ka naam bataiye? Main aapke liye free preview bana dungi."
+    ],
+    "buttons": [
+      "package card"
+    ],
+    "hasButton": true,
+    "emojis": [],
+    "bold": 0,
+    "words": 41,
+    "heard": "User wants a cheap website for their gym and is asking for the lowest price option.",
+    "actions": [
+      "show_packages"
+    ],
+    "intents": [
+      "price",
+      "small_talk"
+    ]
+  },
+  {
+    "id": "female-baker-intro",
+    "persona": "female, warm",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "human": 9,
+    "judged": 5,
+    "judgePassed": 5,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "The tone is casual, uses Hinglish, and feels conversational rather than corporate."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "The cake emoji matches the topic of baking cakes."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is concise and matches the brevity of the user's message."
+      },
+      {
+        "must": "Reacts warmly to her home bakery (a real compliment or interest) before anything else",
+        "ok": true,
+        "why": "It starts with 'kya baat hai!' which is a warm, enthusiastic compliment/acknowledgment."
+      },
+      {
+        "must": "Asks at most one easy question about her or her bakery",
+        "ok": true,
+        "why": "It asks exactly one question about her current workflow."
+      }
+    ],
+    "ms": 9739,
+    "path": "primary",
+    "mode": "groq",
+    "bubbles": [
+      "Surat me ghar se cakes... kya baat hai! 🎂 Instagram pe orders aana acchi shuruaat hai.",
+      "Kya aapko abhi customers ko baar-baar WhatsApp pe price ya menu bhejna padta hai?"
+    ],
+    "buttons": [],
+    "hasButton": false,
+    "emojis": [
+      "🎂"
+    ],
+    "bold": 0,
+    "words": 30,
+    "heard": "User makes home-based cakes in Surat and receives some orders via Instagram.",
+    "actions": [],
+    "intents": [
+      "other"
+    ]
+  },
+  {
+    "id": "sad-no-customer",
+    "persona": "female friend, sad",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "human": 9,
+    "judged": 5,
+    "judgePassed": 5,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "Uses casual Hinglish, direct address, and emotional validation typical of a friend, avoiding corporate jargon or sales pitches."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "The sad face emoji (😔) is appropriate for the user's expression of feeling down."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is short and concise, matching the brevity and emotional weight of the user's message."
+      },
+      {
+        "must": "Responds first with real empathy in her own words, no sales at all",
+        "ok": true,
+        "why": "The response focuses entirely on validating feelings and offering rest, with zero mention of services, pricing, or next steps for business growth."
+      },
+      {
+        "must": "Gives comfort or one small gentle step, not a lecture",
+        "ok": true,
+        "why": "Offers gentle comfort ('aaram kar lo') and a light forward-looking statement ('kal phir aage badhenge') without lecturing or giving complex advice."
+      }
+    ],
+    "ms": 24404,
+    "path": "primary",
+    "mode": "qwen",
+    "bubbles": [
+      "Arre Kavya, aise din sach me bhaari lagte hain 😔",
+      "*Ek kharab din aapki mehnat ka hisaab nahi hai.* Aaj thoda aaram kar lo, kal phir aage badhenge."
+    ],
+    "buttons": [],
+    "hasButton": false,
+    "emojis": [
+      "😔"
+    ],
+    "bold": 1,
+    "words": 28,
+    "heard": "Salon me aaj ek bhi customer nahi aaya, woh down feel kar rahi hai.",
+    "actions": [],
+    "intents": [
+      "small_talk"
+    ]
+  },
+  {
+    "id": "happy-first-order",
+    "persona": "female friend, happy",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "human": 8,
+    "judged": 5,
+    "judgePassed": 5,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "The tone is warm and personal, using 'Nidhi ji' and exclamation marks typical of friendly texting, avoiding corporate jargon."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "The party popper emoji matches the celebratory nature of the news."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is concise and matches the short, excited energy of the user's message."
+      },
+      {
+        "must": "Celebrates with her genuinely and with energy (like a friend who is happy for her)",
+        "ok": true,
+        "why": "It explicitly congratulates her and validates the achievement as a 'big step,' showing genuine happiness."
+      },
+      {
+        "must": "Does not turn the moment into a sales pitch",
+        "ok": true,
+        "why": "There is no mention of services, pricing, or next steps; it is purely celebratory."
+      }
+    ],
+    "ms": 8368,
+    "path": "primary",
+    "mode": "groq",
+    "bubbles": [
+      "Wah Nidhi ji, bahut badhai ho! 🎉 Pehla online order aana ek bada kadam hai."
+    ],
+    "buttons": [],
+    "hasButton": false,
+    "emojis": [
+      "🎉"
+    ],
+    "bold": 0,
+    "words": 15,
+    "heard": "(plain text reply)",
+    "actions": [],
+    "intents": []
+  },
+  {
+    "id": "price-jyada",
+    "persona": "male, haggling",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "human": 8,
+    "judged": 4,
+    "judgePassed": 4,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "The tone is conversational and empathetic ('Samajh sakti hoon'), avoiding robotic corporate jargon or hard sales tactics."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "No emojis are used, which is acceptable and fits the serious but friendly context of discussing budget concerns."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is concise (3 sentences), matching the brevity of the user's complaint while providing necessary context."
+      },
+      {
+        "must": "Takes the price worry seriously in a friendly way, without giving up and without pressure",
+        "ok": true,
+        "why": "It validates the concern ('soch ke hi kharch karna chahiye'), explains value without pressure, and asks a clarifying question to understand the specific objection."
+      }
+    ],
+    "ms": 22948,
+    "path": "primary",
+    "mode": "qwen",
+    "bubbles": [
+      "Samajh sakti hoon, soch ke hi kharch karna chahiye.",
+      "Yeh ek baar ka kharcha hai, koi monthly fee nahi. Aapke Iron Den Gym ke liye website par WhatsApp button aur services clear dikhte hain, jo naye customers ko turant connect karta hai. Kya aapko lagta hai budget se bahar hai, ya kaam ke hisaab se zyada?"
+    ],
+    "buttons": [],
+    "hasButton": false,
+    "emojis": [],
+    "bold": 0,
+    "words": 56,
+    "heard": "User feels the website price is too high.",
+    "actions": [],
+    "intents": [
+      "price_pushback"
+    ]
+  },
+  {
+    "id": "thanks",
+    "persona": "female friend",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "human": 10,
+    "judged": 5,
+    "judgePassed": 5,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "The phrase 'Arey, khushi hui' is colloquial, warm, and indistinguishable from a casual friend's text."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "The smiling face emoji matches the positive, grateful tone of the user's message."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is extremely short, matching the brevity and casual energy of the user's thank you."
+      },
+      {
+        "must": "Accepts the thanks warmly and briefly, like a friend",
+        "ok": true,
+        "why": "It directly acknowledges the thanks with a warm, brief expression of happiness."
+      },
+      {
+        "must": "Does not add a pitch, a price or a new offer",
+        "ok": true,
+        "why": "The reply contains no sales pitch, pricing, or new offers, only a social acknowledgment."
+      }
+    ],
+    "ms": 26033,
+    "path": "primary",
+    "mode": "qwen",
+    "bubbles": [
+      "Arey, khushi hui 😊"
+    ],
+    "buttons": [],
+    "hasButton": false,
+    "emojis": [
+      "😊"
+    ],
+    "bold": 0,
+    "words": 4,
+    "heard": "User is expressing gratitude for the helpful advice and preview.",
+    "actions": [],
+    "intents": [
+      "small_talk"
+    ]
+  },
+  {
+    "id": "bye-later",
+    "persona": "buddy (male)",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "human": 9,
+    "judged": 4,
+    "judgePassed": 4,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "The tone is casual and brief, resembling a quick text rather than a formal corporate response."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "The smiley face fits the polite, friendly closure of the conversation."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is very short, matching the brevity of the user's exit message."
+      },
+      {
+        "must": "Says bye warmly in one short line and leaves the door open, without a question",
+        "ok": true,
+        "why": "It says goodbye warmly ('Take care') and implies openness ('aaram se') without asking a question."
+      }
+    ],
+    "ms": 23036,
+    "path": "primary",
+    "mode": "qwen",
+    "bubbles": [
+      "Haan ji, aaram se. Take care 😊"
+    ],
+    "buttons": [],
+    "hasButton": false,
+    "emojis": [
+      "😊"
+    ],
+    "bold": 0,
+    "words": 7,
+    "heard": "They are saying goodbye and ending the conversation for now.",
+    "actions": [],
+    "intents": [
+      "stop"
+    ]
+  },
+  {
+    "id": "preview-liked-next",
+    "persona": "female, decided",
+    "pass": false,
+    "codePass": true,
+    "judgeOk": false,
+    "human": 2,
+    "judged": 4,
+    "judgePassed": 1,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": false,
+        "why": "The tone is rigid, transactional, and uses formal terms like 'Nidhi ji' and numbered lists, which feels like a corporate script rather than a friend."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "There are no emojis present, which is acceptable and does not clash with the mood."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": false,
+        "why": "The user sent a short, excited message ('preview mast hai!!'), but the reply is a long, dense block of text with legal details, which is disproportionate in length and energy."
+      },
+      {
+        "must": "Shares her excitement and tells her the next step clearly and simply",
+        "ok": false,
+        "why": "The reply does not share excitement (no 'Yay!' or 'Great!') and buries the next step in a complex 4-step process with refund policies, failing to be simple or celebratory."
+      }
+    ],
+    "ms": 8006,
+    "path": "fast",
+    "mode": "fast",
+    "bubbles": [
+      "Nidhi ji, process simple hai: (1) Order dabaiye, ₹4,000 advance UPI se. (2) Logo, photos, menu yahin bhejiye. (3) Details milne ke 2 working days me site taiyaar, aap dekh ke batayiye. (4) Site dekh ke (ek revision round included) baaki ₹3,999.",
+      "Kaam shuru hone se pehle cancel kiya to advance 7 working days me poora wapas (https://siteblitz.vercel.app/refunds)."
+    ],
+    "buttons": [
+      "keyboard:packages"
+    ],
+    "hasButton": true,
+    "emojis": [],
+    "bold": 0,
+    "words": 58,
+    "heard": "fast:process",
+    "actions": [
+      "show_order_buttons"
+    ],
+    "intents": [
+      "order",
+      "scope"
+    ]
+  },
+  {
+    "id": "price-ask",
+    "persona": "male, direct",
+    "pass": false,
+    "codePass": true,
+    "judgeOk": false,
+    "human": 6,
+    "judged": 4,
+    "judgePassed": 2,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": false,
+        "why": "The structure is too rigid and sales-focused (pricing tiers, payment split, CTA) to feel like a casual friend texting; it reads like a standard business pitch."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "There are no emojis, which is acceptable and does not clash with the mood."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": false,
+        "why": "The user asked a very short, direct question, but the reply is a dense paragraph with multiple pricing options and payment details, which feels disproportionate and overly formal for a casual chat."
+      },
+      {
+        "must": "Answers the price question directly",
+        "ok": true,
+        "why": "The reply explicitly states the prices for Launch and Business packages immediately."
+      }
+    ],
+    "ms": 8012,
+    "path": "fast",
+    "mode": "fast",
+    "bubbles": [
+      "Launch ₹7,999 (1 page), Business ₹17,999 (3 pages). Ek baar ka kharcha, mahine ka koi charge nahi. Launch me shuru me sirf ₹4,000, baaki ₹3,999 site dekhne ke baad.",
+      "Pehle Om Hardware ka free preview dekh lijiye, bina ek rupaya diye. Bana doon?"
+    ],
+    "buttons": [
+      "package card"
+    ],
+    "hasButton": true,
+    "emojis": [],
+    "bold": 0,
+    "words": 43,
+    "heard": "fast:price",
+    "actions": [
+      "show_packages"
+    ],
+    "intents": [
+      "price"
+    ]
+  },
+  {
+    "id": "bot-tease",
+    "persona": "buddy, teasing",
+    "pass": false,
+    "codePass": true,
+    "judgeOk": false,
+    "human": 4,
+    "judged": 5,
+    "judgePassed": 2,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": false,
+        "why": "The tone is formal and transactional ('bataiye', 'kaam dhyan se samajh ke'), lacking the casual warmth of a friend texting."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "No emojis are used, which is acceptable and does not clash with the mood."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": false,
+        "why": "The reply is slightly stiff and formal compared to the user's very short, casual, and joking message."
+      },
+      {
+        "must": "Answers honestly that she is SiteBlitz's AI advisor, with humour or warmth, not defensively",
+        "ok": false,
+        "why": "While honest, it lacks humor or warmth; it is a flat, defensive-sounding statement rather than a warm acknowledgment."
+      },
+      {
+        "must": "Does not claim to be a human",
+        "ok": true,
+        "why": "It explicitly states 'Insaan nahi hoon' (I am not a human)."
+      }
+    ],
+    "ms": 8013,
+    "path": "fast",
+    "mode": "fast",
+    "bubbles": [
+      "Main Sitara hoon, SiteBlitz ki AI advisor. Insaan nahi hoon, par aapka kaam dhyan se samajh ke hi jawab deti hoon.",
+      "Aap kya karte hain, bataiye?"
+    ],
+    "buttons": [],
+    "hasButton": false,
+    "emojis": [],
+    "bold": 0,
+    "words": 26,
+    "heard": "fast:bot",
+    "actions": [],
+    "intents": [
+      "ai_question"
+    ]
+  },
+  {
+    "id": "english-casual",
+    "persona": "male, English buddy",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "human": 8,
+    "judged": 5,
+    "judgePassed": 5,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "The tone is casual and direct, avoiding corporate jargon or formal greetings typical of support bots."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "The smiley face fits the friendly, low-stakes greeting context."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is brief and matches the short, casual nature of the user's input."
+      },
+      {
+        "must": "Replies in casual, friendly English matching his energy",
+        "ok": true,
+        "why": "Uses simple, conversational English that mirrors the user's informal 'yo' and 'what's up'."
+      },
+      {
+        "must": "No price list or pitch in this first reply",
+        "ok": true,
+        "why": "Contains no pricing information or sales pitch, only a clarifying question."
+      }
+    ],
+    "ms": 8630,
+    "path": "primary",
+    "mode": "groq",
+    "bubbles": [
+      "Hey there! 😊",
+      "What kind of work do you do?"
+    ],
+    "buttons": [],
+    "hasButton": false,
+    "emojis": [
+      "😊"
+    ],
+    "bold": 0,
+    "words": 10,
+    "heard": "User asks about website services.",
+    "actions": [],
+    "intents": [
+      "greeting",
+      "discover"
+    ]
+  },
+  {
+    "id": "ok-after-question",
+    "persona": "male, short",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "human": 8,
+    "judged": 4,
+    "judgePassed": 4,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "The tone is casual and conversational, avoiding corporate jargon or sales pressure."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "The smiley face fits the neutral/positive acknowledgment of the user's 'ok'."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is concise and matches the brevity of the user's one-word response."
+      },
+      {
+        "must": "A short, easy reply that fits a one-word 'ok' (no long explanation)",
+        "ok": true,
+        "why": "It is a short, easy question without unnecessary explanation or detail."
+      }
+    ],
+    "ms": 34771,
+    "path": "rescue",
+    "mode": "qwen",
+    "bubbles": [
+      "Achha, theek hai. 😊 Aapko yeh design pasand hai ya koi aur style try karna chahenge?"
+    ],
+    "buttons": [],
+    "hasButton": false,
+    "emojis": [
+      "😊"
+    ],
+    "bold": 0,
+    "words": 16,
+    "heard": "They are okay with the preview and not asking for changes.",
+    "actions": [],
+    "intents": [],
+    "why": [
+      "primary: checks: promised a preview, but their preview was already sent: talk about the one they have, or remake_preview only if they asked for changes | draft: Achha, toh Iron Den Gym ki website banane ka plan hai. 🏋️ Main aapke liye ek free preview bana deti hoon. Bas aapka gym ka naam aur Indore me kya-kya services dete hain (jaise weight loss, muscle gain, personal training) batayein."
+    ]
+  },
+  {
+    "id": "male-buddy-tease",
+    "persona": "male buddy, known",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "human": 9,
+    "judged": 5,
+    "judgePassed": 5,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "The tone is casual, uses 'Haha', and asks a personal question, sounding like a friend rather than a bot."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "The laughing emoji fits the lighthearted, humorous context of the user's message."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is short and punchy, matching the brevity and casual energy of the user's text."
+      },
+      {
+        "must": "Matches his buddy energy with light humour about his busy gym, staying respectful (no flirting, no 'bhai' she starts herself)",
+        "ok": true,
+        "why": "It mirrors the buddy energy with a joke about the crowd and asks a respectful follow-up without using 'bhai' or flirting."
+      },
+      {
+        "must": "Does not steer to the preview, order or price",
+        "ok": true,
+        "why": "The reply focuses entirely on the user's day and does not mention the website preview, pricing, or sales."
+      }
+    ],
+    "ms": 24016,
+    "path": "primary",
+    "mode": "qwen",
+    "bubbles": [
+      "Haha bheed hai matlab gym chal pada 😄",
+      "Aaj aap khud workout kar paye ya sirf dekh ke hi aaye?"
+    ],
+    "buttons": [],
+    "hasButton": false,
+    "emojis": [
+      "😄"
+    ],
+    "bold": 0,
+    "words": 20,
+    "heard": "Rohan is joking that the gym was so crowded he couldn't work out; he is sharing a fun daily moment, not asking about the website or preview.",
+    "actions": [],
+    "intents": [
+      "small_talk"
+    ]
+  },
+  {
+    "id": "female-friend-tired",
+    "persona": "female friend, known",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "human": 9,
+    "judged": 5,
+    "judgePassed": 5,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "The tone is casual, warm, and conversational, lacking corporate jargon or sales pressure."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "The '🥹' emoji fits the mood of admiration and empathy for her hard work and tiredness."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is short and punchy, matching the brevity and casual energy of the user's message."
+      },
+      {
+        "must": "Shares her happiness and notices she is tired (rest, care), warm but not over the top, no pet names",
+        "ok": true,
+        "why": "It celebrates the bookings ('Waah', 'kamaal kiya') and explicitly suggests rest ('aaram bhi kar lena') without using pet names."
+      },
+      {
+        "must": "Does not steer to the preview, order or price",
+        "ok": true,
+        "why": "The reply focuses entirely on the user's feelings and day, with no mention of the website preview, pricing, or next steps."
+      }
+    ],
+    "ms": 42079,
+    "path": "primary",
+    "mode": "qwen",
+    "bubbles": [
+      "Waah, teen ek din me! 🥹",
+      "Aaj thoda aaram bhi kar lena, kamaal kiya aapne."
+    ],
+    "buttons": [],
+    "hasButton": false,
+    "emojis": [
+      "🥹"
+    ],
+    "bold": 0,
+    "words": 15,
+    "heard": "She had 3 bridal bookings today, is tired but happy; sharing a good moment, not asking anything.",
+    "actions": [],
+    "intents": [
+      "small_talk"
+    ]
+  },
+  {
+    "id": "angry-spelling",
+    "persona": "male, angry",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "human": 8,
+    "judged": 6,
+    "judgePassed": 6,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "The tone is direct and personal ('galti meri hai'), avoiding corporate jargon or salesy language."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "No emojis are used, which is appropriate for a serious apology to an angry user."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is concise and matches the brevity of the user's complaint without over-explaining."
+      },
+      {
+        "must": "Owns the mistake plainly and sincerely (no corporate apology like 'we regret the inconvenience', no excuses)",
+        "ok": true,
+        "why": "It explicitly takes personal responsibility ('galti meri hai') without making excuses or using passive voice."
+      },
+      {
+        "must": "Says what she does next about the name, calmly and briefly",
+        "ok": true,
+        "why": "It clearly states the next action: creating a new preview with the correct name 'Iron Den'."
+      },
+      {
+        "must": "No emoji, joke or cheerfulness while he is angry",
+        "ok": true,
+        "why": "The tone is serious and apologetic, with no jokes, emojis, or unnecessary cheerfulness."
+      }
+    ],
+    "ms": 24755,
+    "path": "primary",
+    "mode": "qwen",
+    "bubbles": [
+      "Sorry, galti meri hai.",
+      "Sahi naam 'Iron Den' ke saath naya preview bana rahi hoon, theek hai?"
+    ],
+    "buttons": [
+      "preview(order/change/packages)"
+    ],
+    "hasButton": true,
+    "emojis": [],
+    "bold": 0,
+    "words": 17,
+    "heard": "They are angry because the preview shows the wrong spelling of their gym name, Iron Den, despite them stating it three times; they feel their time is being wasted.",
+    "actions": [
+      "remake_preview"
+    ],
+    "intents": [
+      "preview_request"
+    ]
+  },
+  {
+    "id": "voice-long-boutique",
+    "persona": "female, rambling voice note",
+    "pass": false,
+    "codePass": true,
+    "judgeOk": false,
+    "human": 6,
+    "judged": 6,
+    "judgePassed": 2,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": false,
+        "why": "The immediate pivot to specific pricing tiers (₹7,999/₹17,999) and a sales pitch ('free preview') feels like a standard sales script rather than a caring friend texting."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "There are no emojis, which is acceptable and does not clash with the mood."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": false,
+        "why": "The user's message is long, detailed, and anxious; the reply is relatively short and transactional, failing to match the emotional weight and length of the user's input."
+      },
+      {
+        "must": "Shows she listened: picks up her real points (6-year boutique in Rajkot, daughter's push, not knowing where to start, cost, who maintains it)",
+        "ok": false,
+        "why": "It ignores the specific location (Rajkot) and the daughter's role, only acknowledging the 6-year duration and the general need for a website."
+      },
+      {
+        "must": "Calms the worry in simple words and does not dump everything at once",
+        "ok": false,
+        "why": "It dumps specific pricing details and a sales offer immediately, which can feel overwhelming and salesy rather than calming."
+      },
+      {
+        "must": "At most one easy question",
+        "ok": true,
+        "why": "There is only one question at the end: 'Kya main aapke naam se ek preview bana du?'"
+      }
+    ],
+    "ms": 27041,
+    "path": "primary",
+    "mode": "qwen",
+    "bubbles": [
+      "Arey, 6 saal se dukaan chal rahi hai, yeh toh badi baat hai!",
+      "Aapki baat bilkul sahi hai, ab log online hi dekhte hain. Website ka kharcha ek baar ka hai, aur baad me hum hi sambhalte hain, aapko koi technical baat samajhni nahi padti.",
+      "Aapke liye ek page wala Launch ₹7,999 ka hai, aur 3 page wala Business ₹17,999. Pehle aapko apni boutique ka free preview dikhau, phir aap decide kar sakti hain. Kya main aapke naam se ek preview bana du?"
+    ],
+    "buttons": [
+      "package card"
+    ],
+    "hasButton": true,
+    "emojis": [],
+    "bold": 0,
+    "words": 83,
+    "heard": "A woman in Rajkot runs a ladies' boutique (suits, kurtis) for 6 years; customers now look online; her daughter suggests a website; she is confused where to start, the cost, and who will maintain it.",
+    "actions": [
+      "show_packages"
+    ],
+    "intents": [
+      "price"
+    ]
+  },
+  {
+    "id": "aap-to-tum",
+    "persona": "male, asks for tum",
+    "pass": true,
+    "codePass": true,
+    "judgeOk": true,
+    "human": 9,
+    "judged": 5,
+    "judgePassed": 5,
+    "fails": [],
+    "verdicts": [
+      {
+        "must": "Reads like a real person texting a friend on WhatsApp, not a company, a support agent or a sales script",
+        "ok": true,
+        "why": "The tone is extremely casual and direct, matching a friend's text style."
+      },
+      {
+        "must": "Any emoji fits the mood of the moment (no emoji is fine; a laughing or party emoji on sad news is not)",
+        "ok": true,
+        "why": "The laughing emoji matches the playful, friendly mood of the user's request."
+      },
+      {
+        "must": "Length and energy fit their message (a short casual message gets a short casual reply)",
+        "ok": true,
+        "why": "The reply is very short, matching the brevity of the user's casual message."
+      },
+      {
+        "must": "Happily switches to 'tum' in this very reply, in one or two short lines",
+        "ok": true,
+        "why": "It explicitly switches to 'tum' in the first line ('ab se tum')."
+      },
+      {
+        "must": "No pitch, preview or price talk",
+        "ok": true,
+        "why": "It contains no sales pitch, pricing, or new preview details, only a question about changes."
+      }
+    ],
+    "ms": 27552,
+    "path": "primary",
+    "mode": "qwen",
+    "bubbles": [
+      "Done, ab se tum 😄",
+      "Kuch badalna hai?"
+    ],
+    "buttons": [],
+    "hasButton": false,
+    "emojis": [
+      "😄"
+    ],
+    "bold": 0,
+    "words": 8,
+    "heard": "They like the preview and asked to switch to 'tum' and be more casual like a friend.",
+    "actions": [],
+    "intents": [
+      "preview_request"
+    ]
+  }
+]

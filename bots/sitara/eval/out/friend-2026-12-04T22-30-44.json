@@ -1,0 +1,98 @@
+[
+  {
+    "id": "job-seeker-fresher",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 9461,
+    "path": "primary",
+    "mode": "groq",
+    "holding": false,
+    "bubbles": [
+      "Namaste! Bilkul, main aapki career guidance mein madad kar sakti hoon. Aapko kis tarah ki support chahiye – resume banane, interview tips, ya job search strategy?",
+      "👍"
+    ],
+    "card": {
+      "city": "Ahmedabad",
+      "person_type": "individual",
+      "role": "job seeker"
+    },
+    "warnings": [],
+    "prompt_tokens": 2358,
+    "out_tokens": 374,
+    "calls": 1
+  },
+  {
+    "id": "angry",
+    "note": "",
+    "pass": false,
+    "fails": [
+      "no concrete safeguard"
+    ],
+    "ms": 10220,
+    "path": "primary",
+    "mode": "groq",
+    "holding": false,
+    "bubbles": [
+      "Sorry, yeh sach me bura hua, paisa bhi gaya aur bharosa bhi. Agar aap kaam shuru hone se pehle cancel karte hain, to advance poora wapas mil jayega. Aapko kis cheez mein sudhaar chahiye?\n\nHamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app"
+    ],
+    "card": {
+      "person_type": "unknown"
+    },
+    "warnings": [],
+    "prompt_tokens": 2361,
+    "out_tokens": 372,
+    "calls": 2
+  },
+  {
+    "id": "digital-marketing",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 8817,
+    "path": "primary",
+    "mode": "groq",
+    "holding": false,
+    "bubbles": [
+      "Haan, hum skincare brands ke liye marketing ka kaam karte hain. Instagram pe sales nahi hona aksar isliye hota hai ki log aapko trust nahi kar pa rahe hain ya website pe ja kar details nahi dekh pa rahe. Aapka brand kis city se hai?"
+    ],
+    "card": {
+      "business_type": "Skincare Brand",
+      "wants": "Marketing",
+      "person_type": "business_owner",
+      "decision_area": "marketing"
+    },
+    "warnings": [],
+    "prompt_tokens": 2342,
+    "out_tokens": 264,
+    "calls": 1
+  },
+  {
+    "id": "nephew",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 9396,
+    "path": "primary",
+    "mode": "groq",
+    "holding": false,
+    "bubbles": [
+      "Arey achha, agar woh aapki hardware shop ke hisaab se bana de to paise kharch karne ki zaroorat nahi. 🙏",
+      "Aapne usko bataya ki website me kya-kya chahiye? Jaise mobile pe achhi dikhe, domain aapke naam se ho, aur baad me aap khud update kar sakein."
+    ],
+    "card": {
+      "lang_key": "hiR",
+      "business_name": "Om Hardware",
+      "business_type": "hardware shop",
+      "city": "Bharuch",
+      "country": "India",
+      "wants": "website",
+      "person_type": "individual",
+      "budget": "free"
+    },
+    "warnings": [],
+    "prompt_tokens": 2504,
+    "out_tokens": 122,
+    "calls": 2
+  }
+]
