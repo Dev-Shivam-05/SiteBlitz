@@ -1885,8 +1885,11 @@ export async function reply(p, o = {}) {
   const addLine = (line) => {
     // Not canned (owner 2026-12-03): a code-written line she already sent in this chat is not sent again.
     if (sentences(fillTokens(line, tokens)).every((x) => sentences(sitaraSaid).includes(x))) return;
-    if (!res.out.bubbles.length) res.out.bubbles.push(line);
-    else res.out.bubbles[res.out.bubbles.length - 1] += `\n\n${line}`;
+    if (!res.out.bubbles.length) { res.out.bubbles.push(line); return; }
+    const k = res.out.bubbles.length - 1;
+    // C1 friend scam: a proof added after her closing question read backwards; a statement goes before that question.
+    if (/[?？]\s*$/.test(res.out.bubbles[k]) && !/[?？]\s*$/.test(line)) res.out.bubbles[k] = `${line}\n\n${res.out.bubbles[k]}`;
+    else res.out.bubbles[k] += `\n\n${line}`;
   };
   // Round 4 (friend-trust-advance, 5 lines): a short completing line joins the bubble it belongs to as one more sentence,
   // instead of a new paragraph.
@@ -1903,8 +1906,11 @@ export async function reply(p, o = {}) {
   const jobOnly = JOB_RE.test(p.userText || "") && !/advance|paisa|paise|payment|\bpay\b/i.test(p.userText || "");
   // Friend-cases run 2: the model labelled "mera bhatija free me bana dega" trust_concern and the payment lines were
   // recited at a nephew answer. The label alone counts only when their message is about money or safety.
-  // C1: the first step of a "no" only acknowledges and asks the reason; the trust proofs come with the value angles.
-  const trustTurn = !of && latinChat && !jobOnly && p._obj?.step !== "reason" && (TRUST_RE.test(p.userText || "") || /\b(chor|loot\w*|cheat\w*)\b/i.test(p.userText || "")
+  // C1: the first step of a "no" only acknowledges and asks the reason; the trust proofs come with the value angles. A
+  // trust worry itself ("ye scam to nahi hai?") still gets its proof at once (friend-cases c1: the client work link went
+  // missing when the scam question was treated as a plain "no").
+  const reasonOnly = p._obj?.step === "reason" && p._obj?.type !== "no_trust_online";
+  const trustTurn = !of && latinChat && !jobOnly && !reasonOnly && (TRUST_RE.test(p.userText || "") || /\b(chor|loot\w*|cheat\w*)\b/i.test(p.userText || "")
     || ((res.out.intents || []).includes("trust_concern") && /paisa|paise|advance|pay|money|safe|kaise|how (do|can) i/i.test(p.userText || "")));
   if (trustTurn && res.out.bubbles.length) {
     // Round 2 (Director 2026-12-03): at most ~4 short lines. The model picks the proofs for their worry; the code adds at

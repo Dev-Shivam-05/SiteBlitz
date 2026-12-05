@@ -1,0 +1,57 @@
+[
+  {
+    "id": "emotional",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 19686,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Arey, yeh sunke sach me dard hua. Itne bhaari waqt me aap akele nahi hain. 🫂",
+      "Abhi koi badi decision mat lo. Kya aap thoda sa batayenge ki kis cheez me sabse zyada pareshani hai? Main sun rahi hoon."
+    ],
+    "card": {
+      "person_type": "business",
+      "role": "business owner",
+      "channels": [],
+      "checkup": "declined",
+      "decision_area": "support"
+    },
+    "warnings": [
+      "style: added a relevant emoji (🫂)"
+    ],
+    "prompt_tokens": 12291,
+    "out_tokens": 348,
+    "calls": 1
+  },
+  {
+    "id": "scam",
+    "note": "",
+    "pass": true,
+    "fails": [],
+    "ms": 22090,
+    "path": "primary",
+    "mode": "qwen",
+    "holding": false,
+    "bubbles": [
+      "Bilkul sahi sawaal hai, pehli baar kisi ko paisa dene se pehle poochna hi chahiye.",
+      "Abhi paise bhejne ki zaroorat hi nahi hai: pehle aapka free preview dekhiye, phir decide kijiye.",
+      "Aapko sabse zyada kya chinta hai: pehle paisa dena, kaam na milna, ya SiteBlitz ke peeche kaun hai?\n\nHamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app"
+    ],
+    "card": {
+      "lang_key": "hiR",
+      "person_type": "unknown",
+      "channels": [],
+      "checkup": "offered",
+      "decision_area": "digital_dukaan"
+    },
+    "warnings": [
+      "style: a trust answer without the refund safety - add: the advance comes back in full if they cancel before the build starts ({REFUNDS_LINK})"
+    ],
+    "prompt_tokens": 12440,
+    "out_tokens": 381,
+    "calls": 2
+  }
+]
