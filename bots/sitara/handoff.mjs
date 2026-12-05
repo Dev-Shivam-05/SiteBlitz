@@ -43,12 +43,14 @@ export function handoffBubbles({ lang = "hiR", card = {}, userText = "" } = {}) 
   const upset = UPSET_RE.test(userText);
   // A wrong name is our mistake: own it plainly (human eval angry-spelling: "owns the mistake, no excuses").
   const ourMistake = kinds.includes("name / spelling");
-  const name = String(card.name || "").trim().split(/\s+/)[0] || "";
+  // Human eval angry-spelling (C1): "Rohan ji ... design team ... request" read like a support desk to an angry person.
+  // When they are upset: the sorry, no "ji", short words.
+  const name = upset || ourMistake ? "" : String(card.name || "").trim().split(/\s+/)[0] || "";
   const biz = String(card.business_name || "").trim();
   const L = {
     hiR: [
-      `${ourMistake ? "Sorry, naam me galti hamari hai. " : upset ? "Sorry, yeh aapko theek nahi laga. " : ""}${name ? `${name} ji, ` : ""}${biz ? `${biz} ke preview me ` : "Preview me "}${what} ka badlav hamari design team achhe se karegi.`,
-      "Main aapki request abhi team ko bhej rahi hoon; woh isi chat me aapse jaldi connect karenge.",
+      `${ourMistake ? "Sorry, naam ki galti hamari hai 🙏 " : upset ? "Sorry, yeh aapko pasand nahi aaya 🙏 " : ""}${name ? `${name} ji, ` : ""}${biz ? `${biz} ke preview me ` : "Preview me "}${what} ${ourMistake ? "hamari team theek karegi" : "ka badlav hamari team achhe se karegi"}.`,
+      "Main abhi unhe bhej rahi hoon, woh isi chat me aapse jaldi connect karenge.",
     ],
     en: [
       `${ourMistake ? "Sorry, the name mistake is ours. " : upset ? "Sorry it didn't feel right. " : ""}${name ? `${name}, ` : ""}our design team will make this ${what} change to ${biz ? `the ${biz} preview` : "your preview"} properly.`,
@@ -66,6 +68,10 @@ export function handoffBubbles({ lang = "hiR", card = {}, userText = "" } = {}) 
   return L[lang] || L.en;
 }
 /** The handoff sentence alone (added by code when a model reply about a change forgot it). */
-export const handoffLine = (lang = "hiR") => handoffBubbles({ lang })[1];
+const LINE = {
+  hiR: "Yeh badlav hamari team karegi: main abhi unhe bhej rahi hoon, woh isi chat me aapse jaldi connect karenge.",
+  en: "Our design team will make this change: I'm sending them your request now, and they'll connect with you here soon.",
+};
+export const handoffLine = (lang = "hiR") => LINE[lang] || handoffBubbles({ lang })[1];
 /** Does a reply already tell them the team takes the change? */
 export const saysHandoff = (text = "") => /\b(team|designers?)\b[^.!?]{0,60}\b(bhej|send|connect|karegi|karenge|will)|\b(bhej|send\w*)\b[^.!?]{0,40}\bteam\b|टीम[^।]{0,40}(भेज|जुड़|करेगी)|ટીમ[^.]{0,40}(મોકલ|સંપર્ક|કરશે)/i.test(String(text));

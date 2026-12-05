@@ -157,6 +157,16 @@ test("salesturn: an angle step keeps the angle, drops a trailing goodbye bubble 
   assert.ok(!r.out.actions.includes("make_preview"));
 });
 
+test("objectionTurn: a goodbye closes at once (no reason question after a bye); an angry name fix has no 'ji'", () => {
+  assert.equal(O.objectionTurn({ userText: "chalo baad me baat karte hai, bye", history: [], state: null, card: {} }).step, "exit");
+  assert.equal(O.objectionTurn({ userText: "nahi chahiye bye", history: [], state: null, card: {} }).step, "exit");
+  assert.equal(O.objectionTurn({ userText: "baad me baat karte hain", history: [], state: null, card: {} }).step, "reason");
+  const b = H.handoffBubbles({ lang: "hiR", card: { name: "Rohan", business_name: "Iron Den Gym" }, userText: "preview me spelling galat hai 😡" }).join(" ");
+  assert.match(b, /galti hamari/);
+  assert.doesNotMatch(b, /\bji\b|request/);
+  assert.ok(H.saysHandoff(b));
+});
+
 test("salesturn: a model remake with new notes becomes a handoff, the reply is rewritten when it promised a new preview", () => {
   const p = S.prepareTurn({ userText: "thoda premium look chahiye aur colour badlo", card: { business_name: "Glow Studio", preview_notes: null }, history: [], previewSent: true });
   const r = S.finalizeTurn(p, { path: "primary", out: { bubbles: ["Naya preview premium look ke saath bana rahi hoon!"], actions: ["remake_preview"], intents: [], card: { preview_notes: "premium, colour" } } });

@@ -25,7 +25,9 @@ const TYPES = [
 ];
 const ANGRY_RE = /\b(bakwas|faltu|bekaa?r|ghatiya|time\s*waste|bewakoof|stupid|useless|worst|pagal|irritat\w*|annoy\w*|nonsense)\b|😡|🤬|😠|बकवास|फालतू|બકવાસ/i;
 // A no repeated with irritation: let go now (not pushy).
-const ANNOYED_RE = /\b(bola\s+na|bol\s+diya|keh\s+diya|kaha\s+na|kitni\s+baar|kitni\s+bar|samjh\s+nahi\s+aata|already\s+(said|told)|i\s+said\s+no|told\s+you|seriously|bas\s+karo|enough)\b|कहा\s*ना|बोला\s*ना|કહ્યું\s*ને/i;
+const BYE_RE = /\b(bye|byee+|bbye|tata|take\s+care|good\s*night|gn|alvida|chalo\s+phir|chal\s+phir)\b|बाय|अलविदा|આવજો/i;
+const TIME_RE = /\b(\d{1,2}\s*(baje|am|pm|bje)|subah|sham|shaam|raat|dopahar|morning|evening|tonight|tomorrow|kal|parso|monday|tuesday|wednesday|thursday|friday|saturday|sunday|somvar|mangal|budh|guru|shukra|shani|ravi|hafte|week)\b|सुबह|शाम|रात|कल|સવારે|સાંજે|કાલે/i;
+const ANNOYED_RE =/\b(bola\s+na|bol\s+diya|keh\s+diya|kaha\s+na|kitni\s+baar|kitni\s+bar|samjh\s+nahi\s+aata|already\s+(said|told)|i\s+said\s+no|told\s+you|seriously|bas\s+karo|enough)\b|कहा\s*ना|बोला\s*ना|કહ્યું\s*ને/i;
 // Their reply turns positive: the objection is over (sales goes on as usual).
 // A bare "haan" / "yes" usually answers her reason question ("haan, zyada Instagram se"): not a reopening.
 const POSITIVE_RE = /\b(ok\s+(bana|bhej|dikha|chalo)|chalo|theek\s+hai\s+(bana|bhej|dikha)|bana\s*(do|dijiye|de)|bhej\s*(do|dijiye)|dikhao|dikhaiye|kitna|kitne|price|preview|interested|order|let'?s\s+do|go\s+ahead|send\s+(it|me)|show\s+me|kar\s+do|chaliye\s+karte\s+hain)\b|ठीक\s*है\s*भेज|बना\s*दो|બનાવો/i;
@@ -109,8 +111,12 @@ export function objectionTurn({ userText = "", history = [], state = null, card 
   const annoyed = isAnnoyed(t) || (found === "angry" && steps >= 1);
   // Answer to her reason question = the reason, in their words.
   const reason = prev && !found ? t.slice(0, 160) : prev?.reason || (found ? t.slice(0, 160) : null);
+  // human eval bye-later (C1): "chalo baad me baat karte hai, bye" got "kab baat karna theek rahega?". A goodbye, or a
+  // "later" that already names the time, closes warmly at once: no reason question after a bye.
+  const timeGiven = type === "call_later" && TIME_RE.test(t);
   let step;
-  if (steps === 0) step = "reason";
+  if (BYE_RE.test(t) || timeGiven) step = "exit";
+  else if (steps === 0) step = "reason";
   else if (annoyed) step = "exit";
   else if (type === "call_later" && (/\b(\d{1,2}\s*(baje|am|pm|bje)|subah|sham|shaam|raat|dopahar|morning|evening|night|kal|parso|monday|tuesday|wednesday|thursday|friday|saturday|sunday|somvar|mangal|budh|guru|shukra|shani|ravi|hafte|week)\b|सुबह|शाम|रात|कल|સવારે|સાંજે|કાલે/i.test(t))) step = "exit";
   else if (steps <= 2 && (prev?.angles || []).length < Math.min(2, pb.angles.length)) step = "angle";
