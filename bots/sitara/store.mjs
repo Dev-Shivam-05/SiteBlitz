@@ -43,6 +43,25 @@ export function openStore(file) {
       updated TEXT NOT NULL
     );
     CREATE TABLE IF NOT EXISTS kv (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+    -- C1 (2026-12-05): one lead per person, merged across turns (leads.mjs buildLead), and the team handoffs
+    -- (preview changes Sitara no longer makes herself).
+    CREATE TABLE IF NOT EXISTS leads (
+      chat_id INTEGER PRIMARY KEY,
+      data TEXT NOT NULL DEFAULT '{}',
+      created TEXT NOT NULL,
+      updated TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS handoffs (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      chat_id INTEGER NOT NULL,
+      kind TEXT NOT NULL,
+      request TEXT NOT NULL,
+      record TEXT NOT NULL DEFAULT '{}',
+      status TEXT NOT NULL DEFAULT 'open',
+      created TEXT NOT NULL,
+      updated TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS handoffs_chat ON handoffs(chat_id, id);
   `);
   // D25: the price this order is really for (special price, extra pages, a custom quote, founders' status notes).
   if (!db.prepare("PRAGMA table_info(orders)").all().some((c) => c.name === "terms")) {
@@ -122,6 +141,30 @@ export function openStore(file) {
     },
     setNego(chatId, value) {
       this.set(`nego:${chatId}`, JSON.stringify(value || {}));
+    },
+    /** The lead record for this person ({} when none yet). */
+    lead(chatId) {
+      try { return JSON.parse(db.prepare("SELECT data FROM leads WHERE chat_id = ?").get(chatId)?.data || "{}"); } catch { return {}; }
+    },
+    /** Insert or replace the merged lead (leads.mjs buildLead already merged it with the stored one). */
+    upsertLead(chatId, lead) {
+      db.prepare("INSERT INTO leads (chat_id, data, created, updated) VALUES (?, ?, ?, ?) ON CONFLICT(chat_id) DO UPDATE SET data = excluded.data, updated = excluded.updated")
+        .run(chatId, JSON.stringify(lead || {}), now(), now());
+    },
+    leads(limit = 50) {
+      return db.prepare("SELECT chat_id, data, updated FROM leads ORDER BY updated DESC LIMIT ?").all(limit).map((r) => ({ chat_id: r.chat_id, updated: r.updated, ...JSON.parse(r.data) }));
+    },
+    /** A team handoff (preview change); returns its id. */
+    addHandoff(chatId, record) {
+      const r = db.prepare("INSERT INTO handoffs (chat_id, kind, request, record, created, updated) VALUES (?, ?, ?, ?, ?, ?)")
+        .run(chatId, record.kind || "preview_change", String(record.change || ""), JSON.stringify(record), now(), now());
+      return Number(r.lastInsertRowid);
+    },
+    handoffs(status = "open", limit = 30) {
+      return db.prepare("SELECT * FROM handoffs WHERE status = ? ORDER BY id DESC LIMIT ?").all(status, limit).map((r) => ({ ...r, record: JSON.parse(r.record) }));
+    },
+    setHandoffStatus(id, status) {
+      db.prepare("UPDATE handoffs SET status = ?, updated = ? WHERE id = ?").run(String(status), now(), id);
     },
     get(key) {
       return db.prepare("SELECT value FROM kv WHERE key = ?").get(key)?.value ?? null;

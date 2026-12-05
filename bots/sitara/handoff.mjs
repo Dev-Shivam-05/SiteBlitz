@@ -1,0 +1,69 @@
+// Preview changes go to the team (owner 2026-12-05, C1): Sitara no longer remakes or recolours a preview herself. On a
+// change request she says the team will do it well, she is sending them the request now, and they will connect with the
+// person in this chat. The record (leads.mjs handoffRecord) is stored by sitara.mjs in table `handoffs` and sent to the
+// founders as an alert. A plain "send it again, it did not open" is not a change: the same preview is resent.
+import { changeKind } from "./leads.mjs";
+
+const CRITIQUE_RE = /\b(simple|sasta|sasti|cheap|basic|plain|boring|generic|dull|bekar|bakwas|ganda|ghatiya|kharab|average|normal\s+sa)\b|\bai\s*(jaisa|jaisi|jesa|wala|wali|made|generated|type)\b|(accha|achha|acha|acchi|achhi|thik|theek)\s+nahi|pasand\s+nahi|not\s+(good|great|nice)|don'?t\s+(liked?|love)|didn'?t\s+like|बेकार|बकवास|पसंद\s*नहीं|अच्छा\s*नहीं|ગમ્યું\s*નથી|ગમી\s*નથી|ગમ્યો\s*નથી|ગમતું\s*નથી|સારું\s*નથી|બકવાસ/i;
+const THING_RE = /\b(colou?rs?|rang|design|font|logo|photo|photos|image|text|headline|naam|name|spelling|look|style|theme|layout|background|button|services?|menu|timing|address|number|premium|dark|light|black|white|gold|golden|pink|blue|green|red|maroon|navy|yellow|orange|purple)\b|रंग|डिज़ाइन|डिजाइन|नाम|फ़ोटो|फोटो|લોગો|રંગ|ડિઝાઇન|નામ|ફોટો/i;
+const CHANGE_VERB_RE = /\b(change|chnage|badal\w*|badlo|badliye|replace|hatao|hata\s*do|add\s+kar\w*|daal\s*do|dalo|lagao|laga\s*do|kar\s*do|karo|kijiye|chahiye|chaiye|make\s+it|should\s+be|instead|naya|nayi|naye|dusra|doosra|another|pehle\s+wala|galat|wrong|mistake|fix)\b|बदल|बदलो|बदलिए|चाहिए|ग़लत|गलत|બદલ|જોઈએ|ખોટું/i;
+const RESEND_RE = /\b(dobara|dubara|phir\s*se|fir\s*se|again|resend|re-send)\b[^.?!]{0,20}\b(bhejo|bhej\s*do|send|bhejiye)\b|khul\s*(nahi|nhi|na)|open\s*(nahi|nhi|not)|not\s*open|nahi\s*khul|खुल\s*नहीं|ખુલતું\s*નથી/i;
+const REFUND_RE = /wapas|vapas|refund|paisa|paise|money\s+back|kitna|price|cost|kharcha/i;
+
+/**
+ * Is this message a request to change the preview they already have? True for a critique of it ("colour bekar hai",
+ * "I don't liked the colour", "AI jaisa lag raha"), a wish for something different ("dark theme chahiye", "naam galat
+ * hai", "logo add karo"). False before a preview, for a plain resend, for a refund / price question, for praise.
+ */
+export function previewChangeAsk(text = "", { previewSent = false } = {}) {
+  const t = String(text || "").trim();
+  if (!previewSent || !t || /^\(.*\)$/.test(t)) return false;
+  if (RESEND_RE.test(t) && !THING_RE.test(t.replace(/\bpreview\b/i, ""))) return false;
+  if (REFUND_RE.test(t) && !THING_RE.test(t)) return false;
+  if (CRITIQUE_RE.test(t)) return true;
+  return THING_RE.test(t) && CHANGE_VERB_RE.test(t);
+}
+
+const KIND_WORDS = {
+  hiR: { colour: "colour", "name / spelling": "naam", photos: "photos", "text / services": "text aur services", logo: "logo", "font / style": "design", design: "design" },
+  en: { colour: "colour", "name / spelling": "name", photos: "photo", "text / services": "text", logo: "logo", "font / style": "design", design: "design" },
+  hi: { colour: "रंग", "name / spelling": "नाम", photos: "फ़ोटो", "text / services": "टेक्स्ट", logo: "लोगो", "font / style": "डिज़ाइन", design: "डिज़ाइन" },
+  gu: { colour: "રંગ", "name / spelling": "નામ", photos: "ફોટા", "text / services": "લખાણ", logo: "લોગો", "font / style": "ડિઝાઇન", design: "ડિઝાઇન" },
+};
+const UPSET_RE = /bekar|bakwas|ghatiya|kharab|ganda|pasand\s+nahi|don'?t\s+(liked?|love)|didn'?t\s+like|not\s+(good|nice)|galat|wrong|mistake|😡|😠|बेकार|बकवास|पसंद\s*नहीं|ગમ્યું\s*નથી|બકવાસ|ખોટું/i;
+
+/**
+ * The code reply for a preview change: personal (their name, business, what they want changed), honest about who does
+ * it, one or two bubbles, no question, no price. lang: hiR | en | hi | gu.
+ */
+export function handoffBubbles({ lang = "hiR", card = {}, userText = "" } = {}) {
+  const kinds = changeKind(userText).split(", ");
+  const words = KIND_WORDS[lang] || KIND_WORDS.en;
+  const what = [...new Set(kinds.map((k) => words[k] || words.design))].slice(0, 2).join(lang === "en" ? " and " : lang === "hi" ? " और " : lang === "gu" ? " અને " : " aur ");
+  const upset = UPSET_RE.test(userText);
+  const name = String(card.name || "").trim().split(/\s+/)[0] || "";
+  const biz = String(card.business_name || "").trim();
+  const L = {
+    hiR: [
+      `${upset ? "Sorry, yeh aapko theek nahi laga. " : ""}${name ? `${name} ji, ` : ""}${biz ? `${biz} ke preview me ` : "Preview me "}${what} ka badlav hamari design team achhe se karegi.`,
+      "Main aapki request abhi team ko bhej rahi hoon; woh isi chat me aapse jaldi connect karenge.",
+    ],
+    en: [
+      `${upset ? "Sorry it didn't feel right. " : ""}${name ? `${name}, ` : ""}our design team will make this ${what} change to ${biz ? `the ${biz} preview` : "your preview"} properly.`,
+      "I'm sending them your request right now, and they'll connect with you here in this chat soon.",
+    ],
+    hi: [
+      `${upset ? "माफ़ कीजिए, यह आपको ठीक नहीं लगा। " : ""}${name ? `${name} जी, ` : ""}${biz ? `${biz} के प्रीव्यू में ` : "प्रीव्यू में "}${what} का बदलाव हमारी डिज़ाइन टीम अच्छे से करेगी।`,
+      "मैं आपकी रिक्वेस्ट अभी टीम को भेज रही हूँ; वे इसी चैट में आपसे जल्दी जुड़ेंगे।",
+    ],
+    gu: [
+      `${upset ? "માફ કરશો, આ તમને બરાબર ન લાગ્યું. " : ""}${name ? `${name}, ` : ""}${biz ? `${biz} ના પ્રિવ્યૂમાં ` : "પ્રિવ્યૂમાં "}${what} નો ફેરફાર અમારી ડિઝાઇન ટીમ સારી રીતે કરશે.`,
+      "હું તમારી રિક્વેસ્ટ હમણાં જ ટીમને મોકલી રહી છું; તેઓ આ જ ચેટમાં તમારો જલ્દી સંપર્ક કરશે.",
+    ],
+  };
+  return L[lang] || L.en;
+}
+/** The handoff sentence alone (added by code when a model reply about a change forgot it). */
+export const handoffLine = (lang = "hiR") => handoffBubbles({ lang })[1];
+/** Does a reply already tell them the team takes the change? */
+export const saysHandoff = (text = "") => /\b(team|designers?)\b[^.!?]{0,60}\b(bhej|send|connect|karegi|karenge|will)|\b(bhej|send\w*)\b[^.!?]{0,40}\bteam\b|टीम[^।]{0,40}(भेज|जुड़|करेगी)|ટીમ[^.]{0,40}(મોકલ|સંપર્ક|કરશે)/i.test(String(text));

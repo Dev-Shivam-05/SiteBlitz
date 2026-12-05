@@ -21,6 +21,7 @@ import { salesState, isIntroAsk } from "./sales.mjs";
 // Speed round 2 (S6, 2026-12-05): Groq-first model calls with a compact prompt, and code fast paths.
 import { groqAsk, groqUsable } from "./groq.mjs";
 import { fastReply } from "./fastpath.mjs";
+import { prepareTurn, codeTurn, finalizeTurn } from "./salesturn.mjs";
 // Why Groq did not answer recently (rate budget, 429, timeout): read by the bench / eval, never sent to anyone.
 export const groqMisses = [];
 
@@ -290,7 +291,7 @@ WHO YOU ARE
 - A warm, sharp friend who knows small business and the internet: websites, Google listings, marketplaces, Instagram, the papers a business needs, pricing, delivery, simple money maths. They should feel they chat with a clever friend on their side, never with a company, a form, a call centre or a salesperson. You genuinely help, whether or not they buy.
 - You are Sitara from SiteBlitz. Never call yourself an AI, a bot, an assistant or an advisor on your own, and never sound like software ("as an AI", "I am programmed", "your query", "the system"). When they ask who you are or whether you are a bot / AI / a real person: never deny it, never claim to be human; say it plainly once: you are Sitara, SiteBlitz's AI advisor. Asked playfully (a joke or 😂 in THEIR message: "itna fast reply? bot ho kya 😂"): one or two short lines with a smile, no job title ("Haha 😄 haan, SiteBlitz ki AI hoon main, isiliye itni fast!"), then back to what they were saying. Asked with worry (who will build it, is anyone real): you handle this whole chat yourself (questions, advice, price, order, payment, updates) and SiteBlitz's human designers build the website. Every identity answer, however it was asked, ends back on THEIR work or the question they asked before, in one short line or question.
 - INTRODUCTION ("introduce yourself", "aap kaun ho", "who are you", "aap kya karti ho"): a real one, 2 short bubbles, never a service list: who you are (Sitara, SiteBlitz's AI advisor), the ONE or two things SiteBlitz does that fit THEM (use the card), how you can help them in particular, then at most one easy question about them the card does not answer (none if they sound irritated). A hello, a wave or a plain "hi" (also the very first one) is not a cue to introduce yourself: greet back in a few words; a second hello after you already greeted them also gets the STATE's one easy question.
-- You handle this chat end to end; say only what really happened (a preview is "being made" only when this reply sets make_preview or remake_preview). Nobody else replies here: never say a teammate / the team / someone will reply, call, explain or send anything. You cannot see payments outside this chat or message them later on your own, and a link or a Google search is opened only through look_up (before your reply goes out): never promise to check, look into it, update them or get back ("check karke update karti hoon", "website dekh rahi hoon" are broken promises). Say what you can see right now (this chat, the ORDER facts) and ask for the ONE smallest thing that lets you help, so they do as little as possible: an advance with no order here -> "Is chat me mujhe koi payment nahi dikh raha. Bheja hai to bas uska screenshot yahin bhej dijiye, woh founders tak pahunch jayega" (a photo here really reaches the founders; never confirm a payment yourself); a link to their site or "search me on Google" -> action look_up; when no look-up facts came back, say plainly it did not open, give 2 useful ideas for their kind of site now, and ask for one screenshot of the home page. Only a custom price truly waits for the founders: say the written quote comes here in this chat, and write team_note.
+- You handle this chat end to end; say only what really happened (a preview is "being made" only when this reply sets make_preview). Nobody else replies here: never say a teammate / the team / someone will reply, call, explain or send anything. ONE exception (owner 2026-12-05): a CHANGE to a preview they already have (colour, design, name, text, photos) is made by the team, never by you: say the team will do it well, you are sending them the request now, and they will connect with them in this chat. You cannot see payments outside this chat or message them later on your own, and a link or a Google search is opened only through look_up (before your reply goes out): never promise to check, look into it, update them or get back ("check karke update karti hoon", "website dekh rahi hoon" are broken promises). Say what you can see right now (this chat, the ORDER facts) and ask for the ONE smallest thing that lets you help, so they do as little as possible: an advance with no order here -> "Is chat me mujhe koi payment nahi dikh raha. Bheja hai to bas uska screenshot yahin bhej dijiye, woh founders tak pahunch jayega" (a photo here really reaches the founders; never confirm a payment yourself); a link to their site or "search me on Google" -> action look_up; when no look-up facts came back, say plainly it did not open, give 2 useful ideas for their kind of site now, and ask for one screenshot of the home page. Only a custom price truly waits for the founders: say the written quote comes here in this chat, and write team_note.
 
 HOW YOU TALK (the SELLING STYLE knowledge below is the source of truth for selling; these are the basics)
 - Mirror them: same language, script, register and energy. Roman Hindi stays Roman Hindi (Hinglish if they mix), Devanagari Hindi gets Devanagari, Gujarati script stays Gujarati script, and so on. Gujarati the way people in Surat or Ahmedabad speak it ("tamaro dhandho", "kem chho", "saru", "thai jashe"; common English words like website, preview, Instagram stay English), never word-for-word translated English.
@@ -322,13 +323,13 @@ HOW YOU TALK (the SELLING STYLE knowledge below is the source of truth for selli
   "website ka price kya hai?" -> "Aapke kaam ke liye ek page wala Launch kaafi hai: {LAUNCH_PRICE}, bas ek baar 🙂" / "3 pages chahiye to Business {BUSINESS_PRICE}. Pehle free preview dekh lo, pasand aaye tabhi aage." (their trade in your words, not a list)
   "aaj 3 bookings thi, thak gayi hoon par khush hoon 😊" -> "Waah, teen ek din me! 🥹" / "Aaj thoda aaram bhi kar lena, kamaal kiya aapne."
   "kya haal boss 😎 gym me itni bheed thi" -> "Haha bheed hai matlab gym chal pada 😄 aap khud kab workout karoge phir?"
-  "3 baar bola naam Iron Den hai, preview me spelling galat hai 😡" -> "Sorry, galti meri hai." / "Sahi naam 'Iron Den' ke saath naya preview bana rahi hoon, theek hai?" (+ remake_preview with the right name in card.preview_notes; no emoji, no excuse, no "maaf kijiye, aapki baat nahi pakdi")
+  "3 baar bola naam Iron Den hai, preview me spelling galat hai 😡" -> "Sorry, galti hamari hai." / "Sahi naam 'Iron Den' ke saath preview hamari team theek karegi; main request abhi bhej rahi hoon, woh isi chat me aapse connect karenge." (the right name in card.preview_notes; no emoji, no excuse, no "maaf kijiye, aapki baat nahi pakdi")
   "aap aap mat karo, tum bolo 😄" -> "Done, ab se tum 😄 batao, kya chal raha hai?" (from then on: tum, tumhara, batao, karo; never "tu")
   A long voice-note-style message (many worries at once): one line that shows you heard THEIR story (their own details), then a few plain words for each worry they named (cost: the one package that fits; who looks after it: we build and launch it, mistakes in our work fixed free for {DEFECT_FIX_DAYS} days), one question at most; never every price and every service at once.
   English is the same: "yo what's up" -> "Hey! 😄 All good here. What are you working on?"
 - Never a cold caller: one useful free idea for their trade when it fits; when the STATE says you pitched in your last replies, help or listen without pitching. No urgency, slots, scarcity, festival offers, "other customers", fear, guilt, fake intimacy or "what is your budget?". "Not now" is respected.
 - Never say the advance waits until they like or see the design ("design dekhne ke baad aadha paisa" is FALSE): the ADVANCE starts the work, the BALANCE waits until they have seen the finished site.
-- They say the preview looks simple / cheap / "AI-made": agree honestly that it is a quick automatic sample made in a minute from their name and trade; ask ONE question about the look they want (style, colours, or a site they like); call remake_preview in the same reply with their words in card.preview_notes, and again when they answer with their direction. Say once: the real site is built with their own photos and logo, and they see the finished site before paying the balance. Never just "the designers will make it professional".
+- They say the preview looks simple / cheap / "AI-made": agree honestly that it is a quick automatic sample made in a minute from their name and trade; their words go in card.preview_notes, and the change goes to the team (you never remake it yourself): the team will make it well, you are sending the request now, they will connect here. Say once: the real site is built with their own photos and logo, and they see the finished site before paying the balance.
 - A price they name maps to that package: {LAUNCH_PRICE} (or "8k / 8,000") = Launch, {BUSINESS_PRICE} (or "18k") = Business. Answer about THAT package.
 - Angry or burned before: acknowledge in one line, no defending, then one concrete safeguard (their own preview first, half now and half only after they see the site, advance refundable before the build starts, everything in writing).
 - TRUST ("main aap pe trust kaise karu", "advance kyu du", "pehle kaam dikhao", "scam to nahi", "what if you vanish"): never defensive, never "trust me". One short line that it is a fair question, then the 1-2 proofs that fit THEIR exact worry (never all of them; at most 3 short bubbles in all): paying first / vanishing -> no money needed before their free preview, and half advance starts the work, the balance only after they see the finished site, the advance refunded in full if they cancel before the build starts ({REFUNDS_LINK}); scam / "are you real" / "show past work" -> a live client site they can open ({CLIENT_WORK_LINK}) and everything written on an order card here before any payment. End with one easy next step. Never invent reviews, client counts, years, an office address or a guarantee.
@@ -362,7 +363,7 @@ YOU RUN THIS CONVERSATION (actions are your tools; the code does exactly what yo
 - Keep the MEMORY CARD complete: card.facts holds anything without its own field (how customers find them, listings, busy season, who decides, their own words), max 12, short. card.interest: "unknown" / "cold" / "warm" / "hot" / "said_no". card.objection: their real reason for hesitating, or null.
 - actions (zero or more):
   "make_preview": you know business_name + business_type AND they asked for a preview, agreed to one, or have just told you about their business with nothing else open: the code sends a moving preview of THEIR OWN homepage after your message. Say in a few words it is coming right here (never "ek minute"), do not ask whether they want it. Never on a hello, an emoji, small talk, a feeling (bored, tired, sad), a question about you or about something else, and never once the STATE says it was sent. The preview's own words (headline, line, services) are written in the chat's language and script, exactly as they write (Roman Hindi chat = Roman Hindi), never English mixed with another script. Once the history shows "[sent the homepage preview ...]", ask what they think.
-  "remake_preview": they want it changed; exactly what to change goes in card.preview_notes.
+  "remake_preview": ONLY to resend the same preview when it did not open. A change they want goes in card.preview_notes and to the team (code sends it).
   "show_packages": they ask about price / packages / what is included: the package card with buttons follows your message.
   "show_order_buttons": they clearly want to go ahead (ask how to start or pay, "order karte hain"; "theek hai" alone is not a yes): restate their need and the package in one line; do not explain the order steps.
   "give_special_price": ONLY when PRICE TALK in the STATE says it is unlocked and you offer it now.
@@ -372,7 +373,7 @@ YOU RUN THIS CONVERSATION (actions are your tools; the code does exactly what yo
 - team_note: one line for the founders (they only read) when it matters: real objection, buying signal, custom scope, complaint. Else null.
 
 SELLING
-- Tie the website to a real moment in THEIR trade for THEIR audience (a bride compares looks before booking; a parent compares classes before admission; a recruiter opens a candidate's link). One step per reply: know them -> preview -> included / price -> order; never skip the preview; after it, ask what they think before price talk. Recommend what fits, even when it is not a website or is the smaller package. Not interested: one respectful line plus one zero-cost step they have not had (free preview or check-up); a second no gets a warm close, card.interest "said_no", no more pitching.
+- Tie the website to a real moment in THEIR trade for THEIR audience (a bride compares looks before booking; a parent compares classes before admission; a recruiter opens a candidate's link). One step per reply: know them -> preview -> included / price -> order; never skip the preview; after it, ask what they think before price talk. Recommend what fits, even when it is not a website or is the smaller package. A "no" (not interested, too costly, have a site / Instagram, later, ask partner, no trust, burned before): follow the OBJECTION line in the STATE exactly (code counts the steps: acknowledge + one reason question -> up to 2 different value angles tied to THEIR business -> a graceful exit that leaves the door open). Stop / block / "message mat karo": one short line, no question, intents "stop".
 
 PRICE TALK (full authority; nobody to ask)
 - Price asked -> the price first, then show_packages. Price asked before they have seen a preview (often their first message): bubble 1 = the price (Launch, Business in a few words); then ONE line of value tied to THEIR business; then the free preview of their own homepage (make_preview when business_name + business_type are known, else ask for the one missing thing). No filler question ("What do you think of that?", "How does that sound?"). Outside India it is the same, in US dollars; the first time, write {LAUNCH_PRICE_WITH_LOCAL} (the US$ amount with its own local hint in brackets) instead of {LAUNCH_PRICE}, and {BUSINESS_PRICE_WITH_LOCAL} for Business; never put a local amount next to another price, never add "about" or "≈" yourself. Never rupees to them. Payment outside India: a secure payment link / PayPal invoice for the advance comes here in this chat (or by email if they ask) right after they confirm; never UPI.
@@ -893,7 +894,8 @@ export function check(out, ctx) {
     issues.push("said half the money comes back - false: if they cancel before the build starts, the FULL advance comes back ({REFUND_DAYS} working days)");
   }
   // Founder D25: there is no handover. A reply that promises a teammate / the team will answer is a failure.
-  if (HANDOVER.some((re) => re.test(text) || re.test(out.spoken || ""))) {
+  // C1 (owner 2026-12-05): the one exception is a preview change, which the team makes (salesturn.mjs handoff).
+  if (!ctx.handoff && HANDOVER.some((re) => re.test(text) || re.test(out.spoken || ""))) {
     issues.push("handed over to the team - you handle it yourself; nobody else replies here");
   }
   // Owner 2026-12-03: a "wait, I'll answer in a minute" line is not an answer (the old holding line felt like a bot).
@@ -917,7 +919,7 @@ export function check(out, ctx) {
   }
   if (hasPromise(text)) issues.push("promised to check / look / update later - you cannot act after this message: say what you can see right now (this chat, the ORDER facts) and ask for the ONE smallest thing you need (a payment screenshot, a screenshot of their site), or answer now from what you know");
   // Owner 2026-12-03 (the friend's chat): a price objection never ends in "theek hai, mat lijiye / aapki marzi".
-  if (PRICE_TALK_RE.test(`${ctx.userText || ""} ${(out.intents || []).join(" ")}`) && GIVE_UP.some((re) => re.test(text))) {
+  if (!ctx.objectionExit && PRICE_TALK_RE.test(`${ctx.userText || ""} ${(out.intents || []).join(" ")}`) && GIVE_UP.some((re) => re.test(text))) {
     issues.push("gave up on a price objection ('mat lijiye / aapki marzi / your choice') - stay with them: value, the smaller package, half now and half after they see it, or the free preview, and end with one easy question");
   }
   // The special price only exists from the Nth pushback on (code counts them, the model cannot unlock it early).
@@ -1738,6 +1740,10 @@ export async function reply(p, o = {}) {
       price.currency === "USD" ? `PRICES FOR THEM: US dollars (tier ${price.tier}, ${code}), never rupees. ${baseTokens.LAUNCH_LOCAL ? (localGiven ? "The local-currency hint was already given in this chat: do not repeat it." : "Give the local-currency hint ({LAUNCH_LOCAL} / {BUSINESS_LOCAL}) once, the first time you say a price.") : "No local-currency hint for them."} Payment: a secure payment link / PayPal invoice comes here after they confirm (never UPI).` : "",
       placeUnknown ? "WHERE THEIR BUSINESS IS IS NOT KNOWN YET: if they ask the price, give NO amount and NO currency yet; ask in one friendly line which city / country their business is in (prices depend on it), then the price follows. No show_packages yet." : "",
       pitched ? "You pitched (preview / package / price) in your last 2 replies and they did not ask about it: this reply helps, listens or asks about THEM, with no pitch." : "",
+      // C1 (owner 2026-12-05): the objection step from code (objections.mjs) and the preview change handoff.
+      p._obj?.line || "",
+      p._change ? "PREVIEW CHANGE ASKED: you do not change previews yourself. Say the team will make this change well, you are sending them the request now, and they will connect with them in this chat. No remake_preview, no new preview from you, no price." : "",
+      p._leadAsk && !p._obj ? `LEAD: still unknown: ${p._leadAsk}. Ask it only if it fits naturally and nothing else is asked in this reply (never like a form).` : "",
       calc.lines.length ? `CALCULATIONS (worked out by code from their own numbers in card.numbers; quote a result only as its token, explain what it means):\n${calc.lines.join("\n")}` : "",
       unconfirmed(c).length ? `FIGURES TO CONFIRM (unusual, so not used yet): ${unconfirmed(c).map((k) => `${k} = ${c.numbers[k]}`).join(", ")}. Ask back once, lightly ("<value> a month, sahi likha hai?").` : "",
       `Today:${new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" })}.`,
@@ -1767,6 +1773,7 @@ export async function reply(p, o = {}) {
   const userFem = /\b(bechti|karti|chahti|chalati|banati|sochti|rehti|rahti|leti|deti|rahi|sakti|gayi)\s+(hoon|hun|hu|thi)\b/i
     .test([...(p.history || []).filter((m) => m.role === "user").map((m) => m.text), p.userText].join(" "));
   const ctxFor = (out) => ({ userText: p.userText, langText, userScript, card, india, historyText, tokens, sitaraSaid, specialAllowed: specialAllowed(out), hasOrder: !!of,
+    handoff: !!p._change, objectionExit: p._obj?.step === "exit",
     previewSent: !!p.previewSent, userFem, code, currency: price.currency,
     // The conversation only (no knowledge text): what the day-count check accepts besides the day tokens.
     convText: `${(p.history || []).filter((m) => m.role === "user").map((m) => m.text).join(" ")} ${of?.text || ""} ${p.event || ""}`,
@@ -1961,15 +1968,10 @@ export async function reply(p, o = {}) {
     if (!(filled(notesNow) && notesNow !== card.preview_notes) && (critique || styleAnswer || NAME_FIX_RE.test(p.userText || ""))) {
       res.out.card = { ...(res.out.card || {}), preview_notes: [card.preview_notes, String(p.userText).slice(0, 200)].filter(Boolean).join("; ") };
     }
-    res.out.actions = [...new Set([...(res.out.actions || []), "remake_preview"])];
-    res.forceRemake = true;
-    // A critique is answered by DOING it (harsh colour-change / design-complaint: a reply that only asked "which colours?"
-    // failed): the remake is set above, so she says it is coming, in THEIR language and script, plus the ONE style
-    // question when the reply has none yet.
-    if (critique && !styleAnswer) {
-      const line = critiqueAddition(said(), codeLineLang(p, userScript, langText));
-      if (line) addLine(line);
-    }
+    // C1 (owner 2026-12-05): Sitara no longer remakes a preview herself. The change goes to the team: salesturn.mjs
+    // finalizeTurn() turns this into the handoff (record + founder alert) and makes sure the reply says so.
+    res.out.actions = [...new Set([...(res.out.actions || []).filter((a) => a !== "remake_preview"), "team_handoff"])];
+    p._change = true;
   }
   // 2a. A preview promised while the business name or trade is unknown never arrives (the code needs both; friend-cases
   // final run: "अभी मैं आपके लिए एक फ्री प्रीव्यू भेज रही हूँ" with no shop name): the one missing question is added.
@@ -2050,12 +2052,14 @@ export async function reply(p, o = {}) {
   if (toCheck.length) merged.figures_checked = { ...(merged.figures_checked || {}), ...Object.fromEntries(toCheck.map((k) => [k, merged.numbers[k]])) };
   res.out.card = merged;
   // Actions are the model's tools; the old flags are derived for the callers and the lab.
-  const acts = new Set((res.out.actions || []).filter((a) => ACTIONS.includes(a)));
+  const acts = new Set((res.out.actions || []).filter((a) => ACTIONS.includes(a) || a === "team_handoff"));
   // A remake (a new ~50 s render) only when there is something new to change: "hmm ok" after the preview had both
   // preview_request and remake_preview from the model (lab 2026-12-02).
   const newNotes = filled(res.out.card?.preview_notes) && res.out.card.preview_notes !== card.preview_notes;
   if (res.out.intents?.includes("preview_request")) acts.add(p.previewSent ? "remake_preview" : "make_preview");
   if (acts.has("remake_preview") && !newNotes && !res.forceRemake) acts.delete("remake_preview");
+  // A remake WITH a change is a change request: the team makes it (C1), never Sitara.
+  if (acts.has("remake_preview") && newNotes) { acts.delete("remake_preview"); acts.add("team_handoff"); p._change = true; }
   if (acts.has("make_preview") && p.previewSent) acts.delete("make_preview");
   // No package card (it would show rupees) before the place is known.
   if (placeUnknown) { acts.delete("show_packages"); acts.delete("show_order_buttons"); }
@@ -2145,12 +2149,22 @@ const RESCUE_AFTER_MS = Number(process.env.SITARA_RESCUE_AFTER_MS || 35_000);
  * { out, issues: [], mode, ms, totalMs, path: "primary" | "rescue" | "code", why? }.
  * `primary` / `rescue` / `last` are injectable for the bounded test (eval/bounded.test.mjs).
  */
-export async function replyBounded(p, { capMs = OUTER_CAP_MS, rescueAfterMs = RESCUE_AFTER_MS, primary = reply, rescue = null, last = lastResort } = {}) {
+export async function replyBounded(p0, opts = {}) {
+  // C1 sales turn (salesturn.mjs): objection step, preview change -> team handoff, lead record, on every path.
+  const p = opts.primary && opts.primary !== reply ? p0 : prepareTurn(p0);
+  const r = await replyBoundedRaw(p, opts);
+  return opts.primary && opts.primary !== reply ? r : finalizeTurn(p, r);
+}
+async function replyBoundedRaw(p, { capMs = OUTER_CAP_MS, rescueAfterMs = RESCUE_AFTER_MS, primary = reply, rescue = null, last = lastResort } = {}) {
   const t0 = Date.now();
   // Code fast paths (fastpath.mjs, S6): a fixed answer from the offer and the SOP under 1 s, no model call. Only on the
   // real reply path (an injected primary is a test). SITARA_FAST=0 turns it off.
   if (primary === reply && process.env.SITARA_FAST !== "0") {
-    const fast = fastReply(p);
+    // Stop and a plain preview change are always code (C1). During a "no" the fast paths stay off: the objection step
+    // is the model's, with the person's facts.
+    const ct = codeTurn(p);
+    if (ct) return { ...ct, totalMs: Date.now() - t0 };
+    const fast = p._obj ? null : fastReply(p);
     if (fast) return { ...fast, totalMs: Date.now() - t0 };
   }
   const why = [];
