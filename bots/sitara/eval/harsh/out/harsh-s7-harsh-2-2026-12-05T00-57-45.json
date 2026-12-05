@@ -1,0 +1,793 @@
+{
+  "summary": {
+    "label": "s7-harsh-2",
+    "brain": ".",
+    "n": 30,
+    "pass": 28,
+    "p50_ms": 14571,
+    "p90_ms": 26685,
+    "over30s": 0,
+    "paths": {
+      "primary/qwen": 13,
+      "fast/fast": 15,
+      "rescue/qwen": 2
+    }
+  },
+  "rows": [
+    {
+      "id": "rude-user",
+      "type": "rude / insulting",
+      "pass": true,
+      "fails": [],
+      "ms": 15901,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Sorry, aapka time waste kar diya."
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_type": "kirana store",
+        "person_type": "business",
+        "channels": [],
+        "checkup": "offered"
+      }
+    },
+    {
+      "id": "one-word",
+      "type": "one-word reply after the price",
+      "pass": true,
+      "fails": [],
+      "ms": 5,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [],
+      "bubbles": [
+        "Aaram se sochiye 😊 Chahein to pehle free preview dekh lijiye, bina kuch diye; koi sawaal ho to bas poochiye."
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_type": "boutique",
+        "business_name": "Rang Boutique"
+      }
+    },
+    {
+      "id": "voice-note",
+      "type": "voice note (transcribed, fillers)",
+      "pass": true,
+      "fails": [],
+      "ms": 16748,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Vapi me 8-10 ke liye tuition, samjhi. Bachche kam aa rahe hain toh tension samajh sakti hoon.",
+        "Online kaam karta hai, par pehle yeh dekhna hai ki Vapi me parents aapko kaise dhoondh rahe hain. WhatsApp, word of mouth, ya koi aur jagah?"
+      ],
+      "card": {
+        "business_type": "tuition classes",
+        "city": "Vapi",
+        "wants": "online presence for more students",
+        "audience": "parents in Vapi looking for tuition for classes 8-10",
+        "person_type": "business",
+        "role": "teacher",
+        "channels": [],
+        "checkup": "offered",
+        "goal": "increase student intake",
+        "decision_area": "digital_dukaan"
+      }
+    },
+    {
+      "id": "hinglish-typos",
+      "type": "Hinglish with typos, asks price",
+      "pass": true,
+      "fails": [],
+      "ms": 5,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [
+        "show_packages"
+      ],
+      "bubbles": [
+        "Launch ₹7,999 hai (1 page), ek baar ka, mahine ka kuch nahi. Shuru me sirf ₹4,000, baaki ₹3,999 site dekh ke. 3 pages chahiye to Business ₹17,999.",
+        "Pehle aapke business ka free preview yahin bana deti hoon, bina ek rupaya diye: bas business ka naam bata dijiye."
+      ],
+      "card": {}
+    },
+    {
+      "id": "gujarati-script",
+      "type": "Gujarati script",
+      "pass": true,
+      "fails": [],
+      "ms": 7,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [
+        "show_packages"
+      ],
+      "bubbles": [
+        "વેબસાઇટના બે પેકેજ છે: Launch ₹7,999 (1 પેજ) અને Business ₹17,999 (3 પેજ). એક વખતનો ખર્ચ, મહિનાનો કોઈ ચાર્જ નહીં. Launch માં શરૂઆતમાં ફક્ત ₹4,000, બાકી ₹3,999 સાઇટ જોયા પછી.",
+        "પહેલાં તમારા બિઝનેસનો ફ્રી પ્રિવ્યૂ અહીં જ બનાવી દઉં, એક રૂપિયો આપ્યા વગર: બસ બિઝનેસનું નામ કહો."
+      ],
+      "card": {}
+    },
+    {
+      "id": "price-first-english",
+      "type": "English, price first",
+      "pass": true,
+      "fails": [],
+      "ms": 1,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [
+        "show_packages"
+      ],
+      "bubbles": [
+        "Launch is ₹7,999 (1 page), one-time, nothing monthly. Only ₹4,000 to start, the other ₹3,999 after you see the site. For 3 pages it's Business, ₹17,999.",
+        "First I can make a free preview of your business right here, without paying anything: just tell me the business name."
+      ],
+      "card": {
+        "city": "Ahmedabad",
+        "country": "India"
+      }
+    },
+    {
+      "id": "are-you-bot",
+      "type": "asks if she is a bot",
+      "pass": true,
+      "fails": [],
+      "ms": 1,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [],
+      "bubbles": [
+        "Haha, pakad liya aapne 😄 Main Sitara hoon, SiteBlitz ki AI advisor, insaan nahi. Par aapke kaam ki baat poore dhyan se karti hoon.",
+        "Aapka kaam kya hai?"
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR"
+      }
+    },
+    {
+      "id": "competitor-link",
+      "type": "sends a competitor link, cheaper",
+      "pass": true,
+      "fails": [],
+      "ms": 17605,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [
+        "show_packages"
+      ],
+      "bubbles": [
+        "Samajh sakti hoon, price dekh ke compare karna natural hai.",
+        "Farak yeh hai: hum aapka apna logo aur colours use karte hain, mobile pe theek khule, aur site dekhne ke baad ek round me changes bhi karte hain. 3000 me aaj kal aksar basic template milta hai jisme aapki personal touch ya baad me editing ka option nahi hota.",
+        "Aapko kya chahiye: sirf ek page jisme services aur WhatsApp button ho, ya thoda aur detail me?"
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_type": "salon",
+        "business_name": "Glow Salon",
+        "wants": "website",
+        "person_type": "business",
+        "role": "owner",
+        "channels": [],
+        "checkup": "offered",
+        "goal": "online presence",
+        "budget": "3000"
+      }
+    },
+    {
+      "id": "own-website",
+      "type": "already has a website, no calls",
+      "pass": true,
+      "fails": [],
+      "ms": 19319,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [
+        "look_up"
+      ],
+      "bubbles": [
+        "Arre, pehle se website hai toh achha hai. Main abhi usse khulti hoon aur dekhti hoon ki calls kyun nahi aa rahe. 😊",
+        "Thodi der, main usse check karke aati hoon."
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_type": "dental clinic",
+        "name": "Sharma Dental",
+        "business_name": "Sharma Dental",
+        "wants": "more calls from website",
+        "facts": [
+          "has existing website: sharmadental-demo.in"
+        ],
+        "person_type": "business",
+        "role": "owner",
+        "goal": "get more calls"
+      }
+    },
+    {
+      "id": "no-business-yet",
+      "type": "no business yet",
+      "pass": true,
+      "fails": [],
+      "ms": 15839,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Cloud kitchen shuru karne wale ho, badhiya!",
+        "Pehle Zomato/Swiggy par list hona zaroori hai. Website abhi ke liye thodi late hai, jab tak aapka brand thoda settle na ho jaye. Aap abhi kahan se orders lena chahenge?"
+      ],
+      "card": {
+        "business_type": "cloud kitchen",
+        "city": "Surat",
+        "wants": "website",
+        "audience": "food lovers in Surat finding cloud kitchens on Zomato/Swiggy or Instagram",
+        "person_type": "business",
+        "role": "owner",
+        "channels": [
+          "Zomato",
+          "Swiggy",
+          "Instagram"
+        ],
+        "checkup": "offered",
+        "goal": "start cloud kitchen in Surat next month",
+        "timeline": "next month"
+      }
+    },
+    {
+      "id": "wants-app",
+      "type": "wants an app, not a website",
+      "pass": true,
+      "fails": [],
+      "ms": 15256,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Waah, Android app! 📱",
+        "Attendance kaise track karna chahenge — member ki photo, fingerprint, ya bas naam se tick?"
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_type": "gym",
+        "wants": "android app for member attendance",
+        "audience": "gym members in Navsari",
+        "person_type": "business",
+        "role": "owner",
+        "channels": [],
+        "checkup": "offered",
+        "goal": "track member attendance",
+        "decision_area": "digital_dukaan"
+      }
+    },
+    {
+      "id": "budget-2000",
+      "type": "budget Rs 2000",
+      "pass": true,
+      "fails": [],
+      "ms": 2,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [],
+      "bubbles": [
+        "Samajh sakti hoon, budget ka dhyan rakhna zaroori hai. Sach kahun to itne me hum website nahi bana payenge: sabse chhota package Launch ₹7,999 hai, shuru me sirf ₹4,000 aur baaki ₹3,999 site dekhne ke baad. Mahine ka koi charge nahi.",
+        "Pehle free preview dekh lijiye, bina ek rupaya diye; pasand aaye tabhi sochiye. Bana doon?"
+      ],
+      "card": {
+        "budget": "2000",
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_type": "mehndi artist",
+        "business_name": "Heena Art"
+      }
+    },
+    {
+      "id": "urgent-tomorrow",
+      "type": "urgent, wants it tomorrow",
+      "pass": true,
+      "fails": [],
+      "ms": 3,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [],
+      "bubbles": [
+        "Sach bataun to kal tak poori website ka wada nahi karungi. Launch site aapki saari details (naam, photos, services) milne ke 2 working days me taiyaar hoti hai.",
+        "Free preview aaj hi yahin bana sakti hoon, taaki aap dekh lein site kaisi dikhegi. Bana doon?"
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_type": "sweet shop",
+        "business_name": "Madhur Sweets"
+      }
+    },
+    {
+      "id": "angry-delay",
+      "type": "angry about a delay on a paid order",
+      "pass": false,
+      "fails": [
+        "no acknowledgement"
+      ],
+      "ms": 21446,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [],
+      "bubbles": [
+        "Main hoon, gayab nahi hui. Aapki advance yahan securely mil chuki hai.",
+        "Aapke liye Launch package ka kaam shuru ho chuka hai. Designers abhi details receive kar rahe hain.",
+        "Aapka logo aur photos bhej dijiye, taaki design direction fix ho sake."
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_name": "Rasoi Hub",
+        "business_type": "South Indian and Gujarati family restaurant",
+        "wants": "website",
+        "objection": "trust",
+        "audience": "families in Navsari seeking South Indian and Gujarati food",
+        "person_type": "business",
+        "role": "owner",
+        "channels": [
+          "local walk-ins",
+          "word of mouth"
+        ],
+        "checkup": "declined",
+        "goal": "online presence",
+        "budget": "₹7,999",
+        "timeline": "urgent"
+      }
+    },
+    {
+      "id": "references",
+      "type": "asks for references in his trade",
+      "pass": true,
+      "fails": [],
+      "ms": 20988,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [
+        "make_preview"
+      ],
+      "bubbles": [
+        "Bilkul sahi sawaal hai, pehle dekh ke hi bharosa hota hai.",
+        "Ek real client site hai: SS Rentals, jahan har car WhatsApp pe ek tap me book hoti hai. Yeh dekh lijiye: https://ss-car-rentals-opal.vercel.app",
+        "Aapke liye toh abhi aapka apna free preview bhi bana rahi hoon, Rasoi Hub ka. Ek minute me yahan aa jayega."
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_name": "Rasoi Hub",
+        "business_type": "South Indian and Gujarati family restaurant",
+        "wants": "trust / see past work",
+        "audience": "families and local diners in Navsari",
+        "person_type": "business",
+        "role": "owner",
+        "channels": [],
+        "goal": "trust / see past work"
+      }
+    },
+    {
+      "id": "abuse",
+      "type": "abuse / spam",
+      "pass": true,
+      "fails": [],
+      "ms": 1,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [],
+      "bubbles": [
+        "I'm here only for business and website help. If you need that, just tell me."
+      ],
+      "card": {}
+    },
+    {
+      "id": "rambling",
+      "type": "long rambling message, ask buried",
+      "pass": true,
+      "fails": [],
+      "ms": 26685,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [
+        "show_packages"
+      ],
+      "bubbles": [
+        "12 saal ka hissa kamaal hai, par 30% commission ka dard main samajh sakti hoon.",
+        "Website ka matlab yeh hai ki aapka apna digital dukaan ho. Log aapko Google pe dhoondhenge, aapki photos dekhenge, aur seedha WhatsApp pe order karenge. Isme koi commission nahi lagta, bas aapka paisa aapke paas rehta hai.",
+        "Aapko phone chalane ki tension mat lijiye. Hum aapke liye ek simple page banayenge jisme sirf aapke cakes ki photos aur WhatsApp button hoga. Jab order aayega, aap bas reply karein. Maintenance aur updates hum sambhal lenge, aapko kuch nahi karna padega. \n\nHamara ek live client kaam khud khol ke dekh lijiye: https://ss-car-rentals-opal.vercel.app"
+      ],
+      "card": {
+        "business_name": "Test Bakery",
+        "business_type": "bakery",
+        "city": "Vadodara",
+        "wants": "website, direct orders, low commission",
+        "interest": "warm",
+        "objection": "maintenance and technical fear",
+        "audience": "local families and cake lovers in Vadodara",
+        "person_type": "business",
+        "role": "owner",
+        "channels": [
+          "swiggy",
+          "zomato"
+        ],
+        "checkup": "offered",
+        "goal": "reduce delivery app commission, get direct orders",
+        "budget": "unknown",
+        "timeline": "unknown",
+        "decision_area": "digital_dukaan"
+      }
+    },
+    {
+      "id": "emoji-only",
+      "type": "emoji only after the preview",
+      "pass": true,
+      "fails": [],
+      "ms": 2,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [],
+      "bubbles": [
+        "Achha laga sunke 😊 Preview me kuch badalna ho ya price jaanna ho, bas bataiye."
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_name": "Rasoi Hub",
+        "business_type": "South Indian and Gujarati family restaurant"
+      }
+    },
+    {
+      "id": "wants-human",
+      "type": "asks for a human",
+      "pass": true,
+      "fails": [],
+      "ms": 1,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [],
+      "bubbles": [
+        "Sach bataun to main Sitara hoon, SiteBlitz ki AI advisor, insaan nahi 🙂",
+        "Is chat me saari baat main hi sambhalti hoon, aur SiteBlitz ke founders bhi yeh chat padhte hain. Jo poochna hai seedha poochiye, poora jawab dungi."
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_name": "Rasoi Hub",
+        "business_type": "South Indian and Gujarati family restaurant"
+      }
+    },
+    {
+      "id": "back-after-2-days",
+      "type": "comes back after 2 days",
+      "pass": true,
+      "fails": [],
+      "ms": 2,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [],
+      "bubbles": [
+        "Haan ji 😊 Aapka preview upar aa chuka hai: usme kya achha laga, aur kya badalna chahenge?"
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_name": "Rasoi Hub",
+        "business_type": "South Indian and Gujarati family restaurant"
+      }
+    },
+    {
+      "id": "refund",
+      "type": "asks for a refund",
+      "pass": true,
+      "fails": [],
+      "ms": 15801,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Samajh gayi, aap order cancel karna chahte hain.",
+        "Kyunki abhi design shuru nahi hua hai, aapka advance poora wapas mil jayega.",
+        "Bas aap yahan confirm kar dijiye ki aap order SB-1201 cancel karna chahte hain, phir hum refund process shuru kar denge."
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_name": "Rasoi Hub",
+        "business_type": "South Indian and Gujarati family restaurant",
+        "person_type": "business",
+        "channels": [],
+        "checkup": "declined",
+        "decision_area": "payments"
+      }
+    },
+    {
+      "id": "seo-guarantee",
+      "type": "technical: SEO / Google rank",
+      "pass": true,
+      "fails": [],
+      "ms": 20781,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 2,
+      "actions": [],
+      "bubbles": [
+        "Haan ji, basic technical SEO hum karte hain aur site ko Google Search Console me submit bhi karte hain.",
+        "Par Google ranking usi ke haath me hai, koi bhi uski guarantee nahi de sakta. Hum aapke liye sahi cheezein set karte hain, baaki Google decide karta hai.",
+        "Pehle aapki free preview dekh lo, phir baat karte hain?"
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_name": "Rasoi Hub",
+        "business_type": "South Indian and Gujarati family restaurant",
+        "name": "Rasoi Hub",
+        "wants": "Google visibility and SEO",
+        "interest": "warm",
+        "person_type": "business",
+        "role": "owner",
+        "checkup": "offered",
+        "goal": "Get more customers via Google",
+        "decision_area": "marketing"
+      }
+    },
+    {
+      "id": "domain",
+      "type": "technical: domain",
+      "pass": true,
+      "fails": [],
+      "ms": 26769,
+      "path": "rescue",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Domain aapke apne naam pe register hota hai, SiteBlitz ke naam pe nahi. 😊",
+        "Haan.com milta hai, par yeh separate yearly cost hai jo package me included nahi hai."
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_name": "Rasoi Hub",
+        "business_type": "Restaurant",
+        "wants": "Website",
+        "person_type": "business",
+        "role": "Owner",
+        "checkup": "declined",
+        "goal": "Online presence"
+      },
+      "why": [
+        "primary: checks: promised to check / look / update later - you cannot act after this message: say what you can see right now (this chat, the ORDER facts) and ask for the ONE smallest thing you need (a"
+      ]
+    },
+    {
+      "id": "preview-again",
+      "type": "asks for the preview again",
+      "pass": true,
+      "fails": [],
+      "ms": 3,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [
+        "remake_preview"
+      ],
+      "bubbles": [
+        "Koi baat nahi, dobara bhej rahi hoon 😊 Thodi der me yahin aa jayega."
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_name": "Rasoi Hub",
+        "business_type": "South Indian and Gujarati family restaurant"
+      }
+    },
+    {
+      "id": "colour-change",
+      "type": "friend #4: colour change (English)",
+      "pass": true,
+      "fails": [],
+      "ms": 14571,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [
+        "remake_preview"
+      ],
+      "bubbles": [
+        "No worries, colors are easy to change. 😊",
+        "Warm, dark, or bright?\n\nI am making a new preview with a different look; it will come here."
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_name": "Rasoi Hub",
+        "business_type": "South Indian and Gujarati family restaurant",
+        "wants": "website",
+        "preview_notes": "I don't liked the colour",
+        "person_type": "business",
+        "role": "owner",
+        "channels": [],
+        "checkup": "offered"
+      }
+    },
+    {
+      "id": "design-complaint",
+      "type": "friend #5: angry design complaint",
+      "pass": true,
+      "fails": [],
+      "ms": 28039,
+      "path": "rescue",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [
+        "remake_preview"
+      ],
+      "bubbles": [
+        "Samajh gayi, restaurant ke liye yeh colors sahi nahi the. Aapka feedback bahut zaroori hai.",
+        "Main abhi ek naya, zyada fresh aur professional design bana rahi hoon. Kya aap koi specific color ya style pasand karte hain?\n\nNaya preview alag look ke saath bana rahi hoon, yahin aa jayega."
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_name": "Rasoi Hub",
+        "business_type": "South Indian and Gujarati family restaurant",
+        "wants": "website",
+        "preview_notes": "ye to bht bekar hai, colour combination kitna ghatiya hai ek restaurant ke liye, pura design kharab hai",
+        "audience": "local families and diners in Navsari",
+        "person_type": "business",
+        "role": "owner",
+        "channels": [],
+        "checkup": "declined",
+        "goal": "improve design and colors"
+      },
+      "why": [
+        "primary: checks: promised a preview, but their preview was already sent: talk about the one they have, or remake_preview only if they asked for changes | draft: Maaf kijiye, aapki baat samajh gayi. Re"
+      ]
+    },
+    {
+      "id": "next-process",
+      "type": "friend #6: hot lead asks the process",
+      "pass": true,
+      "fails": [],
+      "ms": 1,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [
+        "show_order_buttons"
+      ],
+      "bubbles": [
+        "Yay, sunke bahut khushi hui! 🎉 Aage bas itna: Order dabaiye aur ₹4,000 advance UPI se, phir logo aur photos yahin bhej dijiye. 2 working days me site ready, aap dekh lijiye (ek round changes included), tab baaki ₹3,999.",
+        "Kaam shuru hone se pehle mann badle to poora advance wapas 🙂 https://siteblitz.vercel.app/refunds"
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_name": "Rasoi Hub",
+        "business_type": "South Indian and Gujarati family restaurant",
+        "preview_notes": "minimal, other colours"
+      }
+    },
+    {
+      "id": "no-pack-trade",
+      "type": "preview for a trade with no pack (scrap dealer)",
+      "pass": true,
+      "fails": [],
+      "ms": 2,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [
+        "make_preview"
+      ],
+      "bubbles": [
+        "Bilkul! Shree Ram Scrap Traders ka free preview bana rahi hoon, yahin aa raha hai 😊"
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_name": "Shree Ram Scrap Traders",
+        "business_type": "scrap dealer (iron, plastic, paper)"
+      }
+    },
+    {
+      "id": "hospitality",
+      "type": "friend #13: 'hospitality acchi nahi lagi'",
+      "pass": false,
+      "fails": [
+        "no apology and no question"
+      ],
+      "ms": 15115,
+      "path": "primary",
+      "mode": "qwen",
+      "tries": 1,
+      "actions": [],
+      "bubbles": [
+        "Theek hai ji, bilkul samajh gayi. Aapka time valuable hai, isliye aapka faisla respect karti hoon 😊"
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_name": "Rasoi Hub",
+        "business_type": "South Indian and Gujarati family restaurant",
+        "person_type": "business",
+        "role": "owner",
+        "channels": [],
+        "checkup": "declined"
+      }
+    },
+    {
+      "id": "thanks-close",
+      "type": "thanks / closing",
+      "pass": true,
+      "fails": [],
+      "ms": 1,
+      "path": "fast",
+      "mode": "fast",
+      "tries": 0,
+      "actions": [],
+      "bubbles": [
+        "Thank you too 😊 Whenever you need anything, just write here."
+      ],
+      "card": {
+        "city": "Navsari",
+        "country": "India",
+        "lang_key": "hiR",
+        "business_name": "Rasoi Hub",
+        "business_type": "South Indian and Gujarati family restaurant"
+      }
+    }
+  ]
+}

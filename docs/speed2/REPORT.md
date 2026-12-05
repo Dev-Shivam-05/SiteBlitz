@@ -79,3 +79,25 @@ answers under 10 ms).
   "guarantee nahi".
 - Live capacity: ~160 Groq turns a day on the free key, then the old speed. More needs a paid Groq tier (owner's call).
 - Never run the full suites against the live key again in one night: they use the day's Groq tokens.
+
+## S7 brain fix round (2026-12-05 06:05-06:30 IST, all evals with SITARA_GROQ=0: no Groq tokens spent)
+
+Fixes:
+- `35772f3` brain.mjs: a preview critique now gets "a new preview is coming" plus at most ONE style question, in the
+  language and script of THIS message (`codeLineLang`: Devanagari, Gujarati, English, Roman Hindi). An English message
+  gets English code lines even when the card says `lang_key: hiR`. The code fallback (`lastResort`) remakes the preview
+  on a critique instead of the generic "kis cheez me madad chahiye". Tests: `eval/critique.test.mjs`.
+- `c228c52` harsh checker: the seo-guarantee check ignores an honest "koi guarantee nahi" / "no one can guarantee"
+  (`eval/harsh/checks.mjs` `rankGuarantee`). `d318e93`: the masculine-first-person check skips a third-person subject
+  ("guarantee koi nahi de sakta"); this was the second false fail on seo-guarantee. Tests: `eval/harsh/checks.test.mjs`.
+
+Gate (code 35772f3 + checkers d318e93):
+
+| Check | Required | Result | Output |
+|---|---|---|---|
+| unit tests | all pass | 195/195 (189 + 6 new; speed2 51/51) | `node --test` on every bots/sitara/**/*.test.mjs |
+| harsh | >= 26/30 + colour-change, design-complaint, seo pass | run 1 29/30 (only fail: seo-guarantee, the masculine-check false positive, fixed in d318e93); run 2 **28/30**, all 3 target cases pass; fails angry-delay, hospitality (qwen replies, not touched by S7) | `eval/harsh/out/harsh-s7-harsh-1-2026-12-05T00-44-17.md`, `harsh-s7-harsh-2-2026-12-05T00-57-45.md`, `harsh-s7-harsh-3cases-2026-12-05T00-52-37.md` (3/3) |
+| friend | >= 21/22 | **22/22** | `eval/out/friend-2026-12-05T00-51-33.md` |
+
+Left: qwen sometimes rewrites the added style question in its own words, and once said "naya preview banaya hai"
+(past tense) for a remake that was still being made. hospitality still fails on qwen (no apology or question).
