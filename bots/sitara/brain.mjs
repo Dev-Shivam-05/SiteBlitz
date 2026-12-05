@@ -660,6 +660,38 @@ export { toRomanHindi };
 // model labels it; and a critique of the preview's look ("simple / AI jaisa lag raha").
 const TRUST_RE = /bharos|bharoas|vishwas|bhrosa|fraud|scam|dhokha|thag|trust|vanish|bhaag ja|bhag ja|guarantee|pehle\s+(hi\s+)?(paisa|paise|payment|advance)|advance\s+kyu|paise?\s+(pehle\s+)?kyu|why\s+(pay\s+)?(first|upfront|advance)|safe\s+hai|legit/i;
 const CRITIQUE_RE = /\b(simple|sasta|sasti|cheap|basic|plain|boring|generic|dull|bekar|bakwas|ganda|average|normal sa)\b|\bai\s*(jaisa|jaisi|jesa|wala|wali|made|generated|type)\b|(accha|achha|acha|acchi|achhi|thik|theek)\s+nahi|pasand\s+nahi|not\s+(good|great|nice)|don'?t\s+like|didn'?t\s+like/i;
+/** The code lines for a preview critique (a remake is already set): "making a new one" + the ONE style question. */
+export function critiqueLines(lang) {
+  return {
+    hiR: { doing: "Naya preview alag look ke saath bana rahi hoon, yahin aa jayega.", ask: "Aapko kaisa look chahiye: dark aur premium, light aur clean, ya koi site jo aapko pasand ho?" },
+    en: { doing: "I am making a new preview with a different look; it will come here.", ask: "Which look do you want: dark and premium, light and clean, or a site you like?" },
+    hi: { doing: "नया प्रीव्यू अलग लुक के साथ बना रही हूँ, यहीं आ जाएगा।", ask: "आपको कैसा लुक चाहिए: डार्क और प्रीमियम, लाइट और क्लीन, या कोई साइट जो आपको पसंद हो?" },
+    gu: { doing: "નવો પ્રિવ્યૂ અલગ લુક સાથે બનાવી રહી છું, અહીં જ આવી જશે.", ask: "તમને કેવો લુક જોઈએ: ડાર્ક અને પ્રીમિયમ, લાઇટ અને ક્લીન, કે કોઈ સાઇટ જે તમને ગમે?" },
+  }[lang] || null;
+}
+
+/** What a critique reply still needs: "making a new one" unless it says so, the style question unless it asks one. */
+export function critiqueAddition(said, lang) {
+  const L = critiqueLines(lang);
+  if (!L) return null;
+  const doing = promisesPreview(said) || /\b(naya|new)\s+(preview|design|look)\b|नया\s*प्रीव्यू|નવો\s*પ્રિવ્યૂ/i.test(said);
+  const asks = /[?？]/.test(said);
+  return !doing ? (asks ? L.doing : `${L.doing} ${L.ask}`) : asks ? null : L.ask;
+}
+
+/**
+ * The language of a code-written line: "hi" / "gu" for those scripts, "en" when THIS message is written in English
+ * (even after a Roman Hindi chat or a card with lang_key hiR: S6 harsh colour-change), else "hiR" for a Roman Hindi
+ * chat, else "en". null for other scripts (the model's own words stay).
+ */
+export function codeLineLang(p, userScript, langText) {
+  if (userScript === "devanagari") return "hi";
+  if (userScript === "gujarati") return "gu";
+  if (userScript !== "latin") return null;
+  if (writesEnglish(langText)) return "en";
+  const theirs = [...(p.history || []).filter((m) => m.role === "user").map((m) => m.text), p.userText].join(" ");
+  return romanIndic(theirs) >= 0.04 || (p.card || {}).lang_key === "hiR" ? "hiR" : "en";
+}
 const STYLE_RE = /\b(dark|light|black|white|gold|golden|silver|colou?rs?|rang|premium|luxury|luxurious|minimal|modern|classic|elegant|royal|bold|font|style|theme|vibe|feel)\b/i;
 // "Spelling galat hai", "naam galat likha" (human-cases angry-spelling, round 3): a fix to their preview = a remake.
 export const NAME_FIX_RE = /\b(spelling|spelled|naam|name)\b[^.!?]{0,30}\b(galat|wrong|sahi nahi|theek nahi|mistake)\b|\bgalat\s+(spelling|naam)\b|\bwrong\s+(name|spelling)\b/i;
@@ -1839,7 +1871,9 @@ export async function reply(p, o = {}) {
   // Code-enforced answers (owner QA 2026-12-02: the prompt alone left them out in some turns). Latin-script chats only:
   // the lines below are Roman Hindi or English; other scripts keep the model's own words.
   const latinChat = userScript === "latin";
-  const hinglish = romanIndic([...(p.history || []).filter((m) => m.role === "user").map((m) => m.text), p.userText].join(" ")) >= 0.04 || (p.card || {}).lang_key === "hiR";
+  // A message written in English gets English code lines, even when the chat or the card (lang_key hiR) was Roman Hindi
+  // (S6 harsh colour-change: "I don't liked the colour" got the Roman Hindi "kaisa look chahiye" question).
+  const hinglish = codeLineLang(p, userScript, langText) === "hiR";
   const said = () => res.out.bubbles.join(" ");
   const addLine = (line) => {
     // Not canned (owner 2026-12-03): a code-written line she already sent in this chat is not sent again.
@@ -1929,9 +1963,13 @@ export async function reply(p, o = {}) {
     }
     res.out.actions = [...new Set([...(res.out.actions || []), "remake_preview"])];
     res.forceRemake = true;
-    if (critique && !styleAnswer && latinChat && !/[?？]/.test(said())) addLine(hinglish
-      ? "Aapko kaisa look chahiye: dark aur premium, light aur clean, ya koi site jo aapko pasand ho? Bataiye, usi hisaab se naya preview bana deti hoon."
-      : "Which look do you want: dark and premium, light and clean, or a site you like? Tell me and I will make a new preview in that style.");
+    // A critique is answered by DOING it (harsh colour-change / design-complaint: a reply that only asked "which colours?"
+    // failed): the remake is set above, so she says it is coming, in THEIR language and script, plus the ONE style
+    // question when the reply has none yet.
+    if (critique && !styleAnswer) {
+      const line = critiqueAddition(said(), codeLineLang(p, userScript, langText));
+      if (line) addLine(line);
+    }
   }
   // 2a. A preview promised while the business name or trade is unknown never arrives (the code needs both; friend-cases
   // final run: "अभी मैं आपके लिए एक फ्री प्रीव्यू भेज रही हूँ" with no shop name): the one missing question is added.
@@ -2263,7 +2301,9 @@ export function lastResort(p = {}) {
   const typedLast = p.kind === "voice" ? [...(p.history || [])].reverse().find((m) => m.role === "user" && m.kind !== "voice" && dominantScript(m.text) !== "none") : null;
   const script = dominantScript(typedLast ? typedLast.text : text);
   const theirs =[...(p.history || []).filter((m) => m.role === "user").map((m) => m.text), text].join(" ");
+  // An English message gets English, whatever the chat or card was before (S6 harsh colour-change got Roman Hindi).
   const lang = script === "devanagari" ? "hi" : script === "gujarati" ? "gu"
+    : script === "latin" && writesEnglish(langTextOf(text, p.history)) ? "en"
     : romanIndic(theirs) >= 0.04 || ["hiR"].includes(card.lang_key) ? "hiR" : "en";
   const nego = { pushes: 0, special: false, extra_pages: 0, ...(p.nego || {}) };
   const code = codeOf(card);
@@ -2273,7 +2313,11 @@ export function lastResort(p = {}) {
   const placeKnown = !!(card.country || card.city) || script !== "latin" || /₹|\bupi\b|rupee|lakh/i.test(theirs) || romanIndic(theirs) >= 0.04;
   let topic = "other";
   // Owner's live chat 2026-12-03: "maine jo advance diya tha uska kya hua?" with no order here, and a link to his own site.
-  if (ANNOYED_RE.test(text)) topic = "annoyed";
+  // A critique of the preview they already have ("I don't liked the colour", "design bekar hai") gets a remake and the
+  // style question (S6 harsh colour-change: the code answer asked "kis cheez me madad chahiye" instead).
+  const critique = p.previewSent && CRITIQUE_RE.test(text) && !/wapas|vapas|refund|paisa|paise|money back/i.test(text);
+  if (critique) topic = "critique";
+  else if (ANNOYED_RE.test(text)) topic = "annoyed";
   // Owner's live chat 2026-12-04 14:09: "aap khud ko introduce nhi karoge?" got the career line; it gets an introduction.
   // "bot ho kya 😂" is a question about her, not a chatbot order (sales eval bot-playful got the apps / CRM line).
   else if (isIntroAsk(text) || isAiQuestion(text)) topic = "intro";
@@ -2296,6 +2340,7 @@ export function lastResort(p = {}) {
   else if (BUILD_RE.test(text)) topic = "build";
   const previewReady = !!(biz && (card.business_type || card.what));
   const L = {
+    critique: Object.fromEntries(["hiR", "en", "hi", "gu"].map((k) => [k, [`${critiqueLines(k).doing} ${critiqueLines(k).ask}`]])),
     preview: previewReady ? {
       hiR: [`Bilkul! ${biz} ka free preview bana rahi hoon, yahin aa raha hai 😊`],
       en: [`Sure! I'm making the free preview for ${biz}, it will come right here 😊`],
@@ -2529,7 +2574,9 @@ export function lastResort(p = {}) {
   const spoken = bubbles.join(" ").replace(/https?:\/\/\S+/g, "").trim();
   const intents = { intro: ["ai_question"], trust: ["trust_concern"], pushback: ["price_pushback"], price: ["price"], job: ["portfolio"], diy: ["advice_request"], budget: ["other"], build: ["out_of_scope_feature"], work: ["detail_request"], work2: ["detail_request"], paid: ["payment"], link: ["advice_request"], annoyed: ["other"], hello: ["greeting"], sad: ["small_talk"], other: ["other"] }[pickT] || ["other"];
   return {
-    out: { bubbles, spoken, card: { ...card }, intents, actions: topic === "price" && placeKnown ? ["show_packages"] : pickT === "preview" && previewReady ? ["make_preview"] : [], team_note: null, extra_pages: null,
+    out: { bubbles, spoken,
+      card: topic === "critique" ? { ...card, preview_notes: [card.preview_notes, text.slice(0, 200)].filter(Boolean).join("; ") } : { ...card },
+      intents, actions: topic === "price" && placeKnown ? ["show_packages"] : pickT === "preview" && previewReady ? ["make_preview"] : topic === "critique" ? ["remake_preview"] : [], team_note: null, extra_pages: null,
       asks_for: null, topic: "none", voice: lang === "en" ? (card.voice || "en-IN") : lang === "gu" ? "gu-IN" : "hi-IN",
       wants_order: false, ready_for_preview: false, needs_human: false },
     issues: [], warnings: [], tries: 0, nego, mode: "code", ms: 0, lastResortTopic: topic,
