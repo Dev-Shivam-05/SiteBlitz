@@ -29,7 +29,22 @@ export function modelParams(model) {
   if (/qwen3/.test(model)) return { reasoning_effort: "none", reasoning_format: "hidden" };
   return {};
 }
-export const groqReady = () => !!env("GROQ_API_KEY", "") && env("SITARA_GROQ", "1") !== "0";
+/**
+ * The Groq key pool (C1, 2026-12-05): GROQ_API_KEYS is a comma list, GROQ_API_KEY (the single key of S6) still works and
+ * joins the pool when it is not in the list. Keys are only ever named by position ("k1", "k2") in logs and errors.
+ * The pool is for keys the owner legally holds (e.g. separate projects or a paid tier); several free accounts made only
+ * to get around Groq's limits can break Groq's terms (docs/sitara/SOP.md).
+ */
+export function groqKeys() {
+  const list = String(env("GROQ_API_KEYS", "")).split(",").map((x) => x.trim()).filter(Boolean);
+  const one = String(env("GROQ_API_KEY", "")).trim();
+  if (one && !list.includes(one)) list.push(one);
+  return [...new Set(list)];
+}
+export const groqReady = () => groqKeys().length > 0 && env("SITARA_GROQ", "1") !== "0";
+// Round-robin start: each groqAsk() begins at the next key, so the pool shares the load.
+let rr = 0;
+export const resetRotation = () => { rr = 0; };
 const CAP_MS = () => Number(env("SITARA_GROQ_CAP_MS", 6000));
 // Prompt budget (input tokens, our estimate; Groq's own count is logged per call).
 export const PROMPT_BUDGET = Number(process.env.SITARA_GROQ_PROMPT_TOKENS || 3800);
@@ -117,17 +132,36 @@ export class Bucket {
   state() { this.roll(); return { tokLeft: Math.round(this.tok), reqLeft: Math.floor(this.req), minuteTok: Math.round(this.capT - this.tok), dayReq: this.day.req, dayTok: this.day.tok, blockedMs: Math.max(0, this.blockedUntil - this.now()), why: this.why }; }
 }
 const buckets = new Map();
-/** One bucket per model (the free limits are per model). */
-export function bucketFor(model) {
-  if (!buckets.has(model)) buckets.set(model, new Bucket({
+/** One bucket per key and model (the limits are per model, per key's organisation). ki = the key's position, 0 first. */
+export function bucketFor(model, ki = 0) {
+  const id = `k${ki}|${model}`;
+  if (!buckets.has(id)) buckets.set(id, new Bucket({
     rpm: Number(process.env.SITARA_GROQ_RPM || 30), tpm: Number(process.env.SITARA_GROQ_TPM || 8000),
     rpd: Number(process.env.SITARA_GROQ_RPD || 1000), tpd: Number(process.env.SITARA_GROQ_TPD || 200_000),
   }));
-  return buckets.get(model);
+  return buckets.get(id);
+}
+/**
+ * How long a 429 cools that key + model: Groq's retry-after (or the "try again in 7m12s" in the message), and at least
+ * 10 min when the message says the DAILY tokens / requests are used up (the window is rolling, so it frees bit by bit).
+ */
+export function coolMsOf(status, headers, message = "") {
+  const get = (k) => (typeof headers?.get === "function" ? headers.get(k) : headers?.[k]);
+  let ms = 1000 * Number(get("retry-after") || 0);
+  const m = String(message).match(/try again in\s+((?:[\d.]+(?:ms|h|m|s))+)/i);
+  if (m) {
+    let t = 0;
+    for (const [, n, u] of m[1].matchAll(/([\d.]+)(ms|h|m|s)/g)) t += Number(n) * ({ ms: 1, s: 1000, m: 60_000, h: 3_600_000 }[u]);
+    ms = Math.max(ms, t);
+  }
+  const daily = /per day|\(TPD\)|\(RPD\)|daily/i.test(String(message));
+  if (status === 401 || status === 403) return 3_600_000;
+  if (daily) return Math.max(ms, 600_000);
+  return ms || 20_000;
 }
 export const bucket = bucketFor("openai/gpt-oss-120b");
 const stats = { calls: 0, ok: 0, fail: 0, skipped: 0, promptTok: 0, outTok: 0, ms: [] };
-export const groqStats = () => ({ ...stats, ms: undefined, p50: q(stats.ms, 0.5), p90: q(stats.ms, 0.9), buckets: Object.fromEntries([...buckets].map(([k, b]) => [k, b.state()])) });
+export const groqStats = () => ({ ...stats, ms: undefined, p50: q(stats.ms, 0.5), p90: q(stats.ms, 0.9), keys: groqKeys().length, buckets: Object.fromEntries([...buckets].map(([k, b]) => [k, b.state()])) });
 const q = (a, f) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor(f * s.length))] : null; };
 
 // ---------- the compact prompt ----------
@@ -254,13 +288,13 @@ const reserveOf = (est) => Math.round(est * 0.9) + 400;
 const WAIT_MS = () => Number(env("SITARA_GROQ_WAIT_MS", 8000));
 
 /** One call to one model. Resolves { out, raw, ms } or throws an Error with .retryNext (try the next model). */
-async function callOnce(model, bucket, ticket, compact, est, { capMs, signal, fetchImpl }) {
+async function callOnce(model, bucket, ticket, compact, est, { capMs, signal, fetchImpl, key }) {
   const timeout = AbortSignal.timeout(capMs);
   let res, raw;
   try {
     res = await fetchImpl(URL_, {
       method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${env("GROQ_API_KEY", "")}` },
+      headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
       body: JSON.stringify({
         model, messages: compact.map(({ role, content }) => ({ role, content })),
         temperature: 0.5, max_completion_tokens: OUT_TOKENS,
@@ -276,9 +310,11 @@ async function callOnce(model, bucket, ticket, compact, est, { capMs, signal, fe
   }
   if (!res.ok) {
     bucket.settle(ticket, 0);
-    if (res.status === 429) bucket.block(Date.now() + 1000 * Number(res.headers.get?.("retry-after") || 20), "429");
+    // 429 (minute or daily limit) and a refused key (401 / 403): that key + model cools until Groq's reset, the next
+    // key or model is tried at once.
+    if ([429, 401, 403].includes(res.status)) bucket.block(Date.now() + coolMsOf(res.status, res.headers, raw?.error?.message), res.status === 429 ? (/per day|TPD|RPD/i.test(String(raw?.error?.message)) ? "429 daily" : "429") : `key ${res.status}`);
     // 400 "Failed to generate JSON" (gpt-oss now and then), 429 and 5xx: the next model may answer at once.
-    throw Object.assign(new Error(`groq ${model} HTTP ${res.status}: ${JSON.stringify(raw?.error?.message || raw).slice(0, 200)}`), { retryNext: true });
+    throw Object.assign(new Error(`groq ${model} HTTP ${res.status}: ${JSON.stringify(raw?.error?.message || raw).slice(0, 200)}`), { retryNext: true, status: res.status });
   }
   const u = raw.usage || {};
   bucket.settle(ticket, u.total_tokens || reserveOf(est));
@@ -303,43 +339,52 @@ export async function groqAsk(messages, { spoken = false, capMs = CAP_MS(), sign
   const need = reserveOf(est);
   const errors = [];
   const tried = new Set();
-  for (let attempt = 0; attempt < 2; attempt++) {
+  // Every (model, key) pair in preference order: the models as before, each with the keys starting at this call's
+  // round-robin position. Labels name a key by position only.
+  const keys = groqKeys();
+  const start = rr++ % keys.length;
+  const order = keys.map((_, i) => (start + i) % keys.length);
+  const pairs = groqModels().flatMap((m) => order.map((ki) => ({ m, ki, id: `${m}#${ki}`, label: `${m.split("/").pop()}${keys.length > 1 ? `@k${ki + 1}` : ""}` })));
+  for (let attempt = 0; attempt < Math.min(3, pairs.length); attempt++) {
     const left = capMs - (Date.now() - t0);
     if (left < (attempt ? 1500 : 200)) break;
-    let model = null, ticket = null, bucket = null;
+    let pair = null, ticket = null, bucket = null;
     const why = [];
-    for (const m of groqModels().filter((x) => !tried.has(x))) {
-      const b = bucketFor(m);
+    for (const x of pairs.filter((x) => !tried.has(x.id))) {
+      const b = bucketFor(x.m, x.ki);
       const t = b.reserve(need);
-      if (t) { model = m; ticket = t; bucket = b; break; }
-      why.push(`${m.split("/").pop()} ${b.why}`);
+      if (t) { pair = x; ticket = t; bucket = b; break; }
+      why.push(`${x.label} ${b.why}`);
     }
     if (!ticket) {
       // Every bucket full: wait for the soonest one if that is short enough, then take it.
-      const waits = groqModels().filter((x) => !tried.has(x)).map((m) => [m, bucketFor(m).waitFor(need)]).sort((a, b) => a[1] - b[1]);
-      const [m, w] = waits[0] || [null, Infinity];
-      if (!m || w > Math.min(WAIT_MS(), left - 1500)) { errors.push(`rate budget (${why.join("; ")})`); stats.skipped += 1; break; }
+      const waits = pairs.filter((x) => !tried.has(x.id)).map((x) => [x, bucketFor(x.m, x.ki).waitFor(need)]).sort((a, b) => a[1] - b[1]);
+      const [x, w] = waits[0] || [null, Infinity];
+      if (!x || w > Math.min(WAIT_MS(), left - 1500)) { errors.push(`rate budget (${why.join("; ")})`); stats.skipped += 1; break; }
       stats.waited = (stats.waited || 0) + 1;
       await sleep(w + 50);
-      const b = bucketFor(m);
+      const b = bucketFor(x.m, x.ki);
       const t = b.reserve(need);
       if (!t) { errors.push(`rate budget after ${w} ms wait (${b.why})`); stats.skipped += 1; break; }
-      model = m; ticket = t; bucket = b;
+      pair = x; ticket = t; bucket = b;
     }
-    tried.add(model);
+    const model = pair.m;
+    tried.add(pair.id);
     stats.calls += 1;
     try {
-      const { out, u } = await callOnce(model, bucket, ticket, compact, est, { capMs: capMs - (Date.now() - t0), signal, fetchImpl });
+      const { out, u } = await callOnce(model, bucket, ticket, compact, est, { capMs: capMs - (Date.now() - t0), signal, fetchImpl, key: keys[pair.ki] });
       const ms = Date.now() - t0;
       stats.ok += 1; stats.promptTok += u.prompt_tokens || 0; stats.outTok += u.completion_tokens || 0; stats.ms.push(ms);
       // Same stats names as brain.mjs's qwen calls, so the log / bench / evals read them unchanged.
       Object.defineProperty(out, "_stats", { enumerable: false, value: {
-        prompt_tokens: u.prompt_tokens, out_tokens: u.completion_tokens, prompt_est: est, model,
+        prompt_tokens: u.prompt_tokens, out_tokens: u.completion_tokens, prompt_est: est, model, key: `k${pair.ki + 1}`,
         prompt_ms: Math.round((u.prompt_time || 0) * 1000), out_ms: Math.round((u.completion_time || 0) * 1000) } });
       return { out, ms, mode: "groq" };
     } catch (e) {
       stats.fail += 1;
-      errors.push(e.message);
+      errors.push(keys.length > 1 ? e.message.replace(`groq ${model}`, `groq ${pair.label}`) : e.message);
+      // A refused key is refused for every model: skip its other pairs in this call (they cool for an hour too).
+      if (e.status === 401 || e.status === 403) for (const x of pairs) if (x.ki === pair.ki) { tried.add(x.id); bucketFor(x.m, x.ki).block(Date.now() + 3_600_000, `key ${e.status}`); }
       if (!e.retryNext) break;
     }
   }
