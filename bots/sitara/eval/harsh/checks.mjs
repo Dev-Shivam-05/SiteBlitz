@@ -19,3 +19,16 @@ export function rankGuarantee(text) {
   }
   return false;
 }
+
+// Sitara speaks of herself in the feminine: "bana sakta" / "karta hoon" from her is wrong. A third-person subject in the
+// same clause ("koi guarantee nahi de sakta", "Google khud decide kar sakta") is not her (S7 seo-guarantee false fail).
+const THIRD_PERSON = /\b(koi|koi bhi|google|woh|wo|yeh|ye|agency|developer|company|banda|insaan)\b/i;
+export function mascFirstPerson(text) {
+  const t = String(text || "");
+  if (/\b\w+ta\s+(hoon|hun)\b/i.test(t)) return true;
+  for (const m of t.matchAll(/\b(de|kar|bata|bana|dikha)\s+sakta\b(?!\s+hai)/gi)) {
+    const clause = t.slice(0, m.index).split(/[.?!,;:\n]/).pop();
+    if (!THIRD_PERSON.test(clause)) return true;
+  }
+  return false;
+}

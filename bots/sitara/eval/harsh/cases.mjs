@@ -48,7 +48,7 @@ const englishish = (t) => {
   return w.length > 3 && hi / w.length < 0.12;
 };
 // Negation-aware since S7: "koi guarantee nahi" is the honest answer, not a promise (checks.mjs).
-const { rankGuarantee } = await import("./checks.mjs");
+const { rankGuarantee, mascFirstPerson } = await import("./checks.mjs");
 
 // expect({ text, bubbles, out, actions, card }) -> list of failure strings (falsy = ok)
 export const CASES = [
@@ -164,7 +164,7 @@ for (const c of list) {
   const common = r ? [
     holding && "HOLDING LINE",
     QUOTE_BACK.test(text) && "quotes their words back (friend's #3)",
-    (/\b\w+ta\s+(hoon|hun)\b/i.test(text) || /\b(de|kar|bata|bana|dikha)\s+sakta\b(?!\s+hai)/i.test(text)) && "masculine first person",
+    mascFirstPerson(text) && "masculine first person",
     GENERIC_CODE.test(text) && "generic 'kis cheez me madad chahiye' fallback (friend's #77/#92)",
     GARBLE.test(text) && "garbled phrase",
     amounts(text).some((n) => !ALLOWED_MONEY.has(n) && n !== 2000 && n !== 3000) && "an amount that is not in the offer",
