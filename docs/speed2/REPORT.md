@@ -60,3 +60,22 @@ the 3rd price pushback (the special price stays the model's), a foreign card for
 | human | >= 16/20 | 15/20 | 15/20; after b785bb5: 15/20 | the 3 fast-path fails (price-ask, preview-liked-next, bot-tease) are fixed in b785bb5; the 5 left are qwen turns (judge 4/5, 4/6) |
 | harsh p90 | <= 10 s | 1.7 s with Groq (run 7) | 29-30 s with Groq out | depends on Groq's daily tokens |
 | Groq | free limits | yes, never over | | daily tokens are the binding limit |
+
+Gate set 3 (05:31-06:00 IST, code b785bb5, paced): **friend 22/22, harsh 26/30, human 17/20**: the quality bar passes.
+Groq's daily window is rolling, not reset at UTC midnight: a 2.4K probe passed at 05:31, then Groq answered 429 again
+from the first suite on, so all model turns ran on qwen (harsh p50 1.3 s, p90 31.0 s, 16/30 within 10 s; the 15 code
+answers under 10 ms).
+
+## Release candidate and what is still open
+
+- Candidate: **b785bb5** (code) + 088e838 (docs). Quality gate passes on it; the speed gate (p90 <= 10 s) was
+  shown with Groq available (run 7: p90 1.7 s, 30/30 within 10 s) on 4218e50, the same Groq path minus the prompt
+  fixes since; it has to be re-run once Groq's daily tokens are back (about 24 h after tonight's evals):
+  `SITARA_S2_PACE_MS=8000 SITARA_S2_LOG=<file> node eval/harsh/cases.mjs --brain eval/speed2/brain-s2` and
+  `node eval/speed2/summarize.mjs <file>`.
+- brain.mjs is untouched: apply with `node bots/sitara/eval/speed2/patch-brain.mjs --apply` after the Director's go.
+- Owned by S1 (brain.mjs): colour-change / design-complaint still fail on qwen because the post-check adds the
+  "which look do you want" question in Roman Hindi (also to English chats); seo-guarantee's checker flags the honest
+  "guarantee nahi".
+- Live capacity: ~160 Groq turns a day on the free key, then the old speed. More needs a paid Groq tier (owner's call).
+- Never run the full suites against the live key again in one night: they use the day's Groq tokens.
