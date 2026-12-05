@@ -129,6 +129,9 @@ export function finalizeTurn(p = {}, r = null) {
       out.wants_order = false;
       out.card = { ...(out.card || {}), interest: "said_no" };
     }
+    // Objection c1-final no-salon-hiR: the model marked said_no at the reason step, which ends follow-ups. Only the exit
+    // step (above) or a stop closes the person; while she is still trying, the model's said_no is dropped.
+    if ((obj.step === "reason" || obj.step === "angle") && out.card?.interest === "said_no") out.card = { ...out.card, interest: p.card?.interest && p.card.interest !== "said_no" ? p.card.interest : null };
     r.objection = { type: obj.type, step: obj.step, angle: obj.angle || null };
   }
   // ---- preview change -> team handoff (never a remake by Sitara) ----

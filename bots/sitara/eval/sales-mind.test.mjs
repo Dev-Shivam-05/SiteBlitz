@@ -134,7 +134,8 @@ test("salesturn: stop and a plain preview change are code answers; finalize enfo
   assert.ok(r.lead.next_step.startsWith("team:"));
   // A model reply that forgot the reason question gets one; an exit reply loses its questions and packages.
   const p1 = S.prepareTurn({ userText: "nahi chahiye", card: { business_type: "salon" }, history: [] });
-  const r1 = S.finalizeTurn(p1, { path: "primary", out: { bubbles: ["Theek hai, samajh sakti hoon."], actions: ["show_packages"], intents: ["not_interested"], card: {} } });
+  const r1 = S.finalizeTurn(p1, { path: "primary", out: { bubbles: ["Theek hai, samajh sakti hoon."], actions: ["show_packages"], intents: ["not_interested"], card: { interest: "said_no" } } });
+  assert.notEqual(r1.out.card.interest, "said_no");
   assert.match(r1.out.bubbles.join(" "), /[?？]/);
   assert.ok(!r1.out.actions.includes("show_packages"));
   const st = { type: "not_interested", steps: 3, angles: ["a", "b"], at: Date.now(), lastReply: "x" };
