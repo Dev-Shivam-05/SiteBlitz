@@ -28,7 +28,10 @@ export function prepareTurn(p = {}) {
     if (obj && obj.step !== "reopened") q._obj = obj;
     else if (obj) q._objReset = obj.state;
   }
-  q._leadAsk = missingAsk(p.lead || {}, { objection: q._obj, previewSent: !!p.previewSent });
+  // Human eval c1 (kaise-ho-friend, aap-to-tum): a missing lead field turned small talk into a business question. The
+  // ask waits for a message about their work.
+  const smallTalk = SMALL_TALK_RE.test(text) || text.trim().split(/\s+/).length < 4;
+  q._leadAsk = smallTalk ? null : missingAsk(p.lead || {}, { objection: q._obj, previewSent: !!p.previewSent });
   return q;
 }
 
@@ -50,7 +53,8 @@ export function codeTurn(p = {}) {
   return null;
 }
 
-const GOODBYE_RE = /jab\s+bhi|jab\s+man|message\s+kar\s+dena|take\s+care|aaram\s+kijiye|whenever\s+you|\bbye\b|जब\s*भी|જ્યારે\s*પણ/i;
+const SMALL_TALK_RE = /\b(kaise\s+ho|kaisi\s+ho|kya\s+haal|kya\s+chal\s+raha|khana\s+khaya|khaana\s+khaya|chai\s+pi|tum\s+bolo|aap\s+aap|dost\s+jaise|how\s+are\s+you|how'?s\s+it\s+going|good\s+(morning|night|evening)|thank\w*|shukriya|dhanyavaad|haha+|lol)\b|कैसे\s*हो|कैसी\s*हो|खाना\s*खाया|કેમ\s*છો|જમ્યા/i;
+const GOODBYE_RE =/jab\s+bhi|jab\s+man|message\s+kar\s+dena|take\s+care|aaram\s+kijiye|whenever\s+you|\bbye\b|जब\s*भी|જ્યારે\s*પણ/i;
 // A cold close is not a graceful exit (owner 2026-12-03: never "aapki marzi").
 const COLD_RE = /aap\s*ki\s+marzi|aapki\s+marzi|mat\s+lijiye|your\s+(choice|call)|आपकी\s*मर्ज़?ी/i;
 const DOOR_RE = /jab\s+bhi|kabhi\s+bhi|yahin\s+likh|yahan\s+(message|likh)|any\s?time|whenever|write\s+here|जब\s*भी|यहीं|જ્યારે\s*પણ|અહીં/i;

@@ -47,6 +47,12 @@ export function handoffBubbles({ lang = "hiR", card = {}, userText = "" } = {}) 
   // When they are upset: the sorry, no "ji", short words.
   const name = upset || ourMistake ? "" : String(card.name || "").trim().split(/\s+/)[0] || "";
   const biz = String(card.business_name || "").trim();
+  // Human eval c1 run 2: to an upset person even "hamari team ... unhe bhej rahi hoon" read like a support desk. One
+  // personal bubble: the sorry, who fixes it (her designer), that she is telling them now, they reply in this chat.
+  if (lang === "hiR" && (upset || ourMistake)) {
+    const fix = ourMistake ? `${biz ? `${biz} ka ` : ""}naam sahi karke` : `${biz ? `${biz} ke preview me ` : ""}${what} achhe se badal ke`;
+    return [`Sorry, ${ourMistake ? "naam ki galti hamari hai" : "yeh aapko pasand nahi aaya"} 🙏 Main abhi apne designer ko bol rahi hoon, woh ${fix} isi chat me aapse connect karenge.`];
+  }
   const L = {
     hiR: [
       `${ourMistake ? "Sorry, naam ki galti hamari hai 🙏 " : upset ? "Sorry, yeh aapko pasand nahi aaya 🙏 " : ""}${name ? `${name} ji, ` : ""}${biz ? `${biz} ke preview me ` : "Preview me "}${what} ${ourMistake ? "hamari team theek karegi" : "ka badlav hamari team achhe se karegi"}.`,
@@ -74,4 +80,4 @@ const LINE = {
 };
 export const handoffLine = (lang = "hiR") => LINE[lang] || handoffBubbles({ lang })[1];
 /** Does a reply already tell them the team takes the change? */
-export const saysHandoff = (text = "") => /\b(team|designers?)\b[^.!?]{0,60}\b(bhej|send|connect|karegi|karenge|will)|\b(bhej|send\w*)\b[^.!?]{0,40}\bteam\b|टीम[^।]{0,40}(भेज|जुड़|करेगी)|ટીમ[^.]{0,40}(મોકલ|સંપર્ક|કરશે)/i.test(String(text));
+export const saysHandoff = (text = "") => /\b(team|designers?)\b[^.!?]{0,60}\b(bhej|send|connect|karegi|karenge|will|bol\s+rahi|bata\s+rahi)|\b(bhej|send\w*)\b[^.!?]{0,40}\bteam\b|टीम[^।]{0,40}(भेज|जुड़|करेगी)|ટીમ[^.]{0,40}(મોકલ|સંપર્ક|કરશે)/i.test(String(text));
