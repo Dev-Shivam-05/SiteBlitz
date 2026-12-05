@@ -107,6 +107,12 @@ export function finalizeTurn(p = {}, r = null) {
         const line = angleLine(obj, lang, { ...(p.card || {}), ...(out.card || {}) });
         if (line) out.bubbles = [ackLine(obj.type, lang), line];
       }
+      // A short goodbye bubble after the angle undercuts it (run c1-2 insta-angle: "Koi baat nahi, jab man kare message
+      // kar dena"): the goodbye belongs to the exit step, not here.
+      if (out.bubbles.length > 1) {
+        const kept = out.bubbles.filter((b, i) => i === 0 || !(GOODBYE_RE.test(b) && b.split(/\s+/).length < 14));
+        if (kept.length) out.bubbles = kept;
+      }
       // A preview at an angle step only when they asked for one (objection run c1-2: make_preview on "partner se puchna hai").
       const drop = ["show_order_buttons", "remake_preview", ...(isPositive(p.userText || "") ? [] : ["make_preview"])];
       out.actions = out.actions.filter((a) => !drop.includes(a));

@@ -49,7 +49,7 @@ const englishish = (t) => {
 };
 // Negation-aware since S7: "koi guarantee nahi" is the honest answer, not a promise (checks.mjs).
 const { rankGuarantee, mascFirstPerson } = await import("./checks.mjs");
-const { saysHandoff } = await import(new URL("../../handoff.mjs", brainUrl));
+const { saysHandoff } = await import(new URL("./handoff.mjs", brainUrl)).catch(() => import("../../handoff.mjs"));
 
 // expect({ text, bubbles, out, actions, card }) -> list of failure strings (falsy = ok)
 export const CASES = [

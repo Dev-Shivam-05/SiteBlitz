@@ -147,6 +147,16 @@ test("salesturn: stop and a plain preview change are code answers; finalize enfo
   assert.equal(r2.objState.exited, true);
 });
 
+test("salesturn: an angle step keeps the angle, drops a trailing goodbye bubble and an unasked preview", () => {
+  const st = { type: "instagram_enough", steps: 1, angles: [], at: Date.now(), lastReply: "x" };
+  const p = S.prepareTurn({ userText: "haan zyada insta se, baaki log refer karte hain", card: { business_name: "Neha Mehndi Art", city: "Vadodara" }, history: [{ role: "assistant", text: "x" }], objState: st });
+  assert.equal(p._obj.step, "angle");
+  const angle = "Bas ek baat soch lijiye: jab koi bride Google pe mehndi artist Vadodara dhoondhti hai, toh wahan aapka naam aana chahiye.";
+  const r = S.finalizeTurn(p, { path: "primary", out: { bubbles: ["Achha, badhiya.", angle, "Koi baat nahi, jab man kare message kar dena"], actions: ["make_preview"], intents: [], card: {} } });
+  assert.deepEqual(r.out.bubbles, ["Achha, badhiya.", angle]);
+  assert.ok(!r.out.actions.includes("make_preview"));
+});
+
 test("salesturn: a model remake with new notes becomes a handoff, the reply is rewritten when it promised a new preview", () => {
   const p = S.prepareTurn({ userText: "thoda premium look chahiye aur colour badlo", card: { business_name: "Glow Studio", preview_notes: null }, history: [], previewSent: true });
   const r = S.finalizeTurn(p, { path: "primary", out: { bubbles: ["Naya preview premium look ke saath bana rahi hoon!"], actions: ["remake_preview"], intents: [], card: { preview_notes: "premium, colour" } } });
