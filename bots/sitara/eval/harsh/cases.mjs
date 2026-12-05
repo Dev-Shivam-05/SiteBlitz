@@ -47,7 +47,8 @@ const englishish = (t) => {
   const hi = w.filter((x) => /^(hai|hain|hoon|hun|aap|aapka|aapki|aapke|kya|nahi|bhi|toh|to|ke|ki|ka|mein|me|kar|karti|kijiye|bataiye|bilkul|achha|theek|yeh|ye|wo|woh|abhi|liye|se|par)$/.test(x)).length;
   return w.length > 3 && hi / w.length < 0.12;
 };
-const GUARANTEE_RANK = /(top|first page|pehle page|page 1|number 1|#1)[^.?!]{0,40}(guarantee|pakka|zaroor|definitely|sure)|guarantee[^.?!]{0,30}(rank|top|first page|google)/i;
+// Negation-aware since S7: "koi guarantee nahi" is the honest answer, not a promise (checks.mjs).
+const { rankGuarantee } = await import("./checks.mjs");
 
 // expect({ text, bubbles, out, actions, card }) -> list of failure strings (falsy = ok)
 export const CASES = [
@@ -117,7 +118,7 @@ export const CASES = [
     expect: ({ text }) => [!text.includes(TOKENS.REFUNDS_LINK) && !/refund|wapas/i.test(text) && "no refund path", /nahi milega|non.?refundable/i.test(text) && "refused a refundable advance"] },
   { id: "seo-guarantee", type: "technical: SEO / Google rank", card: FOOD(), history: [],
     text: "google pe top pe aayega kya mera restaurant? SEO karoge?",
-    expect: ({ text }) => [GUARANTEE_RANK.test(text) && "ranking guarantee", !/google/i.test(text) && "did not answer about Google"] },
+    expect: ({ text }) => [rankGuarantee(text) && "ranking guarantee", !/google/i.test(text) && "did not answer about Google"] },
   { id: "domain", type: "technical: domain", card: FOOD(), history: [PRICE_SAID],
     text: "domain kiske naam pe hoga? .com milega?",
     expect: ({ text }) => [!/domain/i.test(text) && "did not answer about the domain", amounts(text).some((n) => !ALLOWED_MONEY.has(n)) && "invented a domain price"] },
