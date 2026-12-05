@@ -16,6 +16,8 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { createBurst, bufferable, mergeMessages } from "./queue.mjs";
 import { post, getBuffer, formBody, deadlineFor } from "./tg-http.mjs";
 import { FAMILIES, DENSITIES, themeChoices } from "./preview-page.mjs";
+import { handoffRecord, buildLead } from "./leads.mjs";
+import { handoffBubbles } from "./handoff.mjs";
 import { previewPageHtml, previewStageHtml, previewBezelHtml, previewFilmHtml, previewPlan, filmOffer, themesHtml, stillPageHtml, THEME_LABEL, SCREEN, LAPTOP, FILM_HOLE, orderHtml, statusHtml, STAGES } from "./cards.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -345,6 +347,31 @@ function cardLines(person) {
   ];
   return rows.filter(([, v]) => v).map(([k, v]) => `<b>${k}:</b> ${esc(v)}`).join("\n");
 }
+const readJson = (key) => { try { return JSON.parse(store.get(key) || "null"); } catch { return null; } };
+/** The preview the team should change: the last preview line in the chat + its palette (previews live in Telegram, no URL). */
+function previewRef(chatId) {
+  const last = store.history(chatId, 40).reverse().find((m) => /^\[sent the homepage preview/.test(m.text || ""));
+  const pal = readJson(`pvpal:${chatId}`);
+  return last ? `${last.text.slice(0, 220)} (sent ${last.ts}${pal?.name ? `, palette ${pal.name}` : ""}; the video was also sent to the founders)` : null;
+}
+/**
+ * C1 (owner 2026-12-05): a preview change is made by the team, not by Sitara. Stores the handoff record (table handoffs)
+ * and alerts the founders with who, what change, which preview and how to reach them; they reply to the alert to answer
+ * in this chat.
+ */
+async function teamHandoff(person, text, base = null) {
+  const chatId = person.chat_id;
+  const rec = { ...handoffRecord({ chatId, card: person.card || {}, userText: text, tgUser: person.tg_user || {}, phone: person.phone, previewRef: previewRef(chatId), lead: store.lead(chatId) }),
+    ...(base?.change ? { change: base.change, change_kind: base.change_kind } : {}) };
+  const id = store.addHandoff(chatId, rec);
+  log("handoff", chatId, { id, change: rec.change, kind: rec.change_kind });
+  await alertAdmins(person, `🛠 Preview change for the team (#H${id})`, `<b>Change:</b> ${esc(rec.change)}
+<b>Kind:</b> ${esc(rec.change_kind)}
+<b>Preview:</b> ${esc(rec.preview)}
+<b>Contact:</b> Telegram chat ${chatId}${rec.contact.telegram_user ? ` (${esc(rec.contact.telegram_user)})` : ""}${rec.contact.phone ? `, phone ${esc(rec.contact.phone)}` : ""}
+Sitara told them the team will make it and connect here.`);
+  return id;
+}
 async function alertAdmins(person, title, extra = "", order) {
   const rows = [[
     { text: person.paused ? "▶️ Resume Sitara" : "⏸ Take over", callback_data: `${person.paused ? "ar" : "at"}:${person.chat_id}` },
@@ -400,6 +427,8 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
       userText: text, kind, imageB64, card: person.card, history, tgName: person.tg_user?.first_name, isFirst, event,
       order: store.latestOrder(chatId), previewSent: !!person.preview_sent, voicePref: !!person.voice_pref,
       nego: store.nego(chatId),
+      // C1: where a "no" stands (kv obj:<chat>) and the lead so far (table leads).
+      objState: readJson(`obj:${chatId}`), lead: store.lead(chatId),
     }, replyBounded, { log: (k, d) => log(k, chatId, d) });
   } finally { stop(); }
   // A code fast path (fastpath.mjs, speed round 2) is not a rescue: the "reply" line below logs it with path "fast".
@@ -431,6 +460,11 @@ async function converse(person, chatId, { text, kind = "text", imageB64 = null, 
     knowledge: res.knowledge?.sources?.length ? res.knowledge.sources : undefined, calc: res.calc && Object.keys(res.calc).length ? Object.keys(res.calc) : undefined, warn: res.warnings?.length ? res.warnings : undefined });
   const card = { ...out.card, lang_key: key === "en" && person.card?.lang_key ? person.card.lang_key : key, voice: out.voice };
   store.setCard(chatId, card);
+  // C1: the objection state, the merged lead and a preview change for the team.
+  if (res.objState) store.set(`obj:${chatId}`, JSON.stringify(res.objState));
+  if (res.lead) store.upsertLead(chatId, { ...res.lead, telegram: person.tg_user?.username ? `@${person.tg_user.username}` : null, phone: person.phone || null });
+  if (res.objection) log("objection", chatId, res.objection);
+  if (res.handoff) await teamHandoff(person, text, res.handoff);
   const before = store.nego(chatId);
   store.setNego(chatId, res.nego);
   if (res.nego?.special && !before.special) {
@@ -970,17 +1004,18 @@ async function onCallback(q) {
     store.addMessage(chatId, "assistant", "[showed the change menu: another colour / name, text, services]");
     return tg("sendMessage", { chat_id: chatId, text: pick(CHANGE_ASK, key), reply_markup: kb([[{ text: b("recolour", key), callback_data: "chg:c" }], [{ text: b("other_change", key), callback_data: "chg:t" }]]) });
   }
-  if (cmd === "chg" && arg === "c" && person.card?.business_name && person.card?.business_type && themesDue(chatId)) return sendThemes(chatId);
-  if (cmd === "chg" && arg === "c" && person.card?.business_name && person.card?.business_type) {
-    store.addMessage(chatId, "user", "(tapped: another colour)");
-    await tg("sendMessage", { chat_id: chatId, text: pick(RECOLOUR_ACK, keyOf(person)) });
-    store.addMessage(chatId, "assistant", pick(RECOLOUR_ACK, keyOf(person)));
-    return sendPreview(chatId, { recolour: true });
-  }
-  if (cmd === "pal" && THEME_LABEL[arg] && person.card?.business_name) {
-    store.addMessage(chatId, "user", `(picked theme: ${arg})`);
-    await tg("sendMessage", { chat_id: chatId, text: pick(RECOLOUR_ACK, keyOf(person)) });
-    return sendPreview(chatId, { recolour: true, force: arg });
+  // C1 (owner 2026-12-05): Sitara no longer recolours a preview herself. "Another colour" (also on old keyboards) and a
+  // picked theme go to the team as a handoff; she says so in their language.
+  if ((cmd === "chg" && arg === "c") || (cmd === "pal" && THEME_LABEL[arg])) {
+    const key = keyOf(person);
+    const what = cmd === "pal" ? `(picked theme: ${arg}) another colour: ${arg}` : "(tapped: another colour) another colour please";
+    store.addMessage(chatId, "user", what);
+    const lines = handoffBubbles({ lang: ["hiR", "hi", "gu", "en"].includes(key) ? key : "en", card: person.card || {}, userText: "colour" });
+    await sendBubbles(chatId, lines);
+    store.addMessage(chatId, "assistant", lines.join("\n"));
+    await teamHandoff(person, what);
+    store.upsertLead(chatId, buildLead(store.lead(chatId), { card: person.card || {}, userText: what, lang: key, handoff: { change: what }, previewSent: true }));
+    return;
   }
   if (cmd === "chg") {
     store.addMessage(chatId, "user", "(tapped: change something in the preview)");

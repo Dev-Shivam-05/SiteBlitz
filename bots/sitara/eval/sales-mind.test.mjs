@@ -154,3 +154,24 @@ test("salesturn: a model remake with new notes becomes a handoff, the reply is r
   assert.ok(H.saysHandoff(r.out.bubbles.join(" ")));
   assert.doesNotMatch(r.out.bubbles.join(" "), /bana rahi hoon!/);
 });
+
+test("store: one lead per chat (upsert merges by replacing with the merged record), handoffs stored and listed open", async () => {
+  const { openStore } = await import("../store.mjs");
+  const { mkdtempSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const store = openStore(join(mkdtempSync(join(tmpdir(), "sitara-c1-")), "t.db"));
+  const l1 = L.buildLead({}, { card: { business_name: "Rasoi Hub", city: "Navsari" }, userText: "website chahiye", lang: "hiR" });
+  store.upsertLead(7, l1);
+  store.upsertLead(7, L.buildLead(store.lead(7), { card: { name: "Meena" }, userText: "kal shaam baat karte hain", lang: "hiR" }));
+  const lead = store.lead(7);
+  assert.equal(lead.business, "Rasoi Hub");
+  assert.equal(lead.name, "Meena");
+  assert.equal(store.leads().length, 1);
+  const id = store.addHandoff(7, L.handoffRecord({ chatId: 7, card: { business_name: "Rasoi Hub" }, userText: "colour badlo", lead }));
+  assert.ok(id > 0);
+  const open = store.handoffs("open");
+  assert.equal(open[0].record.change, "colour badlo");
+  store.setHandoffStatus(id, "done");
+  assert.equal(store.handoffs("open").length, 0);
+});
