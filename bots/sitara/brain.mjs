@@ -1903,7 +1903,8 @@ export async function reply(p, o = {}) {
   const jobOnly = JOB_RE.test(p.userText || "") && !/advance|paisa|paise|payment|\bpay\b/i.test(p.userText || "");
   // Friend-cases run 2: the model labelled "mera bhatija free me bana dega" trust_concern and the payment lines were
   // recited at a nephew answer. The label alone counts only when their message is about money or safety.
-  const trustTurn = !of && latinChat && !jobOnly && (TRUST_RE.test(p.userText || "") || /\b(chor|loot\w*|cheat\w*)\b/i.test(p.userText || "")
+  // C1: the first step of a "no" only acknowledges and asks the reason; the trust proofs come with the value angles.
+  const trustTurn = !of && latinChat && !jobOnly && p._obj?.step !== "reason" && (TRUST_RE.test(p.userText || "") || /\b(chor|loot\w*|cheat\w*)\b/i.test(p.userText || "")
     || ((res.out.intents || []).includes("trust_concern") && /paisa|paise|advance|pay|money|safe|kaise|how (do|can) i/i.test(p.userText || "")));
   if (trustTurn && res.out.bubbles.length) {
     // Round 2 (Director 2026-12-03): at most ~4 short lines. The model picks the proofs for their worry; the code adds at

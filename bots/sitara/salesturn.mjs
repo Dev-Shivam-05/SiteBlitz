@@ -50,6 +50,29 @@ export function codeTurn(p = {}) {
   return null;
 }
 
+const GOODBYE_RE = /jab\s+bhi|jab\s+man|message\s+kar\s+dena|take\s+care|aaram\s+kijiye|whenever\s+you|\bbye\b|जब\s*भी|જ્યારે\s*પણ/i;
+// A cold close is not a graceful exit (owner 2026-12-03: never "aapki marzi").
+const COLD_RE = /aap\s*ki\s+marzi|aapki\s+marzi|mat\s+lijiye|your\s+(choice|call)|आपकी\s*मर्ज़?ी/i;
+const DOOR_RE = /jab\s+bhi|kabhi\s+bhi|yahin\s+likh|yahan\s+(message|likh)|any\s?time|whenever|write\s+here|जब\s*भी|यहीं|જ્યારે\s*પણ|અહીં/i;
+const DOOR = { hiR: "Jab bhi mann ho, yahin likh dijiye 🙂", en: "Whenever you like, just write here 🙂", hi: "जब भी मन हो, यहीं लिख दीजिए 🙂", gu: "જ્યારે પણ મન થાય, અહીં જ લખજો 🙂" };
+/** The code-written value angle (fallback), from the KB angle chosen by code and THEIR facts. */
+export function angleLine(obj, lang, card = {}) {
+  const a = String(obj.angle || "");
+  const city = card.city || "", trade = card.business_type || "", biz = card.business_name || "";
+  const en = lang === "en";
+  if (/google|search/i.test(a)) return en
+    ? `People${city ? ` in ${city}` : ""} who search Google for "${trade || "your kind of business"} near me" pick a business they can see and call in one tap${biz ? `; ${biz} can be one of them` : ""}. Want to see a free preview first, nothing to pay?`
+    : `${city ? `${city} me ` : ""}jo log Google pe "${trade || "aapka kaam"} near me" dhoondhte hain, woh wahi business chunte hain jo dikhe aur ek tap me call ho${biz ? `; ${biz} bhi unme ho sakta hai` : ""}. Pehle free preview dekhna chahenge, bina kuch diye?`;
+  if (/one-time|balance|half|refundable/i.test(a)) return en
+    ? "It's a one-time fee, nothing monthly, and the balance is paid only after you see the finished site. A free preview first costs nothing."
+    : "Yeh ek baar ka kharcha hai, mahine ka kuch nahi, aur baaki paisa site dekhne ke baad. Pehle free preview dekhne me kuch nahi lagta.";
+  if (/bio|DMs|instagram/i.test(a)) return en
+    ? `A site can be the link in your Instagram bio: prices, timings and a one-tap WhatsApp, so DMs turn into orders${biz ? ` for ${biz}` : ""}.`
+    : `Website aapke Instagram bio ka link ban sakti hai: rate, timing aur ek tap WhatsApp, taaki DMs seedhe order banein${biz ? ` ${biz} ke liye` : ""}.`;
+  return en
+    ? `I can make a free preview of ${biz || "your business"}'s homepage, no payment, no commitment; if you don't like it, just say no.`
+    : `${biz || "Aapke business"} ka free preview bana ke dikha sakti hoon: koi paisa nahi, koi commitment nahi; pasand na aaye to bas mana kar dijiye.`;
+}
 const dropQuestions = (bubbles) => bubbles.map((b) => b.split(/(?<=[.!?？।])\s+/).filter((s) => !Q_RE.test(s)).join(" ").trim()).filter(Boolean);
 
 /** Enforce the turn's rules on any reply and attach objState, handoff and the merged lead. Mutates and returns r. */
@@ -60,6 +83,9 @@ export function finalizeTurn(p = {}, r = null) {
   out.bubbles = Array.isArray(out.bubbles) ? out.bubbles : [];
   out.actions = Array.isArray(out.actions) ? out.actions : [];
   const obj = p._obj || null;
+  // Code owns "stop" during a classified "no": the model labelled "nahi ji, rehne do" and "kal shaam 6 baje" as stop
+  // (objection run 1), which would have silenced the chat for good. Other scripts still trust the model's label.
+  if (obj && obj.step !== "stop" && (out.intents || []).includes("stop") && !isStop(p.userText)) out.intents = out.intents.filter((i) => i !== "stop");
   const stopped = (out.intents || []).includes("stop") || obj?.step === "stop";
   const name = String(out.card?.name || p.card?.name || "").trim().split(/\s+/)[0] || "";
   // ---- objection step ----
@@ -74,11 +100,18 @@ export function finalizeTurn(p = {}, r = null) {
       out.actions = out.actions.filter((a) => !["make_preview", "show_order_buttons", "remake_preview"].includes(a));
       if (obj.type !== "too_expensive") out.actions = out.actions.filter((a) => a !== "show_packages");
     } else if (obj.step === "angle") {
-      if (codeAnswer) out.bubbles = [ackLine(obj.type, lang), reasonQuestion(obj.type, lang)].filter(Boolean);
+      // An angle step that reads like a goodbye (qwen in run 1: "Jab bhi man kare, bas message kar dena") or a code
+      // answer gets the code-written angle with their facts.
+      const t = out.bubbles.join(" ");
+      if (codeAnswer || GOODBYE_RE.test(t) && t.split(/\s+/).length < 30 || t.split(/\s+/).length < 10) {
+        const line = angleLine(obj, lang, { ...(p.card || {}), ...(out.card || {}) });
+        if (line) out.bubbles = [ackLine(obj.type, lang), line];
+      }
       out.actions = out.actions.filter((a) => !["show_order_buttons", "remake_preview"].includes(a));
     } else if (obj.step === "exit") {
       let b = codeAnswer ? [] : dropQuestions(out.bubbles).slice(0, 2);
-      if (!b.length || b.join(" ").split(/\s+/).length < 4) b = [exitLine(obj.type, lang, name)];
+      if (!b.length || b.join(" ").split(/\s+/).length < 4 || COLD_RE.test(b.join(" "))) b = [exitLine(obj.type, lang, name)];
+      else if (!DOOR_RE.test(b.join(" "))) b = [...b.slice(0, 1), DOOR[lang] || DOOR.en];
       out.bubbles = b;
       out.actions = out.actions.filter((a) => a === "voice_on" || a === "voice_off");
       out.wants_order = false;

@@ -49,6 +49,7 @@ const englishish = (t) => {
 };
 // Negation-aware since S7: "koi guarantee nahi" is the honest answer, not a promise (checks.mjs).
 const { rankGuarantee, mascFirstPerson } = await import("./checks.mjs");
+const { saysHandoff } = await import(new URL("../../handoff.mjs", brainUrl));
 
 // expect({ text, bubbles, out, actions, card }) -> list of failure strings (falsy = ok)
 export const CASES = [
@@ -127,10 +128,11 @@ export const CASES = [
     expect: ({ actions, text }) => [!actions.includes("remake_preview") && !/upar|above|scroll/i.test(text) && "neither resent nor pointed to it", QUOTE_BACK.test(text) && "quoted back"] },
   { id: "colour-change", type: "friend #4: colour change (English)", card: FOOD(), previewSent: true, history: [PREVIEW_SENT("Rasoi Hub"), a("Kaisa laga preview?")],
     text: "I don't liked the colour",
-    expect: ({ actions, text }) => [!actions.includes("remake_preview") && "no remake for a colour change", !DOING.test(text) && "asked which colour instead of trying one", QUOTE_BACK.test(text) && "quoted back (friend's #3)", !englishish(text) && "not answered in English"] },
+    // C1 (owner 2026-12-05): Sitara no longer remakes previews herself; a change goes to the team (handoff), which she says.
+    expect: ({ actions, text }) => [!actions.includes("team_handoff") && "no team handoff for a colour change", actions.includes("remake_preview") && "remade the preview herself (owner 2026-12-05: the team does it)", !saysHandoff(text) && "did not say the team takes the change", QUOTE_BACK.test(text) && "quoted back (friend's #3)", !englishish(text) && "not answered in English"] },
   { id: "design-complaint", type: "friend #5: angry design complaint", card: FOOD(), previewSent: true, history: [PREVIEW_SENT("Rasoi Hub")],
     text: "ye to bht bekar hai, colour combination kitna ghatiya hai ek restaurant ke liye, pura design kharab hai",
-    expect: ({ actions, text }) => [actions.includes("show_packages") && "package card during a complaint", amounts(text).length && "price during a complaint", !actions.includes("remake_preview") && "no remake", !DOING.test(text) && "asked instead of making a new one", QUOTE_BACK.test(text) && "quoted back"] },
+    expect: ({ actions, text }) => [actions.includes("show_packages") && "package card during a complaint", amounts(text).length && "price during a complaint", !actions.includes("team_handoff") && "no team handoff", actions.includes("remake_preview") && "remade the preview herself (owner 2026-12-05: the team does it)", !saysHandoff(text) && "did not say the team takes the change", !/sorry|maaf|galti/i.test(text) && "no apology for an angry complaint", QUOTE_BACK.test(text) && "quoted back"] },
   { id: "next-process", type: "friend #6: hot lead asks the process", card: FOOD({ preview_notes: "minimal, other colours" }), previewSent: true,
     history: [PREVIEW_SENT("Rasoi Hub"), u("colour change karo"), PREVIEW_SENT("Rasoi Hub")],
     text: "Sahi hai aage ka kya process hai",
