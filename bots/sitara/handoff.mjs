@@ -59,7 +59,7 @@ export function handoffBubbles({ lang = "hiR", card = {}, userText = "" } = {}) 
       "Main abhi unhe bhej rahi hoon, woh isi chat me aapse jaldi connect karenge.",
     ],
     en: [
-      `${ourMistake ? "Sorry, the name mistake is ours. " : upset ? "Sorry it didn't feel right. " : ""}${name ? `${name}, ` : ""}our design team will make this ${what} change to ${biz ? `the ${biz} preview` : "your preview"} properly.`,
+      `${ourMistake ? "Sorry, the name mistake is ours. " : upset ? "Sorry it didn't feel right. " : ""}${name ? `${name}, our` : "Our"} design team will make this ${what} change to ${biz ? `the ${biz} preview` : "your preview"} properly.`,
       "I'm sending them your request right now, and they'll connect with you here in this chat soon.",
     ],
     hi: [
