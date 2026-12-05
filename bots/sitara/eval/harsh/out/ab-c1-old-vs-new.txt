@@ -1,0 +1,36 @@
+PASS competitor-link       39526 ms primary qwen [] 
+PASS no-business-yet       30968 ms primary qwen [make_preview] 
+PASS wants-app             32019 ms primary qwen [show_order_buttons] 
+FAIL angry-delay           33510 ms primary qwen [] invented a work status (they still owe their details)
+PASS references            72116 ms rescue  qwen [show_packages] 
+PASS refund                31933 ms primary qwen [] 
+PASS seo-guarantee         30908 ms primary qwen [show_packages] 
+FAIL hospitality           30449 ms primary qwen [] no apology and no question
+**6/8 pass** · p50 32.0 s · p90 72.1 s · over 30 s: 8 · paths {"primary/qwen":7,"rescue/qwen":1} · brain `../../../SiteBlitz-sitara2/bots/sitara`
+PASS competitor-link       37789 ms primary qwen [show_packages] 
+PASS no-business-yet       18120 ms primary qwen [] 
+PASS wants-app             21927 ms primary qwen [] 
+PASS angry-delay           38029 ms rescue  qwen [] 
+PASS references            24086 ms primary qwen [] 
+PASS refund                18688 ms primary qwen [] 
+PASS seo-guarantee         19381 ms primary qwen [] 
+PASS hospitality           16767 ms primary qwen [] 
+**8/8 pass** · p50 21.9 s · p90 38.0 s · over 30 s: 2 · paths {"primary/qwen":7,"rescue/qwen":1} · brain `.`
+PASS competitor-link       27050 ms primary qwen [show_packages] 
+PASS no-business-yet       18577 ms primary qwen [make_preview] 
+PASS wants-app             17367 ms primary qwen [] 
+PASS angry-delay           25251 ms primary qwen [] 
+PASS references            24634 ms primary qwen [] 
+PASS refund                18085 ms primary qwen [] 
+PASS seo-guarantee         30012 ms primary qwen [] 
+FAIL hospitality           18453 ms primary qwen [] no apology and no question
+**7/8 pass** · p50 24.6 s · p90 30.0 s · over 30 s: 1 · paths {"primary/qwen":8} · brain `../../../SiteBlitz-sitara2/bots/sitara`
+PASS competitor-link       34315 ms primary qwen [show_packages] 
+PASS no-business-yet       31523 ms primary qwen [] 
+PASS wants-app             31789 ms primary qwen [] 
+PASS angry-delay           30788 ms primary qwen [] 
+PASS references            32457 ms primary qwen [] 
+PASS refund                22065 ms primary qwen [] 
+PASS seo-guarantee         33981 ms primary qwen [show_packages] 
+PASS hospitality           21516 ms primary qwen [] 
+**8/8 pass** · p50 31.8 s · p90 34.3 s · over 30 s: 6 · paths {"primary/qwen":8} · brain `.`
