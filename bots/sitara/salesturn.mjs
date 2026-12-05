@@ -5,7 +5,7 @@
 //   codeTurn(p)         -> a code-written answer for "stop" and a plain preview change (team handoff), or null
 //   finalizeTurn(p, r)  -> r with the objection step enforced, r.objState, r.handoff, r.lead (merged lead record)
 // sitara.mjs stores r.objState (kv obj:<chat>), r.lead (table leads) and r.handoff (table handoffs + founder alert).
-import { objectionTurn, isStop, stopLine, reasonQuestion, exitLine, ackLine } from "./objections.mjs";
+import { objectionTurn, isStop, stopLine, reasonQuestion, exitLine, ackLine, isPositive } from "./objections.mjs";
 import { buildLead, missingAsk, handoffRecord } from "./leads.mjs";
 import { previewChangeAsk, handoffBubbles, handoffLine, saysHandoff } from "./handoff.mjs";
 import { langOf } from "./fastpath.mjs";
@@ -107,7 +107,9 @@ export function finalizeTurn(p = {}, r = null) {
         const line = angleLine(obj, lang, { ...(p.card || {}), ...(out.card || {}) });
         if (line) out.bubbles = [ackLine(obj.type, lang), line];
       }
-      out.actions = out.actions.filter((a) => !["show_order_buttons", "remake_preview"].includes(a));
+      // A preview at an angle step only when they asked for one (objection run c1-2: make_preview on "partner se puchna hai").
+      const drop = ["show_order_buttons", "remake_preview", ...(isPositive(p.userText || "") ? [] : ["make_preview"])];
+      out.actions = out.actions.filter((a) => !drop.includes(a));
     } else if (obj.step === "exit") {
       let b = codeAnswer ? [] : dropQuestions(out.bubbles).slice(0, 2);
       if (!b.length || b.join(" ").split(/\s+/).length < 4 || COLD_RE.test(b.join(" "))) b = [exitLine(obj.type, lang, name)];

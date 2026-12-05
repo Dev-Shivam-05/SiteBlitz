@@ -41,23 +41,25 @@ export function handoffBubbles({ lang = "hiR", card = {}, userText = "" } = {}) 
   const words = KIND_WORDS[lang] || KIND_WORDS.en;
   const what = [...new Set(kinds.map((k) => words[k] || words.design))].slice(0, 2).join(lang === "en" ? " and " : lang === "hi" ? " और " : lang === "gu" ? " અને " : " aur ");
   const upset = UPSET_RE.test(userText);
+  // A wrong name is our mistake: own it plainly (human eval angry-spelling: "owns the mistake, no excuses").
+  const ourMistake = kinds.includes("name / spelling");
   const name = String(card.name || "").trim().split(/\s+/)[0] || "";
   const biz = String(card.business_name || "").trim();
   const L = {
     hiR: [
-      `${upset ? "Sorry, yeh aapko theek nahi laga. " : ""}${name ? `${name} ji, ` : ""}${biz ? `${biz} ke preview me ` : "Preview me "}${what} ka badlav hamari design team achhe se karegi.`,
+      `${ourMistake ? "Sorry, naam me galti hamari hai. " : upset ? "Sorry, yeh aapko theek nahi laga. " : ""}${name ? `${name} ji, ` : ""}${biz ? `${biz} ke preview me ` : "Preview me "}${what} ka badlav hamari design team achhe se karegi.`,
       "Main aapki request abhi team ko bhej rahi hoon; woh isi chat me aapse jaldi connect karenge.",
     ],
     en: [
-      `${upset ? "Sorry it didn't feel right. " : ""}${name ? `${name}, ` : ""}our design team will make this ${what} change to ${biz ? `the ${biz} preview` : "your preview"} properly.`,
+      `${ourMistake ? "Sorry, the name mistake is ours. " : upset ? "Sorry it didn't feel right. " : ""}${name ? `${name}, ` : ""}our design team will make this ${what} change to ${biz ? `the ${biz} preview` : "your preview"} properly.`,
       "I'm sending them your request right now, and they'll connect with you here in this chat soon.",
     ],
     hi: [
-      `${upset ? "माफ़ कीजिए, यह आपको ठीक नहीं लगा। " : ""}${name ? `${name} जी, ` : ""}${biz ? `${biz} के प्रीव्यू में ` : "प्रीव्यू में "}${what} का बदलाव हमारी डिज़ाइन टीम अच्छे से करेगी।`,
+      `${ourMistake ? "माफ़ कीजिए, नाम में गलती हमारी है। " : upset ? "माफ़ कीजिए, यह आपको ठीक नहीं लगा। " : ""}${name ? `${name} जी, ` : ""}${biz ? `${biz} के प्रीव्यू में ` : "प्रीव्यू में "}${what} का बदलाव हमारी डिज़ाइन टीम अच्छे से करेगी।`,
       "मैं आपकी रिक्वेस्ट अभी टीम को भेज रही हूँ; वे इसी चैट में आपसे जल्दी जुड़ेंगे।",
     ],
     gu: [
-      `${upset ? "માફ કરશો, આ તમને બરાબર ન લાગ્યું. " : ""}${name ? `${name}, ` : ""}${biz ? `${biz} ના પ્રિવ્યૂમાં ` : "પ્રિવ્યૂમાં "}${what} નો ફેરફાર અમારી ડિઝાઇન ટીમ સારી રીતે કરશે.`,
+      `${ourMistake ? "માફ કરશો, નામમાં ભૂલ અમારી છે. " : upset ? "માફ કરશો, આ તમને બરાબર ન લાગ્યું. " : ""}${name ? `${name}, ` : ""}${biz ? `${biz} ના પ્રિવ્યૂમાં ` : "પ્રિવ્યૂમાં "}${what} નો ફેરફાર અમારી ડિઝાઇન ટીમ સારી રીતે કરશે.`,
       "હું તમારી રિક્વેસ્ટ હમણાં જ ટીમને મોકલી રહી છું; તેઓ આ જ ચેટમાં તમારો જલ્દી સંપર્ક કરશે.",
     ],
   };
