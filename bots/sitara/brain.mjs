@@ -18,6 +18,11 @@ import { toRomanHindi } from "./roman.mjs";
 import { pickCtx, noteLoaded } from "./qwen-ctx.mjs";
 import { humanize, asksForTum, isAiQuestion } from "./style.mjs";
 import { salesState, isIntroAsk } from "./sales.mjs";
+// Speed round 2 (S6, 2026-12-05): Groq-first model calls with a compact prompt, and code fast paths.
+import { groqAsk, groqUsable } from "./groq.mjs";
+import { fastReply } from "./fastpath.mjs";
+// Why Groq did not answer recently (rate budget, 429, timeout): read by the bench / eval, never sent to anyone.
+export const groqMisses = [];
 
 export const MODEL = process.env.SITARA_MODEL || "qwen3.8:27b";
 const THINK_CAP_MS = Number(process.env.SITARA_THINK_CAP_MS || 25_000);
@@ -1352,6 +1357,18 @@ async function ask(messages, format = SCHEMA, deadline = 0, forceMode = null) {
   // is unreachable, or has not answered within the thinking cap. The old 7 s hedge let Gemini win most replies.
   // forceMode "gemini": the rescue pass of replyBounded() (qwen was too slow or its answer failed the checks).
   const mode = forceMode || process.env.SITARA_BRAIN || "qwen-first";
+  // Groq first (S6 speed round 2): chat replies only (SCHEMA / SCHEMA_TEXT), the compact prompt on Groq's free tier
+  // (~1-3 s). An empty rate bucket, a 429, an error or SITARA_GROQ_CAP_MS (6 s) falls through to the path below; the
+  // rescue pass (forceMode "gemini") never uses it. SITARA_GROQ=0 turns it off.
+  if (!forceMode && (format === SCHEMA || format === SCHEMA_TEXT) && groqUsable(messages) && left() > 4000) {
+    try {
+      const r = await groqAsk(messages, { spoken: format === SCHEMA, capMs: Math.min(Number(process.env.SITARA_GROQ_CAP_MS || 6000), left() - 1000) });
+      return { out: r.out, ms: Date.now() - t0, mode: "groq" };
+    } catch (e) {
+      groqMisses.push(String(e?.message || e).slice(0, 160));
+      if (groqMisses.length > 20) groqMisses.shift();
+    }
+  }
   if (mode === "gemini") return viaGemini(new Error("forced"));
   if (mode === "qwen" || !geminiReady()) return viaQwen();
   if (mode === "qwen-first") {
@@ -2092,6 +2109,12 @@ const RESCUE_AFTER_MS = Number(process.env.SITARA_RESCUE_AFTER_MS || 35_000);
  */
 export async function replyBounded(p, { capMs = OUTER_CAP_MS, rescueAfterMs = RESCUE_AFTER_MS, primary = reply, rescue = null, last = lastResort } = {}) {
   const t0 = Date.now();
+  // Code fast paths (fastpath.mjs, S6): a fixed answer from the offer and the SOP under 1 s, no model call. Only on the
+  // real reply path (an injected primary is a test). SITARA_FAST=0 turns it off.
+  if (primary === reply && process.env.SITARA_FAST !== "0") {
+    const fast = fastReply(p);
+    if (fast) return { ...fast, totalMs: Date.now() - t0 };
+  }
   const why = [];
   // Every path (primary, rescue) passes the look-up claim guard here too, with THIS turn's event: no look-up facts ->
   // "Google pe dekh liya" is rejected even when a stub or another model skipped check() (Director review 2026-12-03).
