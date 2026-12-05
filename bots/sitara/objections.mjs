@@ -19,7 +19,7 @@ const TYPES = [
   ["instagram_enough", /(insta(gram)?|facebook|\bfb\b|google\s+(listing|business|my\s+business|profile|pe\s+(hai|listed))|justdial|indiamart|whatsapp\s+business)[^.?!]{0,45}(kaafi|kafi|enough|bas\s+(hai|he)|se\s+hi|hi\s+(kaam|theek|chal)|chal\s+raha|chalta|sufficient|che\s+j|chhe\s+j|બસ|પૂરતું|काफी|काफ़ी|से\s*ही)|(kaafi|enough)[^.?!]{0,20}insta/i],
   // "bhai" alone is a form of address ("abhi busy hoon bhai, baad me baat karte hain"): only "bhai se / bhaiya se" counts.
   ["ask_partner", /(partner|papa|pappa|father|dad|mummy|mom|wife|husband|biwi|patni|\bpati\b|bhai\s+se|bhaiya\s+se|family|ghar\s*(pe|par|me|walo|wale)|boss|malik|owner|ghare|gharma|પપ્પા|ઘરે|પાર્ટનર|पापा|पति|पत्नी|पार्टनर|घर\s*(पे|में|वालों))[^.?!]{0,35}(puch|pooch|poochh|pucch|baat|discuss|ask|consult|salah|पूछ|पुछ|बात|પૂછ|vaat|vat\s+kar)|(puch|pooch|ask|discuss|consult)\w*[^.?!]{0,25}(partner|papa|wife|husband|family|ghar|boss)/i],
-  ["call_later", /\b(baad\s*m(e|ein|ai)|baadme|later|abhi\s+(busy|time\s+nahi)|busy\s+(hu|hoon|hun|am)|i'?m\s+busy|call\s+(me\s+)?later|kal\s+baat|next\s+week|agle\s+(hafte|mahine)|phir\s+(kabhi|baat)|time\s+nahi|pachhi|pachi|talk\s+later|some\s+other\s+time)\b|बाद\s*में|अभी\s*(बिजी|व्यस्त)|પછી\s*(વાત|જોઈએ)|અત્યારે\s*(બિઝી|સમય\s*નથી)/i],
+  ["call_later", /\b((baad\s*m(e|ein|ai)|baadme)\s+(baat|bata\w*|dekh\w*|call|message|msg|soch\w*|contact|decide|karenge|karte|karta|karti|milte)|later|abhi\s+(busy|time\s+nahi)|busy\s+(hu|hoon|hun|am)|i'?m\s+busy|call\s+(me\s+)?later|kal\s+baat|next\s+week|agle\s+(hafte|mahine)|phir\s+(kabhi|baat)|time\s+nahi|pachhi|pachi|talk\s+later|some\s+other\s+time)\b|बाद\s*में|अभी\s*(बिजी|व्यस्त)|પછી\s*(વાત|જોઈએ)|અત્યારે\s*(બિઝી|સમય\s*નથી)/i],
   ["too_expensive", /mehe?ng|mahe?ng|mahang|\b(jyada|zyada|jada)\s+(hai|he|lag|h)\b|costly|expensive|too\s+(much|high)|can'?t\s+afford|\bafford\b|budget\s+(nahi|nhi|kam|nathi|nahin)|paise?\s+(nahi|nhi)\s+(hai|he|h)|pais(a|e)\s+nathi|महंग|मेहंग|ज़्यादा\s*है|બજેટ\s*નથી|મોંઘ/i],
   ["not_interested", /\b(nahi|nahin|nhi|na)\s+(chahiye|chaiye|chahie|chahte|chahta|chahti|banwana|banwani|lena|karna|banana)\b|\b(kaam|work)\s+(karna\s+)?(nahi|nhi)\s+(prefer|karna|karunga|karungi|karenge)\b|\bnahi\s+prefer\b|\bdon'?t\s+want\s+to\s+(work|go\s+ahead)\b|not\s+interested|\bno\s+need\b|don'?t\s+(need|want)\b|\bno\s+thanks?\b|(zaroorat|jarurat|jaroorat)\s+(nahi|nhi)|rehne\s+do|interest\s+(nahi|nhi)|नहीं\s*चाहिए|ज़रूरत\s*नहीं|जरूरत\s*नहीं|रहने\s*दो|રસ\s*નથી|નથી\s*જોઈ|જરૂર\s*નથી|\b(jarur|jaroor)\s+nathi\b|\bnathi\s+(joitu|joie|joiye)\b|\bjoitu\s+nathi\b/i],
 ];
@@ -89,7 +89,10 @@ const herLastText = (history = []) => [...history].reverse().find((m) => m.role 
  */
 export function objectionTurn({ userText = "", history = [], state = null, card = {}, now = Date.now() } = {}) {
   const t = String(userText || "");
-  const found = classify(t);
+  // Human eval c1 voice-long-boutique: "...kitna kharcha hoga aur baad me sambhalega kaun" is an interested question, not
+  // a "later". A soft no (later / not interested) that also asks the price or a preview is not treated as an objection.
+  const raw = classify(t);
+  const found = (raw === "call_later" || raw === "not_interested") && isPositive(t) ? null : raw;
   let prev = state && now - (state.at || 0) < FRESH_MS ? { angles: [], steps: 0, ...state } : null;
   if (found === "stop") return { type: "stop", step: "stop", state: { ...(prev || {}), type: prev?.type || "stop", stopped: true, at: now }, line: "" };
   // A positive reply ends the objection (sales goes on); a closed one reopens only by their own positive words.

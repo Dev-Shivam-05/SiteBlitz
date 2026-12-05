@@ -161,6 +161,8 @@ test("objectionTurn: a goodbye closes at once (no reason question after a bye); 
   assert.equal(O.objectionTurn({ userText: "chalo baad me baat karte hai, bye", history: [], state: null, card: {} }).step, "exit");
   assert.equal(O.objectionTurn({ userText: "nahi chahiye bye", history: [], state: null, card: {} }).step, "exit");
   assert.equal(O.objectionTurn({ userText: "baad me baat karte hain", history: [], state: null, card: {} }).step, "reason");
+  // An interested question that says "baad me" is not a "later" (human eval voice-long-boutique).
+  assert.equal(O.objectionTurn({ userText: "website bana lo par kitna kharcha hoga aur baad me sambhalega kaun", history: [], state: null, card: {} }), null);
   const b = H.handoffBubbles({ lang: "hiR", card: { name: "Rohan", business_name: "Iron Den Gym" }, userText: "preview me spelling galat hai 😡" }).join(" ");
   assert.match(b, /galti hamari/);
   assert.doesNotMatch(b, /\bji\b|request/);
